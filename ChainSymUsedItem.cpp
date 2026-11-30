@@ -14,6 +14,11 @@ bool CChainSymUsedItem::Create()
 	return true;
 }
 
+CChainItem* CChainSymUsedItem::Copy()
+{
+    return nullptr;
+}
+
 void CChainSymUsedItem::Copy(CChainItem* pI)
 {
 	if (pI && (pI->Is(CChainItem::ChainItemType::SYMBOL_USED)))

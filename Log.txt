@@ -1,5 +1,5 @@
-File:test9.act has 448 Bytes
-File:Action.Act65_settings has 1045 Bytes
+File:test1.act has 2603 Bytes
+File:Action.Act65_settings has 1194 Bytes
 Section:STACK:Start:$0100 Size:$0100 MODE:R/W:ABSOLUTE Address Size:WORD
 
 Section:LOCALS:Start:$1200 Size:$0800 MODE:R/W:ABSOLUTE Address Size:WORD
@@ -25,172 +25,48 @@ Section:VREG:Start:$0000 Size:$0100 MODE:R/W:RELOCATALE Address Size:BYTE
 File:Linker.Act65_LinkerScript has 38 Bytes
 Parser Created
 ------------  Pass 1:AST Generation  ------------------
-TypeChain:  Result
-    Chain Item Type:TYPE SPEC: Type:LOCAL SCOPE
-    Chain Item Type:TYPE SPEC: Type:BYTE
-
-TypeChain:  V1
-    Chain Item Type:TYPE SPEC: Type:LOCAL SCOPE
-    Chain Item Type:TYPE SPEC: Type:BYTE
-
-TypeChain:  V2
-    Chain Item Type:TYPE SPEC: Type:LOCAL SCOPE
-    Chain Item Type:TYPE SPEC: Type:BYTE
-
-TypeChain:  V3
-    Chain Item Type:TYPE SPEC: Type:LOCAL SCOPE
-    Chain Item Type:TYPE SPEC: Type:BYTE
-
-TypeChain:  aX
-    Chain Item Type:TYPE SPEC: Type:LOCAL SCOPE
-    Chain Item Type:TYPE SPEC: Type:BYTE
+TypeChain:Avar  Avar
+    Chain Item Type:TYPE SPEC: Type:GLOBAL SCOPE
+    Chain Item Type:TYPE SPEC: Type:INT
+    Chain Item Type:TYPE SPEC: Type:POINTER
     Chain Item Type:TYPE SPEC: Type:ARRAY
 
-TypeChain:  pY
-    Chain Item Type:TYPE SPEC: Type:LOCAL SCOPE
-    Chain Item Type:TYPE SPEC: Type:BYTE
+TypeChain:xYY  xYY
+    Chain Item Type:TYPE SPEC: Type:GLOBAL SCOPE
+    Chain Item Type:TYPE SPEC: Type:INT
     Chain Item Type:TYPE SPEC: Type:POINTER
+    Chain Item Type:TYPE SPEC: Type:ARRAY
 
------------- Remove Symbol(s) From Table --------------
-	 NUMB  CHILD  NEXT
-     1      2     -1  +- 'ROOT'
-     2      3     -1     +- 'MODULE' (Section: NONE)NONE'
-     3      4     -1        +- 'IRQ-PROC' (Section: CODE)CODE'
-     4     -1      5           +- 'IDENT' (Section: NONE)NONE': Hey
-     5      6     -1           +- 'Body' (Section: CODE)CODE'
-     6     -1     11              +- 'Param LIST' (Section: NONE)NONE'
-    11      7     14              +- 'BYTE' (Section: NONE)NONE'
-     7     -1      8              |  +- 'IDENT' (Section: NONE)NONE': Result
-     8     -1      9              |  +- 'IDENT' (Section: NONE)NONE': V1
-     9     -1     10              |  +- 'IDENT' (Section: NONE)NONE': V2
-    10     -1     -1              |  +- 'IDENT' (Section: NONE)NONE': V3
-    14     12     17              +- 'BYTE' (Section: NONE)NONE'
-    12     13     -1              |  +- 'ARRAY' (Section: NONE)NONE'
-    13     -1     -1              |     +- 'IDENT' (Section: NONE)NONE': aX
-    17     15     18              +- 'BYTE' (Section: NONE)NONE'
-    15     16     -1              |  +- 'POINTER' (Section: NONE)NONE'
-    16     -1     -1              |     +- 'IDENT' (Section: NONE)NONE': pY
-    18     19     -1              +- 'STATEMENTS' (Section: CODE)CODE'
-    19     20     32                 +- 'DO' (Section: CODE)CODE'
-    20     22     31                 |  +- 'STATEMENTS' (Section: CODE)CODE'
-    22     25     -1                 |  |  +- 'Assign =' (Section: CODE)CODE'
-    25     24     21                 |  |     +- 'ADD' (Section: CODE)CODE': Hey
-    24     23     30                 |  |     |  +- 'DEREF' (Section: CODE)CODE'
-    23     -1     -1                 |  |     |  |  +- 'LOCAL VAR' (Section: CODE)CODE': pY
-    30     29     -1                 |  |     |  +- 'LOCAL VAR' (Section: CODE)CODE': aX
-    29     27     -1                 |  |     |     +- 'INDEX' (Section: CODE)CODE': Hey
-    27     26     -1                 |  |     |        +- 'ADD' (Section: CODE)CODE': Hey
-    26     -1     28                 |  |     |           +- 'LOCAL VAR' (Section: CODE)CODE': V2
-    28     -1     -1                 |  |     |           +- 'LOCAL VAR' (Section: CODE)CODE': V3
-    21     -1     -1                 |  |     +- 'LOCAL VAR' (Section: CODE)CODE': Result
-    31     -1     -1                 |  +- 'OD' (Section: CODE)CODE'
-    32     -1     -1                 +- 'RETURN' (Section: CODE)CODE'
-------------  Pass 2:AST Optimization  ------------------
-CheckNode:ROOT
-Node     1::ROOT
-CheckNode:MODULE
-Node     2::MODULE
-CheckNode:IRQ-PROC
-Node     3::IRQ-PROC
-CheckNode:IDENT
-Node     4::IDENT
-CheckNode:Body
-Node     5::Body
-CheckNode:Param LIST
-Node     6::Param LIST
-CheckNode:BYTE
-Node    11::BYTE
-CheckNode:IDENT
-Node     7::IDENT
-CheckNode:IDENT
-Node     8::IDENT
-CheckNode:IDENT
-Node     9::IDENT
-CheckNode:IDENT
-Node    10::IDENT
-CheckNode:BYTE
-Node    14::BYTE
-CheckNode:ARRAY
-Node    12::ARRAY
-CheckNode:IDENT
-Node    13::IDENT
-CheckNode:BYTE
-Node    17::BYTE
-CheckNode:POINTER
-Node    15::POINTER
-CheckNode:IDENT
-Node    16::IDENT
-CheckNode:STATEMENTS
-Node    18::STATEMENTS
-CheckNode:DO
-Node    19::DO
-CheckNode:STATEMENTS
-Node    20::STATEMENTS
-CheckNode:Assign =
-Optimize this NODE: Assign =
-Before Optimization
-	 NUMB  CHILD  NEXT  PREV  PARENT
-        22     25     -1     -1     20              +- 'Assign =' (Section: CODE)CODE'
-        25     24     21     -1     22              +- 'ADD' (Section: CODE)CODE'
-        20     22     31     -1     19              +- 'STATEMENTS' (Section: CODE)CODE'
-        21     -1     -1     25     22              +- 'LOCAL VAR' (Section: CODE)CODE'
+TypeChain:yYY  yYY
+    Chain Item Type:TYPE SPEC: Type:GLOBAL SCOPE
+    Chain Item Type:TYPE SPEC: Type:INT
+    Chain Item Type:TYPE SPEC: Type:POINTER
+    Chain Item Type:TYPE SPEC: Type:ARRAY
 
-Before Optimization
-	 NUMB  CHILD  NEXT  PREV  PARENT
-        22     25     -1     -1     20              +- 'Assign =' (Section: CODE)CODE'
-        25     24     -1     -1     20              +- 'ADD' (Section: CODE)CODE'
-        20     25     31     -1     19              +- 'STATEMENTS' (Section: CODE)CODE'
-        21     -1     -1     30     25              +- 'LOCAL VAR' (Section: CODE)CODE'
+TypeChain:zXX  zXX
+    Chain Item Type:TYPE SPEC: Type:GLOBAL SCOPE
+    Chain Item Type:TYPE SPEC: Type:INT
+    Chain Item Type:TYPE SPEC: Type:POINTER
+    Chain Item Type:TYPE SPEC: Type:ARRAY
 
-Node    22::Assign =
-CheckNode:ADD
-Node    25::ADD
-CheckNode:DEREF
-Node    24::DEREF
-CheckNode:LOCAL VAR
-Node    23::LOCAL VAR
-CheckNode:LOCAL VAR
-Node    30::LOCAL VAR
-CheckNode:INDEX
-Node    29::INDEX
-CheckNode:ADD
-Node    27::ADD
-CheckNode:LOCAL VAR
-Node    26::LOCAL VAR
-CheckNode:LOCAL VAR
-Node    28::LOCAL VAR
-CheckNode:LOCAL VAR
-Node    21::LOCAL VAR
-CheckNode:OD
-Node    31::OD
-CheckNode:RETURN
-Node    32::RETURN
-	 NUMB  CHILD  NEXT
-     1      2     -1  +- 'ROOT'
-     2      3     -1     +- 'MODULE' (Section: NONE)NONE'
-     3      4     -1        +- 'IRQ-PROC' (Section: CODE)CODE'
-     4     -1      5           +- 'IDENT' (Section: NONE)NONE': Hey
-     5      6     -1           +- 'Body' (Section: CODE)CODE'
-     6     -1     11              +- 'Param LIST' (Section: NONE)NONE'
-    11      7     14              +- 'BYTE' (Section: NONE)NONE'
-     7     -1      8              |  +- 'IDENT' (Section: NONE)NONE': Result
-     8     -1      9              |  +- 'IDENT' (Section: NONE)NONE': V1
-     9     -1     10              |  +- 'IDENT' (Section: NONE)NONE': V2
-    10     -1     -1              |  +- 'IDENT' (Section: NONE)NONE': V3
-    14     12     17              +- 'BYTE' (Section: NONE)NONE'
-    12     13     -1              |  +- 'ARRAY' (Section: NONE)NONE'
-    13     -1     -1              |     +- 'IDENT' (Section: NONE)NONE': aX
-    17     15     18              +- 'BYTE' (Section: NONE)NONE'
-    15     16     -1              |  +- 'POINTER' (Section: NONE)NONE'
-    16     -1     -1              |     +- 'IDENT' (Section: NONE)NONE': pY
-    18     19     -1              +- 'STATEMENTS' (Section: CODE)CODE'
-    19     20     32                 +- 'DO' (Section: CODE)CODE'
-    20     25     31                 |  +- 'STATEMENTS' (Section: CODE)CODE'
-    25     24     -1                 |  |  +- 'ADD' (Section: CODE)CODE': Hey
-    24     23     30                 |  |     +- 'DEREF' (Section: CODE)CODE'
-    23     -1     -1                 |  |     |  +- 'LOCAL VAR' (Section: CODE)CODE': pY
-    30     29     21                 |  |     +- 'LOCAL VAR' (Section: CODE)CODE': aX
-    29     27     -1                 |  |     |  +- 'INDEX' (Section: CODE)CODE': Hey
-    27     26     -1                 |  |     |     +- 'ADD' (Section: CODE)CODE': Hey
-    26     -1     28                 |  |     |        +- 'LOCAL VAR' (Section: CODE)CODE': V2
-    28   
+TypeChain:DataBuff  DataBuff
+    Chain Item Type:TYPE SPEC: Type:GLOBAL SCOPE
+    Chain Item Type:TYPE SPEC: Type:CHAR
+    Chain Item Type:TYPE SPEC: Type:ARRAY
+
+TypeChain:Cvar  Cvar
+    Chain Item Type:TYPE SPEC: Type:GLOBAL SCOPE
+    Chain Item Type:TYPE SPEC: Type:CARD
+
+TypeChain:Stuff  Stuff
+    Chain Item Type:TYPE SPEC: Type:GLOBAL SCOPE
+    Chain Item Type:TYPE SPEC: Type:CHAR
+
+TypeChain:Yep  Yep
+    Chain Item Type:TYPE SPEC: Type:GLOBAL SCOPE
+    Chain Item Type:TYPE SPEC: Type:CHAR
+
+TypeChain:q  q
+    Chain Item Type:TYPE SPEC: Type:Dereferenced POINTER
+    Chain Item Type:TYPE SPEC: Type:CHAR
+

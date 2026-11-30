@@ -33,7 +33,7 @@ CReg* CRegPool::Lock(CReg::RegType Register)
 	}
 	else
 	{
-		fprintf(Act()->LogFile(), "%s Register Already In Use\n",
+		fprintf(CActionApp::Act()->LogFile(), "%s Register Already In Use\n",
 			m_aRegisters[int(Register)].ToString()
 		);
 		fprintf(stderr, "Internal Error:%s Register Already In Use\n",

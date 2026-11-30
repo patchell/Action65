@@ -10,6 +10,11 @@ CChainValueItem::~CChainValueItem()
 {
 }
 
+CChainItem* CChainValueItem::Copy()
+{
+    return nullptr;
+}
+
 void CChainValueItem::Copy(CChainItem* pI)
 {
 	if (pI && (pI->Is(CChainItem::ChainItemType::VALUE)))
@@ -30,7 +35,7 @@ int CChainValueItem::Print(char* pSO, int l, int Indent, const char* s)
 	int size = l;
 	char* pIndentString = new char[512];
 
-	Act()->IndentString(pIndentString, 512, Indent, ' ');
+	CActionApp::Act()->IndentString(pIndentString, 512, Indent, ' ');
 	if (s)
 	{
 		ls += snprintf(

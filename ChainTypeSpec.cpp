@@ -91,7 +91,10 @@ int CChainTypeSpec::SizeOf()
 				Size = 2;
 			break;
 		case CChainTypeSpecItem::Spec::ARRAY:
-			// TO DO: Handle arrays properly
+			if (Size < 2)
+				Size = 2;
+			break;
+		case CChainTypeSpecItem::Spec::TYPEDEF:
 			break;
 		case CChainTypeSpecItem::Spec::CONST:
 			break;
@@ -99,4 +102,30 @@ int CChainTypeSpec::SizeOf()
 		pItem = (CChainTypeSpecItem*)pItem->GetNext();
 	}
 	return Size;
+}
+
+CChain* CChainTypeSpec::Copy()
+{
+	CChainTypeSpec* pNewChain = new CChainTypeSpec();
+	Copy(pNewChain);
+    return pNewChain;
+}
+
+void CChainTypeSpec::Copy(CChain* pC)
+{
+	CopyTypeChain(pC);
+}
+
+void CChainTypeSpec::CopyTypeChain(CChain* pC)
+{
+	CChainItem* pItemSrc = pC->GetHead();
+
+	while (pItemSrc)
+	{
+		CChainTypeSpecItem* pNewItem = new CChainTypeSpecItem();
+		pNewItem->Create();
+		pNewItem->Copy(pItemSrc);
+		AddToTail(pNewItem);
+		pItemSrc = pItemSrc->GetNext();
+	}
 }

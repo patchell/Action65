@@ -1,11 +1,11 @@
 #pragma once
 
-class CAct65LocalVar : public CAstNode
+class CAct65LocalVariables : public CAstNode
 {
-	inline static const char* m_pNodeTyypeName = "LOCAL Vars";
+	inline static const char* m_pNodeTyypeName = "LOCAL Variables";
 public:
-	CAct65LocalVar();
-	virtual ~CAct65LocalVar();
+	CAct65LocalVariables();
+	virtual ~CAct65LocalVariables();
 	virtual bool Create(CAstNode* pChild, CAstNode* pNext, CBin* pSym, CSection* pSec);
 	virtual CValue* Process(SAuxEmitInfo* pAuxInfo);
 	virtual int Print(char* s, int l, int Indent, const char* pAuxStr, bool* pbNextFlag);

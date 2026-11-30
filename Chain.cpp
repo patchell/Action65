@@ -4,6 +4,8 @@ CChain::CChain()
 {
 	m_pHead = 0;
 	m_pTail = 0;
+	m_pNext = 0;
+	m_pPrev = 0;
 	m_ChainType = ChainType::NONE;
 }
 
@@ -22,7 +24,7 @@ bool CChain::Create()
 {
 	return true;
 }
-
+/*
 void CChain::Copy(CChain* pC)
 {
 	CChainItem::ChainItemType ItemType;
@@ -76,7 +78,7 @@ void CChain::Copy(CChain* pC)
 			pItem = pItem->GetNext();
 		}
 	}
-}
+}*/
 
 void CChain::AddToTail(CChainItem* pItem)
 {
@@ -175,13 +177,13 @@ int CChain::Print(char* pSO, int l, int Indent, const char* s)
 	int size = l;
 	char* pIndentString = new char[512];
 
-	Act()->IndentString(pIndentString, 512, Indent, ' ');
+	CActionApp::Act()->IndentString(pIndentString, 512, Indent, ' ');
 	CChainItem* pItem = GetHead();
 	if (s)
 	{
 		size = l - ls;
 		ls += sprintf_s(&pSO[ls], size, "%s%s\n", pIndentString, s);
-		Act()->IndentString(pIndentString, 512, Indent + 2, ' ');
+		CActionApp::Act()->IndentString(pIndentString, 512, Indent + 2, ' ');
 	}
 	while (pItem)
 	{
@@ -191,4 +193,19 @@ int CChain::Print(char* pSO, int l, int Indent, const char* s)
 	}
 	delete[] pIndentString;
 	return ls;
+}
+
+void CChain::Print(FILE* pOut, int Indent, const char* s)
+{
+	int l = 8192;
+	int ls = 0;
+	char* pSO = new char[l];
+	char* pIndentString = new char[512];
+
+	CActionApp::Act()->IndentString(pIndentString, 512, Indent, ' ');
+	ls = sprintf_s(pSO, l - ls, "%s%s\n", pIndentString, s ? s : "");
+	Print(pSO, l - ls, Indent + 2, 0);
+	fprintf(pOut, "%s\n", pSO);
+	delete[] pSO;
+	delete[] pIndentString;
 }

@@ -10,7 +10,6 @@ public:
 	CChainLocalItem();
 	virtual ~CChainLocalItem();
 	virtual bool Create(CSymbol* pSym);
-	virtual void Copy(CChainItem* pI);
 	virtual bool Is(const char* pName);
 	virtual bool Compare(const char* pName);
 	CSymbol* GetSymbol();
@@ -19,5 +18,10 @@ public:
 	virtual int Print(char* pSO, int l, int Indent = 0, const char* s = 0);
 	virtual void Emit(CSection* pSec);
 	virtual void EmitListing(CSection* pSec);
+	//------------------------------------------
+	// Pure Virtual Methods
+	//------------------------------------------
+	virtual CChainItem* Copy();
+	virtual void Copy(CChainItem* pI);
 };
 

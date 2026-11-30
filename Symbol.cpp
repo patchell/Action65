@@ -6,13 +6,19 @@ CSymbol::CSymbol() : CBin(CBin::BinType::SYMBOL)
 	m_Address = 0;
 	m_pSection = 0;
 	m_UnResolved = true;
-	m_pTypeChain = 0;
+	m_Size = 0;
+/*	m_pTypeChain = 0;
 	m_pParamChain = 0;
 	m_pTypeDefFieldChain = 0;
-	m_pLocalVariablesChain = 0;	//list of local variables
+	m_pLocalVariablesChain = 0;	//list of local variables*/
 }
 
-bool CSymbol::Compare(const char* name, BinType Type, int scope)
+bool CSymbol::Create()
+{
+	return m_TypeChain.Create();
+}
+
+bool CSymbol::Compare(const char* name, BinType Type, CBin::IdentScope scope)
 {
 	bool rV = false;
 
@@ -20,7 +26,7 @@ bool CSymbol::Compare(const char* name, BinType Type, int scope)
 	{
 		if ((Type == BinType::ANY) || (GetType() == Type))
 		{
-			if ((scope == SYMBOL_SCOPE_ANY) || (GetScope() == scope))
+			if ((scope == CBin::IdentScope::NONE) || (GetScope() == scope))
 			{
 				rV = true;
 			}
@@ -33,13 +39,13 @@ bool CSymbol::Compare(const char* name, BinType Type, int scope)
 void CSymbol::BackFillUnresolved()
 {
 	int Address;
-	int URLocation; //unresolved location
+//	int URLocation; //unresolved location
 	CChain* pChain = GetWhereUsed();
 //	CChainItem* pItem = (CChainItem*)pChain->GetHead();
 
 	Address = GetAddress();
 	fprintf(
-		Act()->	LogFile(),
+		CActionApp::Act()->	LogFile(),
 		"Back Fill %s @ 0x%4x\n",
 		GetName(),
 		Address
@@ -50,7 +56,7 @@ void CSymbol::BackFillUnresolved()
 	//	{
 	//		URLocation = pWSIU->GetAddress();
 	//		fprintf(
-	//			Act()->LogFile(),
+	//			CActionApp::Act()->LogFile(),
 	//			"Unresolved: @0x%04x\n",
 	//			URLocation
 	//		);
@@ -90,21 +96,6 @@ void CSymbol::BackFillUnresolved()
 	//SetResolved();
 }
 
-void CSymbol::CreateTypeChain(CChain* pTC)
-{
-	//---------------------------------------
-	// Create a type chan for this symbol
-	// Make a copy of the passed pointer
-	// to a Type Chain
-	//---------------------------------------
-	m_pTypeChain = new CChainTypeSpec;
-	GetTypeChain()->Create();
-	if (pTC)
-	{
-		GetTypeChain()->CopyTypeChain(pTC);
-	}
-}
-
 void CSymbol::Print(FILE* pOut, const char* s)
 {
 	char* pSO = new char[2048];
@@ -115,17 +106,23 @@ void CSymbol::Print(FILE* pOut, const char* s)
 	delete[] pSO;
 }
 
-int CSymbol::Print(char* pSO, int l, int Indent, const char* s)
+int CSymbol::Print(
+	char* pSO,			//buffer to	 output string to
+	int l,				// length of buffer
+	int Indent,			// initial indentation
+	const char* s		// optional string to print before symbol information
+)
 {
 	int ls = 0;
 	int size = l;
 	char* pp = pSO;
 	char* pIndentString = 0;
 	static int Recursions = 0;
+	CSymbol* pSym = 0;
 
-	++Recursions;
+	++Recursions;		//keep track of recursion depth
 	pIndentString = new char[256];	
-	Act()->IndentString(pIndentString, 256, Indent + 2, ' ');
+	CActionApp::Act()->IndentString(pIndentString, 256, Indent + 2, ' ');
 	if (s)
 	{
 		size = l - ls;
@@ -151,12 +148,25 @@ int CSymbol::Print(char* pSO, int l, int Indent, const char* s)
 		pIndentString,
 		GetAddress()
 	);
-	if (GetParamChain())
+	if (GetHead(CBin::SubList::PARAMETERS))
 	{
 		size = l - ls;
 		ls += sprintf_s(&pSO[ls], size, "%sParameters:\n", pIndentString);
 		size = l - ls;
-		ls += GetParamChain()->Print(&pSO[ls], size);
+		pSym = (CSymbol*)GetHead(CBin::SubList::PARAMETERS);
+		while(pSym)
+		{
+			size = l - ls;
+			ls += sprintf_s(&pSO[ls], size, "\t\t");
+			size = l - ls;
+			ls += pSym->Print(&pSO[ls], size, Indent + 2, 0);
+			pSym = (CSymbol*)pSym->GetNext();
+			if (pSym)
+			{
+				size = l - ls;
+				ls += sprintf_s(&pSO[ls], size, "\n");
+			}
+		}
 	}
 	if (GetWhereUsed())	//print where the symbol is used
 	{
@@ -183,12 +193,12 @@ int CSymbol::Print(char* pSO, int l, int Indent, const char* s)
 			}
 		}
 	}
-	CChainLocalItem* pLocalSyms = 0;
-	if (GetLocalVars())
+	CSymbol* pLocalSyms = 0;
+	if (GetHead(CBin::SubList::LOCALS))
 	{
-		pLocalSyms = (CChainLocalItem*)GetLocalVars()->GetHead();
+		pLocalSyms = (CSymbol*)GetHead(CBin::SubList::LOCALS);
 	}
-	if (pLocalSyms)
+	if (pLocalSyms)		//print local variables if this is a procedure or function
 	{
 		size = l - ls;
 		ls += sprintf_s(&pSO[ls], size, "Proceedure Local Variables:\n");
@@ -197,18 +207,34 @@ int CSymbol::Print(char* pSO, int l, int Indent, const char* s)
 			size = l - ls;
 			ls += sprintf_s(&pSO[ls], size, "%s------------ %s -----------\n", pIndentString, pLocalSyms->GetName() );
 			size = l - ls;
-			ls += ((CSymbol*)pLocalSyms->GetSymbol())->Print(&pSO[ls], size, Indent+ 2, 0);
+			ls += pLocalSyms->Print(&pSO[ls], size, Indent + 2, 0);	// recursive call to print local symbol
 			if (pLocalSyms->GetNext())
 			{
 				size = l - ls;
 				ls += sprintf_s(&pSO[ls], size, "\n");
 			}
-			pLocalSyms = (CChainLocalItem*)pLocalSyms->GetNext();
+			pLocalSyms = (CSymbol*)pLocalSyms->GetNext();
 		}
 	}
 	delete[] pIndentString;
 	--Recursions;
 	return ls;
+}
+
+int CSymbol::SizeOf()
+{
+	//--------------------------------
+	// Returns the size of a TYPE or
+	// of a data object.
+	//--------------------------------
+	int Size = 0;
+
+	switch (GetIdentType())
+	{
+	case IdentType::TYPE_DEF:
+		break;
+	}
+    return 0;
 }
 
 void CSymbol::SetAddress(unsigned A)
@@ -223,17 +249,17 @@ void CSymbol::SetAddress(unsigned A)
 		SetResolved();
 		BackFillUnresolved();
 	}
-	else
-		printf("Error: Symbol address already resolved\n");
+/*	else
+		printf("Error: Symbol address already resolved\n");*/
 }
 
-const char* CSymbol::CIdentType::LookupIdentType(IdentType IT)
+const char* CSymbol::CIdentTypeItem::LookupIdentType(IdentType IT)
 {
 	const char* rV = 0;
 
 	for (int i = 0; IdentTypeLUT[i].m_pName && !rV; ++i)
 	{
-		if (IdentTypeLUT[i].m_Type == IT)
+		if (IdentTypeLUT[i].Is(IT))
 			rV = IdentTypeLUT[i].m_pName;
 	}
     return rV;

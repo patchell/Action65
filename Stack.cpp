@@ -38,7 +38,7 @@ void CStack::Push(CStackItem* pItem)
 		SetHead(pItem);
 		if (m_ItemCount > 100)
 			printf("Is Stack Overflowing? %d\n", m_ItemCount);
-//		Print(Act()->LogFile(), "PUSH", 4, pItem);
+//		Print(CActionApp::Act()->LogFile(), "PUSH", 4, pItem);
 	}
 }
 
@@ -53,7 +53,7 @@ CStackItem* CStack::Pop()
 		{
 				pRV = GetHead();
 				SetHead(GetHead()->GetNext());
-//				Print(Act()->LogFile(), "POP", 4, pRV);
+//				Print(CActionApp::Act()->LogFile(), "POP", 4, pRV);
 		}
 		else
 		{
@@ -111,7 +111,7 @@ bool CStack::IsTopOfType(CStackItem::ItemType Type)
 		fprintf(stderr,
 			"Stack %s Is Empty Line:%d\n",
 			GetStackName(),
-			Act()->GetParser()->GetLexer()->GetLineNumber()
+			CActionApp::Act()->GetParser()->GetLexer()->GetLineNumber()
 		);
 	}
     return rV;
@@ -124,10 +124,10 @@ void CStack::Print(
 	CStackItem* pRV
 )
 {
-	char* IndentString = new char[256];
+	char* psIndentString = new char[256];
 	const char* pItemTypeName;
 
-	Act()->CreateIndentString(IndentString, 256, Indent);
+	CActionApp::Act()->CreateIndentString(psIndentString, 256, Indent);
 	if (pLog)
 	{
 		if (pRV)
@@ -136,19 +136,19 @@ void CStack::Print(
 		}
 		else
 			pItemTypeName = "";
-		fprintf(pLog, "\n%s------------------\n", IndentString);
+		fprintf(pLog, "\n%s------------------\n", psIndentString);
 		fprintf(pLog, 
 			"%sStack:%s:%s:TYPE:%s Line:%d\n", 
-			IndentString,
+			psIndentString,
 			GetStackName(), 
 			pOperation,
 			pItemTypeName,
-			Act()->GetParser()->GetLexer()->GetLineNumber()
+			CActionApp::Act()->GetParser()->GetLexer()->GetLineNumber()
 		);
-		fprintf(pLog, "%sItemCount:%d\n", IndentString,GetItemCount());
-		fprintf(pLog, "%s------------------\n\n", IndentString);
+		fprintf(pLog, "%sItemCount:%d\n", psIndentString,GetItemCount());
+		fprintf(pLog, "%s------------------\n\n", psIndentString);
 	}
-	delete[]IndentString;
+	delete[]psIndentString;
 }
 
 void CStack::StackException(const char* pDesc, Exception::ExceptionSubType SubType)
@@ -160,8 +160,8 @@ void CStack::StackException(const char* pDesc, Exception::ExceptionSubType SubTy
 		"Stack:%s::%s\n--Line: %d Col: %d",
 		GetStackName(),
 		pDesc,
-		Act()->GetParser()->GetLexer()->GetLineNumber(),
-		Act()->GetParser()->GetLexer()->GetColumn()
+		CActionApp::Act()->GetParser()->GetLexer()->GetLineNumber(),
+		CActionApp::Act()->GetParser()->GetLexer()->GetColumn()
 	);
 	throw(ThrownException);
 }

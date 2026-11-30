@@ -20,7 +20,7 @@ CValue* CAct65DO::Process(SAuxEmitInfo* pAuxInfo)
 	CAstNode* pChild = 0, * pNext = 0;
 	CValue* pValue = 0;
 
-//	fprintf(Act()->LogFile(), "Process %s Node:%d\n", GetNodeName(), GetID());
+//	fprintf(CActionApp::Act()->LogFile(), "Process %s Node:%d\n", GetNodeName(), GetID());
 	pValue = Emit(m_pChildValue, m_pChildValue, pAuxInfo);
 	pChild = GetChild();
 	if (pChild)
@@ -58,17 +58,19 @@ CValue* CAct65DO::Emit(CValue* pVc, CValue* pVn, SAuxEmitInfo* pAuxInfo)
 	CStackDOODItem* pDOODStackItem = 0;
 	CValue* pLabelValue = 0;
 
-	pStartSymbol = Act()->GetParser()->GenerateSymbol("DOlabel_");
+	pStartSymbol = CActionApp::Act()->GetParser()->GenerateSymbol("DOlabel_");
 	pStartSymbol->SetSection(GetSection());
-	pStartSymbol->SetIdentType(CBin::IdentType::LOCAL);
-	Act()->GetSymTab()->AddSymbol(pStartSymbol, CBin::BinType::SYMBOL, 0);
+	pStartSymbol->SetIdentType(CBin::IdentType::LABEL);
+	pStartSymbol->SetScope(CBin::IdentScope::GLOBAL);
+	pStartSymbol->SetSize(2);	//Size of a label is 2 bytes
+	CActionApp::Act()->GetSymTab()->AddSymbol(pStartSymbol, CBin::BinType::SYMBOL, CBin::IdentScope::GLOBAL);
 
 	pLabelValue = new CValue;
 	pLabelValue->Create(pStartSymbol);
 	pDOODStackItem = new CStackDOODItem;
 	pDOODStackItem->Create(pLabelValue);
 
-	Act()->GetCodeGen()->SetPendingLabel(pLabelValue);
-	Act()->GetDOODStack()->Push(pDOODStackItem);
+	CActionApp::Act()->GetCodeGen()->SetPendingLabel(pLabelValue);
+	CActionApp::Act()->GetDOODStack()->Push(pDOODStackItem);
     return nullptr;
 }

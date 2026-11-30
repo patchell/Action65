@@ -41,14 +41,23 @@ bool CChainParameterItem::Compare(const char* pName)
 {
 	return Is(pName);
 }
-
-void CChainParameterItem::Copy(CChainItem* pI)
+/*
+CChainItem* CChainParameterItem::Copy(CChainItem* pI)
 {
+	CChainParameterItem* pNewItem = 0;
+
 	if (pI && (pI->Is(CChainItem::ChainItemType::PARAMETER)))
 	{
-		m_pValue = ((CChainParameterItem*)pI)->m_pValue;
+		pNewItem = new CChainParameterItem();
+		pNewItem->Create(((CChainParameterItem*)pI)->GetValue()->Copy());
 	}
-}
+	else
+	{
+		fprintf(stderr, "Error: CChainParameterItem::Copy:	Item Type Mismatch\n");
+		CActionApp::Act()->Exit(EXITCODE_INTERNAL_ERROR);
+	}
+	return pNewItem;
+}*/
 
 int CChainParameterItem::Print(char* pSO, int l, int Indent, const char* s)
 {
@@ -56,7 +65,7 @@ int CChainParameterItem::Print(char* pSO, int l, int Indent, const char* s)
 	int size = l;
 	char* pIndentString = new char[512];
 
-	Act()->IndentString(pIndentString, 512, Indent, ' ');
+	CActionApp::Act()->IndentString(pIndentString, 512, Indent, ' ');
 	if (s)
 	{
 		size = l - ls;	
@@ -105,5 +114,14 @@ void CChainParameterItem::Emit(CSection* pSec)
 }
 
 void CChainParameterItem::EmitListing(CSection* pSec)
+{
+}
+
+CChainItem* CChainParameterItem::Copy()
+{
+	return nullptr;
+}
+
+void CChainParameterItem::Copy(CChainItem* pI)
 {
 }

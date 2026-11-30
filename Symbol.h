@@ -1,5 +1,6 @@
 #pragma once
 
+
 constexpr auto SYMBOL_SCOPE_ANY = 0;
 constexpr auto SYMBOL_SCOPE_GLOBAL = 1;
 constexpr auto SYMBOL_SCOPE_LOCAKL = 2;
@@ -12,45 +13,28 @@ class CSymbol: public CBin
 	CSection* m_pSection;	//Memory Section where symbol is defined
 	bool m_UnResolved;	//Unresolved/Not Defined
 	bool m_bDefined;	//The address has been defined has been defined
+	int m_Size;		//Size of the symbol, if it is a data object
+	//-------------------------------
+	// Chain List for where symbol
+	// is used
+	//-------------------------------
+	CChainWhereSymIsUsed m_WhereUsed;
 	//---------------------------
 	// Type Chain
 	//---------------------------
-	CChainTypeSpec* m_pTypeChain;	//Defines the Type of the Symbol
-	//---------------------------
-	// Parameter chain for a
-	// function/proceedure
-	// Symbol
-	// Or:
-	// Chain of data members for
-	// a user defined TYPE
-	//---------------------------
-	CChainParameter* m_pParamChain;
-	CChain* m_pTypeDefFieldChain;
-	CChainLocals* m_pLocalVariablesChain;
+	CChainTypeSpec m_TypeChain;	//Defines the Type of the Symbol
 public:
 	CSymbol();
 	virtual ~CSymbol() {}
-	bool Create() { return true; }
-	virtual bool Compare(const char* name, BinType Type = BinType::ANY, int aux = 0);
+	bool Create();
+	virtual bool Compare(const char* name, BinType Type = BinType::ANY, CBin::IdentScope scope = CBin::IdentScope::NONE);
 	virtual void Print(FILE* pOut, const char* s);
 	virtual int Print(char* pSO,int l, int Indent, const char* s = 0);
 	//-----------------------------
 	// Accessor Methods
 	//-----------------------------
-	CChainParameter* GetParamChain() {
-		return m_pParamChain;
-	}
-	void CreateParamChain() {
-		m_pParamChain = new CChainParameter;
-		m_pParamChain->Create();
-	}
-	CChain* GetTypeDefFieldChain() {
-		return m_pTypeDefFieldChain;
-	}
-	void CreateTypeDefFieldChain() {
-		m_pTypeDefFieldChain = new CChainTypeSpec;
-		m_pTypeDefFieldChain->Create();
-	}
+	int SizeOf();
+	void SetSize(int s) { m_Size = s; }
 	virtual unsigned GetAddress() const { 
 		return m_Address; 
 	}
@@ -77,6 +61,7 @@ public:
 	}
 	void SetResolved() { m_UnResolved = false; }
 	void SetUnResolved() { m_UnResolved = true; }
+	CChainWhereSymIsUsed* GetWhereUsed() { return &m_WhereUsed; }
 	//-------------------------------------------------
 	// Backfill unresolved references
 	//-------------------------------------------------
@@ -84,17 +69,6 @@ public:
 	//-----------------------------------
 	// Type chain methods
 	//-----------------------------------
-	CChainTypeSpec* GetTypeChain() { return m_pTypeChain; }
-//	void SetTypeChain(CChain* pTC) { m_pTypeChain = pTC; }
-	virtual	void CreateTypeChain(CChain* pTC = 0);
-	//---------------------------------------
-	// Manage List of Local Variables/Labels
-	//---------------------------------------
-	CChainLocals* GetLocalVars() { 
-		return m_pLocalVariablesChain;
-	}
-	void CreateLocalVars() {
-		m_pLocalVariablesChain = new CChainLocals	;
-	}
+	CChainTypeSpec* GetTypeChain() { return &m_TypeChain; }
 };
 

@@ -49,3 +49,12 @@ CValue* CChainLocals::FindLocalValue(const char* pName)
 	return pValue;
 }
 
+CChain* CChainLocals::Copy()
+{
+    return nullptr;
+}
+
+void CChainLocals::Copy(CChain* pC)
+{
+}
+

@@ -12,7 +12,7 @@ int KeyWord::FindInc(AdrModeType AdrMode)
 			ThrownException.GetErrorString(),
 			ThrownException.GetMaxStringLen(),
 			"CLexer::KeyWord::FindInc Line:%d",
-			Act()->GetParser()->GetLexer()->GetLineNumber()
+			CActionApp::Act()->GetParser()->GetLexer()->GetLineNumber()
 		);
 		ThrownException.SetXCeptType(Exception::ExceptionType::INTERNAL_ERROR);
 		throw(ThrownException);
@@ -49,6 +49,10 @@ Token KeyWord::LookupToToken(const char* pName)
 
 	while (Loop)
 	{
+/*		if (strcmp(pName, "READ_ONLY") == 0)
+		{
+			fprintf(CActionApp::Act()->LogFile(),"KeyWord:(\'%s\')\n", pKW[i].m_Name);
+		}*/
 		if (pKW[i].m_Name != 0)
 		{
 			if (strcmp(pName, pKW[i].m_Name) == 0)

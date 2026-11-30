@@ -9,6 +9,11 @@ CChainItemItem::~CChainItemItem()
 {
 }
 
+CChainItem* CChainItemItem::Copy()
+{
+    return nullptr;
+}
+
 void CChainItemItem::Copy(CChainItem* pI)
 {
 	if (pI && (pI->Is(CChainItem::ChainItemType::SUBITEM)))

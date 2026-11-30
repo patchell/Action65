@@ -29,26 +29,26 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
     <WholeProgramOptimization>true</WholeProgramOptimization>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
     <WholeProgramOptimization>true</WholeProgramOptimization>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
@@ -145,7 +145,7 @@
     <ClCompile Include="Act65ProcADDR.cpp" />
     <ClCompile Include="Act65BODY.cpp" />
     <ClCompile Include="Act65DeclareParams.cpp" />
-    <ClCompile Include="Act65LocalVar.cpp" />
+    <ClCompile Include="Act65LocalVariables.cpp" />
     <ClCompile Include="Act65MOD.cpp" />
     <ClCompile Include="Act65ACC.cpp" />
     <ClCompile Include="Act65ADD.cpp" />
@@ -294,6 +294,7 @@
     <ClCompile Include="Bucket.cpp" />
     <ClCompile Include="Chain.cpp" />
     <ClCompile Include="ChainBinItem.cpp" />
+    <ClCompile Include="ChainCollection.cpp" />
     <ClCompile Include="ChainDataItem.cpp" />
     <ClCompile Include="ChainInstructionItem.cpp" />
     <ClCompile Include="ChainItem.cpp" />
@@ -302,11 +303,16 @@
     <ClCompile Include="ChainLocals.cpp" />
     <ClCompile Include="ChainParameter.cpp" />
     <ClCompile Include="ChainParameterItem.cpp" />
+    <ClCompile Include="ChainSectionData.cpp" />
+    <ClCompile Include="ChainSectionDataItem.cpp" />
     <ClCompile Include="ChainStorageItem.cpp" />
     <ClCompile Include="ChainSymUsedItem.cpp" />
     <ClCompile Include="ChainTypeSpec.cpp" />
     <ClCompile Include="ChainValue.cpp" />
     <ClCompile Include="ChainValueItem.cpp" />
+    <ClCompile Include="ChainWhereSymIsUsed.cpp" />
+    <ClCompile Include="ChaimWhereSymIsUsedItem.cpp" />
+    <ClCompile Include="ChainWhereSymIsUsedItem.cpp" />
     <ClCompile Include="CodeGeneration.cpp" />
     <ClCompile Include="Instruction.cpp" />
     <ClCompile Include="KeyWord.cpp" />
@@ -348,7 +354,7 @@
     <ClInclude Include="Act65ProcADDR.h" />
     <ClInclude Include="Act65BODY.h" />
     <ClInclude Include="Act65DeclareParams.h" />
-    <ClInclude Include="Act65LocalVar.h" />
+    <ClInclude Include="Act65LocalVariables.h" />
     <ClInclude Include="Act65MOD.h" />
     <ClInclude Include="Act65ACC.h" />
     <ClInclude Include="Act65ADD.h" />
@@ -495,6 +501,7 @@
     <ClInclude Include="Act65UnaryNEG.h" />
     <ClInclude Include="Chain.h" />
     <ClInclude Include="ChainBinItem.h" />
+    <ClInclude Include="ChainCollection.h" />
     <ClInclude Include="ChainDataItem.h" />
     <ClInclude Include="ChainInstructionItem.h" />
     <ClInclude Include="ChainItem.h" />
@@ -503,11 +510,15 @@
     <ClInclude Include="ChainLocals.h" />
     <ClInclude Include="ChainParameter.h" />
     <ClInclude Include="ChainParameterItem.h" />
+    <ClInclude Include="ChainSectionData.h" />
+    <ClInclude Include="ChainSectionDataItem.h" />
     <ClInclude Include="ChainStorageItem.h" />
     <ClInclude Include="ChainSymUsedItem.h" />
     <ClInclude Include="ChainTypeSpec.h" />
     <ClInclude Include="ChainValue.h" />
     <ClInclude Include="ChainValueItem.h" />
+    <ClInclude Include="ChainWhereSymIsUsed.h" />
+    <ClInclude Include="ChainWhereSymIsUsedItem.h" />
     <ClInclude Include="CodeGeneration.h" />
     <ClInclude Include="Instruction.h" />
     <ClInclude Include="KeyWord.h" />
@@ -562,6 +573,7 @@
     <Text Include="log.txt" />
     <Text Include="Notes.txt" />
     <Text Include="README.txt" />
+    <Text Include="test1.log.txt" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

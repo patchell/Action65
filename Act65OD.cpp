@@ -54,7 +54,7 @@ CValue* CAct65OD::Emit(CValue* pVc, CValue* pVn, SAuxEmitInfo* pAuxInfo)
 	CStackDOODItem* pDOODItem = 0;
 	CInstruction* pOpCode = 0;
 
-	pDOODItem = (CStackDOODItem*)Act()->GetDOODStack()->Pop();
+	pDOODItem = (CStackDOODItem*)CActionApp::Act()->GetDOODStack()->Pop();
 	if (pDOODItem)
 	{
 		pOpCode = new CInstruction;

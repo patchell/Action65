@@ -100,6 +100,7 @@ public:
 	bool Create(ValueType VT);
 	bool Create(int V);
     bool Create(CReg* pReg);
+	CValue* Copy();
 	void Copy(CValue* pV);
 	int Print(char* pSO, int l, int Indent = 0, const char* s = 0);
 	void SetSymbol(CSymbol* pSym);
@@ -138,6 +139,6 @@ public:
 	int GetAddress();
 	void SetResolved(bool bRes);
 	void BackFillUnresolved();
-	CChain* GetTypeTypeDefFieldChain();
+	AdrModeType GuessAddressingMode();
 };
 

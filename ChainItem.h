@@ -66,7 +66,6 @@ public:
 		m_ItemDataSize = DataSize; 
 		return true; 
 	}
-	virtual void Copy(CChainItem* pI) = 0;
 	virtual bool Is(ChainItemType T) const {
 		return m_ItemType == T;
 	}
@@ -88,5 +87,11 @@ public:
 	}
 	virtual void Emit(CSection* pSec) = 0;
 	virtual void EmitListing(CSection* pSec) = 0;
+	//------------------------------------------
+	// Pure Virtual Methods
+	//------------------------------------------
+	virtual CChainItem* Copy() = 0;
+	virtual void Copy(CChainItem* pI) = 0;
+
 };
 

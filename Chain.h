@@ -16,6 +16,7 @@ public:
 		CHAINSYMBOLS,
 		ERROR
 	};
+
 	struct TypeItem
 	{
 		ChainType m_Type;
@@ -49,12 +50,13 @@ private:
 	ChainType m_ChainType;
 	CChainItem* m_pHead;
 	CChainItem* m_pTail;
+	CChain	* m_pNext;
+	CChain* m_pPrev;
 public:
 	CChain();
 	CChain(ChainType T);
 	virtual ~CChain();
 	bool Create();
-	virtual void Copy(CChain* pC = 0);
 	void AddToTail(CChainItem* pItem);
 	void AddToHead(CChainItem* pItem);
 	void Unlink(CChainItem* pItem);
@@ -66,5 +68,18 @@ public:
 	ChainType LookupType(const char* pName);
 	const char* FindTypeName(ChainType T) const;
 	virtual int Print(char* pSO, int l, int Indent = 0,  const char* s = 0);
+	virtual void Print(FILE* pOut,int Indent = 0, const char* s = 0);
+	//------------------------------------------
+	// Linked List Methods
+	//------------------------------------------
+	void SetNext(CChain* pN) { m_pNext = pN; }
+	void SetPrev(CChain* pP) { m_pPrev = pP; }
+	CChain* GetNext() { return m_pNext; }
+	CChain* GetPrev() { return m_pPrev; }
+	//------------------------------------------
+	// Pure Virtual Methods
+	//------------------------------------------
+	virtual CChain* Copy() = 0;
+	virtual void Copy(CChain* pC) = 0;
 };
 

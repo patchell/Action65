@@ -30,7 +30,11 @@ void CBucket::Add(CBin* pSym)
 	}
 }
 
-CBin* CBucket::Find(const char* pName, CBin::BinType Type, int scope)
+CBin* CBucket::Find(
+	const char* pName, 
+	CBin::BinType Type, 
+	CBin::IdentScope scope
+)
 {
 	CBin* pBin = 0;
 	bool loop = true;

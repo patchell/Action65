@@ -24,7 +24,8 @@ class CLinker
 			ABSADDR,
 			SIZE,
 			LSH,
-			RSH
+			RSH,
+			NONE
 		};
 	private:
 		struct KeyWord {
@@ -41,7 +42,7 @@ class CLinker
 			}
 			bool IsKeyword(const char* pName) const;
 		};
-		inline static CLinker::LexerLnk::KeyWord KeyWordLUT[LINKER_KEYWORD_SIZE] = {
+		inline static CLinker::LexerLnk::KeyWord KeyWordLUT[] = {
 			{LexerLnk::Token::NAME, "NAME"},
 			{LexerLnk::Token::PARTITION, "PARTITION"},
 			{LexerLnk::Token::REGION, "REGION"},
@@ -49,7 +50,8 @@ class CLinker
 			{LexerLnk::Token::ABSADDR, "ABSADDR"},
 			{LexerLnk::Token::SIZE, "SIZE"},
 			{LexerLnk::Token::LSH, "<<"},
-			{LexerLnk::Token::RSH, ">>"}
+			{LexerLnk::Token::RSH, ">>"},
+			{LexerLnk::Token::NONE, 0}
 		};
 	private:
 		CSymTab m_SymbolTabel;
@@ -66,7 +68,7 @@ class CLinker
 	public:
 		LexerLnk();
 		virtual ~LexerLnk();
-		bool Create(const char* pLinkScriptName);
+		bool Create();
 		CLinker::LexerLnk::Token Lex();
 		int LexGet();
 		int LexLook(int index);
@@ -78,7 +80,7 @@ class CLinker
 		bool IsWhiteSpace(int c);
 		char* GetLexBuffer() { return m_aLexBuff; }
 		FILE* LogFile();
-		LexerLnk::Token LookupKeyWord(const char* pKeyWord);
+		static LexerLnk::Token LookupKeyWord(const char* pKeyWord);
 		int GetLineNumber() const { return m_Line; }
 		int GetCollum() const { return m_Col; }
 		CBin* LookupSymbol(const char* pName);
@@ -94,7 +96,7 @@ class CLinker
 	public:
 		ParserLnk();
 		virtual ~ParserLnk();
-		bool Create(const char* pFileName);
+		bool Create();
 		LexerLnk* GetLexer() { return &Lexer; };
 	private:
 		//--------- Parsing Methods ---------------

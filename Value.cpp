@@ -86,6 +86,30 @@ bool CValue::Create(CReg* pReg)
 	return true;
 }
 
+CValue* CValue::Copy()
+{
+	CValue* pNewValue = new CValue;
+
+	pNewValue->m_ValType = m_ValType;
+	pNewValue->m_ConstantValue = m_ConstantValue;
+	pNewValue->m_UpperLOwer = m_UpperLOwer;
+	pNewValue->m_pSym = m_pSym;
+	if (m_pString)
+	{
+		int l = (int)strlen(m_pString) + 1;
+		pNewValue->m_pString = new char[l];
+		strcpy_s(pNewValue->m_pString, l, m_pString);
+	}
+	else
+	{
+		pNewValue->m_pString = 0;
+	}
+	pNewValue->m_AltTypeChain.Copy(&m_AltTypeChain);
+	pNewValue->m_pVirtualReg = m_pVirtualReg;
+	pNewValue->m_pReg = m_pReg;
+	return pNewValue;
+}
+
 void CValue::Copy(CValue* pV)
 {
 	m_ValType = pV->m_ValType;
@@ -104,7 +128,7 @@ void CValue::Copy(CValue* pV)
 	{
 		m_pString = 0;
 	}
-	m_AltTypeChain.CopyTypeChain(&pV->m_AltTypeChain);
+	m_AltTypeChain.Copy(&pV->m_AltTypeChain);
 }
 
 int CValue::Print(char* pSO, int l, int Indent, const char* s)
@@ -180,8 +204,7 @@ void CValue::SetTypeChain(CChain* pTC)
 	{
 	case ValueType::SYMBOL:
 	case ValueType::VIRTUAL_REGISTER:
-		GetSymbol()->CreateTypeDefFieldChain();
-		GetSymbol()->GetTypeChain()->CopyTypeChain(pTC);
+		GetSymbol()->GetTypeChain()->Copy(pTC);
 		break;
 	case ValueType::CONSTANT:
 		break;
@@ -268,10 +291,10 @@ void CValue::Add(CValue* pVal)
 			break;
 		default:
 			fprintf(stderr, "Line:%d Col:%d Right hand side must be a CONST]n",
-				Act()->GetParser()->GetLexer()->GetLineNumber(),
-				Act()->GetParser()->GetLexer()->GetColumn()
+				CActionApp::Act()->GetParser()->GetLexer()->GetLineNumber(),
+				CActionApp::Act()->GetParser()->GetLexer()->GetColumn()
 			);
-			Act()->Exit(77);
+			CActionApp::Act()->Exit(EXITCODE_INTERNAL_ERROR);
 			break;
 		}
 	}
@@ -284,10 +307,10 @@ void CValue::Add(CValue* pVal)
 			break;
 		default:
 			fprintf(stderr, "Line:%d Col:%d Right hand side must be a CONST]n",
-				Act()->GetParser()->GetLexer()->GetLineNumber(),
-				Act()->GetParser()->GetLexer()->GetColumn()
+				CActionApp::Act()->GetParser()->GetLexer()->GetLineNumber(),
+				CActionApp::Act()->GetParser()->GetLexer()->GetColumn()
 			);
-			Act()->Exit(77);
+			CActionApp::Act()->Exit(EXITCODE_INTERNAL_ERROR);
 			break;
 		}
 
@@ -305,10 +328,10 @@ void CValue::Sub(CValue* pVal)
 			break;
 		default:
 			fprintf(stderr, "Line:%d Col:%d Right hand side must be a CONST]n",
-				Act()->GetParser()->GetLexer()->GetLineNumber(),
-				Act()->GetParser()->GetLexer()->GetColumn()
+				CActionApp::Act()->GetParser()->GetLexer()->GetLineNumber(),
+				CActionApp::Act()->GetParser()->GetLexer()->GetColumn()
 			);
-			Act()->Exit(77);
+			CActionApp::Act()->Exit(EXITCODE_INTERNAL_ERROR);
 			break;
 		}
 	}
@@ -321,10 +344,10 @@ void CValue::Sub(CValue* pVal)
 			break;
 		default:
 			fprintf(stderr, "Line:%d Col:%d Right hand side must be a CONST]n",
-				Act()->GetParser()->GetLexer()->GetLineNumber(),
-				Act()->GetParser()->GetLexer()->GetColumn()
+				CActionApp::Act()->GetParser()->GetLexer()->GetLineNumber(),
+				CActionApp::Act()->GetParser()->GetLexer()->GetColumn()
 			);
-			Act()->Exit(77);
+			CActionApp::Act()->Exit(EXITCODE_INTERNAL_ERROR);
 			break;
 		}
 
@@ -373,26 +396,70 @@ bool CValue::IsPageZero()
 	switch (m_ValType)
 	{
 	case ValueType::CONSTANT:
-		if (GetConstVal() > 0 && GetConstVal() < 0x100)
+		if (GetConstVal() >= 0 && GetConstVal() < 0x100)
 			rV = true;
 		break;
 	case ValueType::SYMBOL:
 	case ValueType::VIRTUAL_REGISTER:
 		if (GetSymbol())
 		{
-			if (((CSymbol*)GetSymbol())->GetSection())
+			if (GetSymbol()->GetSection())
 			{
-				if (((CSymbol*)GetSymbol())->GetSection()->IsPageZero())
+				fprintf(CActionApp::Act()->LogFile(),
+					"Symbol %s Section %s\n",
+					GetSymbol()->GetName(),
+					GetSymbol()->GetSection()->GetName()
+				);
+				if (GetSymbol()->GetSection()->IsPageZero())
 					rV = true;
+			}
+			else
+			{
+				//------------------------------------------------
+				// Symbol has no section, so it has not yet been
+				// defined.  The default will be to report it as
+				// not bing a Page Zero address.
+				//------------------------------------------------
+				CBin::IdentType IT =  GetSymbol()->GetIdentType();
+				switch (IT)
+				{
+				case CBin::IdentType::NEW_SYMBOL:
+					fprintf(CActionApp::Act()->LogFile(), "Symbol:%s CValue::IsPageZero(): New Symbol Line %d  Col %d",
+						GetSymbol()->GetName(),
+						CActionApp::Act()->GetParser()->GetLexer()->GetLineNumber(),
+						CActionApp::Act()->GetParser()->GetLexer()->GetColumn()
+					);
+					break;
+				default:
+					fprintf(CActionApp::Act()->LogFile(), 
+						"Symbol:%s CValue::IsPageZero(): Something Else Line %d  Col %d",
+						GetSymbol()->GetName(),
+						CActionApp::Act()->GetParser()->GetLexer()->GetLineNumber(),
+						CActionApp::Act()->GetParser()->GetLexer()->GetColumn()
+					);
+					break;
+				}
+				//-------------------------------
+				// Symbol has no section, so it 
+				// is an error to be here
+				//-------------------------------
+				fprintf(CActionApp::Act()->LogFile(),
+					"CValue::IsPageZero()\n     Symbol:%s:: Has No Section :Line %d  Col %d\n",
+					GetSymbol()->GetName(),
+					CActionApp::Act()->GetParser()->GetLexer()->GetLineNumber(),
+					CActionApp::Act()->GetParser()->GetLexer()->GetColumn()
+				);
+//				CActionApp::Act()->Exit(EXITCODE_INTERNAL_ERROR);
 			}
 		}
 		else
 		{
-			fprintf(stderr, "CValue::IsPageZero()::Internal Error:Line %d  Col %d",
-				Act()->GetParser()->GetLexer()->GetLineNumber(),
-				Act()->GetParser()->GetLexer()->GetColumn()
+			fprintf(CActionApp::Act()->LogFile(), 
+				"CValue::IsPageZero()\n    Symbol is NULL:Line %d  Col %d\n",
+				CActionApp::Act()->GetParser()->GetLexer()->GetLineNumber(),
+				CActionApp::Act()->GetParser()->GetLexer()->GetColumn()
 			);
-			Act()->Exit(33);
+			CActionApp::Act()->Exit(EXITCODE_INTERNAL_ERROR);
 		}
 		break;
 	}
@@ -405,33 +472,22 @@ int CValue::SizeOf()
 	CChainTypeSpec* pTypeChain = 0;
 
 	pTypeChain = GetTypeChain();
-	if (!pTypeChain)
-		printf("Oh-Oh\n");
 	if (pTypeChain->Is(CChainTypeSpecItem::Spec::ARRAY))
 	{
 		rV = GetConstVal() * pTypeChain->SizeOf();
 	}
 	else if (pTypeChain->Is(CChainTypeSpecItem::Spec::TYPEDEF))
 	{
-		CValue* pFieldValue = 0;
-		CChain* pTypeDefChain = 0;
-		CChainItem* pItem;
-
-		pTypeDefChain = GetTypeTypeDefFieldChain();
-		pItem = pTypeDefChain->GetHead();
-		while (pItem)
+		CSymbol* pFieldSym = 0;
+		int Size = 0;
+		pFieldSym = (CSymbol*)GetSymbol()->GetHead(CBin::SubList::TYPEDEF);
+		
+		while (pFieldSym)
 		{
-			if(pItem->Is(CChainItem::ChainItemType::VALUE))
-			{
-				pFieldValue = ((CChainValueItem*)pItem)->GetValue();
-				rV += pFieldValue->SizeOf();
-			}
-			pItem = pItem->GetNext();
+			Size += pFieldSym->SizeOf();
+			pFieldSym = (CSymbol*)pFieldSym->GetNext();
 		}
-	}
-	else
-	{
-		rV = pTypeChain->SizeOf();
+		rV = Size;
 	}
 	return rV;
 }
@@ -440,13 +496,16 @@ int CValue::SizeOfTypeDef()
 {
 	int Size = 0;
 	CChainItem* pItem = 0;
-	CChain* pChain = 0;
+	CSymbol* pTypeDefSym = 0;
 
 
-	if (GetTypeChain())
+	if (GetSymbol())
+		pTypeDefSym = (CSymbol*)GetSymbol()->GetHead(CBin::SubList::TYPEDEF);
+	while (pTypeDefSym)
 	{
-		pChain = this->GetTypeTypeDefFieldChain();
-		pItem = pChain->GetHead();
+		Size += pTypeDefSym->SizeOf();
+//		pChain = this->GetTypeTypeDefFieldChain();
+//		pItem = pChain->GetHead();
 		while (pItem)
 		{
 			if (pItem->Is(CChainItem::ChainItemType::VALUE))
@@ -520,14 +579,46 @@ void CValue::BackFillUnresolved()
 		throw(ThrownException);
 	}
 }
-
-CChain* CValue::GetTypeTypeDefFieldChain()
+AdrModeType CValue::GuessAddressingMode()
 {
-	CChain* pChain = nullptr;
+	AdrModeType rV = AdrModeType::NA;
+	CSection* pSec = 0;
 
-	if (GetSymbol())
+	switch (GetValueType())
 	{
-		pChain = GetSymbol()->GetTypeDefFieldChain();
+	case ValueType::CONSTANT:
+		rV = AdrModeType::IMMEDIATE_ADR;
+		break;
+	case ValueType::SYMBOL:
+		pSec = GetSymbol()->GetSection();
+		if (pSec)
+		{
+			switch (pSec->GetSectionKind())
+			{
+			case CSection::SectionKinds::PAGE_ZERO:
+				rV = AdrModeType::ZERO_PAGE_ADR;
+				break;
+			case CSection::SectionKinds::CODE:
+			case CSection::SectionKinds::LOCALS:
+			case CSection::SectionKinds::GLOBALS:
+			case CSection::SectionKinds::STRINGS:
+			case CSection::SectionKinds::STACK:
+			case CSection::SectionKinds::VECTOR:
+				[[fallthrough]];
+			case CSection::SectionKinds::PARAMS:
+				rV = AdrModeType::ABSOLUTE_ADR;
+				break;
+			case CSection::SectionKinds::CONST:
+				rV = AdrModeType::IMMEDIATE_ADR;
+				break;
+			default:
+				break;
+			}
+		}
+		break;
+	case ValueType::REG:
+		rV = AdrModeType::NA;
+		break;
 	}
-	return pChain;
+	return rV;
 }

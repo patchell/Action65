@@ -39,14 +39,14 @@ int CActionAstTree::OptimizeTree(
 	int Changes = 0;
 
 	--Recursions;
-//	fprintf(Act()->LogFile(), "Node %5d::%s\n", pNode->GetID(), pNode->GetNodeName());
+//	fprintf(CActionApp::Act()->LogFile(), "Node %5d::%s\n", pNode->GetID(), pNode->GetNodeName());
 	if (Recursions <= 0)
 	{
-		fprintf(Act()->LogFile(), "Too Many Recursions in CAstTree::TraverseTree  Line:%d Col:%d\n",
+		fprintf(CActionApp::Act()->LogFile(), "Too Many Recursions in CAstTree::TraverseTree  Line:%d Col:%d\n",
 			pNode->GetLine(),
 			pNode->GetColumn()
 		);
-		Act()->CloseAll();
+		CActionApp::Act()->CloseAll();
 		ThrownException.SetXCeptType(Exception::ExceptionType::AST_RECURSION_LIMIT);
 		sprintf_s(
 			ThrownException.GetErrorString(),
@@ -61,7 +61,7 @@ int CActionAstTree::OptimizeTree(
 	while (pAN && pAN->GetNext())	/*	while next pointer points to valid node	*/
 	{
 		CheckNode(pAN);
-		fprintf(Act()->LogFile(), "Node %5d::%s\n", pAN->GetID(), pAN->GetNodeName());
+		fprintf(CActionApp::Act()->LogFile(), "Node %5d::%s\n", pAN->GetID(), pAN->GetNodeName());
 		if (pAN->GetChild())
 		{
 			OptimizeTree(
@@ -76,7 +76,7 @@ int CActionAstTree::OptimizeTree(
 		}
 		if (--Loops < 0)
 		{
-			fprintf(Act()->LogFile(), "Internal Error::Infinate Loop in CAstTree::TraverseTree  Line:%d Col:%d\n",
+			fprintf(CActionApp::Act()->LogFile(), "Internal Error::Infinate Loop in CAstTree::TraverseTree  Line:%d Col:%d\n",
 				pAN->GetLine(),
 				pAN->GetColumn()
 			);
@@ -84,24 +84,24 @@ int CActionAstTree::OptimizeTree(
 			while (Buffer[i])
 			{
 				if (Buffer[i]->GetNodeName())
-					fprintf(Act()->LogFile(), "Node:%d Name:%s\n",
+					fprintf(CActionApp::Act()->LogFile(), "Node:%d Name:%s\n",
 						Buffer[i]->GetID(),
 						Buffer[i]->GetNodeName()
 					);
 				else
-					fprintf(Act()->LogFile(), "Node:%d\n",
+					fprintf(CActionApp::Act()->LogFile(), "Node:%d\n",
 						Buffer[i]->GetID()
 					);
 				++i;
 			}
-			Act()->CloseAll();
-			Act()->Exit(2);
+			CActionApp::Act()->CloseAll();
+			CActionApp::Act()->Exit(EXITCODE_INTERNAL_ERROR);
 		}
 		pAN = pAN->GetNext();
 	}
 	CheckNode(pAN);
 	if(pAN)
-		fprintf(Act()->LogFile(), "Node %5d::%s\n", pAN->GetID(), pAN->GetNodeName());
+		fprintf(CActionApp::Act()->LogFile(), "Node %5d::%s\n", pAN->GetID(), pAN->GetNodeName());
 	if (pAN->GetChild())
 	{
 		OptimizeTree(
@@ -128,7 +128,7 @@ void CActionAstTree::CheckNode(CAstNode* pNode)
 	int ls = 0;
 
 	pStr = new char[l];
-	fprintf(Act()->LogFile(), "CheckNode:%s\n", pNode->GetNodeName());
+	fprintf(CActionApp::Act()->LogFile(), "CheckNode:%s\n", pNode->GetNodeName());
 	switch (pNode->GetNodeType())
 	{
 	case CAstNode::NodeType::ASSIGN_EQ:
@@ -148,7 +148,7 @@ void CActionAstTree::CheckNode(CAstNode* pNode)
 		// class?
 		//---------------------------------
 		pAssign = pNode;
-		fprintf(Act()->LogFile(), "Optimize this NODE: %s\n", pAssign->GetNodeName());
+		fprintf(CActionApp::Act()->LogFile(), "Optimize this NODE: %s\n", pAssign->GetNodeName());
 		if (pAssign->GetChild()->IsBinOpNode())
 		{
 			pBinOp = pAssign->GetChild();
@@ -171,7 +171,7 @@ void CActionAstTree::CheckNode(CAstNode* pNode)
 			ls += pResult->PrintAll(&pStr[ls], size, 4, 0, 0);
 			size = l - ls;
 			ls += Eol(&pStr[ls], size);
-			fprintf(Act()->LogFile(), "%s\n", pStr);
+			fprintf(CActionApp::Act()->LogFile(), "%s\n", pStr);
 			if (pParent)
 			{
 				//--------------------------------------------------
@@ -204,12 +204,12 @@ void CActionAstTree::CheckNode(CAstNode* pNode)
 				ls += pResult->PrintAll(&pStr[ls], size, 4, 0, 0);
 				size = l - ls;
 				ls += Eol(&pStr[ls], size);
-				fprintf(Act()->LogFile(), "%s\n", pStr);
+				fprintf(CActionApp::Act()->LogFile(), "%s\n", pStr);
 
 			}
 			else
 			{
-				fprintf(Act()->LogFile(), "***** Parent Node is NULL ********\n");
+				fprintf(CActionApp::Act()->LogFile(), "***** Parent Node is NULL ********\n");
 			}
 		}
 		break;

@@ -16,6 +16,11 @@ bool CChainInstructionItem::Create(CInstruction* pInstruction)
 	return true;
 }
 
+CChainItem* CChainInstructionItem::Copy()
+{
+    return nullptr;
+}
+
 void CChainInstructionItem::Copy(CChainItem* pI)
 {
 	if (pI && (pI->Is(CChainItem::ChainItemType::INSTRUCTION)))
@@ -75,7 +80,7 @@ void CChainInstructionItem::Emit(CSection* pSec)
 				if (pLabel->GetName())
 				{
 					if(strcmp("DOlabel__19", pLabel->GetName()) == 0)
-						printf("DO\n");
+ 						printf("DO\n");
 				}
 			}
 		}

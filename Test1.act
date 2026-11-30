@@ -1,7 +1,7 @@
 MODULE
 
+INT POINTER ARRAY Avar,xYY,yYY,zXX
 CHAR ARRAY DataBuff(100)
-INT POINTER ARRAY Avar,x,y,z
 CARD Cvar
 CHAR Stuff,Yep
 TYPE  Junk = [
@@ -28,36 +28,39 @@ INTERRUPT Hey()
 		CHAR CrudTwo
 	]
 	INT POINTER ARRAY POINTER cc
-	CHAR la,lb
-	CARD lc,ld,le
-	BYTE lf
+	CHAR localA,localB
+	CARD localC,localD,localE
+	BYTE localF
+	CARD la,lb,lc,ld,le,lf
+	INT x,y,z
 
 	ASM {
-		SECTION "Code" [
-			START = $8000
-			SIZE  = $1000
+		DEFINE SECTION "Code" [
+			START = $8000,
+			SIZE  = $1000,
 			MODE  = READ_ONLY
 		]
-		SECTION "Page2" [
-			START = $0200
-			SIZE = $100
+		DEFINE SECTION "Page2" [
+			START = $0200,
+			SIZE = $100,
 			MODE = READ_WRITE
 		]
-		SECTION "PageZero" [
-			START = $0000
+		DEFINE SECTION "PageZero" [
+			START = $0000,
 			SIZE = $100
-			MODE = READ_WRITE
-			ZEROPAGE = TRUE
+			MODE = READ_WRITE,
+			PAGEZERO = TRUE
 		]
-		:StirageA	DS	64
+		:StorageA	DS	64
 		:StorageB	DS	$10
-		:First	DB	0
-		SET SECTION "Page2"
 		:Second	DB	1
 		:ThirdW DW 77
+		SET SECTION "PAGEZERO"
+
+		:First	DB	0
 		:ForthL DL $1234FEBA
 
-		SET SECTION "Code"
+		SET SECTION "CODE"
 		:CodeDB	DB	1,2,3,4,5,6,7,8,'a','b','c'
 		:Astring DAS "This is an ACTION! string"
 		:CString DCS "This is a C String"

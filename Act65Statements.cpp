@@ -19,7 +19,7 @@ CValue* CAct65Statements::Process(SAuxEmitInfo* pAuxInfo)
 {
 	CAstNode* pChild = 0, * pNext = 0;
 
-//	fprintf(Act()->LogFile(), "Process %s Node:%d\n", GetNodeName(), GetID());
+//	fprintf(CActionApp::Act()->LogFile(), "Process %s Node:%d\n", GetNodeName(), GetID());
 	pChild = GetChild();
 	if (pChild)
 	{

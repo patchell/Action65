@@ -7,6 +7,11 @@ class CBin
 	int m_ID;
 	inline static int m_IDcount = 0;
 public:
+	enum class SubList {
+		PARAMETERS,
+		LOCALS,
+		TYPEDEF
+	};
 	enum class IdentType {
 		ERROR = -1,
 		NONE,
@@ -17,28 +22,50 @@ public:
 		PROC,
 		FUNC,
 		IRQPROC,
-		GLOBAL,
-		LOCAL,
 		PARAMETER,
 		SECTION,
-		TYPE_DEF
+		TYPE_DEF,
+		TYPE_FIELD,
+		VARIABLE
+	};
+	enum class IdentScope {
+		NONE,
+		GLOBAL,
+		LOCAL,
+		PARAMETER
 	};
 private:
-	class CIdentType {
+	struct SubListHeadTail {
+		CBin* m_pHead;
+		CBin* m_pTail;
+		int m_nSymbols;
+		SubListHeadTail() {
+			m_pHead = 0;
+			m_pTail = 0;
+			m_nSymbols = 0;
+		}
+	};
+	class CIdentTypeItem {
 		IdentType m_Type;
 		const char* m_pName;
 	public:
-		CIdentType() {
+		CIdentTypeItem() {
 			m_Type = IdentType(0);
 			m_pName = 0;
 		}
-		CIdentType(IdentType IT, const char* pN) {
+		CIdentTypeItem(IdentType IT, const char* pN) {
 			m_Type = IT;
 			m_pName = pN;
 		}
+		bool Is(IdentType IT) const {
+			bool rV = false;
+			if (m_Type == IT)
+				rV = true;
+			return rV;
+		}
 		static const char* LookupIdentType(IdentType IT);
 	};
-	inline static CIdentType IdentTypeLUT[] = {
+	inline static CIdentTypeItem IdentTypeLUT[] = {
 		{IdentType::NONE , "NONE"},
 		{IdentType::NEW_SYMBOL , "NEW SYMBOL"},
 		{IdentType::LABEL_GLOBAL , "Global LABEL"},
@@ -46,12 +73,15 @@ private:
 		{IdentType::LABEL , "Unresolved LABEL"},
 		{IdentType::PROC , "PROC"},
 		{IdentType::FUNC , "FUNC"},
-		{IdentType::GLOBAL , "GLOBAL"},
-		{IdentType::LOCAL , "LOCAL"},
 		{IdentType::SECTION , "SECTION"},
 		{IdentType::TYPE_DEF , "TYPE DEF"},
 		{IdentType::PARAMETER , "PARAMETER"},
 		{IdentType::IRQPROC , "IRQPROC"},
+		{IdentType::PARAMETER , "PARAMETER"},
+		{IdentType::SECTION , "SECTION"},
+		{IdentType::TYPE_DEF,"TYPE DEF"},
+		{IdentType::TYPE_FIELD , "TYPE FIELD" },
+		{IdentType::VARIABLE , "VARIABLE"},
 		{IdentType::ERROR, 0}
 	};
 public:
@@ -75,6 +105,26 @@ public:
 			m_pName = pName;
 		}
 	};
+	struct BinScopeItem
+	{
+		IdentScope m_Scope;
+		const char* m_pName;
+		BinScopeItem() {
+			m_Scope = IdentScope::NONE;
+			m_pName = 0;
+		}
+		BinScopeItem(IdentScope S, const char* pName) {
+			m_Scope = S;
+			m_pName = pName;
+		}
+	};
+	inline static BinScopeItem BinScopeLUT[] = {
+		{IdentScope::NONE,"ANY"},
+		{IdentScope::GLOBAL,"GLOBAL"},
+		{IdentScope::LOCAL,"LOCAL"},
+		{IdentScope::PARAMETER,"PARAMETER"},
+		{IdentScope(-1),0}
+	};
 private:
 	inline static BinTypeItem BinTypeLUT[] = {
 		{BinType::NONE,"NONE"},
@@ -86,52 +136,42 @@ private:
 	};
 private:
 	//-------------------------------
-	// Chain Links
+	// SymTab Chain Links
 	//-------------------------------
 	CBin* m_pNext;
 	CBin* m_pPrev;
 	//-------------------------------
 	// Sub List Chain
 	//-------------------------------
-	CBin* m_pHead;
-	CBin* m_pTail;
-	//-------------------------------
-	// Chain List for where symbol
-	// is used
-	//-------------------------------
-	CChain m_WhereUsed;
+	SubListHeadTail m_SubLists[3];
 	//-------------------------------
 	// Symbol Properties
 	//-------------------------------
-	int m_Scope;
 	char* m_pName;
+	IdentScope m_Scope;
 	BinType m_Type;
 	Token m_Token;
 	IdentType m_IdentType;
 public:
 	CBin() {
-		m_Scope = 0;
-		m_pHead = 0;
-		m_pTail = 0;
+		m_Scope = IdentScope::NONE;
+		m_Type = BinType::NONE;
 		m_Token = Token(0);
+		m_IdentType = IdentType::NEW_SYMBOL;
 		m_pNext = 0;
 		m_pPrev = 0;
 		m_pName = 0;
-		m_Type = BinType::NONE;
-		m_IdentType = IdentType::NEW_SYMBOL;
 		m_ID = ++m_IDcount;
 	}
 	CBin(BinType type) {
-		m_Scope = 0;
-		m_pName = 0;
+		m_Scope = IdentScope::NONE;
+		m_Type = type;
+		m_Token = Token::NONE;
+		m_IdentType = IdentType::NEW_SYMBOL;
 		m_pNext = 0;
 		m_pPrev = 0;
-		m_pHead = 0;
-		m_pTail = 0;
-		m_Token = Token::NONE;
-		m_Type = type;
-		m_IdentType = IdentType::NEW_SYMBOL;
-		m_ID = ++m_IDcount;
+		m_pName = 0;
+		m_ID = ++m_IDcount;		//unique ID for this symbol
 	}
 	virtual ~CBin() {
 		if (m_pName)
@@ -152,7 +192,10 @@ public:
 		return rV;
 	}
 
-	virtual char* GetName(void) { return m_pName; }
+	virtual char* GetName(void) { 
+//		printf("CBin::GetName()%s\n", m_pName);
+		return m_pName; 
+	}
 	virtual void SetName(const char* pName) {
 		int l = (int)strlen(pName) + 1;
 		if (m_pName)
@@ -163,34 +206,32 @@ public:
 	//----------- Compare Method -------------
 	// Used in searching table
 	//----------------------------------------
-	virtual bool Compare(const char* name, BinType Type = BinType::ANY, int aux = 0) = 0;
+	virtual bool Compare(const char* name, BinType Type = BinType::ANY, CBin::IdentScope scope = CBin::IdentScope::NONE) = 0;
 	//---------------------------------------
 	BinType GetType() const { return m_Type; }
 	virtual unsigned GetAddress() const { return 0; }
 	virtual void SetAddress(unsigned A) {}
 	void SetToken(Token t) { m_Token = t; }
 	Token GetToken() const { return m_Token; }
+	IdentScope GetScope() const { return m_Scope; }
+	void SetScope(IdentScope S) { m_Scope = S; }
+	//------------------------------------------
 	virtual int Print(char* pSO, int l, int Indent, const char* s) = 0;
 	//------------------------------------------
 	// SubList Methods
 	//------------------------------------------
-	void Add(CBin* pSym);
-	CBin* Find(const char* pName, CBin::BinType Type);
-	void Delete(CBin* pSym);
-	void Unlink(CBin* pSym);
-	void SetHead(CBin* pH) { m_pHead = pH; }
-	CBin* GetHead() { return m_pHead; }
-	void SetTail(CBin* pT) { m_pTail = pT; }
-	CBin* GetTail() { return m_pTail; }
+	void AddToTail(CBin* pSym, SubList slList);
+	void AddToHead(CBin* pSym, SubList slList);
+	CBin* Find(const char* pName, CBin::BinType Type, SubList slList);
+	void Delete(CBin* pSym, SubList slList);
+	void Unlink(CBin* pSym, SubList slList);
+	void SetHead(CBin* pH, SubList slList) { m_SubLists[int(slList)].m_pHead = pH; }
+	CBin* GetHead(SubList slList) { return m_SubLists[(int)slList].m_pHead; }
+	void SetTail(CBin* pT, SubList slList) { m_SubLists[(int)slList].m_pTail = pT; }
+	CBin* GetTail(SubList slList) { return m_SubLists[(int)slList].m_pTail; }
+	//----------------------------------------------------------------
 	int GetID() const { return m_ID; }
-	CChain* GetWhereUsed();
-	const char* GetIdentTypeString(IdentType IT) const {
-
-		const char* prStr = 0;
-
-		prStr = CIdentType::LookupIdentType(IT);
-		return prStr;
-	}
+	const char* GetIdentTypeString(IdentType IT) const; 
 	static const char* GetBinTypeString(BinType T) {
 		const char* prStr = 0;
 
@@ -201,7 +242,5 @@ public:
 		}
 		return prStr;
 	}
-	int GetScope() const { return m_Scope; }
-	void SetScope(int S) { m_Scope = S; }
 };
 

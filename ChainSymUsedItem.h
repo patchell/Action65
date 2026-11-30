@@ -16,10 +16,14 @@ public:
 		return Is(pName);
 	}
 	virtual int Print(char* pSO, int l, int Indent, const char* s = 0);
-	virtual void Copy(CChainItem* pI);
 	CChainItem* GetWhereUsed() { return m_pUsedHere; }
 	void SetWhereUsed(CChainItem* pI) { m_pUsedHere = pI; }
 	virtual void Emit(CSection* pSec) {}
 	virtual void EmitListing(CSection* pSec) {}
+	//------------------------------------------
+	// Pure Virtual Methods
+	//------------------------------------------
+	virtual CChainItem* Copy();
+	virtual void Copy(CChainItem* pI);
 };
 

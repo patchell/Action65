@@ -1,5 +1,636 @@
 #include "pch.h"
 
+//----------------------------------------
+// Section Settings LEXER
+//----------------------------------------
+
+CSection::Parser::Lexer::Lexer()
+{
+	m_UngetBuffer = 0;
+	m_LexBuffIndex = 0;		// index into ^
+	m_Line = 0;
+	m_Col = 0;
+	m_LexValue = 0;
+	m_pLexSymbol = 0;
+	m_pFileBuffeer = 0;	// Buffer the source file is stored in
+	m_InFileSize = 0;	// Size of the buffer
+	m_FileIndex = 0;	// Current index into file buffer
+	m_pSettings = 0;
+	memset(m_aLexBuff, 0, 256);	// Buffer for the current token string
+}
+
+CSection::Parser::Lexer::~Lexer()
+{
+}
+
+bool CSection::Parser::Lexer::Create(CSettings* pSettings)
+{
+	bool rV = true;
+	m_pSettings = pSettings;
+	GetSymTab()->Create(11);
+	return rV;
+}
+
+CSection::Parser::Lexer::SecLexToken CSection::Parser::Lexer::Lex()
+{
+	CSection::Parser::Lexer::SecLexToken TokenValue = CSection::Parser::Lexer::SecLexToken(0);
+	bool Loop = true;
+	bool auxLoop = true;
+	int c;
+
+	m_LexBuffIndex = 0;
+	m_aLexBuff[0] = 0;
+	while (Loop)
+	{
+		c = LexGet();
+		switch (c)
+		{
+		case EOF:
+			TokenValue = SecLexToken::ENDOFFILE;
+			Loop = false;
+			break;
+		case '\n':	//white space
+			m_Col = 0;
+			m_Line++;
+			//			printf("Line = %d\n", m_Line);
+			break;
+		case '\r':	//more white space
+		case '\t':
+		case ' ':
+			break;
+		case '0': case '1': case '2': case '3': case '4':
+		case '5': case '6': case '7': case '8': case '9':
+			//Decimal Number
+			m_aLexBuff[m_LexBuffIndex++] = c;
+			auxLoop = true;
+			while (auxLoop)
+			{
+				c = LexGet();
+				if (IsValidNumber(c))
+					m_aLexBuff[m_LexBuffIndex++] = c;
+				else
+					auxLoop = false;
+			}
+			m_aLexBuff[m_LexBuffIndex] = 0;
+			m_LexValue = atoi(m_aLexBuff);
+			LexUnGet(c);
+			Loop = false;
+			TokenValue = SecLexToken::NUMBER;
+			break;
+		case '$':	//Hexadecimal Number
+			auxLoop = true;
+			while (auxLoop)
+			{
+				c = LexGet();
+				if (IsValidHexNumber(c))
+					m_aLexBuff[m_LexBuffIndex++] = c;
+				else
+					auxLoop = false;
+			}
+			m_aLexBuff[m_LexBuffIndex] = 0;
+			m_LexValue = strtol(m_aLexBuff, NULL, 16);
+			LexUnGet(c);
+			Loop = false;
+			TokenValue = SecLexToken::NUMBER;
+			break;
+		case '"':	// STRING
+			auxLoop = true;
+			while (auxLoop)
+			{
+				c = LexGet();
+				if (c == '"')
+					auxLoop = false;
+				else
+				{
+					m_aLexBuff[m_LexBuffIndex++] = c;
+				}
+			}
+			m_aLexBuff[m_LexBuffIndex++] = 0;
+			Loop = false;
+			TokenValue = SecLexToken::STRING;
+			break;
+		case '(':
+		case ')':
+		case ',':
+		case '=':
+		case '[':
+		case ']':
+			TokenValue = Lexer::SecLexToken(c);
+			Loop = false;
+			break;
+		default:
+			m_aLexBuff[m_LexBuffIndex++] = c;
+			auxLoop = true;
+			while (auxLoop)
+			{
+				c = LexGet();
+				if (IsValidNameChar(c))
+				{
+					m_aLexBuff[m_LexBuffIndex++] = c;
+				}
+				else
+				{
+					auxLoop = false;
+					m_aLexBuff[m_LexBuffIndex] = 0;
+					LexUnGet(c);
+				}
+			}	//END OF collecting characters for word
+
+			//---------------------------------
+			// First check to see if it is a
+			// Keyword
+			//---------------------------------
+			TokenValue = LookupKeyWord(m_aLexBuff);
+			if (int(TokenValue))
+			{
+				//--------------------------
+				// Keyword has matched
+				//--------------------------
+				Loop = 0;
+			}
+			else
+			{
+				//-------------------------------------
+				// Is it an Identifier?
+				//-------------------------------------
+				m_pLexSymbol = (CSymbol*)LookupSymbol(m_aLexBuff);
+				if (m_pLexSymbol)
+				{
+					TokenValue = (CSection::Parser::Lexer::SecLexToken)m_pLexSymbol->GetToken();
+					Loop = false;
+				}
+				else
+				{
+					//-------------------------------------
+					// Identifier is New/Undefined
+					//-------------------------------------
+					m_pLexSymbol = new CSymbol;
+					m_pLexSymbol->Create();
+					TokenValue = SecLexToken::IDENT;
+					m_pLexSymbol->SetIdentType(CBin::IdentType::NEW_SYMBOL);
+					m_pLexSymbol->SetName(GetLexBuffer());
+					Loop = false;
+				}
+			}
+			break;
+		}
+	}
+	return TokenValue;
+}
+
+int CSection::Parser::Lexer::LexGet()
+{
+	int c = m_pSettings->LexGet();
+	return c;
+}
+
+int CSection::Parser::Lexer::LexLook(int index)
+{
+	return m_pSettings->LexLook(index);
+}
+
+void CSection::Parser::Lexer::LexUnGet(int c)
+{
+	m_pSettings->LexUnGet(c);
+}
+
+bool CSection::Parser::Lexer::IsValidHexNumber(int c)
+{
+	bool IsValid = false;
+
+	switch (c)
+	{
+	case '0': case '1': case '2': case '3': case '4':
+	case '5': case '6': case '7': case '8': case '9':
+	case 'a': case 'b': case 'c': case 'd': case 'e': case 'f':
+	case 'A': case 'B': case 'C': case 'D': case 'E': case 'F':
+		IsValid = true;
+		break;
+	}
+	return IsValid;
+}
+
+bool CSection::Parser::Lexer::IsValidNumber(int c)
+{
+	bool IsValid = false;
+
+	switch (c)
+	{
+	case '0': case '1': case '2': case '3': case '4':
+	case '5': case '6': case '7': case '8': case '9':
+		IsValid = true;
+		break;
+	}
+	return IsValid;
+}
+
+bool CSection::Parser::Lexer::IsValidNameFirstChar(int c)
+{
+	bool IsValid = false;
+
+	if (isalpha(c) || c == '_')
+		IsValid = true;
+	return IsValid;;
+}
+
+bool CSection::Parser::Lexer::IsValidNameChar(int c)
+{
+	bool IsValid = false;
+
+	if (isalnum(c) || c == '_')
+		IsValid = true;
+	return IsValid;;
+}
+
+bool CSection::Parser::Lexer::IsWhiteSpace(int c)
+{
+	bool IsValid = false;
+
+	switch (c)
+	{
+	case '\n':
+	case '\r':
+	case '\t':
+	case ' ':
+		IsValid = true;
+		break;;
+	}
+	return IsValid;
+}
+
+FILE* CSection::Parser::Lexer::LogFile()
+{
+	return CActionApp::Act()->LogFile();
+}
+
+CSection::Parser::Lexer::SecLexToken CSection::Parser::Lexer::LookupKeyWord(const char* pKeyWord)
+{
+	int i = 0;
+	Lexer::SecLexToken TokenValue = Lexer::SecLexToken(0);
+	bool Loop = true;
+
+	for (i = 0; KeyWordLUT[i].m_pName && Loop; ++i)
+	{
+		if (KeyWordLUT[i].IsKeyword(pKeyWord))
+		{
+			TokenValue = KeyWordLUT[i].m_Token;
+			Loop = false;
+		}
+	}
+	return TokenValue;
+}
+
+CBin* CSection::Parser::Lexer::LookupSymbol(const char* pName)
+{
+	return GetSymTab()->FindSymbol(pName, CBin::BinType::ANY, CBin::IdentScope::NONE);
+}
+
+
+
+//----------------------------------------
+// Section Settings Parser
+//----------------------------------------
+
+CSection::Parser::Parser()
+{
+	m_pSection = 0;
+	LookaHeadToken = CSection::Parser::Lexer::SecLexToken::NONE;
+}
+
+CSection::Parser::~Parser()
+{
+}
+
+bool CSection::Parser::Create(CSettings* pSettings, CSection* pThisInstance)
+{
+	GetLexer()->Create(pSettings);
+	m_pSection = pThisInstance;
+	return true;
+}
+
+FILE* CSection::Parser::LogFile()
+{
+	return  CActionApp::Act()->LogFile();
+}
+
+bool CSection::Parser::Run()
+{
+	bool rV = true;
+
+	LookaHeadToken = GetLexer()->Lex();
+	Section();
+	return rV;
+}
+
+bool CSection::Parser::Accept(CSection::Parser::Lexer::SecLexToken Expected)
+{
+	bool rv = false;
+
+	if (Expected == LookaHeadToken)
+		rv = true;
+	return rv;
+}
+
+void CSection::Parser::Expect(CSection::Parser::Lexer::SecLexToken Expected)
+{
+	if (Accept(Expected))
+		LookaHeadToken = GetLexer()->Lex();
+	else
+	{
+		ThrownException.SetXCeptType(Exception::ExceptionType::UNEXPECTED_TOKEN);
+		sprintf_s(
+			ThrownException.GetErrorString(),
+			ThrownException.GetMaxStringLen(),
+			"CSection::Parser::Expect:Line %d: Unexpected CLHead:Got %d Expected %d\n",
+			GetLexer()->GetLineNumber(),
+			(int)LookaHeadToken,
+			Expected
+		);
+		throw(ThrownException);
+	}
+}
+
+void CSection::Parser::Section()
+{
+	//--------------------------------------------
+	//	Section		-> SectionKind Section_1;
+	//	Section_1	-> SectionName Section_2;
+	//	Section_2	-> ParamBlock;
+	//--------------------------------------------
+	SectionKind();
+	SectionName();
+	ParamBlock();
+}
+
+void CSection::Parser::SectionKind()
+{
+	//--------------------------------------------
+	//	SectionKind		-> 'KIND' '(' KindType 'SectionName')'
+	//					-> .
+	//					;
+	//--------------------------------------------
+	Expect(CSection::Parser::Lexer::SecLexToken::KIND);
+	Expect(CSection::Parser::Lexer::SecLexToken('('));
+	SectionKindType();
+	Expect(CSection::Parser::Lexer::SecLexToken(')'));
+}
+
+void CSection::Parser::SectionKindType()
+{
+	//--------------------------------------------
+	// KindType	-> 'CODE'
+	//			-> 'STACK'
+	//			-> 'CONST'
+	//			-> 'STRINGS'
+	//			-> 'PAGE_ZERO'
+	//			-> 'VECTOR'
+	//			-> 'GLOBALS'
+	//			-> 'PARAMS'
+	//			-> 'LOCALS'
+	//			-> .
+	//			;
+	//--------------------------------------------
+	switch (LookaHeadToken)
+	{
+	case CSection::Parser::Lexer::SecLexToken::CODE:
+		Expect(CSection::Parser::Lexer::SecLexToken::CODE);
+		m_pSection->SetSectionKind(CSection::SectionKinds::CODE);
+		break;
+	case CSection::Parser::Lexer::SecLexToken::STACK:
+		Expect(CSection::Parser::Lexer::SecLexToken::STACK);
+		m_pSection->SetSectionKind(CSection::SectionKinds::STACK);
+		break;
+	case CSection::Parser::Lexer::SecLexToken::CONST:
+		Expect(CSection::Parser::Lexer::SecLexToken::CONST);
+		m_pSection->SetSectionKind(CSection::SectionKinds::CONST);
+		break;
+	case CSection::Parser::Lexer::SecLexToken::STRINGS:
+		Expect(CSection::Parser::Lexer::SecLexToken::STRINGS);
+		m_pSection->SetSectionKind(CSection::SectionKinds::STRINGS);
+		break;
+	case CSection::Parser::Lexer::SecLexToken::PAGE_ZERO:
+		Expect(CSection::Parser::Lexer::SecLexToken::PAGE_ZERO);
+		m_pSection->SetSectionKind(CSection::SectionKinds::PAGE_ZERO);
+		break;
+	case CSection::Parser::Lexer::SecLexToken::VECTOR:
+		Expect(CSection::Parser::Lexer::SecLexToken::VECTOR);
+		m_pSection->SetSectionKind(CSection::SectionKinds::VECTOR);
+		break;
+	case CSection::Parser::Lexer::SecLexToken::GLOBALS:
+		Expect(CSection::Parser::Lexer::SecLexToken::GLOBALS);
+		m_pSection->SetSectionKind(CSection::SectionKinds::GLOBALS);
+		break;
+	case CSection::Parser::Lexer::SecLexToken::PARAMS:
+		Expect(CSection::Parser::Lexer::SecLexToken::PARAMS);
+		m_pSection->SetSectionKind(CSection::SectionKinds::PARAMS);
+		break;
+	case CSection::Parser::Lexer::SecLexToken::LOCALS:
+		Expect(CSection::Parser::Lexer::SecLexToken::LOCALS);
+		m_pSection->SetSectionKind(CSection::SectionKinds::LOCALS);
+		break;
+	case CSection::Parser::Lexer::SecLexToken::NONE:
+		Expect(CSection::Parser::Lexer::SecLexToken::NONE);
+		m_pSection->SetSectionKind(CSection::SectionKinds::NONE);
+		break;
+	case CSection::Parser::Lexer::SecLexToken::VREG:
+		Expect(CSection::Parser::Lexer::SecLexToken::VREG);
+		m_pSection->SetSectionKind(CSection::SectionKinds::VREG);
+		break;
+	default:
+		break;
+	}
+}
+
+void CSection::Parser::SectionName()
+{
+	//--------------------------------------------
+	//	SectionName		-> 'NAME' '(' 'STRING' ')'
+	//					-> .
+	//					;
+	//--------------------------------------------
+	bool Loop = true;
+
+	switch (LookaHeadToken)
+	{
+	case CSection::Parser::Lexer::SecLexToken::NAME:
+		Expect(CSection::Parser::Lexer::SecLexToken::NAME);
+		Expect(CSection::Parser::Lexer::SecLexToken('('));
+		m_pSection->SetName(GetLexer()->GetLexBuffer());
+		Expect(CSection::Parser::Lexer::SecLexToken::STRING);
+		Expect(CSection::Parser::Lexer::SecLexToken(')'));
+		break;
+	default:
+		Loop = false;
+		break;
+	}
+}
+
+void CSection::Parser::ParamBlock()
+{
+	//--------------------------------------------
+	//	ParamBlock	-> '[' SectionParams ']';
+	//--------------------------------------------
+	switch (LookaHeadToken)
+	{
+	case CSection::Parser::Lexer::SecLexToken('['):
+		Expect(CSection::Parser::Lexer::SecLexToken('['));
+		SectionParams();
+		Accept(CSection::Parser::Lexer::SecLexToken(']'));
+		break;
+	default:
+		break;
+	}
+}
+
+void CSection::Parser::SectionParams()
+{
+	//--------------------------------------------
+	//	SectionParams	->Param SectionParams_1;
+	//	SectionParams_1	-> ',' Param SectionParams_1
+	//					-> .
+	//					;
+	//--------------------------------------------
+	bool Loop = true;
+
+	Param();
+	while (Loop)
+	{
+		switch (LookaHeadToken)
+		{
+		case CSection::Parser::Lexer::SecLexToken(','):
+			Expect(CSection::Parser::Lexer::SecLexToken(','));
+			Param();
+			break;
+		default:
+			Loop = false;
+			break;
+		}
+	}
+}
+
+void CSection::Parser::Param()
+{
+	//--------------------------------------------
+	//	Param	-> 'START' '=' 'NUMBER'
+	//			-> 'SIZE' '=' 'NUMBER'
+	//			-> 'MODE' '=' Mode
+	//			-> 'PAGEZERO' '=' PageZero
+	//			-> 'TYPE' '=' Type
+	//			-> .
+	//			;
+	//--------------------------------------------
+
+	switch (LookaHeadToken)
+	{
+	case CSection::Parser::Lexer::SecLexToken::START:
+		Expect(CSection::Parser::Lexer::SecLexToken::START);
+		Expect(CSection::Parser::Lexer::SecLexToken('='));
+		m_pSection->SetStartAddress(GetLexer()->GetLexValue());
+		Expect(CSection::Parser::Lexer::SecLexToken::NUMBER);
+		break;
+	case CSection::Parser::Lexer::SecLexToken::SIZE:
+		Expect(CSection::Parser::Lexer::SecLexToken::SIZE);
+		Expect(CSection::Parser::Lexer::SecLexToken('='));
+		m_pSection->SetSectionSize(GetLexer()->GetLexValue());
+		Expect(CSection::Parser::Lexer::SecLexToken::NUMBER);
+		break;
+	case CSection::Parser::Lexer::SecLexToken::MODE:
+		Expect(CSection::Parser::Lexer::SecLexToken::MODE);
+		Expect(CSection::Parser::Lexer::SecLexToken('='));
+		Mode();
+		break;
+	case CSection::Parser::Lexer::SecLexToken::ADRSIZE:
+		Expect(CSection::Parser::Lexer::SecLexToken::ADRSIZE);
+		Expect(CSection::Parser::Lexer::SecLexToken('='));
+		PageZero();		break;
+		break;
+	case CSection::Parser::Lexer::SecLexToken::TYPE:
+		Expect(CSection::Parser::Lexer::SecLexToken::TYPE);
+		Expect(CSection::Parser::Lexer::SecLexToken('='));
+		Type();
+		break;
+	default:
+		break;
+	}
+}
+
+void CSection::Parser::Mode()
+{
+	//--------------------------------------------
+	//	Mode	-> 'READONLY'
+	//			-> 'READWRITE'
+	//			;
+	//--------------------------------------------
+
+	switch (LookaHeadToken)
+	{
+	case CSection::Parser::Lexer::SecLexToken::READONLY:
+		Expect(CSection::Parser::Lexer::SecLexToken::READONLY);
+		m_pSection->SetAccessMode(SectionMode::MODE_READ_ONLY);
+		break;
+	case CSection::Parser::Lexer::SecLexToken::READWRITE:
+		Expect(CSection::Parser::Lexer::SecLexToken::READWRITE);
+		m_pSection->SetAccessMode(SectionMode::MODE_READ_WRITE);
+		break;
+	default:
+		break;
+	}
+}
+
+void CSection::Parser::PageZero()
+{
+	//--------------------------------------------
+	//	PageZero	-> 'EIGHTBITS'
+	//				-> 'SIXTEENBITS'
+	//				;
+	//--------------------------------------------
+
+	switch (LookaHeadToken)
+	{
+	case CSection::Parser::Lexer::SecLexToken::EIGHTBITS:
+		Expect(CSection::Parser::Lexer::SecLexToken::EIGHTBITS);
+		m_pSection->SetZeroPageFlag(CSection::SectionAddressSize::ADDRESSSIZE_ZEROPAGE);
+		break;
+	case CSection::Parser::Lexer::SecLexToken::SIXTEENBITS:
+		Expect(CSection::Parser::Lexer::SecLexToken::SIXTEENBITS);
+		m_pSection->SetZeroPageFlag(CSection::SectionAddressSize::ADDRESSSIZE_WORD);
+		break;
+	default:
+		break;
+	}
+}
+
+void CSection::Parser::Type()
+{
+	switch (LookaHeadToken)
+	{
+	case CSection::Parser::Lexer::SecLexToken::RELOCATABLE:
+		Expect(CSection::Parser::Lexer::SecLexToken::RELOCATABLE);
+		m_pSection->SetSectionType(CSection::SectionType::TYPE_RELOCATALE);
+		break;
+	case CSection::Parser::Lexer::SecLexToken::ABSOLUTE:
+		Expect(CSection::Parser::Lexer::SecLexToken::ABSOLUTE);
+		m_pSection->SetSectionType(CSection::SectionType::TYPE_ABSOLUTE);
+		break;
+	default:
+		break;
+	}
+}
+
+bool CSection::Parser::Lexer::KeyWord::IsKeyword(const char* pLookupName) const
+{
+	bool rV = false;
+	int Result = 0;
+
+	Result = strcmp(m_pName, pLookupName);
+	if (Result == 0)
+		rV = true;
+	return rV;
+}
+
+//------------------------------
+// CSection Class Methods
+//------------------------------
 CSection::CSection():CBin(BinType::SECTION)
 {
 	m_StartAddress = 0;
@@ -7,10 +638,11 @@ CSection::CSection():CBin(BinType::SECTION)
 	m_LocationCounter = 0;
 	m_pSectionData = 0;
 	m_Type = SectionType::TYPE_ABSOLUTE;
-	m_AccessMode = Mode::MODE_READ_ONLY;
-	m_ZeroPageAddressSize = AddressSize::ADDRESSSIZE_WORD;
+	m_AccessMode = SectionMode::MODE_READ_ONLY;
+	m_ZeroPageAddressSize = SectionAddressSize::ADDRESSSIZE_WORD;
 	m_pNextSection = 0;
 	m_pPrevSection = 0;
+	m_SectionKind = SectionKinds::NONE;
 }
 
 CSection::~CSection()
@@ -18,23 +650,25 @@ CSection::~CSection()
 	if (m_pSectionData) delete[] m_pSectionData;
 }
 
-bool CSection::Create()
+bool CSection::Create(CSettings* pSettings)
 {
 	bool rV = true;
 	CBin::Create();
 	m_ChainSectionData.Create();
+	if(pSettings)
+		m_Parser.Create(pSettings, this);
 	return rV;
 }
 
-bool CSection::Compare(const char* name, BinType Type, int aux)
+bool CSection::Compare(const char* name, BinType Type, CBin::IdentScope scope)
 {
 	bool rV = false;
 
 	if (strcmp(name, GetName()) == 0)
 	{
-		if (Type == BinType::ANY || Type == BinType::SECTION)
+		if ((int)Type ==(int) BinType::ANY || (int)Type == (int)BinType::SECTION)
 		{
-			if(aux == 0 || aux == GetScope())
+			if(scope == CBin::IdentScope::NONE || scope ==  GetScope())
 				rV = true;
 		}
 	}
@@ -60,7 +694,7 @@ void CSection::SetStartAddress(int Start)
 	{
 		ThrownException.SetXCeptType(Exception::ExceptionType::SECTION_ADDRES_RANGE_EXCEEDED);
 		ThrownException.SetSymbol(this);
-		ThrownException.SetGotToken(Token::NUMBER);
+//		ThrownException.SetGotToken(CSection::Parser::Lexer::SecLexToken::NUMBER);
 		sprintf_s(
 			ThrownException.GetErrorString(),
 			ThrownException.GetMaxStringLen(),
@@ -92,7 +726,7 @@ void CSection::SetSectionSize(int Size)
 	{
 		ThrownException.SetXCeptType(Exception::ExceptionType::SECTION_ADDRES_RANGE_EXCEEDED);
 		ThrownException.SetSymbol(this);
-		ThrownException.SetGotToken(Token::NUMBER);
+//		ThrownException.SetGotToken(CSection::Parser::Lexer::SecLexToken::NUMBER);
 		sprintf_s(
 			ThrownException.GetErrorString(),
 			ThrownException.GetMaxStringLen(),
@@ -118,7 +752,7 @@ void CSection::SetLocationCounter(int NewAddress)
 	{
 		ThrownException.SetXCeptType(Exception::ExceptionType::SECTION_ADDRES_RANGE_EXCEEDED);
 		ThrownException.SetSymbol(this);
-		ThrownException.SetGotToken(Token::NUMBER);
+//		ThrownException.SetGotToken(CSection::Parser::Lexer::SecLexToken::NUMBER);
 		sprintf_s(
 			ThrownException.GetErrorString(),
 			ThrownException.GetMaxStringLen(),
@@ -203,7 +837,7 @@ int CSection::Relocate(int NewBaseAddress)
 //		AddData(2, pInstruction->GetOperand()->GetTotalValue());
 //		break;
 //	case AdrModeType::RELATIVE:
-//		//fprintf(Act()->LogFile(), "RELATIVE: Sym:%s  %04X  %d REL:%02X\n", 
+//		//fprintf(CActionApp::Act()->LogFile(), "RELATIVE: Sym:%s  %04X  %d REL:%02X\n", 
 //		//	pInstruction->GetOperand()->GetName(),
 //		//	pInstruction->GetOperand()->GetSymbol()->GetAddress(),
 //		//	pInstruction->GetOperand()->GetSymbol()->GetAddress(),
@@ -382,7 +1016,7 @@ int CSection::Print(char* pSO, int l, int Indent, const char* s)
 
 	pIndentString = new char[256];
 	memset(pIndentString, ' ', 255);
-	Act()->IndentString(
+	CActionApp::Act()->IndentString(
 		pIndentString,
 		255,
 		Indent,
@@ -420,7 +1054,7 @@ void CSection::Dump(FILE* pOut, const char* s)
 void CSection::Info()
 {
 	//fprintf(
-	//	Act()->LogFile(),
+	//	CActionApp::Act()->LogFile(),
 	//	"%s Loc Cntr:%04x\n",
 	//	GetName(),
 	//	GetLocationCounter()
@@ -448,4 +1082,65 @@ void CSection::EmitBinary()
 		pItem->Emit(this);
 		pItem = pItem->GetNext();
 	}
+}
+
+
+CSection::SectionSettings* CSection::GetDefaultSecSettings(int index)
+{
+	return CSection::SectionSettings::GetDefaultSecSettings(index);
+}
+
+bool CSection::Setup()
+{
+	//----------------------------------------
+	// Setup Sections from the default
+	// section table
+	// This is used when there is no section
+	// settings file specified or there are
+	// no sections specified in the file.
+	//----------------------------------------
+	bool rV = true;
+	int i = 0;
+	SectionSettings* pSettings;
+	CSection* pSec;
+
+	// use default settings
+	for (i = 0; i < SETTINGS_DEFAULT_SECTIONS; ++i)
+	{
+		pSettings = GetDefaultSecSettings(i);
+		pSec = new CSection;
+		pSec->Create(0);
+		pSettings->CopyToSection(pSec);
+		CActionApp::Act()->GetParser()->AddSection(pSec);
+		fprintf(CActionApp::Act()->LogFile(), "Section:%s\n", pSec->GetName());
+	}
+	return rV;
+}
+
+bool CSection::SectionSettingsParser(const char* pLexBuff)
+{
+	return m_Parser.Run();
+}
+
+
+CSection* CSection::SectionSettings::CopyToSection(CSection* pSec)
+{
+	if (!pSec)
+	{
+	}
+	pSec->SetAccessMode(SectionMode(m_Section_READWRITE));
+	pSec->SetZeroPageFlag(m_Section_PageZero);
+	pSec->SetName(m_pName);
+	pSec->SetStartAddress(m_StartAddress);
+	pSec->SetSectionSize(m_Section_Size);
+	return pSec;
+}
+
+CSection::SectionSettings* CSection::SectionSettings::GetDefaultSecSettings(int index)
+{
+	CSection::SectionSettings* pSectionData = 0;
+
+	if (index < SETTINGS_DEFAULT_SECTIONS)
+		pSectionData = &DefaultLUT[index];
+	return pSectionData;
 }

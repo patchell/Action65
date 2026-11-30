@@ -15,10 +15,10 @@ bool CInstruction::GenInstruction(
 		int a = 0;
 		a++;
 	}
-	m_pKeyWord = Act()->GetParser()->GetLexer()->FindKeyword(OpToken);
+	m_pKeyWord = CActionApp::Act()->GetParser()->GetLexer()->FindKeyword(OpToken);
 	if (m_pKeyWord->m_pAddresModeLUT->ValidAddressingMode(AdressMode))
 	{
-		m_Data[0] = Act()->GetLexer()->MakeOpcode(OpToken, AdressMode);	//Opcode byte
+		m_Data[0] = CActionApp::Act()->GetLexer()->MakeOpcode(OpToken, AdressMode);	//Opcode byte
 		m_numBytes = m_pKeyWord->GetNumberOfBytes(AdressMode);
 		if (m_numBytes > 1)
 		{
@@ -114,7 +114,7 @@ int CInstruction::OneByteOperand()
 
 void CInstruction::EmitListing()
 {
-	FILE* pListing = Act()->GetListingFile();
+	FILE* pListing = CActionApp::Act()->GetListingFile();
 	char* s = new char[256];
 	char* pPadString = new char[256];
 	int PadLength = 0;
@@ -127,7 +127,7 @@ void CInstruction::EmitListing()
 			{
 			case 1:
 				PadLength = 8;
-				Act()->CreateIndentString(pPadString, 256, PadLength, ' ');
+				CActionApp::Act()->CreateIndentString(pPadString, 256, PadLength, ' ');
 				fprintf(pListing, "%04x %02x%s\t%s ", 
 					m_Address, 
 					(unsigned char)m_Data[0], 
@@ -136,7 +136,7 @@ void CInstruction::EmitListing()
 				break;
 			case 2:
 				PadLength = 5;
-				Act()->CreateIndentString(pPadString, 256, PadLength, ' ');
+				CActionApp::Act()->CreateIndentString(pPadString, 256, PadLength, ' ');
 				fprintf(pListing, "%04x %02x %02x%s\t%s", 
 					m_Address, 
 					(unsigned char)m_Data[0], 
@@ -146,7 +146,7 @@ void CInstruction::EmitListing()
 				break;
 			case 3:
 				PadLength = 2;
-				Act()->CreateIndentString(pPadString, 256, PadLength, ' ');
+				CActionApp::Act()->CreateIndentString(pPadString, 256, PadLength, ' ');
 				fprintf(pListing, "%04x %02x %02x %02x%s\t%s ", 
 					m_Address, 
 					(unsigned char)m_Data[0], 
@@ -174,7 +174,7 @@ void CInstruction::EmitListing()
 			{
 				case 1:
 					PadLength = 8;
-					Act()->CreateIndentString(pPadString, 256, PadLength, ' ');
+					CActionApp::Act()->CreateIndentString(pPadString, 256, PadLength, ' ');
 					fprintf(pListing, "%04x %02x%s\t", 
 						m_Address, 
 						(unsigned char)m_Data[0],
@@ -183,7 +183,7 @@ void CInstruction::EmitListing()
 				break;
 			case 2:
 				PadLength = 5;
-				Act()->CreateIndentString(pPadString, 256, PadLength, ' ');
+				CActionApp::Act()->CreateIndentString(pPadString, 256, PadLength, ' ');
 				fprintf(pListing, "%04x %02x %02x%s\t", 
 					m_Address, 
 					(unsigned char)m_Data[0], 
@@ -193,7 +193,7 @@ void CInstruction::EmitListing()
 				break;
 			case 3:
 				PadLength = 2;
-				Act()->CreateIndentString(pPadString, 256, PadLength, ' ');
+				CActionApp::Act()->CreateIndentString(pPadString, 256, PadLength, ' ');
 				fprintf(pListing, "%04x %02x %02x %02x%s\t", 
 					m_Address, 
 					(unsigned char)m_Data[0], 
@@ -228,7 +228,7 @@ int CInstruction::Print(char* pSO, int l, int Indent, const char* pAuxStr)
 	int ls = 0;
 	int size = 0;
 
-	printf("CInstruction::Print: Not Implemented Yet!\n");
+//	printf("CInstruction::Print: %s Not Implemented Yet!\n", pAuxStr);
 	char* pPadString = new char[256];
 	char* s = new char[256];
 	int PadLength = 0;
@@ -242,7 +242,7 @@ int CInstruction::Print(char* pSO, int l, int Indent, const char* pAuxStr)
 			{
 			case 1:
 				PadLength = 8;
-				Act()->CreateIndentString(pPadString, 256, PadLength, ' ');
+				CActionApp::Act()->CreateIndentString(pPadString, 256, PadLength, ' ');
 				size = l - ls;
 				ls += sprintf_s(&pSO[ls], size, "%04x %02x%s\t%s ",
 					m_Address,
@@ -252,7 +252,7 @@ int CInstruction::Print(char* pSO, int l, int Indent, const char* pAuxStr)
 				break;
 			case 2:
 				PadLength = 5;
-				Act()->CreateIndentString(pPadString, 256, PadLength, ' ');
+				CActionApp::Act()->CreateIndentString(pPadString, 256, PadLength, ' ');
 				size = l - ls;
 				ls += sprintf_s(&pSO[ls], size, "%04x %02x %02x%s\t%s",
 					m_Address,
@@ -263,7 +263,7 @@ int CInstruction::Print(char* pSO, int l, int Indent, const char* pAuxStr)
 				break;
 			case 3:
 				PadLength = 2;
-				Act()->CreateIndentString(pPadString, 256, PadLength, ' ');
+				CActionApp::Act()->CreateIndentString(pPadString, 256, PadLength, ' ');
 				size = l - ls;
 				ls += sprintf_s(&pSO[ls], size, "%04x %02x %02x %02x%s\t%s ",
 					m_Address,
@@ -292,7 +292,7 @@ int CInstruction::Print(char* pSO, int l, int Indent, const char* pAuxStr)
 			{
 			case 1:
 				PadLength = 8;
-				Act()->CreateIndentString(pPadString, 256, PadLength, ' ');
+				CActionApp::Act()->CreateIndentString(pPadString, 256, PadLength, ' ');
 				size = l - ls;
 				ls += sprintf_s(&pSO[ls], size, "%04x %02x%s\t",
 					m_Address,
@@ -302,7 +302,7 @@ int CInstruction::Print(char* pSO, int l, int Indent, const char* pAuxStr)
 				break;
 			case 2:
 				PadLength = 5;
-				Act()->CreateIndentString(pPadString, 256, PadLength, ' ');
+				CActionApp::Act()->CreateIndentString(pPadString, 256, PadLength, ' ');
 				size = l - ls;
 				ls += sprintf_s(&pSO[ls], size, "%04x %02x %02x%s\t",
 					m_Address,
@@ -313,7 +313,7 @@ int CInstruction::Print(char* pSO, int l, int Indent, const char* pAuxStr)
 				break;
 			case 3:
 				PadLength = 2;
-				Act()->CreateIndentString(pPadString, 256, PadLength, ' ');
+				CActionApp::Act()->CreateIndentString(pPadString, 256, PadLength, ' ');
 				size = l - ls;
 				ls += sprintf_s(&pSO[ls], size, "%04x %02x %02x %02x%s\t",
 					m_Address,
@@ -446,7 +446,7 @@ int CInstruction::PrintBinary(char* pSO, int l, int Indent, const char* s)
 	{
 		if (Indent < 0)
 			Indent = 0;
-		Act()->IndentString(pIndentString, 256, Indent + 2, ' ');
+		CActionApp::Act()->IndentString(pIndentString, 256, Indent + 2, ' ');
 		if (!s) s = "";
 		if (GetLabel())
 		{

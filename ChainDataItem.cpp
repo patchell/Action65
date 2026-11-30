@@ -93,7 +93,7 @@ void CChainDataItem::EmitListing(CSection* pSec)
 	{
 		char LabelStr[256];
 		m_pLabel->Print(LabelStr, sizeof(LabelStr), 0, "Label");
-		fprintf_s(Act()->GetListingFile(), "%s", LabelStr);
+		fprintf_s(CActionApp::Act()->GetListingFile(), "%s", LabelStr);
 	}
-	fprintf_s(Act()->GetListingFile(), "%04X %*sData %d bytes\n", pSec->GetLocationCounter(), 4, "", m_DataSize);
+	fprintf_s(CActionApp::Act()->GetListingFile(), "%04X %*sData %d bytes\n", pSec->GetLocationCounter(), 4, "", m_DataSize);
 }

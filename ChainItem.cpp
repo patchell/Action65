@@ -19,7 +19,7 @@ CChainItem::~CChainItem()
 //	CSymbol* pSym = 0;
 //	int size = l;
 //
-//	Act()->IndentString(pIndentString, 512, Indent, ' ');
+//	CActionApp::Act()->IndentString(pIndentString, 512, Indent, ' ');
 //	if (s)
 //	{
 //		size = l - ls;

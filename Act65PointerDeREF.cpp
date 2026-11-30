@@ -31,7 +31,7 @@ CValue* CAct65PointerDeREF::Process(SAuxEmitInfo* pAuxInfo)
 	}
 	if (pNext)
 	{
-		fprintf(Act()->LogFile(), "Internal Error:CAct65PointerDeREF Cannot have a Next Node Line:%d\n",GetLine());
+		fprintf(CActionApp::Act()->LogFile(), "Internal Error:CAct65PointerDeREF Cannot have a Next Node Line:%d\n",GetLine());
 	}
 	return Emit(m_pChildValue, m_pChildValue, pAuxInfo);
 }

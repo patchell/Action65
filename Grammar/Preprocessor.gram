@@ -27,48 +27,43 @@ TERMINALS
 
 GRAMMAR
 
+SubParser	-> Set;
+
 //-----------------------------------------
 // SET
 //-----------------------------------------
-Set		-> Define Set_1;
-Set_1	-> 'SET' SetObjects Define Set_1
+Set		-> Section Set_1;
+Set_1	-> 'SET' SetObjects Section Set_1
 			-> .
 			;
 
-SetObjects	-> 'SECTION' 'STRING'
-			-> 'PROCESSOR' ProcessorType	
-			-> .
+SetObjects	-> .
 			;
-
 //-------------------------------------------
-// DEFINE declaration  Sort of a MACRO defination
-//-------------------------------------------
-Define		-> 'DEFINE' DefObject Define
-			-> .
-			;
+Section			-> Define Section_1;
+Section_1		-> 'SECTION' SectionName Define Section_1
+				-> .
+				;
 
-DefObject	-> DefList DefObject_1;
-DefObject_1	-> 'SECTION' SectionName DefList DefObject_1
-			-> .
-			;
-
-//-------------------------------------------			
 SectionName		-> SectionDef SectionName_1;
 SectionName_1	-> 'STRING' SectionDef
 				-> .
 				;
 			
-SectionDef		-> '[' SectionAtributes
-				-> ']'
+SectionDef		-> '[' SectionAtrbutesList
 				-> .
 				;
 
-SectionAtributes-> 'START' '=' 'NUMBER' SectionAtributes
-				-> 'SIZE' '=' 'NUMBER' SectionAtributes
-				-> 'MODE' '=' Modes SectionAtributes
-				-> 'PAGEZERO' '=' AddressSize SectionAtributes
-				-> ']'
-				-> ',' SectionAtributes
+SectionAtrbutesList		-> SectionAtributes SectionAtrbutesList_1;
+SectionAtrbutesList_1	-> ',' SectionAtributes SectionAtrbutesList_1
+						-> ']'
+						-> .
+						;
+
+SectionAtributes-> 'START' '=' 'NUMBER' 
+				-> 'SIZE' '=' 'NUMBER' 
+				-> 'MODE' '=' Modes 
+				-> 'PAGEZERO' '=' AddressSize 
 				;
 
 Modes			-> 'READ_ONLY'
@@ -79,20 +74,38 @@ AddressSize		-> 'TRUE'
 				-> 'FALSE'
 				;
 //-------------------------------------------
+// DEFINE declaration  Sort of a MACRO definition
+//-------------------------------------------
+Define		-> Processor Define_1;
+Define_1	-> 'DEFINE' DefList Processor Define_1
+			-> .
+			;
+
 DefList		-> Def DefList_1;
 DefList_1	-> ',' Def DefList_1
 			-> .
 			;
-Def		-> 'IDENT' Def_1;
-Def_1	-> '=' 'IDENT'
-		-> 'IDENT'
+
+Def		-> Ident Def_1;
+Def_1	-> '=' DefMacros
+		-> .
+		;
+
+DefMacros	-> 'IDENT'
+			-> 'STRING'
+			-> 'NUMBER'
 			-> .
 			;
+
+Ident		-> 'IDENT'
+			-> .
+			;
+
 //-------------------------------------------
 // PROCESSOR declaration
 //-------------------------------------------
 
-ProcessorType	-> 'R6502'
+Processor		-> 'R6502'
 				-> 'WD65C02'
 				-> 'WD65C816'
 				;

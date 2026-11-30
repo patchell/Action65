@@ -10,8 +10,7 @@ CLinker::~CLinker()
 
 bool CLinker::Create()
 {
-	if(Act()->GetLinkerScriptName())
-		GetParser()->Create(Act()->GetLinkerScriptName());
+	GetParser()->Create();
 	return true;
 }
 
@@ -44,7 +43,7 @@ CLinker::LexerLnk::~LexerLnk()
 
 }
 
-bool CLinker::LexerLnk::Create(const char* pLinkScriptName)
+bool CLinker::LexerLnk::Create()
 {
 	struct _stat32 FileStats;
 	unsigned BytesRead = 0;
@@ -53,17 +52,17 @@ bool CLinker::LexerLnk::Create(const char* pLinkScriptName)
 	//---------------------------------
 	// Open Input File
 	//---------------------------------
-	if (pLinkScriptName)
+	if (CActionApp::Act()->GetLinkerScriptName())
 	{
-		if (_stat32(pLinkScriptName, &FileStats) == 0)
+		if (_stat32(CActionApp::Act()->GetLinkerScriptName(), &FileStats) == 0)
 		{
 			m_InFileSize = FileStats.st_size;
-			if (Act()->OpenLinkerScript())
+			if (CActionApp::Act()->OpenLinkerScript())
 			{
 				m_pFileBuffeer = new char[m_InFileSize + 1];
-				if (m_pFileBuffeer && Act()->GetSettingsFile())
-					BytesRead = (int)fread(m_pFileBuffeer, 1, m_InFileSize, Act()->GetSettingsFile());
-				Act()->CloseLinkerScript();
+				if (m_pFileBuffeer && CActionApp::Act()->GetSettingsFile())
+					BytesRead = (int)fread(m_pFileBuffeer, 1, m_InFileSize, CActionApp::Act()->GetSettingsFile());
+				CActionApp::Act()->CloseLinkerScript();
 				if (BytesRead)
 					m_InFileSize = BytesRead;
 				//----------------------------
@@ -71,7 +70,7 @@ bool CLinker::LexerLnk::Create(const char* pLinkScriptName)
 				//----------------------------
 				m_SymbolTabel.Create(11);
 				if (LogFile())
-					fprintf(LogFile(), "File:%s has %d Bytes\n", pLinkScriptName, m_InFileSize);
+					fprintf(LogFile(), "File:%s has %d Bytes\n", CActionApp::Act()->GetLinkerScriptName(), m_InFileSize);
 				rV = true;
 			}
 		}
@@ -312,7 +311,7 @@ bool CLinker::LexerLnk::IsWhiteSpace(int c)
 
 FILE* CLinker::LexerLnk::LogFile()
 {
-	return Act()->LogFile();
+	return CActionApp::Act()->LogFile();
 }
 
 CLinker::LexerLnk::Token CLinker::LexerLnk::LookupKeyWord(const char* pKeyWord)
@@ -321,7 +320,7 @@ CLinker::LexerLnk::Token CLinker::LexerLnk::LookupKeyWord(const char* pKeyWord)
 	LexerLnk::Token TokenValue = LexerLnk::Token(0);
 	bool Loop = true;
 
-	for (i = 0; (i < SETTINGS_KEYWORD_SIZE) && Loop; ++i)
+	for (i = 0; KeyWordLUT[i].m_pName && Loop; ++i)
 	{
 		if (KeyWordLUT[i].IsKeyword(pKeyWord))
 		{
@@ -363,9 +362,9 @@ CLinker::ParserLnk::~ParserLnk()
 
 }
 
-bool CLinker::ParserLnk::Create(const char* pLinkerScript)
+bool CLinker::ParserLnk::Create()
 {
-	GetLexer()->Create(pLinkerScript);
+	GetLexer()->Create();
 	return false;
 }
 

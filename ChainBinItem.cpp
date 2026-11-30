@@ -9,6 +9,11 @@ CChainBinItem::~CChainBinItem()
 {
 }
 
+CChainItem* CChainBinItem::Copy()
+{
+    return nullptr;
+}
+
 void CChainBinItem::Copy(CChainItem* pI)
 {
 	if (pI && (pI->Is(CChainItem::ChainItemType::BIN)))
@@ -32,7 +37,7 @@ int CChainBinItem::Print(char* pSO, int l, int Indent, const char* s)
 	int size = l;
 	char* pIndentString = new char[512];
 
-	Act()->IndentString(pIndentString, 512, Indent, ' ');
+	CActionApp::Act()->IndentString(pIndentString, 512, Indent, ' ');
 	if (s)
 	{
 		ls += snprintf(&pSO[ls], size - ls, "%s%s\n", pIndentString, s);

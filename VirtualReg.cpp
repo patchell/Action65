@@ -98,14 +98,14 @@ bool CVirtualReg::UnLock(CValue* pVRegValue)
 					}
 					else
 					{
-						fprintf(Act()->LogFile(), "Internal Error:Virtual Register Lock Type Mismatch ID=%d\n", pVReg->GetTableIndex());
-						Act()->Exit(2);
+						fprintf(CActionApp::Act()->LogFile(), "Internal Error:Virtual Register Lock Type Mismatch ID=%d\n", pVReg->GetTableIndex());
+						CActionApp::Act()->Exit(EXITCODE_INTERNAL_ERROR);
 					}
 				}
 				else
 				{
-					fprintf(Act()->LogFile(), "Internal Error:Virtual Reg Tabel Index Exceeds Max Entries\n");
-					Act()->Exit(2);
+					fprintf(CActionApp::Act()->LogFile(), "Internal Error:Virtual Reg Tabel Index Exceeds Max Entries\n");
+					CActionApp::Act()->Exit(EXITCODE_INTERNAL_ERROR);
 				}
 			}
 			else if (Size == RegStatus::LOCKED_BYTE)
@@ -118,20 +118,20 @@ bool CVirtualReg::UnLock(CValue* pVRegValue)
 				}
 				else
 				{
-					fprintf(Act()->LogFile(), "Internal Error:Virtual Register Lock Type Mismatch ID=%d\n", pVReg->GetTableIndex());
-					Act()->Exit(2);
+					fprintf(CActionApp::Act()->LogFile(), "Internal Error:Virtual Register Lock Type Mismatch ID=%d\n", pVReg->GetTableIndex());
+					CActionApp::Act()->Exit(EXITCODE_INTERNAL_ERROR);
 				}
 			}
 			else
 			{
-				fprintf(Act()->LogFile(), "Internal Error:Unlock Virtual Register:Well I Never!\n");
-				Act()->Exit(2);
+				fprintf(CActionApp::Act()->LogFile(), "Internal Error:Unlock Virtual Register:Well I Never!\n");
+				CActionApp::Act()->Exit(EXITCODE_INTERNAL_ERROR);
 			}
 		}
 		else
 		{
-			fprintf(Act()->LogFile(), "Internal Error:Unlock Virtual Register:Not Even Close\n");
-			Act()->Exit(2);
+			fprintf(CActionApp::Act()->LogFile(), "Internal Error:Unlock Virtual Register:Not Even Close\n");
+			CActionApp::Act()->Exit(EXITCODE_INTERNAL_ERROR);
 		}
 	}
 	else
@@ -140,26 +140,26 @@ bool CVirtualReg::UnLock(CValue* pVRegValue)
 		switch (pVRegValue->GetValueType())
 		{
 		case CValue::ValueType::REG:
-			fprintf(Act()->LogFile(), "Internal Error:Using Hardware Register as Virtual Register\n");
+			fprintf(CActionApp::Act()->LogFile(), "Internal Error:Using Hardware Register as Virtual Register\n");
 			break;
 		case CValue::ValueType::ASTRING:
 		case CValue::ValueType::CSTRING:
 		case CValue::ValueType::STRING:
-			fprintf(Act()->LogFile(), "Inte3rnal Error:Using String as Virtual Register:%s\n", pVRegValue->GetString());
+			fprintf(CActionApp::Act()->LogFile(), "Inte3rnal Error:Using String as Virtual Register:%s\n", pVRegValue->GetString());
 			break;
 		case CValue::ValueType::CONSTANT:
-			fprintf(Act()->LogFile(), "Inte3rnal Error:Using Constant as Virtual Register:%d\n", pVRegValue->GetConstVal());
+			fprintf(CActionApp::Act()->LogFile(), "Inte3rnal Error:Using Constant as Virtual Register:%d\n", pVRegValue->GetConstVal());
 			break;
 		case CValue::ValueType::NONE:
-			fprintf(Act()->LogFile(), "Inte3rnal Error:Using Undefined Value as Virtual Register\n");
+			fprintf(CActionApp::Act()->LogFile(), "Inte3rnal Error:Using Undefined Value as Virtual Register\n");
 			break;
 		case CValue::ValueType::SYMBOL:
-			fprintf(Act()->LogFile(), "Inte3rnal Error:Using Symbol Value as Virtual Register:%s\n",pVRegValue->GetSymbol()->GetName());
+			fprintf(CActionApp::Act()->LogFile(), "Inte3rnal Error:Using Symbol Value as Virtual Register:%s\n",pVRegValue->GetSymbol()->GetName());
 			break;
 		default:
 			break;
 		}
-		Act()->Exit(2);
+		CActionApp::Act()->Exit(EXITCODE_INTERNAL_ERROR);
 	}
 	return rV;
 }
@@ -176,7 +176,7 @@ bool CVirtualReg::VREG::Create(RegStatus Size, int Address, int TableIndex)
 	pSym = new CSymbol;
 	pSym->SetName(m_pName);
 	pSym->SetAddress(Address);
-	pSym->CreateTypeChain();
+//	pSym->CreateTypeChain();
 	pOTC = new CChainTypeSpecItem;
 	pOTC->SetSpec(CChainTypeSpecItem::Spec::VIRTUAL_REG);
 	pSym->GetTypeChain()->AddToHead(pOTC);
@@ -191,7 +191,7 @@ bool CVirtualReg::VREG::Create(RegStatus Size, int Address, int TableIndex)
 		pOTC->SetSpec(CChainTypeSpecItem::Spec::CARD);
 	}
 	pSym->GetTypeChain()->AddToHead(pOTC);
-	Act()->GetParser()->GetLexer()->GetSymTab()->AddSymbol(pSym, CBin::BinType::SYMBOL);
+	CActionApp::Act()->GetParser()->GetLexer()->GetSymTab()->AddSymbol(pSym, CBin::BinType::SYMBOL, CBin::IdentScope::LOCAL);
 	SetSymbol(pSym);
 	return true;
 }

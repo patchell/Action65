@@ -20,7 +20,7 @@ CValue* CAct65BitWiseAND::Process(SAuxEmitInfo* pAuxInfo)
 	CAstNode* pChild = 0, * pNext = 0;
 	CValue* pValue = 0;
 
-	fprintf(Act()->LogFile(), "Process %s Node:%d\n", GetNodeName(), GetID());
+	fprintf(CActionApp::Act()->LogFile(), "Process %s Node:%d\n", GetNodeName(), GetID());
 	pChild = GetChild();
 	if (pChild)
 	{
@@ -62,7 +62,7 @@ CValue* CAct65BitWiseAND::Emit(CValue* pVc, CValue* pVn, CValue* pVr)
 		sprintf_s(
 			ThrownException.GetErrorString(),
 			ThrownException.GetMaxStringLen(),
-			"Internal Error:ADD op Child Value is NULL Line:%d Col:%d\n",
+			"Internal Error:BitWiseAND op Child Value is NULL Line:%d Col:%d\n",
 			GetLine(), 
 			GetColumn()
 		);
@@ -74,7 +74,7 @@ CValue* CAct65BitWiseAND::Emit(CValue* pVc, CValue* pVn, CValue* pVr)
 		sprintf_s(
 			ThrownException.GetErrorString(),
 			ThrownException.GetMaxStringLen(),
-			"Internal Error:ADD op Child Value is NULL Line:%d Col:%d\n",
+			"Internal Error:BitWiseAND op Child Value is NULL Line:%d Col:%d\n",
 			GetLine(),
 			GetColumn()
 		);

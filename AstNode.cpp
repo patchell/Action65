@@ -14,9 +14,9 @@ CAstNode::CAstNode()
 	m_pValue = 0;
 	m_pHead = 0;
 	m_pTail = 0;
-	m_pSection = (CSection*)GetParser()->GetSymTab()->FindSymbol("NONE", CBin::BinType::SECTION, 0);
-	m_Line = Act()->GetParser()->GetLexer()->GetLineNumber();
-	m_Column = Act()->GetParser()->GetLexer()->GetColumn();
+	m_pSection = (CSection*)GetParser()->GetSymTab()->FindSymbol("NONE", CBin::BinType::SECTION, CBin::IdentScope::NONE);
+	m_Line = CActionApp::Act()->GetParser()->GetLexer()->GetLineNumber();
+	m_Column = CActionApp::Act()->GetParser()->GetLexer()->GetColumn();
 	m_pChildValue = 0;
 	m_pNextValue = 0;
 	m_pResultValue = 0;
@@ -35,7 +35,7 @@ CAstNode::CAstNode(const char* pName, NodeType NT)
 	m_pValue = 0;
 	m_pHead = 0;
 	m_pTail = 0;
-	m_pSection = (CSection*)GetParser()->GetSymTab()->FindSymbol("NONE", CBin::BinType::SECTION, 0);
+	m_pSection = (CSection*)GetParser()->GetSymTab()->FindSymbol("NONE", CBin::BinType::SECTION, CBin::IdentScope::NONE);
 	m_Line = GetParser()->GetLexer()->GetLineNumber();
 	m_Column = GetParser()->GetLexer()->GetColumn();
 }
@@ -54,7 +54,7 @@ bool CAstNode::Create(CAstNode* pChild, CAstNode* pNext, CBin* pSym, CSection* p
 
 	SetSection(pSec);
 	m_Line = GetParser()->GetLexer()->GetLineNumber();
-	pProcSym = Act()->GetParser()->GetCurrentProc();
+	pProcSym = CActionApp::Act()->GetParser()->GetCurrentProc();
 	SetProcSym(pProcSym);
 	if (pChild)
 	{
@@ -82,7 +82,7 @@ bool CAstNode::Create(CBin* pSym, CSection* pSec)
 
 	SetSection(pSec);
 	m_Line = GetParser()->GetLexer()->GetLineNumber();
-	pProcSym = Act()->GetParser()->GetCurrentProc();
+	pProcSym = CActionApp::Act()->GetParser()->GetCurrentProc();
 	SetProcSym(pProcSym);
 	if (pSym)
 	{
@@ -204,7 +204,7 @@ int CAstNode::PrintAll(char* pSO, int l, int Indent, const char* pAuxStr, bool* 
 	int size;
 	char* pIndentStr = new char[256];
 
-	Act()->IndentString(pIndentStr, 256, Indent, ' ');
+	CActionApp::Act()->IndentString(pIndentStr, 256, Indent, ' ');
 	Id = GetID();
 	if (GetChild())
 		Child = GetChild()->GetID();
@@ -326,6 +326,10 @@ CAstNode* CAstNode::MakeNextList(CAstNode* pList, CAstNode* pListMember)
 			pNode = pList->GetNext();
 			if (pNode)
 			{
+				//--------------------------------
+				// Find the end of the list and
+				// add pListMember to the end
+				//--------------------------------
 				while (pNode->GetNext())
 				{
 					pNode = pNode->GetNext();
@@ -375,8 +379,7 @@ CAstNode* CAstNode::MakeChildList(CAstNode* pList, CAstNode* pChild)
 	}
 	else
 	{
-		fprintf(stderr, "Internal Error 101\n");
-		Act()->Exit(101);
+		CActionApp::Act()->Exit(EXITCODE_INTERNAL_ERROR);
 	}
     return pList;
 }
@@ -451,7 +454,7 @@ int CAstNode::MakeIndentString(char* s, int size, int Indent, bool* pbNextFlag)
 
 CParser* CAstNode::GetParser()
 {
-	return Act()->GetParser();
+	return CActionApp::Act()->GetParser();
 }
 
 FILE* CAstNode::LogFile()
@@ -461,7 +464,7 @@ FILE* CAstNode::LogFile()
 
 CCodeGeneration* CAstNode::GetCodeGen()
 {
-    return Act()->GetCodeGen();
+    return CActionApp::Act()->GetCodeGen();
 }
 
 CAstNode::ProcType CAstNode::GetProcType()

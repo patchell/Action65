@@ -83,7 +83,7 @@ bool CSymTab::Create(int TableDepth)
 //
 //******************************************************
 
-CBin* CSymTab::FindSymbol(const char* name, CBin::BinType Type, int scope)
+CBin* CSymTab::FindSymbol(const char* name, CBin::BinType Type, CBin::IdentScope scope)
 {
 	CBin* pRV = NULL;
 
@@ -101,7 +101,7 @@ CBin* CSymTab::FindSymbol(const char* name, CBin::BinType Type, int scope)
 //
 //***********************************************************
 
-void CSymTab::AddSymbol(CBin* pSym, CBin::BinType SymBin, int Scope)
+void CSymTab::AddSymbol(CBin* pSym, CBin::BinType SymBin, CBin::IdentScope Scope)
 {
 	int Index = Hash(pSym->GetName());	//generate index
 	CBin* pSymbol = 0;
@@ -286,12 +286,10 @@ int CSymTab::RemoveAllOfType(CBin::IdentType Type)
 	int maxStringLen = 0;
 	int Count = 0;
 
-	fprintf(Act()->LogFile(), "------------ Remove Symbol(s) From Table --------------\n");
+	fprintf(CActionApp::Act()->LogFile(), "------------ Remove Symbol(s) From Table --------------\n");
 
 	for (i = 0; i < m_tSize; ++i)
 	{
-		if (i == 0x5a)
-			printf("Opps\n");
 		if (m_ppTab[i] == NULL)
 		{
 			pSym = NULL;
@@ -305,7 +303,7 @@ int CSymTab::RemoveAllOfType(CBin::IdentType Type)
 				pTemp = pSym->GetNext();
 				m_ppTab[i]->Unlink(pSym);
 				++Count;
-				fprintf(Act()->LogFile(), "\t%s was removed\n",
+				fprintf(CActionApp::Act()->LogFile(), "\t%s was removed\n",
 					pSym->GetName()
 				);
 				pSym = pTemp;

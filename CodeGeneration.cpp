@@ -164,7 +164,7 @@ CValue* CCodeGeneration::EmitBinaryOp(
 			// Performing Arithmatic on a POINTER is the same
 			// as performing arithmatic on a CARD
 			//------------------------------------------------
-			fprintf(Act()->LogFile(), "Pointer\n");
+			fprintf(CActionApp::Act()->LogFile(), "Pointer\n");
 			if (i == 0)	//first time though
 			{
 				if (pVn->GetSymbol()->GetSection()->IsPageZero())
@@ -321,7 +321,7 @@ CValue* CCodeGeneration::EmitBinaryOp(
 		}
 		else if (((CChainTypeSpecItem*)pTCchild->GetTail())->Is(CChainTypeSpecItem::Spec::POINTER))
 		{
-			fprintf(Act()->LogFile(), "Pointer\n");
+			fprintf(CActionApp::Act()->LogFile(), "Pointer\n");
 		}
 		else if (((CChainTypeSpecItem*)pTCchild->GetTail())->Is(CChainTypeSpecItem::Spec::ARRAY))
 		{
@@ -419,8 +419,6 @@ CValue* CCodeGeneration::EmitBinaryOp(
 				if (i == 0)		// is this the low order byte?
 				{
 					pReturnValue = GetVirtRegPool()->Lock(CVirtualReg::RegStatus::LOCKED_WORD);
-					pReturnValue->GetSymbol()->CreateTypeChain();
-
 					pTypeObj = new CChainTypeSpecItem;
 					pTypeObj->SetSpec(CChainTypeSpecItem::Spec::VIRTUAL_REG);
 					pReturnValue->GetSymbol()->GetTypeChain()->AddToTail(pTypeObj);
@@ -495,7 +493,7 @@ void CCodeGeneration::EmitInstruction(
 	KeyWord* pKeyWord = 0;
 	int StartAddress = 0;
 
-	CParser::CLexer* pLex = Act()->GetParser()->GetLexer();
+	CParser::CLexer* pLex = CActionApp::Act()->GetParser()->GetLexer();
 	if (pSection == 0)
 	{
 		ThrownException.SetXCeptType(Exception::ExceptionType::CODEGEN_NO_SECTION);
@@ -533,7 +531,7 @@ void CCodeGeneration::EmitInstruction(
 			ThrownException.GetErrorString(),
 			ThrownException.GetMaxStringLen(),
 			"CCodeGeneration::EmitInstruction Line %d: Illegal Addressing Mode\n",
-			Act()->GetParser()->GetLexer()->GetLineNumber()
+			CActionApp::Act()->GetParser()->GetLexer()->GetLineNumber()
 		);
 		throw(ThrownException);
 	}

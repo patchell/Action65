@@ -89,5 +89,5 @@ CValue* CAct65ADD::Emit(CValue* pVc, CValue* pVn, CValue* pVr)
 		);
 		throw(ThrownException);
 	}
-	return Act()->GetCodeGen()->EmitBinaryOp(Token::ADC, pVc, pVn, pVr, GetSection(),Token::CLC);
+	return CActionApp::Act()->GetCodeGen()->EmitBinaryOp(Token::ADC, pVc, pVn, pVr, GetSection(),Token::CLC);
 }

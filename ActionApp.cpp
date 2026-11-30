@@ -1,18 +1,14 @@
 #include "pch.h"
 
 
-CActionApp ActApp;
-
-CActionApp* Act()
-{
-	return &ActApp;
-}
 
 int main(int argc, char* argv[])
 {
-	fprintf(stderr, "The Action! Cross Compiler for the 6502 Ver 0.0.4\nOct 7, 2025\n");
-	if(ActApp.Create(argc, argv))
-		ActApp.Run();
+	CActionApp ActApp;
+
+
+	if( CActionApp::CActionApp::Act()->Create(argc, argv))
+		CActionApp::CActionApp::Act()->Run();
 	fprintf(stderr, "Done\n");
 }
 
@@ -22,6 +18,7 @@ int main(int argc, char* argv[])
 
 CActionApp::CActionApp()
 {
+	m_pActionApp = this;
 	m_pSourceFile = 0;
 	m_pLogFile = 0;
 	m_pObjectFile = 0;
@@ -67,6 +64,7 @@ bool CActionApp::Create(int argc, char* argv[])
 	// 
 	// options:
 	// -L <log file name>
+	// -l <Log File using Source File Name> <source>.log.txt
 	// -O <object file output
 	// -B <binary file output for burning rom>
 	// -s <asm file output>
@@ -77,6 +75,9 @@ bool CActionApp::Create(int argc, char* argv[])
 	int i;
 	int l=0;
 	bool bOpps = false;
+	char* pLastDot = 0;
+
+	fprintf(stderr, "The Action! Cross Compiler for the 6502 %s\n%s\n", CActionApp::m_pVersion, __DATE__);
 
 	if (argc == 1)
 	{
@@ -84,6 +85,7 @@ bool CActionApp::Create(int argc, char* argv[])
 		fprintf(stderr, "action65 <source file> options\n");
 		fprintf(stderr, "Options:\n");
 		fprintf(stderr, "-L <Log File Name>\n");
+		fprintf(stderr, "-l Log File using Source File Name>\n");
 		fprintf(stderr, "-B <Binary File Name>\n");
 		fprintf(stderr, "-O <Object File Name>\n");
 		fprintf(stderr, "-s <Assembly Source File Output>\n");
@@ -114,6 +116,21 @@ bool CActionApp::Create(int argc, char* argv[])
 					l = (int)strlen(argv[i]) + 1;
 					m_pLogFile = new char[l];
 					strcpy_s(m_pLogFile, l, argv[i]);
+					fprintf(stderr, "Log File:%s\n", m_pLogFile);
+					break;
+				case 'l':
+					//---------------------
+					// create log file name
+					// from source file name
+					//---------------------
+					l = (int)strlen(m_pSourceFile) + 1 + int(strlen(".log.txt"));
+					m_pLogFile = new char[l + 16];
+					strcpy_s(m_pLogFile, l + 16, m_pSourceFile);
+					pLastDot = strrchr(m_pLogFile, '.');
+					if (pLastDot)
+						*pLastDot = 0;
+					strcat_s(m_pLogFile, l + 16, ".log.txt");
+					fprintf(stderr, "Log File:%s\n", m_pLogFile);
 					break;
 				case 'O':
 					++i;
@@ -175,9 +192,9 @@ bool CActionApp::OpenSource()
 			rV = true;
 		else
 		{
-			fprintf(stderr, "Could not open %s\n", m_pSourceFile);
+			fprintf(stderr, "%s", m_pSourceFile);
 			CloseAll();
-			Act()->Exit(1);
+			CActionApp::Act()->Exit(EXITCODE_FILE_NOT_FOUND);
 		}
 	}
 	return rV;
@@ -388,7 +405,7 @@ void CActionApp::Dump(
 			if (n < 8)
 			{
 				Pad = (8 - n) * 3;
-				Act()->IndentString(strPad, 64, Pad, ' ');
+				CActionApp::Act()->IndentString(strPad, 64, Pad, ' ');
 				l += sprintf_s(&s[l], 256 - l, "%s", strPad);
 			}
 			for (i = 0; i < n; ++i)
@@ -413,11 +430,26 @@ void CActionApp::Dump(
 
 void CActionApp::Exit(int Err)
 {
-	if(Err == 1)
-		fprintf(stderr, "Exception Error:See Log File\n");
-	else if (Err == 2)
-		fprintf(stderr, "Internal Error:See Log File\n");
+	int Line = GetParser()->GetLexer()->GetLineNumber();
 	CloseAll();
+	switch (Err)
+	{
+	case EXITCODE_SUCCESS:
+		fprintf(stderr, "Action65 Exiting Normally\n");
+		break;
+	case EXITCODE_EXCEPTION:
+		fprintf(stderr, "Exception Error:See Log File\n");
+		break;
+	case EXITCODE_INTERNAL_ERROR:
+		fprintf(stderr, "Internal Error: Line %d :See Log File\n", Line);
+		break;
+	case EXITCODE_FILE_NOT_FOUND:
+		fprintf(stderr, "File Not Found Error:See Log File\n");
+		break;
+	case EXITCODE_SYNTAX_ERROR:
+		fprintf(stderr, "Syntax Error: Line %d :See Log File\n", Line);
+		break;
+	}
 	exit(Err);
 }
 
@@ -428,6 +460,6 @@ char* CActionApp::CreateIndentString(char* s, int n, int Indent, int c)
 	for (i = 0; (i < Indent) && (i < (n - 1)); ++i)
 		s[i] = c;
 	s[i] = 0;
-	printf("Indent String:%d  Len=%d\n", n, Indent);
+//	printf("Indent String:%d  Len=%d\n", n, Indent);
 	return s;
 }

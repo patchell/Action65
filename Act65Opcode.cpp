@@ -409,21 +409,25 @@ void CAct65Opcode::PrepareInstruction(
 	Token OpToken, 
 	AdrModeType AddressMode,
 	CValue* pOperandValue,
-	CSection* pSection,		//section where instruction is to be put
+	CSection* pCodeSection,		//section where instruction is to be put
 	CValue* pLabel		// Label associated with this instruction
 )
 {
-	CParser::CLexer* pLex = Act()->GetParser()->GetLexer();
-	if(pSection == 0)
+	if (OpToken == Token::JMP)
 	{
-		ThrownException.SetXCeptType(Exception::ExceptionType::NOSECTION_DEFINED);
-		sprintf_s(
-			ThrownException.GetErrorString(),
-			ThrownException.GetMaxStringLen(),
-			"Line %d: No Section Defined for Instruction\n",
+		printf("JMP Instruction\n");
+	}
+	CParser::CLexer* pLex = CActionApp::Act()->GetParser()->GetLexer();
+	if(pCodeSection == 0)
+	{
+		//-----------------------------------------------
+		// Opps, no section where instruction is to be 
+		// put.  This is an error.
+		//-----------------------------------------------
+		fprintf(stderr, "Line %d: No Section where instruction is to be put\n",
 			pLex->GetLineNumber()
 		);
-		throw(ThrownException);
+		CActionApp::Act()->Exit(EXITCODE_INTERNAL_ERROR);
 	}
 	m_pKeyWord = pLex->FindKeyword(OpToken);
 	if (m_pKeyWord->m_pAddresModeLUT->ValidAddressingMode(AddressMode))
@@ -436,17 +440,20 @@ void CAct65Opcode::PrepareInstruction(
 		case AdrModeType::ZERO_PAGE_ADR:
 		case AdrModeType::ZERO_PAGE_X_ADR:
 		case AdrModeType::ZERO_PAGE_Y_ADR:
+			//-------------------------------
+			// For these addressing modes,
+			// the operand must be a page
+			// zero address.
+			//-------------------------------
 			if (!pOperandValue->IsPageZero())
 			{
-				ThrownException.SetXCeptType(Exception::ExceptionType::ILLEGAL_ADDRESSING_MODE);
-				sprintf_s(
-					ThrownException.GetErrorString(),
-					ThrownException.GetMaxStringLen(),
-					"Line %d: Address is NOT page Zero:%s\n",
+				fprintf(
+					stderr,
+					"Line %d: Address is NOT page Zero:%s for a Page Zero Addressing Mode\n",
 					GetLineNumber(),
 					pOperandValue->GetSymbol()->GetName()
 				);
-				throw(ThrownException);
+				CActionApp::Act()->Exit(EXITCODE_SYNTAX_ERROR);
 			}
 			break;
 		}
@@ -456,12 +463,12 @@ void CAct65Opcode::PrepareInstruction(
 		SetOpCode(pLex->MakeOpcode(OpToken, AddressMode));
 		SetByteCount(OperandByteCount::GetOperandByteCount(AddressMode) + 1);
 		SetValue(pOperandValue);
-		SetSection(pSection);
-		SetInstructionAddress(pSection->GetLocationCounter());
+		SetSection(pCodeSection);
+		SetInstructionAddress(pCodeSection->GetLocationCounter());
 		if (pLabel)
 		{
 			SetLabel(pLabel);
-			SetInstructionAddress(pSection->GetLocationCounter());
+			SetInstructionAddress(pCodeSection->GetLocationCounter());
 
 		}
 //		pSection->AddInstruction(this);
@@ -473,7 +480,7 @@ void CAct65Opcode::PrepareInstruction(
 			ThrownException.GetErrorString(),
 			ThrownException.GetMaxStringLen(),
 			"Line %d: Illegal Addressing Mode\n",
-			Act()->GetParser()->GetLexer()->GetLineNumber()
+			CActionApp::Act()->GetParser()->GetLexer()->GetLineNumber()
 		);
 		throw(ThrownException);
 	}
@@ -489,7 +496,7 @@ void CAct65Opcode::SetInstructionAddress(int Adr)
 		else
 		{
 			fprintf(stderr, "Internal Error:No Symbol Associated with Label Line %d\n", GetLine());
-			Act()->Exit(INTERNAL_ERROR);
+			CActionApp::Act()->Exit(INTERNAL_ERROR);
 		}
 	}
 }
@@ -505,7 +512,7 @@ int CAct65Opcode::ToString(char* s, int Size)
 		SZ = Size - l;
 		l += sprintf_s(&s[l], SZ, ":%s%c ",
 			GetLabel()->GetName(),
-			(GetLabel()->GetSymbol()->GetIdentType() == CBin::IdentType::LOCAL) ? ':' : ' '
+			(GetLabel()->GetSymbol()->GetScope() == CBin::IdentScope::LOCAL) ? ':' : ' '
 		);
 	}
 	SZ = Size - l;

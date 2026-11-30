@@ -62,8 +62,17 @@ bool AdressModeLUT::ValidAddressingMode(AdrModeType AMT) const
 	int i;
 	bool Loop = true;
 
-		for (i = 0; Loop && i < m_nElements; ++i)
+	const char* pName = AdrModeToTextLUT::LookupAddressingMode(AMT);
+	const char* pName2 = 0;
+
+	for (i = 0; Loop && i < m_nElements; ++i)
 	{
+		pName2 = AdrModeToTextLUT::LookupAddressingMode(m_pModeInc[i].Mode);
+		fprintf(CActionApp::Act()->LogFile(), 
+			"ValidAddressingMode?: %s == %s Line %d\n", 
+			pName, 
+			pName2,
+			CParser::GetLexer()->GetLineNumber());
 		if (m_pModeInc[i].Mode == AMT)
 		{
 			rV = true;

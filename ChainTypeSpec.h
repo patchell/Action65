@@ -6,7 +6,6 @@ public:
 	CChainTypeSpec();
 	virtual ~CChainTypeSpec() {}
 	bool Create();
-	virtual void CopyTypeChain(CChain* pC) { CChain::Copy(pC); }
 	bool Is(CChainTypeSpecItem::Spec Type);
 	bool IsFundamentalType();
 	bool MoveTypeChain(CChain* pC) {
@@ -35,4 +34,12 @@ public:
 	CChainTypeSpecItem::Spec GetScope();
 	CChainTypeSpecItem::Spec GetFundSpec();
 	int SizeOf();
+	//------------------------------------------
+	// Pure Virtual Methods
+	//------------------------------------------
+	virtual CChain* Copy();	
+	virtual void Copy(CChain* pC);
+protected:
+	virtual void CopyTypeChain(CChain* pC);
+
 };

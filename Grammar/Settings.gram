@@ -20,16 +20,43 @@ TERMINALS
 	"READWRITE",
 	"TYPE",
 	"ABSOLUTE",
-	"RELOCATABLE"
+	"RELOCATABLE",
+	"KIND",
+	"STACK",
+	"CONST",
+	"STRINGS",
+	"PAGE_ZERO",
+	"VECTOR",
+	"GLOBALS",
+	"PARAMS",
+	"LOCALS",
+	"CODE"
 
 GRAMMAR
 
-Section		-> SectionName Section_1;
-Section_1	-> 'SECTION' SectionName Section_1
+Section		-> SectionKind Section_1;
+Section_1	-> 'SECTION' SectionKind Section_1
 			-> .
 			;
 
 
+SectionKind		-> SectionName SectionKind_1;
+SectionKind_1	-> 'KIND' KindType SectionName
+				-> .
+				;
+
+KindType		-> 'CODE'
+				-> 'STACK'
+				-> 'CONST'
+				-> 'STRINGS'
+				-> 'PAGE_ZERO'
+				-> 'VECTOR'
+				-> 'GLOBALS'
+				-> 'PARAMS'
+				-> 'LOCALS'
+				-> .
+				;
+				
 SectionName		-> SectionParams SectionName_1;
 SectionName_1	-> 'NAME' '(' 'STRING' ')' ParamBlock
 				-> .

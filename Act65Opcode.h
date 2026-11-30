@@ -62,11 +62,11 @@ public:
 	int AddressModeString(char* pS, int StrLen, AdrModeType AdrMode);
 	virtual const char* GetNodeName() { return m_pNodeTyypeName; }
 	virtual void PrepareInstruction(
-		Token Tk, 
-		AdrModeType AddressMode,
-		CValue* pOperandValue_Node,
-		CSection* pSection,
-		CValue* pLabel = 0
+		Token Tk,					// Opcode Token
+		AdrModeType AddressMode,	// Operand Addressing Mode, Redundant?
+		CValue* pOperandValue_Node,	// The Operand Value Node
+		CSection* pSection,			// Section where instruction is to be put
+		CValue* pLabel = 0			// Label associated with this instruction
 	);
 	//-----------------------------
 	// Setter/Getter Methods

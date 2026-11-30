@@ -24,6 +24,11 @@ bool CChainLocalItem::Create(CSymbol* pSym)
 	return true;
 }
 
+CChainItem* CChainLocalItem::Copy()
+{
+    return nullptr;
+}
+
 void CChainLocalItem::Copy(CChainItem* pI)
 {
 	if (pI->Is(CChainItem::ChainItemType::LOCAL_SYMBOL))
@@ -83,12 +88,12 @@ int CChainLocalItem::Print(char* pSO, int l, int Indent, const char* s)
 	int size = l;
 	char* pIndentString = new char[512];
 
-	Act()->IndentString(pIndentString, 512, Indent, ' ');
+	CActionApp::Act()->IndentString(pIndentString, 512, Indent, ' ');
 	if (s && strlen(s) > 0)
 	{
 		size = l - ls;
 		ls += sprintf_s(&pSO[ls], size, "%s%s:", pIndentString, s);
-		Act()->IndentString(pIndentString, 512, Indent + 2, ' ');
+		CActionApp::Act()->IndentString(pIndentString, 512, Indent + 2, ' ');
 	}
 	size = l - ls;
 	ls += sprintf_s(&pSO[ls], size, "%s\n", FindItemTypeName(GetItemType()));

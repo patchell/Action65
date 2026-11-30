@@ -2,7 +2,7 @@
 
 class CAct65VarLocal : public CAstNode
 {
-	inline static const char* m_pNodeTyypeName = "LOCAL VAR";
+	inline static const char* m_pNodeTyypeName = "LOCAL Variable";
 public:
 	CAct65VarLocal();
 	virtual ~CAct65VarLocal();

@@ -502,7 +502,7 @@
     <ClCompile Include="Act65ROOT.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Act65LocalVar.cpp">
+    <ClCompile Include="Act65LocalVariables.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Act65BODY.cpp">
@@ -644,6 +644,24 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="ChainItemItem.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="ChainWhereSymIsUsed.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="ChaimWhereSymIsUsedItem.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="ChainWhereSymIsUsedItem.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="ChainSectionData.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="ChainSectionDataItem.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="ChainCollection.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
@@ -1107,7 +1125,7 @@
     <ClInclude Include="Act65ROOT.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Act65LocalVar.h">
+    <ClInclude Include="Act65LocalVariables.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Act65BODY.h">
@@ -1251,6 +1269,21 @@
     <ClInclude Include="ChainItemItem.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="ChainWhereSymIsUsed.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="ChainWhereSymIsUsedItem.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="ChainSectionData.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="ChainSectionDataItem.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="ChainCollection.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="Grammar\Action.gram">
@@ -1314,6 +1347,9 @@
     </Text>
     <Text Include="Notes.txt">
       <Filter>Notes</Filter>
+    </Text>
+    <Text Include="test1.log.txt">
+      <Filter>LogFiles</Filter>
     </Text>
   </ItemGroup>
 </Project>

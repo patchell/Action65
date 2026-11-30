@@ -8,7 +8,13 @@
 #include <sys\stat.h>
 #include <sys\types.h>
 
-
+enum {
+	EXITCODE_SUCCESS = 0,
+	EXITCODE_EXCEPTION,
+	EXITCODE_INTERNAL_ERROR,
+	EXITCODE_FILE_NOT_FOUND,
+	EXITCODE_SYNTAX_ERROR,
+};
 constexpr auto MAX_SYMBOL_NAME_LEN = 256;
 constexpr auto MAX_NAME_LEN = 64;
 constexpr auto MAX_STRING_LEN = 512;
@@ -178,7 +184,7 @@ enum  class Token
 	YREG,
 	SPREG,		//stack pointer
 	PSREG,		//processor status register
-	//---------- Lables 
+	//---------- Labels 
 	LOCAL_LABEL,
 	GLOBAL_LABEL,
 	LABEL,
@@ -199,7 +205,7 @@ enum  class Token
 	SIZE,
 	NAME,
 	MODE,
-	READ_WRTE,
+	READ_WRITE,
 	READ_ONLY,
 	PAGEZERO,
 	TRUE,
@@ -400,7 +406,7 @@ struct AdressModeLUT
 	bool ValidAddressingMode(AdrModeType AMT) const;
 };
 
-
+//--------------------------------------
 #include "KeyWord.h"
 #include "ChainItem.h"
 #include "Chain.h"
@@ -418,6 +424,12 @@ struct AdressModeLUT
 #include "ChainTypeSpec.h"
 #include "ChainLocals.h"
 #include "ChainParameter.h"
+#include "ChainWhereSymIsUsedItem.h"
+#include "ChainWhereSymIsUsed.h"
+#include "ChainSectionDataItem.h"
+#include "ChainSectionData.h"
+//--------------------------------------
+#include "ChainCollection.h"
 //--------------------------------------
 #include "Symbol.h"
 #include "Macro.h"
@@ -694,7 +706,7 @@ public:
 #include "Act65INTERRUPT.h"
 #include "Act65Label.h"
 #include "Act65LessTHAN.h"
-#include "Act65LocalVar.h"
+#include "Act65LocalVariables.h"
 #include "Act65LogicalAND.h"
 #include "Act65LogicalOR.h"
 #include "Act65LowerPart.h"

@@ -23,7 +23,7 @@ bool CObjFormatFile::Create(const char* pName)
 	CSection** ppSections;
 	int i;
 
-	fprintf(Act()->GetParser()->LogFile(), "File:%s\n", pName);
+	fprintf(CActionApp::Act()->GetParser()->LogFile(), "File:%s\n", pName);
 	strcpy_s(m_strName, 512, pName);
 	NumberOfSections = GetSymTab()->GetSectionCount();
 	ppSections = new CSection * [NumberOfSections];
@@ -32,20 +32,20 @@ bool CObjFormatFile::Create(const char* pName)
 	{
 		AddSection(ppSections[i]);
 	}
-	Print(Act()->LogFile());
+	Print(CActionApp::Act()->LogFile());
 	return rV;
 }
 
 CSymTab* CObjFormatFile::GetSymTab()
 {
-	return Act()->GetParser()->GetLexer()->GetSymTab();
+	return CActionApp::Act()->GetParser()->GetLexer()->GetSymTab();
 }
 
 void CObjFormatFile::Out(FILE* pOut)
 {
 	FILE* pLog;
 
-	pLog = Act()->LogFile();
+	pLog = CActionApp::Act()->LogFile();
 	Print(pLog);
 	fprintf(pLog, "Number of section:%d\n", GetSymTab()->GetSectionCount());
 	fprintf(pLog,"Number of Symbols:%d", GetSymTab()->GetSymbolCount());

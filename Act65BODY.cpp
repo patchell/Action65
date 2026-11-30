@@ -20,7 +20,7 @@ CValue* CAct65BODY::Process(SAuxEmitInfo* pAuxInfo)
 	CAstNode* pChild = 0, * pNext = 0;
 	CValue* pValue = 0;
 
-//	fprintf(Act()->LogFile(), "Process %s Node:%d\n", GetNodeName(), GetID());
+	fprintf(CActionApp::Act()->LogFile(), "CAct65BODY::Process %s Node:%d\n", GetNodeName(), GetID());
 	Emit(0, 0, pAuxInfo);
 	pChild = GetChild();
 	if (pChild)

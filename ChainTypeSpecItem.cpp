@@ -62,6 +62,7 @@ bool CChainTypeSpecItem::IsScopeType()
 	case Spec::INTERRUPT_SCOPE:
 	case Spec::LOCAL_SCOPE:
 	case Spec::GLOBAL_SCOPE:
+	case Spec::TYPE_FIELD:
 		[[fallthrough]];
 	case Spec::PARAM_SCOPE:
 		rV = true;
@@ -97,12 +98,12 @@ int CChainTypeSpecItem::Print(char* pSO, int l, int Indent, const char* s)
 	int size = l;
 	char* pIndentString = new char[512];
 
-	Act()->IndentString(pIndentString, 512, Indent, ' ');
+	CActionApp::Act()->IndentString(pIndentString, 512, Indent, ' ');
 	if (s && (strlen(s) > 0))
 	{
 		size = l - ls;
 		ls += sprintf_s(&pSO[ls], size, "%s%s:\n", pIndentString, s);
-		Act()->IndentString(pIndentString, 512, Indent+2, ' ');
+		CActionApp::Act()->IndentString(pIndentString, 512, Indent+2, ' ');
 	}
 	size = l - ls;
 	ls += sprintf_s(&pSO[ls], size, "%sChain Item Type:%s:", pIndentString, FindItemTypeName(GetItemType()));
@@ -120,4 +121,11 @@ int CChainTypeSpecItem::Print(char* pSO, int l, int Indent, const char* s)
 	}
 	delete[] pIndentString;
 	return ls;
+}
+
+CChainItem* CChainTypeSpecItem::Copy()
+{
+	CChainTypeSpecItem* pNewItem = new CChainTypeSpecItem();
+	pNewItem->SetSpec(m_SpecType);
+    return pNewItem;
 }

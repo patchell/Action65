@@ -74,7 +74,6 @@ public:
 	CChainTypeSpecItem();
 	virtual ~CChainTypeSpecItem();
 	virtual bool Create();
-	virtual void Copy(CChainItem* pI);
 	virtual bool Compare(const char* pName);
 	const char* FindName(Spec T) {
 		return Types::FindName(T);
@@ -89,5 +88,10 @@ public:
 	virtual int Print(char* pSO, int l, int Indent, const char* s = 0);
 	virtual void Emit(CSection* pSec) {}
 	virtual void EmitListing(CSection* pSec) {}
+	//------------------------------------------
+	// Pure Virtual Methods
+	//------------------------------------------
+	virtual CChainItem* Copy();
+	virtual void Copy(CChainItem* pI);
 };
 

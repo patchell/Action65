@@ -66,8 +66,8 @@ void CAstTree::Print(FILE* pOut)
 	}
 	else
 	{
-		if (Act()->LogFile())
-			fprintf(Act()->LogFile(), "Root Node is NULL");
+		if (CActionApp::Act()->LogFile())
+			fprintf(CActionApp::Act()->LogFile(), "Root Node is NULL");
 	}
 }
 
@@ -96,13 +96,13 @@ void CAstTree::TraverseTree(
 	--Recursions;
 	if (Recursions <= 0)
 	{
-		fprintf(Act()->LogFile(), 
+		fprintf(CActionApp::Act()->LogFile(), 
 			"CAstTree::TraverseTree: Too Many Recursions in:%s   Line:%d Col:%d\n",
 			pNode->GetNodeName() ? pNode->GetNodeName() : "<unnamed>",
 			pNode->GetLine(),
 			pNode->GetColumn()
 		);
-		Act()->CloseAll();
+		CActionApp::Act()->CloseAll();
 		ThrownException.SetXCeptType(Exception::ExceptionType::AST_RECURSION_LIMIT);
 		sprintf_s(
 			ThrownException.GetErrorString(),
@@ -147,7 +147,7 @@ void CAstTree::TraverseTree(
 		}
 		if (--Loops < 0)
 		{
-			fprintf(Act()->LogFile(), "Infinate Loop in CAstTree::TraverseTree  Line:%d Col:%d\n",
+			fprintf(CActionApp::Act()->LogFile(), "Infinate Loop in CAstTree::TraverseTree  Line:%d Col:%d\n",
 				pAN->GetLine(),
 				pAN->GetColumn()
 			);
@@ -155,12 +155,12 @@ void CAstTree::TraverseTree(
 			while (Buffer[i])
 			{
 				if(Buffer[i]->GetNodeName())
-					fprintf(Act()->LogFile(), "Node:%d Name:%s\n",
+					fprintf(CActionApp::Act()->LogFile(), "Node:%d Name:%s\n",
 						Buffer[i]->GetID(),
 						Buffer[i]->GetNodeName()
 					);
 				else
-					fprintf(Act()->LogFile(), "Node:%d\n",
+					fprintf(CActionApp::Act()->LogFile(), "Node:%d\n",
 						Buffer[i]->GetID()	
 					);
 				++i;
@@ -212,20 +212,21 @@ void CAstTree::Run()
 		}
 		else
 		{
-			if (Act()->LogFile())
-				fprintf(Act()->LogFile(), "Root Node is NULL");
+			if (CActionApp::Act()->LogFile())
+				fprintf(CActionApp::Act()->LogFile(), "Root Node is NULL");
 		}
 	}
 	catch (Exception& BooBoo)
 	{
-		fprintf(Act()->LogFile(),
+		fprintf(stderr, "Catch 3\n");
+		fprintf(CActionApp::Act()->LogFile(),
 			"AST ERROR: %s SubType:%s: %s\n",
 			Exception::FindExceptionTypeString(BooBoo.GetXCeptType()),
 			Exception::FindExceptionSubTypeString(BooBoo.GetExceptionSubType()),
 			BooBoo.GetErrorString()
 		);
-		Act()->CloseAll();
-		Act()->Exit(1);
+		CActionApp::Act()->CloseAll();
+		CActionApp::Act()->Exit(EXITCODE_EXCEPTION);
 	}
 }
 

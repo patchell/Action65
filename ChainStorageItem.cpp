@@ -78,7 +78,7 @@ void CChainStorageItem::EmitListing(CSection* pSec)
 	{
 //		ls += m_pLabel->Print(pLabelStr, l, 0, "Label:");
 	}
-	fprintf_s(Act()->GetListingFile(), "$%04X %s Storage %d bytes\n", 
+	fprintf_s(CActionApp::Act()->GetListingFile(), "$%04X %s Storage %d bytes\n", 
 		pSec->GetLocationCounter(), 
 		pLabelStr, 
 		m_StorageSize
@@ -86,4 +86,8 @@ void CChainStorageItem::EmitListing(CSection* pSec)
 	delete[] pLabelStr;
 }
 
+CChainItem* CChainStorageItem::Copy()
+{
+    return nullptr;
+}
 

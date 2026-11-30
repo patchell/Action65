@@ -99,6 +99,16 @@
 // Version 0.0.17 October 5, 2025
 // Completely removed all of the
 // compiler directive grammar.
+//
+// Version 0.0.18 Nov 15, 2026
+// Version 0.0.18 Nov 15, 2026
+// Made some imprevements to the
+// LL(1) grammar checker, so
+// hopefully this is now a much more
+// accurate grammar.
+//
+// Version 0.0.19 Nov 21, 2026
+// Rewrote the WhileStmt grammar
 //----------------------------------
 
 TERMINALS
@@ -109,9 +119,9 @@ TERMINALS
 	"LOCAL_LABEL",
 	"GLOBAL_LABEL",
 	"LABEL",
+	"CHAR_CONSTANT",
 	"NUMBER",
 	"STRING",
-	"SET",
 	"VECTOR",
 	"MODULE",
 	"RETURN",
@@ -127,7 +137,6 @@ TERMINALS
 	"DO",
 	"OD",
 	"BEGIN",
-	"END",
 	"EXIT",
 	"IF",
 	"THEN",
@@ -143,7 +152,6 @@ TERMINALS
 	"AND",		// Logical AND operator or cpu AND opcode
 	"GTEQ",
 	"LTEQ",
-	"DEFINE",
 	"DEFINED_IDENT",
 	"TYPE",
 	"RECORDTYPE",
@@ -158,22 +166,12 @@ TERMINALS
 	"POP",
 	"BREAK",
 	"BITS",
-	"ACC",
+	"AREG",
 	"XREG",
 	"YREG",
 	"ASM",
 	"ASMMODULE",
 	//Assembler Tokens
-	"SECTION",
-	"SECTION_NAME",
-	"START",
-	"SIZE",
-	"MODE",
-	"ZEROPAGE",
-	"READ_ONLY",
-	"READ_WRITE",
-	"TRUE",
-	"FALSE",
 	"ORG",
 	"DB",
 	"DW",
@@ -181,10 +179,7 @@ TERMINALS
 	"DAS",	//ACTION! STRING
 	"DCS",	// 'C' STRING
 	"DS",	// DEFINE STORAGE, BLOCK OF MEMORY
-	"ASMPROC",
 	"EPROC",
-	"LABEL_GLOBAL",
-	"LABEL_LOCAL",
 	"ADC",
 //	"AND",		// see logical AND
 	"ASL",
@@ -241,9 +236,6 @@ TERMINALS
 	"TYA",
 	"TXS",
 	"TSX",
-	"X",
-	"Y",
-	"A",
 	"SR",		// Status Register
 	"@",		// address of operator
 	".",		// record field operator
@@ -265,14 +257,12 @@ TERMINALS
 	"==MOD",
 	"==&",
 	"==!",
-	"==XOR",
 	"==%",
 	"==LSH",
 	"==RSH",
 	"[",
 	"]",
 	",",
-	";",
 	"+",
 	"-",
 	"*",
@@ -317,7 +307,6 @@ ProcCall_1		-> 'PROC_IDENT' ProcParams ForStmt ProcCall_1
 
 ProcParams		->  ProcParamsEnd ProcParams_1;
 ProcParams_1	->	'(' ProcParamsEnd
-				-> .
 				;
 
 ProcParamsEnd	-> ValueList ProcParamsEnd_1;
@@ -334,16 +323,19 @@ ForStmt_1		-> 'FOR' ForDOend IfStmt ForStmt_1
 
 ForDOend		-> STEPoption ForDOend_1;
 ForDOend_1		-> 'DO' Statements 
-				-> 'OD';
+				-> 'OD'
+				;
 
 
 STEPoption		-> ForTO STEPoption_1;
 STEPoption_1	-> 'STEP' ArithExpr
 				-> .
 				;
+
 ForTO			-> Itterrator ForTO_1;
 ForTO_1			-> 'TO' ArithExpr
 				;
+
 Itterrator		-> MemoryValue Itterrator_1;
 Itterrator_1	-> '=' ArithExpr
 				;
@@ -362,8 +354,8 @@ EndIF_1		-> 'FI';
 
 ElsePart	-> ElseIfPart ElsePart_1;
 ElsePart_1	-> 'ELSE' Statements
-			-> .
-			;
+				-> .
+				;
 
 ElseIfPart		-> ThenPart ElseIfPart_1;
 ElseIfPart_1	-> 'ELSEIF' ThenPart ElseIfPart_1
@@ -380,12 +372,20 @@ ThenPart_1	-> 'THEN' Statements
 // WHILE Statement
 //-------------------------------------------------
 WhileStmt		-> DoStmt WhileStmt_1;
-WhileStmt_1		-> 'WHILE'  WhileDO DoStmt WhileStmt_1
-				-> .
-				;
+WhileStmt_1	-> 'WHILE' WhileDO  WhileStmt_1
+			-> .
+			;
 
-WhileDO		-> RelOperation WhileDO_1;
-WhileDO_1	-> 'DO' Statements OD;
+
+WhileDO		-> WhileOD WhileDO_1;
+WhileDO_1	-> 'DO' Statements WhileDO_1
+			-> .
+			;
+
+WhileOD		-> RelOperation WhileOD_1;
+WhileOD_1	-> 'OD' WhileOD_1
+			-> .
+			;
 
 
 //------------------------------------------------
@@ -420,16 +420,15 @@ InlineAssembly_1	-> 'ASM' InlineAssBlock CodeBlock InlineAssembly_1
 					-> .
 					;
 
-InlineAssBlock		-> '{' AsmStmt '}';
-//					-> '}'
-//					;
+InlineAssBlock		-> '{' Asm
+					-> '}'
+					;
 //-----------------------------------------------
 // CODE (Kluge) BLOCK statement
 //-----------------------------------------------
 CodeBlock		-> UntillStmt CodeBlock_1;
 CodeBlock_1		-> '[' ComstListEnd UntillStmt CodeBlock_1
 				-> .
-				;
 				;
 
 //---------------------------------------------------
@@ -444,8 +443,8 @@ UntillStmt_1	-> 'UNTILL' RelOperation Break UntillStmt_1
 //--------------------------------------------------
 Break	-> Rti Break_1;
 Break_1	-> 'BREAK' Rti Break_1
-		-> .
-		;
+				-> .
+				;
 //--------------------------------------------------
 // RTI  Return from interrupt statement
 //--------------------------------------------------
@@ -524,9 +523,9 @@ AddExpr_1	-> '+' ShifExpr AddExpr_1
 
 ShifExpr	-> MultExpr ShiftExpr_1;
 ShiftExpr_1	-> 'LSH' MultExpr ShiftExpr_1
-			-> 'RSH' MultExpr ShiftExpr_1
-			-> .
-			;
+				-> 'RSH' MultExpr ShiftExpr_1
+				-> .
+				;
 
 MultExpr	-> Unary MultExpr_1;
 MultExpr_1	-> '*' Unary MultExpr_1
@@ -544,10 +543,10 @@ Unary	-> '-' Unary
 //Memory References from run time
 //----------------------------------
 
-ValueList	-> Value ValueList_1;
+ValueList		-> Value ValueList_1;
 ValueList_1	-> ',' Value ValueList_1
-				-> .
-				;
+			-> .
+			;
 
 Value			-> MemContentsType Value_1;
 Value_1			-> 'NUMBER'
@@ -563,7 +562,7 @@ AddressOf_1		-> 'PROC_IDENT'
 				-> .
 				; 
 MemContentsType		-> MemContents MemContentsType_1;
-MemContentsType_1 	 -> '^'					// Pointer Dereference
+MemContentsType_1 	 -> '^'					// Pointer Derefference
 					-> '.' MemContents MemContentsType_1		//record ref
 					-> .
 					;
@@ -573,7 +572,6 @@ MemContents			-> Factor MemContents_1;
 MemContents_1		-> 'VAR_GLOBAL' ArrayIndex
 					-> 'VAR_LOCAL' ArrayIndex
 					-> 'VAR_PARAM' ArrayIndex
-					-> .
 					;
 
 ArrayIndex			-> '(' ArithExpr ')'
@@ -622,10 +620,33 @@ TypeDefDecl_1	-> 'TYPE' TypeDef Declare TypeDefDecl_1
 				-> .
 				;
 
-TypeDef			-> 'IDENT' TypeDef_1;
-TypeDef_1		-> '=' '[' TypeField
-				-> ']';
+TypeDef			-> 'IDENT' TypeDef
+				-> '=' TypeDef
+				-> '[' TypeField TypeDef
+				-> ']'				// End of the TypeDef
+				;
 
+//TypeDef			-> 'IDENT' TypeDef_1;
+//TypeDef_1		-> '=' '[' TypeField
+//				-> ']';				// End of the TypeDef 
+//
+
+
+TypeField		-> TypeFieldSpec TypeField_1;
+TypeField_1		-> 'CHAR' TypeFieldSpec  TypeField_1
+				-> 'BYTE' TypeFieldSpec  TypeField_1
+				-> 'INT' TypeFieldSpec  TypeField_1
+				-> 'CARD' TypeFieldSpec  TypeField_1
+				-> 'BOOL' TypeFieldSpec TypeField_1
+				-> 'RECORDTYPE' TypeFieldSpec TypeField_1
+				-> .
+				;
+
+TypeFieldSpec	-> IdentList TypeFieldSpec_1;
+TypeFieldSpec_1	-> 'POINTER' IdentList TypeFieldSpec_1
+				-> 'ARRAY' IdentList TypeFieldSpec_1
+				-> .
+				;
 //--------------------------------------------
 // FUNC, PROC, INTERRUPT prototype declarations
 //--------------------------------------------
@@ -657,8 +678,8 @@ DECLAREParamTypeSpec_1	-> 'POINTER'  DECLAREParamIdentList DECLAREParamTypeSpec_
 
 DECLAREParamIdentList	-> DECLAREParamIdent DECLAREParamIdentList_1;
 DECLAREParamIdentList_1	-> ',' DECLAREParamIdent DECLAREParamIdentList_1
-						-> .
-						;
+					-> .
+					;
 
 DECLAREParamIdent		-> 'IDENT';
 
@@ -700,7 +721,7 @@ FundDecl_1	-> 'BOOL' FundTypeSpec FundDecl_1
 			-> 'CARD' FundTypeSpec FundDecl_1
 			-> 'RECORDTYPE' FundTypeSpec FundDecl_1
 			-> 'PROC' ProcDecl FundDecl_1
-			-> 'INTERRUPT' IrqDecl IrqBody FundDecl_1
+			-> 'INTERRUPT' IrqDecl FundDecl_1
 			-> .
 			;
 
@@ -723,12 +744,12 @@ Ident		-> 'IDENT' IdentInitType
 //-----------------------
 IdentInitType	-> '(' CompConst ')'
 				-> '=' InitData
-				.
+				-> .
 				;
 
 InitData		-> CompConst InitData_1;
 InitData_1		-> 'STRING'
-				-> '[' ComstListEnd
+				-> '[' ComstListEnd		//compiler constant list
 				-> .
 				;
 
@@ -737,7 +758,7 @@ InitData_1		-> 'STRING'
 // Proceedure, Functions, Interrupt Routines
 //------------------------------------------------
 
-IrqDecl			-> 'IDENT' OptInit;
+IrqDecl			-> 'IDENT' OptInit IrqBody;
 IrqBody			-> IrqDeclParams IrqBody_1;
 IrqBody_1		-> LocalDecls IrqBody_2;
 IrqBody_2		-> Statements;
@@ -795,19 +816,6 @@ DefineParamIdentList_1	-> ',' DefineParamIdent DefineParamIdentList_1
 
 DefineParamIdent		-> 'IDENT';
 
-//-----------------------------------------------
-// TYPE field members
-//-----------------------------------------------
-
-TypeField		-> LocalTypeSpec TypeField_1;
-TypeField_1		-> 'CHAR' LocalTypeSpec  TypeField_1
-				-> 'BYTE' LocalTypeSpec  TypeField_1
-				-> 'INT' LocalTypeSpec  TypeField_1
-				-> 'CARD' LocalTypeSpec  TypeField_1
-				-> 'BOOL' LocalTypeSpec TypeField_1
-				-> 'RECORDTYPE' LocalTypeSpec TypeField_1
-				-> .
-				;
 
 //-----------------------------------------------
 // Local Variableas
@@ -841,7 +849,8 @@ LocalTypeSpec_1	-> 'POINTER' IdentList LocalTypeSpec_1
 ComstListEnd	-> CompConst ComstListEnd_1;
 ComstListEnd_1	-> ']'
 				-> ',' CompConst ComstListEnd_1
-				-> CompConst ComstListEnd_1;
+				-> .
+				;
 
 
 CompConst		-> BaseCompConst CompConst_1;
@@ -875,79 +884,84 @@ BaseCompConst	-> 'NUMBER'
 //--------------------------------------
 // Opcodes
 //--------------------------------------
-AsmStmt		-> OptLabel AsmStmts_1;
-AsmStmts_1		-> 'ADC'  Operand  OptLabel AsmStmts_1 //ALU Opcodes		
-				-> 'AND'  Operand OptLabel AsmStmts_1				
-				-> 'EOR'  Operand OptLabel AsmStmts_1
-				-> 'ORA'  Operand 	OptLabel AsmStmts_1
-				-> 'CMP'  Operand OptLabel AsmStmts_1
-				-> 'SBC'  Operand OptLabel AsmStmts_1	
-				-> 'LDA'  Operand OptLabel AsmStmts_1	
-				-> 'STA'  Operand OptLabel AsmStmts_1	
-				-> 'ASL' Operand OptLabel AsmStmts_1			//shift addressing modes
-				-> 'ROL' Operand OptLabel AsmStmts_1	
-				-> 'LSR' Operand OptLabel AsmStmts_1 
-				-> 'ROR' Operand OptLabel AsmStmts_1	 
-				-> 'BCC' RelAddressingMode OptLabel AsmStmts_1				// Branch Op Codes
-				-> 'BCS' RelAddressingMode OptLabel AsmStmts_1	 
-				-> 'BEQ' RelAddressingMode OptLabel AsmStmts_1
-				-> 'BMI' RelAddressingMode OptLabel AsmStmts_1
-				-> 'BNE' RelAddressingMode OptLabel AsmStmts_1
-				-> 'BPL' RelAddressingMode OptLabel AsmStmts_1
-				-> 'BVC' RelAddressingMode OptLabel AsmStmts_1
-				-> 'BVS' RelAddressingMode OptLabel AsmStmts_1
-				-> 'BIT' Operand OptLabel AsmStmts_1			//BIT opcode
-				-> 'BRK' OptLabel AsmStmts_1				//Implied Addressing Mode 
-				-> 'CLC' OptLabel AsmStmts_1	 
-				-> 'CLD' OptLabel AsmStmts_1	
-				-> 'CLI' OptLabel AsmStmts_1	
-				-> 'CLV' OptLabel AsmStmts_1	
-				-> 'DEX' OptLabel AsmStmts_1	
-				-> 'DEY' OptLabel AsmStmts_1	
-				-> 'INX' OptLabel AsmStmts_1	
-				-> 'INY' OptLabel AsmStmts_1	
-				-> 'NOP' OptLabel AsmStmts_1	
-				-> 'PHA' OptLabel AsmStmts_1	
-				-> 'PLA' OptLabel AsmStmts_1	
-				-> 'PHP' OptLabel AsmStmts_1	
-				-> 'PLP' OptLabel AsmStmts_1	
-				-> 'RTI' OptLabel AsmStmts_1	
-				-> 'RTS' OptLabel AsmStmts_1	
-				-> 'SEC' OptLabel AsmStmts_1	
-				-> 'SED' OptLabel AsmStmts_1	
-				-> 'SEI' OptLabel AsmStmts_1	
-				-> 'TAX' OptLabel AsmStmts_1	
-				-> 'TAY' OptLabel AsmStmts_1	
-				-> 'TXA' OptLabel AsmStmts_1	
-				-> 'TYA' OptLabel AsmStmts_1	
-				-> 'TXS' OptLabel AsmStmts_1	
-				-> 'TSX' OptLabel AsmStmts_1	
-				-> 'INC' Operand OptLabel AsmStmts_1			//Inc/Dec Addressing Modes
-				-> 'DEC' Operand OptLabel AsmStmts_1	
-				-> 'JMP' Operand OptLabel AsmStmts_1		// Jump
-				-> 'JSR' Operand OptLabel AsmStmts_1			// Jump To Subroutine
-				-> 'CPX'  Operand OptLabel AsmStmts_1	
-				-> 'CPY'  Operand OptLabel AsmStmts_1	 
-				-> 'LDX' Operand OptLabel AsmStmts_1	
-				-> 'LDY' Operand OptLabel AsmStmts_1	
-				-> 'STX' Operand OptLabel AsmStmts_1	
-				-> 'STY' Operand OptLabel AsmStmts_1
-				-> 'PROC' AsmProcEnd OptLabel AsmStmts_1
-				-> 'DS' AsmConstant OptLabel AsmStmts_1
-				-> 'DB' AsmConstList OptLabel AsmStmts_1 
-				-> 'DW' AsmConstList OptLabel AsmStmts_1
-				-> 'DL' AsmConstList OptLabel AsmStmts_1
-				-> 'DAS' 'STRING' OptLabel AsmStmts_1
-				-> 'DCS' 'STRING' OptLabel AsmStmts_1
-				-> 'ORG' AsmConstant  OptLabel AsmStmts_1
-				-> 'PUSH' PushSourceList  OptLabel AsmStmts_1
-				-> 'POP' PopDestList  OptLabel AsmStmts_1
-				-> 'IFF' IFFend  OptLabel AsmStmts_1
+Asm				-> OptLabel Asm_1;
+Asm_1			-> '}'
+				-> AsmStmts Asm_1
+				;
+
+OptLabel		-> AsmStmts OptLabel1;
+OptLabel1		-> 'LOCAL_LABEL' AsmStmts OptLabel1
+				-> 'GLOBAL_LABEL' AsmStmts OptLabel1
 				-> .
 				;
 
-OptLabel		-> 'LOCAL_LABEL' OptLabel
-				-> 'GLOBAL_LABEL' OptLabel
+AsmStmts		-> 'ADC'  Operand   AsmStmts //ALU Opcodes		
+				-> 'AND'  Operand  AsmStmts				
+				-> 'EOR'  Operand AsmStmts
+				-> 'ORA'  Operand 	AsmStmts
+				-> 'CMP'  Operand AsmStmts
+				-> 'SBC'  Operand AsmStmts	
+				-> 'LDA'  Operand AsmStmts	
+				-> 'STA'  Operand AsmStmts	
+				-> 'ASL' Operand AsmStmts			//shift addressing modes
+				-> 'ROL' Operand AsmStmts	
+				-> 'LSR' Operand AsmStmts 
+				-> 'ROR' Operand AsmStmts	 
+				-> 'BCC' RelAddressingMode AsmStmts				// Branch Op Codes
+				-> 'BCS' RelAddressingMode AsmStmts	 
+				-> 'BEQ' RelAddressingMode AsmStmts
+				-> 'BMI' RelAddressingMode AsmStmts
+				-> 'BNE' RelAddressingMode AsmStmts
+				-> 'BPL' RelAddressingMode AsmStmts
+				-> 'BVC' RelAddressingMode AsmStmts
+				-> 'BVS' RelAddressingMode AsmStmts
+				-> 'BIT' Operand AsmStmts			//BIT opcode
+				-> 'BRK' AsmStmts				//Implied Addressing Mode 
+				-> 'CLC' AsmStmts	 
+				-> 'CLD' AsmStmts	
+				-> 'CLI' AsmStmts	
+				-> 'CLV' AsmStmts	
+				-> 'DEX' AsmStmts	
+				-> 'DEY' AsmStmts	
+				-> 'INX' AsmStmts	
+				-> 'INY' AsmStmts	
+				-> 'NOP' AsmStmts	
+				-> 'PHA' AsmStmts	
+				-> 'PLA' AsmStmts	
+				-> 'PHP' AsmStmts	
+				-> 'PLP' AsmStmts	
+				-> 'RTI' AsmStmts	
+				-> 'RTS' AsmStmts	
+				-> 'SEC' AsmStmts	
+				-> 'SED' AsmStmts
+				-> 'SEI' AsmStmts	
+				-> 'TAX' AsmStmts	
+				-> 'TAY' AsmStmts	
+				-> 'TXA' AsmStmts	
+				-> 'TYA' AsmStmts	
+				-> 'TXS' AsmStmts	
+				-> 'TSX' AsmStmts	
+				-> 'INC' Operand AsmStmts			//Inc/Dec Addressing Modes
+				-> 'DEC' Operand AsmStmts	
+				-> 'JMP' Operand AsmStmts		// Jump
+				-> 'JSR' Operand AsmStmts			// Jump To Subroutine
+				-> 'CPX'  Operand AsmStmts	
+				-> 'CPY'  Operand AsmStmts	 
+				-> 'LDX' Operand AsmStmts	
+				-> 'LDY' Operand AsmStmts	
+				-> 'STX' Operand AsmStmts	
+				-> 'STY' Operand AsmStmts
+				-> 'PROC' AsmProcEnd AsmStmts
+				-> 'DS' AsmConstant AsmStmts
+				-> 'DB' AsmConstList AsmStmts 
+				-> 'DW' AsmConstList AsmStmts
+				-> 'DL' AsmConstList AsmStmts
+				-> 'DAS' 'STRING' AsmStmts
+				-> 'DCS' 'STRING' AsmStmts
+				-> 'ORG' AsmConstant  AsmStmts
+				-> 'PUSH' PushSourceList  AsmStmts
+				-> 'POP' PopDestList  AsmStmts
+				-> 'IFF' IFFend  AsmStmts
 				-> .
 				;
 
@@ -981,7 +995,7 @@ IFFend		-> IFFthenpart IFFend_1;
 IFFend_1	-> 'FFI';
 
 IFFthenpart		-> IffRelOper IFFthenpart_1;
-IFFthenpart_1	-> 'THEN' AsmConstant
+IFFthenpart_1	-> 'THEN' Asm
 				-> .
 				;
 
@@ -1003,7 +1017,7 @@ IffRegister_1	-> 'AREG'
 
 Bits			->StatusFlags Bits_1;
 Bits_1			-> 'BITS' BitValue
-				-> BIT BitValue
+				-> 'BIT' BitValue
 				-> .
 				;
 BitValue		-> '[' ArithExpr 
@@ -1021,7 +1035,7 @@ OptNot			-> '^'
 				;
 
 //---------------------------------------------------
-// POP Statment
+// POP Statement
 //---------------------------------------------------
 			;
 PopDestList		-> PopDest PopDestList_1;
@@ -1059,7 +1073,7 @@ AsmProcEnd		-> AsmProcBody AsmProcEnd_1;
 AsmProcEnd_1	-> 'EPROC';
 
 AsmProcBody		-> AsmProcName AsmProcBody_1;
-AsmProcBody_1	-> 'BEFIN' AsmStmt;
+AsmProcBody_1	-> 'BEGIN' Asm;
 
 AsmProcName		-> 'IDENT';
 
@@ -1097,11 +1111,14 @@ BaseAsmConstant		-> 'NUMBER'
 // Addressing Modes
 //--------------------------------------
 Indirect	-> AsmConstant  Indirect_1;
-Indirect_1	-> ')' ',' 'YREG'
+Indirect_1	-> ')' Indirect_2
 			-> ',' 'XREG' ')'
 			-> .
 			;
-					
+Indirect_2	-> ',' 'YREG'
+			-> .
+			;
+			
 Immediate		-> AsmConstant;
 
 Absolute		-> AsmConstant Absolute_1;

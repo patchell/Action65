@@ -2,9 +2,11 @@
 
 class CActionApp
 {
+	inline static const char* m_pVersion = "0.2.0";
 	//-----------------------------------------
 	// File Names and File Pointers
 	//-----------------------------------------
+	static inline CActionApp* m_pActionApp = 0;
 	char* m_pSourceFile;	// Source file
 	char* m_pLogFile;		// Log file
 	char* m_pObjectFile;	// Object file
@@ -121,6 +123,6 @@ public:
 	CParser::CLexer* GetLexer() { return m_ActParse.GetLexer(); }
 	CSymTab* GetSymTab() { return m_ActParse.GetLexer()->GetSymTab(); }
 	CCodeGeneration* GetCodeGen() { return &m_CodeGenerationUtils; }
+	static CActionApp* Act() { return m_pActionApp; }
 };
 
-extern CActionApp* Act();

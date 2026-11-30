@@ -20,23 +20,18 @@ constexpr auto ADR_MODE_IMPLIED = 0x1000;
 
 constexpr auto PHASE_LUT_DIM = 5;
 
+
 class CParser
 {
+public:
+	inline static Token m_LookAheadToken;
 private:
-	Token m_LookAheadToken;
 //------------------------------
 // Lexer Stuff
 //------------------------------
 public:
 	class CLexer
 	{
-		//---------------------------------------
-		// we are all friends here
-		//---------------------------------------
-		friend class SubParser;
-		friend class SubLexer;
-		friend class LexSubParser;
-		friend class CParser;
 		//alu access modes
 		static inline AdressModeItem Order8[8] = {
 			{AdrModeType::INDEXED_INDIRECT_X_ADR, 0, 2},
@@ -378,8 +373,8 @@ public:
 			{ Token::YREG,".Y", KeyWord::KeyWordType::REGISTER, 0,0, Processor::R6502, NULL,0 },	// Y Index Register
 			{ Token::SPREG,".S", KeyWord::KeyWordType::REGISTER, 0,0, Processor::R6502, NULL,0 },	// Stack Pointer
 			{ Token::PSREG,".P", KeyWord::KeyWordType::REGISTER, 0,0, Processor::R6502, NULL,0 },	// Processor Status Register
-			{ Token::LOCAL_LABEL,"Local Lable", KeyWord::KeyWordType::NONE, 0,0,Processor::ALL,NULL,0 },
-			{ Token::GLOBAL_LABEL,"Global Lable", KeyWord::KeyWordType::NONE, 0,0,Processor::ALL,NULL,0 },
+			{ Token::LOCAL_LABEL,"Local Label", KeyWord::KeyWordType::NONE, 0,0,Processor::ALL,NULL,0 },
+			{ Token::GLOBAL_LABEL,"Global Label", KeyWord::KeyWordType::NONE, 0,0,Processor::ALL,NULL,0 },
 			{ Token::LABEL,"LABEL", KeyWord::KeyWordType::NONE, 0,0,Processor::ALL,NULL,0 },
 			//----------------------------------
 			// Misc
@@ -420,8 +415,8 @@ public:
 			{ Token::SIZE,"SIZE", KeyWord::KeyWordType::COMPILER_DIRECTIVE, 0,0, Processor::ALL,NULL,0 },
 			{ Token::NAME, "NAME", KeyWord::KeyWordType::COMPILER_DIRECTIVE, 0,0, Processor::ALL,NULL,0 },
 			{ Token::MODE, "MODE", KeyWord::KeyWordType::COMPILER_DIRECTIVE, 0,0, Processor::ALL,NULL,0 },
-			{ Token::READ_WRTE,"READ WRTE", KeyWord::KeyWordType::COMPILER_DIRECTIVE, 0,0, Processor::ALL,NULL,0 },
-			{ Token::READ_ONLY, "READ ONLY", KeyWord::KeyWordType::COMPILER_DIRECTIVE, 0,0, Processor::ALL,NULL,0 },
+			{ Token::READ_WRITE,"READ_WRITE", KeyWord::KeyWordType::COMPILER_DIRECTIVE, 0,0, Processor::ALL,NULL,0 },
+			{ Token::READ_ONLY, "READ_ONLY", KeyWord::KeyWordType::COMPILER_DIRECTIVE, 0,0, Processor::ALL,NULL,0 },
 			{ Token::PAGEZERO, "PAGEZERO", KeyWord::KeyWordType::COMPILER_DIRECTIVE, 0,0, Processor::ALL,NULL,0 },
 			{ Token::TRUE,"TRUE", KeyWord::KeyWordType::COMPILER_DIRECTIVE, 0,0, Processor::ALL,NULL,0 },
 			{ Token::FALSE,"FALSE", KeyWord::KeyWordType::COMPILER_DIRECTIVE, 0,0, Processor::ALL,NULL,0 },
@@ -431,106 +426,7 @@ public:
 			{ Token::W65C816,"W65C816", KeyWord::KeyWordType::COMPILER_DIRECTIVE, 0,0, Processor::ALL,NULL,0 },
 			{ Token::ENDOFTOKENS,(const char*)NULL, KeyWord::KeyWordType::NONE, 0,0, Processor::ALL,NULL,0 }
 		};
-		class LexSubParser
-		{
-			friend class CLexer;
-			//-------------------------------
-			// SubParse class Definition
-			//-------------------------------
-			class SubParse
-			{
-				friend class LexSubParser;
-				friend class SubLex;
-				friend class CLexer;
-			public:
-				//-------------------------------
-				// SubLex class Definition
-				//-------------------------------
-				class SubLex {
-					friend class SubParse;
-					friend class LexSubParser;
-					friend class CLexer;
-					LexSubParser* m_pGrandParent;
-					SubParse* m_pParent;
-					CLexer* m_pLexer;
-				public:
-					SubLex();
-					~SubLex();
-					bool Create(LexSubParser* pLSP, CLexer::LexSubParser::SubParse* pSP);
-					Token Lex();
-					LexSubParser* GetGrandParent() { return m_pGrandParent; }
-					SubParse* GetParent() { return m_pParent; }
-					int GetLineNumber() const { return m_pGrandParent->m_pParent->GetLineNumber(); }
-					int GetColumn() const { return m_pLexer->GetColumn(); }
-					int LexGet() { return m_pLexer->LexGet(); }
-					int LexLook(int index) { return m_pLexer->LexLook(index); }
-					void LexUnGet(int c) { m_pLexer->LexUnGet(c); }
-					bool IsValidNumber(int c) { return m_pLexer->IsValidNumber(c); }
-					bool IsValidHexNumber(int c) { return m_pLexer->IsValidHexNumber(c); }
-				} m_SubLexer;
-				//--------------------------------
-				// End of SubLex class
-				//--------------------------------
-				// SibParse class data members
-				//-------------------------------
-			private:
-				LexSubParser* m_pLexSubParserParent;
-				//-------------------------------
-				// SubParse class methods
-				//-------------------------------
-			public:
-				SubParse();
-				~SubParse();
-				bool Create(LexSubParser* pLSP);
-				bool Accept(Token ExpectedToken);
-				void Expect(Token ExpectedToken);
-				bool Parse(Token TokenVal);
-				Token LookAheadToken() { return m_pLexSubParserParent->LookAheadToken(); }
-				void SetLookAheadToken(Token t) {
-					m_pLexSubParserParent->SetLookAheadToken(t);
-				}
-			private:
-				//-------------------------------
-				// Grammar Rule Methods
-				//-------------------------------
-				void Set();
-				void SetObjects();
-				void ProcessorType();
-				void Define();
-				void DefObjects();
-				void DefList();
-				void Def();
-				void SectionName();
-				void SectionAttributes();
-				void Modes();
-				void AddressSize();
-			public:
-				SubLex* GetSubLexer() { return &m_SubLexer; }
-				LexSubParser* GetParent() { return m_pLexSubParserParent; }
-			}m_SubParser;
-			//-------------------------------
-			// End of SubParse class
-			//-------------------------------
-			// LexSubParser class methods
-			//-------------------------------
-			CLexer* m_pParent;
-		public:
-			LexSubParser();
-			~LexSubParser();
-			bool Create(CLexer* pParent);
-			bool Parse(Token TokenVal)
-			{
-				return m_SubParser.Parse(TokenVal);
-			}
-			SubParse::SubLex* GetSubLexer() { return m_SubParser.GetSubLexer(); }
-			SubParse* GetSubParser() { return &m_SubParser; }
-			Token LookAheadToken() {
-				return m_pParent->LookAheadToken();
-			}
-			void SetLookAheadToken(Token t) {
-				m_pParent->SetLookAheadToken(t);
-			}
-		} m_LexSubParser;
+	public:
 
 		//--------------------------------
 		// Begining of the CLexer class
@@ -568,9 +464,6 @@ public:
 		CLexer();
 		virtual ~CLexer();
 		bool Create(CParser* pParse);
-		//	FILE* LogFile() {
-		//		return Act()->LogFile();
-		//	}
 		bool IsAsmMode()const { return m_bAsmMode; }
 		void SetActionMode() { m_bAsmMode = false; }
 		void SetAsmMode() { m_bAsmMode = true; }
@@ -621,12 +514,59 @@ public:
 		}
 		int GetColumn() const { return m_Col; }
 		int IncFileIndex(int inc = 1) { return m_FileIndex += inc; }
-		Token LookAheadToken();
-		void SetLookAheadToken(Token t);
 		CParser* GetMainParser() { return m_pCompilerParser; }
 		CSymbol* CheckForLocalVariable(const char* pName);
 		CSymbol* CheckForParameterVariable(const char* pName);
 	}m_MainLexer;;
+
+
+	//-------------------------------
+	// SubParse class Definition
+	//-------------------------------
+	class SubParse
+	{
+		friend class CLexer;
+		//--------------------------------
+		// SubParse class data members
+		//-------------------------------
+	public:
+		SubParse();
+		~SubParse();
+		bool Create();
+		bool Parse(Token TokenVal);
+	private:
+		//-------------------------------
+		// Grammar Rule Methods
+		//-------------------------------
+		void SubParser();
+		//-------------------------------
+		void Set();
+		void SetObjects();
+		//-------------------------------
+		void Section();
+		void SectionName();
+		void SectionDef();
+		void SectionAtrbutesList();
+		void SectionAttributes();
+		void Modes();
+		void AddressSize();
+		//-------------------------------
+		void Define();
+		void DefineObjects();
+		void DefList();
+		void Def();
+		void DefMacro();
+		void Ident();
+		//-------------------------------
+		void Processor();
+	}m_SubParser;
+
+	//-------------------------------
+	// End of SubParse class
+	//-------------------------------
+
+
+
 
 //------------------------------
 // Parser Stuff
@@ -674,6 +614,7 @@ private:
 	CSection* m_pCurrentSection;
 	CLinker* m_pLinkerScript;
 	CSymbol* m_pCurrentProceedure;
+	CSymbol* m_pCurrentTypeDef;
 public:
 	CParser();
 	virtual ~CParser();
@@ -681,9 +622,6 @@ public:
 	//----------------- Symbol Generator -------------------
 	CSymbol* GenerateSymbol(const char* pPrefix);
 	//------------------------------------------------------
-	Token LookAheadToken() const {
-		return m_LookAheadToken;
-	}
 	void SetLookAheadToken(Token t) {
 		m_LookAheadToken = t;
 	}
@@ -694,10 +632,15 @@ public:
 		return m_pCurrentProceedure;
 	}
 	void SetCurrentSection(CSection* pSection);
+	void SetCurrentTypeDef(CSymbol* pTypeDef) {
+		m_pCurrentTypeDef = pTypeDef;
+	}
+	CSymbol* GetCurrentTypeDef() {
+		return m_pCurrentTypeDef;
+	}
 	CSection* GetCurrentSection() {
 		return m_pCurrentSection;
 	}
-	CLexer* GetLexer() { return &m_MainLexer; }
 	CSymTab* GetSymTab() { 
 		return m_MainLexer.GetSymTab(); 
 	}
@@ -864,7 +807,8 @@ private:
 	//-----------------------------------------------
 	// TYPE field members
 	//-----------------------------------------------
-	CAstNode* TypeField(CSymbol* pTypeSym);
+	CAstNode* TypeField();
+	CAstNode* TypeFieldSpec(CChainTypeSpec* pTypeChain);
 	//-----------------------------------------------
 	// Local Variableas
 	//-----------------------------------------------
@@ -893,11 +837,27 @@ private:
 	//----------------------------
 	// Code Statements
 	//----------------------------
-	//	CAstNode* AsmStatements();
-	//----IFF-------------
-	// AsmStmt is the start of
-	// IFFend
-	//------------------------------
+	//--------------------------------------
+	// AsmStatements
+	//--------------------------------------
+	CAstNode* Asm();
+	CAstNode* OptLabel();
+	CAstNode* AsmStatements(CAstNode* pLabelNode);
+	//------------------------------------------
+	// Operand (addressing modes)
+	//------------------------------------------
+	CAstNode* Operand(Token OpCodeToken, CAstNode* pLabel);
+	//------------------------------------------
+	// Branch Instructions Addressing Mode
+	//------------------------------------------
+	CAstNode* RelAddressingMode(Token  OpCodeToken, CAstNode* pLabel);
+	//---------------------------------------------
+	//	Optional Index Registers
+	//---------------------------------------------
+	CReg::RegType  OptIndexReg();
+	//-------------------------------------------------
+	// IFF Statement
+	//-------------------------------------------------
 	CAstNode* IFFend();
 	CAstNode* IFFthenpart();;
 	CAstNode* IffRelOper();;
@@ -918,24 +878,6 @@ private:
 	CAstNode*  AsmProcEnd();
 	CAstNode*  AsmProcBody();
 	CAstNode*  AsmProcName();
-	//--------------------------------------
-	// AsmStatements
-	//--------------------------------------
-	CAstNode* AsmStatements();
-	CAstNode* OptLabel();
-	CAstNode* Operand(Token OpCodeToken, CAstNode* pLabel);
-	//------------------------------------------
-	// Branch Instructions Addressing Mode
-	//------------------------------------------
-	CAstNode*  RelAddressingMode(Token  OpCodeToken, CAstNode* pLabel);
-	//------------------------------------------
-	// JMP Instructions Addressing Mode
-	//------------------------------------------
-	CAstNode*  JumpAddressingModes(Token OpCodeToken, CAstNode* pLabel);
-	//---------------------------------------------
-	//	Optional Index Registers
-	//---------------------------------------------
-	CReg::RegType  OptIndexReg();
 	//---------------------------------------
 	// Assembler Constants
 	//---------------------------------------
@@ -945,7 +887,10 @@ private:
 	CValue* AsmConstUpLow();
 	CValue* BaseAsmConstant();
 	//------------------------------------------------
+	// Addressing Modes
+	//--------------------------------------
 	CAstNode*  Indirect(Token  OpCodeToken, CAstNode* pLabel);
+	CAstNode* Indirect_2(Token  OpCodeToken, CAstNode* pLabel);
 	CAstNode*  Immediate(Token OpCodeToken, CAstNode* pLabel);
 	CAstNode*  Absolute(Token  OpCodeToken, CAstNode* pLabel);
 	CAstNode* Accumulator(Token OpCodeToken, CAstNode* pLabel);
@@ -963,6 +908,13 @@ public:
 	//---------------------------------
 	void ProgramListing();
 	void ProgramEmitSections();
-	void ProgramEmitSection(CSection* pSection);	
+	void ProgramEmitSection(CSection* pSection);
+	// For Future Reference.
+	inline static CParser::CLexer* m_pLexer;
+	static CParser::CLexer* GetLexer() { return m_pLexer; }
+	inline static CParser* m_pParser = nullptr;
+	static CParser* GetParser() { return m_pParser; }
+	inline static CParser::SubParse* m_pSubParse;
+	static CParser::SubParse* GetSubParse() { return m_pSubParse; }
 };
 
