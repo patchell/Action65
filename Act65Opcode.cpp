@@ -32,32 +32,18 @@ CAct65Opcode::~CAct65Opcode()
 {
 }
 
-bool CAct65Opcode::Create(CAstNode* pChild, CAstNode* pNext, CBin* pSym, CSection* pSec)
+bool CAct65Opcode::Create(CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pChild, pNext, pSym, pSec);
+	rV = CAstNode::Create(pSym, pSec);
 	return rV;
 }
 
 CValue* CAct65Opcode::Process(SAuxEmitInfo* pAuxInfo)
 {
-	CAstNode* pChild = 0, * pNext = 0;
-	CValue* pValue = 0;
-
-	pChild = GetChild();
-	if (pChild)
-	{
-		pNext = pChild->GetNext();
-	}
-	if (pChild)
-	{
-		m_pChildValue = pChild->Process(pAuxInfo);
-	}
-	if (pNext)
-	{
-		m_pNextValue = pNext->Process(pAuxInfo);
-	}
-	return Emit(m_pChildValue, m_pChildValue, pAuxInfo);
+	CValue* pResultValue = 0;
+	pResultValue = CAstNode::Process(pAuxInfo);
+	return pResultValue;
 }
 
 void CAct65Opcode::PrintNode(FILE* pOut, int Indent, bool* pbNextFlag)
@@ -74,22 +60,28 @@ void CAct65Opcode::PrintNode(FILE* pOut, int Indent, bool* pbNextFlag)
 	}
 }
 
-CValue* CAct65Opcode::Emit(CValue* pVc, CValue* pVn, SAuxEmitInfo* pAuxInfo)
+CValue* CAct65Opcode::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmitInfo* pAuxInfo)
 {
 	CSection* pSection = GetSection();
 	int size = 256;
 	int ls = 0;
 	int l = size;
 
+	CAstNode::EmitExit(pVc, pVn, pVr, pAuxInfo);
 	m_pInstruction = new CInstruction();
 	m_pInstruction->GenInstruction(
-		GetToken(),
+		GetOpCodeToken(),
 		GetAdrModeType(),
 		GetOperand(),
 		m_pLabel
 	);
 	pSection->AddInstruction(m_pInstruction);
 	return nullptr;
+}
+
+bool CAct65Opcode::EmitEntry(CAstNode* pChildNode, SAuxEmitInfo* pAuxInfo, CValue** ppValue)
+{
+    return true;
 }
 
 int CAct65Opcode::Print(char* s, int Strlen, int Indent, const char* pAuxStr, bool* pbNextFlag)
@@ -397,6 +389,7 @@ int CAct65Opcode::AddressModeString(char* s, int Strlen, AdrModeType AdrMode)
 		}
 		break;
 	default:
+		size = Strlen - l;
 		l += sprintf_s(&s[l], size, "Value Type:%s",
 			GetValue()->ValueTypeStr(GetValue()->GetValueType())
 		);
@@ -406,19 +399,17 @@ int CAct65Opcode::AddressModeString(char* s, int Strlen, AdrModeType AdrMode)
 }
 
 void CAct65Opcode::PrepareInstruction(
-	Token OpToken, 
 	AdrModeType AddressMode,
 	CValue* pOperandValue,
-	CSection* pCodeSection,		//section where instruction is to be put
 	CValue* pLabel		// Label associated with this instruction
 )
 {
-	if (OpToken == Token::JMP)
+	if (GetOpCodeToken() == Token::JMP)
 	{
 		printf("JMP Instruction\n");
 	}
 	CParser::CLexer* pLex = CActionApp::Act()->GetParser()->GetLexer();
-	if(pCodeSection == 0)
+	if(GetSection() == 0)
 	{
 		//-----------------------------------------------
 		// Opps, no section where instruction is to be 
@@ -429,8 +420,7 @@ void CAct65Opcode::PrepareInstruction(
 		);
 		CActionApp::Act()->Exit(EXITCODE_INTERNAL_ERROR);
 	}
-	m_pKeyWord = pLex->FindKeyword(OpToken);
-	if (m_pKeyWord->m_pAddresModeLUT->ValidAddressingMode(AddressMode))
+	if (m_pKeyWord && m_pKeyWord->m_pAddresModeLUT->ValidAddressingMode(AddressMode))
 	{
 		m_AdressMode = AddressMode;
 		switch (AddressMode)
@@ -457,18 +447,17 @@ void CAct65Opcode::PrepareInstruction(
 			}
 			break;
 		}
-		SetToken(OpToken);
-		SetLineNumber(pLex->GetLineNumber());
-		SetColumnNumber(pLex->GetColumn());
-		SetOpCode(pLex->MakeOpcode(OpToken, AddressMode));
+		SetOpCode(pLex->MakeOpcode(GetOpCodeToken(), AddressMode));
 		SetByteCount(OperandByteCount::GetOperandByteCount(AddressMode) + 1);
 		SetValue(pOperandValue);
-		SetSection(pCodeSection);
-		SetInstructionAddress(pCodeSection->GetLocationCounter());
+		SetSection(GetSection());
+		if(GetSection())
+			SetInstructionAddress(GetSection()->GetLocationCounter());
 		if (pLabel)
 		{
 			SetLabel(pLabel);
-			SetInstructionAddress(pCodeSection->GetLocationCounter());
+			if(GetSection())
+				SetInstructionAddress(GetSection()->GetLocationCounter());
 
 		}
 //		pSection->AddInstruction(this);
@@ -501,6 +490,12 @@ void CAct65Opcode::SetInstructionAddress(int Adr)
 	}
 }
 
+void CAct65Opcode::SetOpCodeToken(Token t)
+{
+	m_OpcodeToken = t;
+	m_pKeyWord = CActionApp::Act()->GetParser()->GetLexer()->FindKeyword(GetOpCodeToken());
+}
+
 int CAct65Opcode::ToString(char* s, int Size)
 {
 	int l = 0;
@@ -517,7 +512,7 @@ int CAct65Opcode::ToString(char* s, int Size)
 	}
 	SZ = Size - l;
 	l += sprintf_s(&s[l], SZ, "%s ", 
-		KeyWord::LookupToString(GetToken())
+		KeyWord::LookupToString(GetOpCodeToken())
 	);
 	switch (GetAdrModeType())
 	{

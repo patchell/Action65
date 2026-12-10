@@ -8,34 +8,18 @@ CAct65Statements::~CAct65Statements()
 {
 }
 
-bool CAct65Statements::Create(CAstNode* pChild, CAstNode* pNext, CBin* pSym, CSection* pSec)
+bool CAct65Statements::Create(CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pChild, pNext, pSym, pSec);
+	rV = CAstNode::Create(pSym, pSec);
 	return rV;
 }
 
 CValue* CAct65Statements::Process(SAuxEmitInfo* pAuxInfo)
 {
-	CAstNode* pChild = 0, * pNext = 0;
-
-//	fprintf(CActionApp::Act()->LogFile(), "Process %s Node:%d\n", GetNodeName(), GetID());
-	pChild = GetChild();
-	if (pChild)
-	{
-		pNext = pChild->GetNext();
-	}
-	Emit(0, 0, pAuxInfo);
-	if (pChild)
-	{
-		pChild->Process(pAuxInfo);
-	}
-	while (pNext)
-	{
-		pNext->Process(pAuxInfo);
-		pNext = pNext->GetNext();
-	}
-	return nullptr;
+	CValue* pResultValue = 0;
+	pResultValue = CAstNode::Process(pAuxInfo);
+	return pResultValue;
 }
 
 int CAct65Statements::Print(char* s, int Strlen, int Indent, const char* pAuxStr, bool* pbNextFlag)
@@ -51,8 +35,14 @@ void CAct65Statements::PrintNode(FILE* pOut, int Indent, bool* pbNextFlag)
 	CAstNode::PrintNode(pOut, Indent, pbNextFlag);
 }
 
-CValue* CAct65Statements::Emit(CValue* pVc, CValue* pVn, SAuxEmitInfo* pAuxInfo)
+CValue* CAct65Statements::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmitInfo* pAuxInfo)
 {
 //	fprintf(LogFile(), "EMIT STATMENTS ID = %d\n", GetID());
-	return nullptr;
+	CAstNode::EmitExit(pVc, pVn, pVr, pAuxInfo);
+    return nullptr;
+}
+
+bool CAct65Statements::EmitEntry(CAstNode* pChildNode, SAuxEmitInfo* pAuxInfo, CValue** ppValue)
+{
+    return true;
 }

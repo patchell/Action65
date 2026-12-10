@@ -8,36 +8,19 @@ CAct65ADD::~CAct65ADD()
 {
 }
 
-bool CAct65ADD::Create(CAstNode* pChild, CAstNode* pNext, CBin* pSym, CSection* pSec)
+bool CAct65ADD::Create(CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pChild, pNext, pSym, pSec);
+	rV = CAstNode::Create(pSym, pSec);
 	return rV;
 }
 
 CValue* CAct65ADD::Process(SAuxEmitInfo* pAuxInfo)
 {
-	CAstNode* pChild = 0, * pNext = 0;
-	CValue* pValue = 0;
+	CValue* pResultValue = 0;
 
-	pChild = GetChild();
-	if (pChild)
-	{
-		pNext = pChild->GetNext();
-	}
-	if (pChild)
-	{
-		m_pChildValue = pChild->Process(pAuxInfo);
-	}
- 	if (pNext)
-	{
-		m_pNextValue = pNext->Process(pAuxInfo);
-	}
-	if (pNext->GetNext())
-	{
-		m_pResultValue = pNext->GetNext()->Process(pAuxInfo);
-	}
-	return Emit(m_pChildValue, m_pNextValue, m_pResultValue);
+	pResultValue = CAstNode::Process(pAuxInfo);
+	return pResultValue;
 }
 
 int CAct65ADD::Print(char* s, int Strlen, int Indent, const char* pAuxStr, bool* pbNextFlag)
@@ -63,8 +46,10 @@ void CAct65ADD::PrintNode(FILE* pOut, int Indent, bool* pbNextFlag)
 	CAstNode::PrintNode(pOut, Indent, pbNextFlag);
 }
 
-CValue* CAct65ADD::Emit(CValue* pVc, CValue* pVn, CValue* pVr)
+CValue* CAct65ADD::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmitInfo* pAuxInfo)
 {
+	CAstNode::Process( pAuxInfo);
+	CAstNode::EmitExit(pVc, pVn, pVr, pAuxInfo);
 	if (!pVc)
 	{
 		ThrownException.SetXCeptType(Exception::ExceptionType::INTERNAL_VALUE_NULL);
@@ -90,4 +75,9 @@ CValue* CAct65ADD::Emit(CValue* pVc, CValue* pVn, CValue* pVr)
 		throw(ThrownException);
 	}
 	return CActionApp::Act()->GetCodeGen()->EmitBinaryOp(Token::ADC, pVc, pVn, pVr, GetSection(),Token::CLC);
+}
+
+bool CAct65ADD::EmitEntry(CAstNode* pChildNode, SAuxEmitInfo* pAuxInfo, CValue**ppValue)
+{
+	return true;
 }

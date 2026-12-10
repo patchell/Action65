@@ -26,15 +26,18 @@ CValue::~CValue()
 
 bool CValue::Create(CVirtualReg::VREG* pVReg)
 {
+	bool rV = true;
+		
 	m_ValType = ValueType::VIRTUAL_REGISTER;
 	m_pVirtualReg = pVReg;
-	return false;
+	return rV;
 }
 
 bool CValue::Create(const char* s)
 {
+	bool rV = true;
 	SetString(s, ValueType::CSTRING);	//default is C-String
-	return true;
+	return rV;
 }
 
 bool CValue::Create(CSymbol* pSym)
@@ -61,7 +64,8 @@ bool CValue::Create(CSymbol* pSym)
 			ThrownException.GetMaxStringLen(),
 			"CValue::Create: Internal Error: Value Create Error:NULL Symbol\n"
 		);
-		throw(ThrownException);
+//		throw(ThrownException);
+		CActionApp::Act()->Exit(EXITCODE_INTERNAL_ERROR);
 	}
     return rV;
 }
@@ -472,22 +476,13 @@ int CValue::SizeOf()
 	CChainTypeSpec* pTypeChain = 0;
 
 	pTypeChain = GetTypeChain();
-	if (pTypeChain->Is(CChainTypeSpecItem::Spec::ARRAY))
+	if(pTypeChain)
+		rV = GetConstVal() + pTypeChain->SizeOf();
+	else
 	{
-		rV = GetConstVal() * pTypeChain->SizeOf();
-	}
-	else if (pTypeChain->Is(CChainTypeSpecItem::Spec::TYPEDEF))
-	{
-		CSymbol* pFieldSym = 0;
-		int Size = 0;
-		pFieldSym = (CSymbol*)GetSymbol()->GetHead(CBin::SubList::TYPEDEF);
-		
-		while (pFieldSym)
-		{
-			Size += pFieldSym->SizeOf();
-			pFieldSym = (CSymbol*)pFieldSym->GetNext();
-		}
-		rV = Size;
+		fprintf(stderr, "Type Chain Undefined for %s\n", 
+			GetSymbol() ? GetSymbol()->GetName() : "<unnamed>");
+		CActionApp::Act()->Exit(EXITCODE_INTERNAL_ERROR);
 	}
 	return rV;
 }

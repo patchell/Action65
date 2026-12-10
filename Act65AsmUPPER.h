@@ -1,0 +1,16 @@
+#pragma once
+
+class CAct65AsmUPPER : public CAstNode
+{
+	inline static const char* m_pNodeTyypeName = "UPPER";
+public:
+	CAct65AsmUPPER();
+	~CAct65AsmUPPER();
+	virtual bool Create(CBin* pSym, CSection* pSec);
+	virtual CValue* Process(SAuxEmitInfo* pAuxInfo);
+	virtual int Print(char* s, int Strlen, int Indent, const char* pAuxStr, bool* pbNextFlag);
+	virtual void PrintNode(FILE* pOut, int Indent, bool* pbNextFlag);
+	virtual CValue* EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmitInfo* pAuxInfo);
+	virtual bool EmitEntry(CAstNode* pChildNode, SAuxEmitInfo* pAuxInfo, CValue** ppValue);
+};
+

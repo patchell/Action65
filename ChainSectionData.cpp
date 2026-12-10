@@ -5,7 +5,7 @@ CChainSectionData::CChainSectionData()
 
 bool CChainSectionData::Create()
 {
-	return false;
+	return true;
 }
 
 CChain* CChainSectionData::Copy()

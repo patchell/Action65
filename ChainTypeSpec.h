@@ -9,15 +9,17 @@ public:
 	bool Is(CChainTypeSpecItem::Spec Type);
 	bool IsFundamentalType();
 	bool MoveTypeChain(CChain* pC) {
+		bool rV = false;
+
 		if (pC) {
 			while (pC->GetHead()) {
 				CChainItem* pItem = pC->GetHead();
 				pC->Unlink(pItem);
 				AddToTail(pItem);
 			}
-			return true;
+			rV = true;
 		}
-		return false;
+		return rV;
 	}
 	bool IsByte() {
 		return Is(CChainTypeSpecItem::Spec::BYTE) || 

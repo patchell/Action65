@@ -1,4 +1,5 @@
 #include "pch.h"
+
 class CCodeGeneration;
 
 CAstNode::CAstNode()
@@ -46,34 +47,6 @@ CAstNode::~CAstNode()
 		delete m_pValue;
 }
 
-bool CAstNode::Create(CAstNode* pChild, CAstNode* pNext, CBin* pSym, CSection* pSec)
-{
-	bool rV = true;
-
-	CSymbol* pProcSym = 0;
-
-	SetSection(pSec);
-	m_Line = GetParser()->GetLexer()->GetLineNumber();
-	pProcSym = CActionApp::Act()->GetParser()->GetCurrentProc();
-	SetProcSym(pProcSym);
-	if (pChild)
-	{
-		SetChild(pChild);
-		pChild->SetParent(this);
-		if (pNext)
-			pNext->SetParent(this);
-		CAstNode* pNode = pChild;
-		while (pNode->GetNext())
-			pNode = pNode->GetNext();
-		pNode->SetNext(pNext);
-	}
-	if (pSym)
-	{
-		CreateValue((CSymbol*)pSym);
-	}
-	return rV;
-}
-
 bool CAstNode::Create(CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
@@ -82,6 +55,7 @@ bool CAstNode::Create(CBin* pSym, CSection* pSec)
 
 	SetSection(pSec);
 	m_Line = GetParser()->GetLexer()->GetLineNumber();
+	m_Column = GetParser()->GetLexer()->GetColumn();
 	pProcSym = CActionApp::Act()->GetParser()->GetCurrentProc();
 	SetProcSym(pProcSym);
 	if (pSym)
@@ -103,7 +77,6 @@ CAstNode* CAstNode::MakeNode(
 	// Paramerters:
 	//	pChild.......Child node
 	//	pNext........Next Node
-	//	pSym.........Symbol associated with this node
 	// Returns:
 	//	"this"
 	//
@@ -112,6 +85,12 @@ CAstNode* CAstNode::MakeNode(
 	//		+THIS_NODE-pSym
 	//		|	+ CHILD
 	//		|	+ NEXT
+	//------------------------------------------------
+	// If pChild is NULL, then check to see if
+	// this->GetChild() is also NULL.  If it is, then
+	// Abort.  If it is not NULL, then add pNext to
+	// the end of this->GetChild() next list.
+	// If both pChild and pNext are null, do nothing.
 	//------------------------------------------------
 
 	CAstNode* pNode = 0;
@@ -128,6 +107,31 @@ CAstNode* CAstNode::MakeNode(
 		pNode->SetNext(pNext);
 		if(pNext)
 			pNext->SetPrev(pNode);
+	}
+	else if (pNext)
+	{
+		pNode = GetChild();
+		if (pNode)
+		{
+			while (pNode->GetNext())
+				pNode = pNode->GetNext();
+			pNode->SetNext(pNext);
+			pNext->SetPrev(pNode);
+
+		}
+		else
+		{
+			SetChild(pNext);
+		}
+	}
+	else
+	{
+		fprintf(CActionApp::Act()->LogFile(),
+			"\nERROR: CAstNode::MakeNode: Line:%d Col:%d Something went wrong\n",
+			GetLine(),
+			GetColumn()
+		);
+		CActionApp::Act()->Exit(EXIT_FAILURE);
 	}
 	return this;
 }
@@ -152,6 +156,73 @@ CAstNode* CAstNode::CreateValue(int V)
 	return this;
 }
 
+CValue* CAstNode::Process(SAuxEmitInfo* pAuxInfo)
+{
+	CAstNode* pChild = 0, * pNext = 0;
+	CValue* pValue = 0;
+	bool bEntryStatus = false;
+	bool bNT = false;
+	NodeType NT = GetNodeType();
+	int Iteration = 0;
+
+	if (NT == NodeType::FUNCTION)
+		bNT = true;
+	Log(CActionApp::Act()->LogFile(), pAuxInfo);
+
+
+	pChild = GetChild();
+	bEntryStatus = EmitEntry(pChild, pAuxInfo, &pValue);
+	if (pChild && bEntryStatus)
+	{
+		if (bNT)
+		{
+			fprintf(CActionApp::Act()->LogFile(),
+				"\t\tCAct65FUNC::Process: Process Child Node Iteration %d\n", Iteration);
+		}
+		m_pChildValue = pChild->Process(pAuxInfo);
+		pNext = pChild->GetNext();
+		if (pNext)
+		{
+			while (pNext)
+			{
+				if (bNT)
+				{
+					fprintf(CActionApp::Act()->LogFile(),
+						"\t\tCAct65FUNC::Process: Process Next Node Iteration %d\n", ++Iteration);
+				}
+				m_pNextValue = pNext->Process(pAuxInfo);
+				m_pResultValue = EmitExit(m_pChildValue, m_pNextValue, pValue, pAuxInfo);
+				pNext = pNext->GetNext();
+			}
+		}
+		else
+		{
+			if (bNT)
+			{
+				fprintf(CActionApp::Act()->LogFile(),
+					"\t\tCAct65FUNC::Process: Alternate Process Child Node\n");
+			}
+			m_pResultValue = EmitExit(m_pChildValue, 0, m_pResultValue, pAuxInfo);
+		}
+	}
+	else
+	{
+		//--------------------------------
+		// The Child node is NULL, this
+		// means were are at a terminal
+		// node, so Emit is executed the
+		// value nodes set to zero.
+		//--------------------------------
+		if (bNT)
+		{
+			fprintf(CActionApp::Act()->LogFile(),
+				"\t\tCAct65FUNC::Process: Default Emit Exit\n");
+		}
+		m_pResultValue = EmitExit(0, 0, 0, pAuxInfo);
+	}
+	return m_pResultValue;
+}
+
 void CAstNode::PrintNode(FILE* pOut, int Indent, bool* pbNextFlag)
 {
 	if (pOut)
@@ -160,6 +231,7 @@ void CAstNode::PrintNode(FILE* pOut, int Indent, bool* pbNextFlag)
 		Print(s, 1024, Indent, NULL, pbNextFlag);
 		fprintf(pOut, "%s\n",s);
 		delete[] s;
+		fflush(pOut);
 	}	 
 }
 
@@ -266,12 +338,23 @@ bool CAstNode::IsBinOpNode()
     return rV;
 }
 
-CValue* CAstNode::Emit(CValue* pVc, CValue* pVn, SAuxEmitInfo* pAuxInfo)
+CValue* CAstNode::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmitInfo* pAuxInfo)
 {
 	//------------------------------------------------
 	// Default Emit just returns NULL
 	//------------------------------------------------
+	LogEmit(CActionApp::Act()->LogFile(), pVc, pVn, pVr, pAuxInfo);
+	CValue* pResultValue = 0;
+	pResultValue = GetValue();
 	return nullptr;
+}
+
+bool CAstNode::EmitEntry(CAstNode* pChildNode, SAuxEmitInfo* pAuxInfo, CValue** ppValue)
+{
+	//------------------------------------------------
+	// Default Emit just returns true
+	//------------------------------------------------
+	return true;
 }
 
 CAstNode* CAstNode::SetChild(CAstNode* pAN)
@@ -457,11 +540,6 @@ CParser* CAstNode::GetParser()
 	return CActionApp::Act()->GetParser();
 }
 
-FILE* CAstNode::LogFile()
-{
-	return GetParser()->LogFile();
-}
-
 CCodeGeneration* CAstNode::GetCodeGen()
 {
     return CActionApp::Act()->GetCodeGen();
@@ -496,4 +574,127 @@ CAstNode::ProcType CAstNode::GetProcType()
 void CAstNode::SetProcType(ProcType PT)
 {
 	m_ProcType = PT;
+}
+
+void CAstNode::Log(FILE* pOut, SAuxEmitInfo* pAux)
+{
+	if (pOut)
+	{
+		fprintf(pOut,
+			"CAstNode::Process %s :%d Count:%d Line:%d Col:%d",
+			GetNodeName(),
+			GetID(),
+			m_EmitCount,
+			GetLine(),
+			GetColumn()
+		);
+		if (GetChild())
+		{
+			fprintf(pOut, 
+				" Child:%s:%d", 
+				GetChild()->GetNodeName(), 
+				GetChild()->GetID()
+			);
+			if (GetChild()->GetValue())
+			{
+				if (GetChild()->GetValue()->GetSymbol())
+				{
+					fprintf(pOut,
+						" Symbol:%s",
+						GetChild()->GetValue()->GetSymbol()->GetName()
+					);
+				}
+			}
+			if (GetChild()->GetNext())
+			{
+				fprintf(pOut,
+					" Next:%s:%d",
+					GetChild()->GetNext()->GetNodeName(),
+					GetChild()->GetNext()->GetID()
+				);
+				if (GetChild()->GetNext()->GetValue())
+				{
+					if (GetChild()->GetNext()->GetValue()->GetSymbol())
+					{
+						fprintf(pOut,
+							" Symbol:%s",
+							GetChild()->GetNext()->GetValue()->GetSymbol()->GetName()
+						);
+					}
+				}
+			}
+		}
+		fprintf(pOut, "\n");
+	}
+}
+
+void CAstNode::LogEmit(
+	FILE* pOut, 
+	CValue* pVc, 
+	CValue* pVn, 
+	CValue* pVr, 
+	SAuxEmitInfo* pAux
+)
+{
+	++m_EmitCount;
+	fprintf(CActionApp::Act()->LogFile(),
+		"Emit %s Node:%d Count:%d Line:%d Col:%d",
+		GetNodeName(),
+		GetID(),
+		m_EmitCount,
+		GetLine(),
+		GetColumn()
+	);
+	if (pVc)
+	{
+		if (pVc->GetSymbol())
+		{
+			fprintf(CActionApp::Act()->LogFile(),
+				" Child Symbol:%s",
+				pVc->GetSymbol()->GetName()
+			);
+		}
+		else
+		{
+			fprintf(CActionApp::Act()->LogFile(),
+				" Child Value:%d",
+				pVc->GetConstVal()
+			);
+		}
+	}
+	if (pVn)
+	{
+		if (pVn->GetSymbol())
+		{
+			fprintf(CActionApp::Act()->LogFile(),
+				" Next Symbol:%s",
+				pVn->GetSymbol()->GetName()
+			);
+		}
+		else
+		{
+			fprintf(CActionApp::Act()->LogFile(),
+				" Next Value:%d",
+				pVn->GetConstVal()
+			);
+		}
+	}
+	if (pVr)
+	{
+		if (pVr->GetSymbol())
+		{
+			fprintf(CActionApp::Act()->LogFile(),
+				" Result Symbol:%s",
+				pVr->GetSymbol()->GetName()
+			);
+		}
+		else
+		{
+			fprintf(CActionApp::Act()->LogFile(),
+				" Result Value:%d",
+				pVr->GetConstVal()
+			);
+		}
+	}
+	fprintf(CActionApp::Act()->LogFile(), "\n");
 }

@@ -28,6 +28,9 @@ bool CVirtualReg::Create(int RHeapSize, CSection* pSection)
 
 CValue* CVirtualReg::Lock(RegStatus size, CChain* pTC)
 {
+	//--------------------------
+	// Find a free register
+	//--------------------------
 	int i;
 	int Reg = -1;
 	VREG* pVReg = 0;

@@ -8,32 +8,18 @@ CAct65Assignment::~CAct65Assignment()
 {
 }
 
-bool CAct65Assignment::Create(CAstNode* pChild, CAstNode* pNext, CBin* pSym, CSection* pSec)
+bool CAct65Assignment::Create(CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pChild, pNext, pSym, pSec);
+	rV = CAstNode::Create(pSym, pSec);
 	return rV;
 }
 
 CValue* CAct65Assignment::Process(SAuxEmitInfo* pAuxInfo)
 {
-	CAstNode* pChild = 0, * pNext = 0;
-	CValue* pValue = 0;
-
-	pChild = GetChild();
-	if (pChild)
-	{
-		pNext = pChild->GetNext();
-	}
-	if (pChild)
-	{
-		m_pChildValue = pChild->Process(pAuxInfo);
-	}
-	if (pNext)
-	{
-		m_pNextValue = pNext->Process(pAuxInfo);
-	}
-	return Emit(m_pChildValue, m_pChildValue, pAuxInfo);
+	CValue* pResultValue = 0;
+	pResultValue = CAstNode::Process(pAuxInfo);
+	return pResultValue;
 }
 
 int CAct65Assignment::Print(char* s, int Strlen, int Indent, const char* pAuxStr, bool* pbNextFlag)
@@ -49,11 +35,11 @@ void CAct65Assignment::PrintNode(FILE* pOut, int Indent, bool* pbNextFlag)
 	CAstNode::PrintNode(pOut, Indent, pbNextFlag);
 }
 
-CValue* CAct65Assignment::Emit(CValue* pVc, CValue* pVn, SAuxEmitInfo* pAuxInfo)
+CValue* CAct65Assignment::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmitInfo* pAuxInfo)
 {
 	//----------------------------------------------
-	// Value to store (assign to) is in pVc
-	// Value to store to is pVn
+	// Value to store (assign to) is in pVn
+	// Value to store to is pVc
 	//----------------------------------------------
 	CInstruction* pOpCode = 0;
 	Token OpToken = Token::NONE;
@@ -150,4 +136,9 @@ CValue* CAct65Assignment::Emit(CValue* pVc, CValue* pVn, SAuxEmitInfo* pAuxInfo)
 		}
 	}
     return nullptr;
+}
+
+bool CAct65Assignment::EmitEntry(CAstNode* pChildNode, SAuxEmitInfo* pAuxInfo, CValue**ppValue)
+{
+    return true;
 }

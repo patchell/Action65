@@ -8,32 +8,18 @@ CAct65PointerDeREF::~CAct65PointerDeREF()
 {
 }
 
-bool CAct65PointerDeREF::Create(CAstNode* pChild, CAstNode* pNext, CBin* pSym, CSection* pSec)
+bool CAct65PointerDeREF::Create(CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pChild, pNext, pSym, pSec);
+	rV = CAstNode::Create(pSym, pSec);
 	return rV;
 }
 
 CValue* CAct65PointerDeREF::Process(SAuxEmitInfo* pAuxInfo)
 {
-	CAstNode* pChild = 0, * pNext = 0;
-	CValue* pValue = 0;
-
-	pChild = GetChild();
-	if (pChild)
-	{
-		pNext = pChild->GetNext();
-	}
-	if (pChild)
-	{
-		m_pChildValue = pChild->Process(pAuxInfo);
-	}
-	if (pNext)
-	{
-		fprintf(CActionApp::Act()->LogFile(), "Internal Error:CAct65PointerDeREF Cannot have a Next Node Line:%d\n",GetLine());
-	}
-	return Emit(m_pChildValue, m_pChildValue, pAuxInfo);
+	CValue* pResultValue = 0;
+	pResultValue = CAstNode::Process(pAuxInfo);
+	return pResultValue;
 }
 
 int CAct65PointerDeREF::Print(char* s, int Strlen, int Indent, const char* pAuxStr, bool* pbNextFlag)
@@ -49,7 +35,7 @@ void CAct65PointerDeREF::PrintNode(FILE* pOut, int Indent, bool* pbNextFlag)
 	CAstNode::PrintNode(pOut, Indent, pbNextFlag);
 }
 
-CValue* CAct65PointerDeREF::Emit(CValue* pVc, CValue* pVn, SAuxEmitInfo* pAuxInfo)
+CValue* CAct65PointerDeREF::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmitInfo* pAuxInfo)
 {
 	//----------------------------------------
 	// A pointier is a variable someplace in
@@ -59,6 +45,8 @@ CValue* CAct65PointerDeREF::Emit(CValue* pVc, CValue* pVn, SAuxEmitInfo* pAuxInf
 	// On entry:
 	//	pVc....Child Value that is the pointer
 	//	pVn....is NULL, not used
+	//  pVr....is NULL, not used
+	//  pAuxInfo....is NULL, not used
 	// 
 	// The type chain should look something
 	// like this:
@@ -89,6 +77,7 @@ CValue* CAct65PointerDeREF::Emit(CValue* pVc, CValue* pVn, SAuxEmitInfo* pAuxInf
 	CValue* pLabel = GetCodeGen()->GetPendingLabel();
 	bool Byte = false;
 
+	CAstNode::EmitExit(pVc, pVn, pVr, pAuxInfo);
 	pNewTypeChain->Create();
 	// Scope is a Virtual Register
 	pNewTypeItem = new CChainTypeSpecItem;
@@ -167,4 +156,9 @@ CValue* CAct65PointerDeREF::Emit(CValue* pVc, CValue* pVn, SAuxEmitInfo* pAuxInf
 
 
 	return pVirtualReg;
+}
+
+bool CAct65PointerDeREF::EmitEntry(CAstNode* pChildNode, SAuxEmitInfo* pAuxInfo, CValue** ppValue)
+{
+    return true;
 }

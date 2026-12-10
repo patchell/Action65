@@ -1,0 +1,20 @@
+#pragma once
+#include <cstdio>
+
+class CAct65AsmConstADD : public CAstNode
+{
+	inline static const char* m_pNodeTyypeName = "AsmConstADD";
+public:
+	CAct65AsmConstADD();
+	virtual ~CAct65AsmConstADD();
+	virtual bool Create(
+		CBin* pSym = nullptr,
+		CSection* pSec = nullptr
+	);
+	virtual CValue* Process(SAuxEmitInfo* pAuxInfo);
+	virtual int Print(char* s, int Strlen, int Indent, const char* pAuxStr, bool* pbNextFlag);
+	virtual void PrintNode(FILE* pOut, int Indent, bool* pbNextFlag);
+	virtual CValue* EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmitInfo* pAuxInfo);
+	virtual bool EmitEntry(CAstNode* pChildNode, SAuxEmitInfo* pAuxInfo, CValue** ppValue);
+};
+

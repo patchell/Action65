@@ -8,35 +8,18 @@ CAct65BYTE::~CAct65BYTE()
 {
 }
 
-bool CAct65BYTE::Create(CAstNode* pChild, CAstNode* pNext, CBin* pSym, CSection* pSec)
+bool CAct65BYTE::Create(CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pChild, pNext, pSym, pSec);
+	rV = CAstNode::Create(pSym, pSec);
 	return rV;
 }
 
 CValue* CAct65BYTE::Process(SAuxEmitInfo* pAuxInfo)
 {
-	CAstNode* pChild = 0, * pNext = 0;
-	CValue* pValue = 0;
-
-	//fprintf(CActionApp::Act()->LogFile(), "Process %s Node:%d\n", GetNodeName(), GetID());
-	Emit(0, 0, pAuxInfo);
-	pChild = GetChild();
-	if (pChild)
-	{
-		pNext = pChild->GetNext();
-	}
-	if (pChild)
-	{
-		m_pChildValue = pChild->Process(pAuxInfo);
-	}
-	while (pNext)
-	{
-		m_pNextValue = pNext->Process(pAuxInfo);
-		pNext = pNext->GetNext();
-	}
-	return nullptr;
+	CValue* pResultValue = 0;
+	pResultValue = CAstNode::Process(pAuxInfo);
+	return pResultValue;
 }
 
 int CAct65BYTE::Print(char* s, int Strlen, int Indent, const char* pAuxStr, bool* pbNextFlag)
@@ -52,8 +35,13 @@ void CAct65BYTE::PrintNode(FILE* pOut, int Indent, bool* pbNextFlag)
 	CAstNode::PrintNode(pOut, Indent, pbNextFlag);
 }
 
-CValue* CAct65BYTE::Emit(CValue* pVc, CValue* pVn, SAuxEmitInfo* pAuxInfo)
+CValue* CAct65BYTE::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmitInfo* pAuxInfo)
 {
-//	fprintf(LogFile(), "EMIT:BYTE:ID=%d\n", GetID());
+	CAstNode::EmitExit(pVc, pVn, pVr, pAuxInfo);
 	return nullptr;
+}
+
+bool CAct65BYTE::EmitEntry(CAstNode* pChildNode, SAuxEmitInfo* pAuxInfo, CValue**ppValue)
+{
+    return true;
 }

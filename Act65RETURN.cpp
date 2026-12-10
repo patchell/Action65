@@ -8,33 +8,25 @@ CAct65RETURN::~CAct65RETURN()
 {
 }
 
-bool CAct65RETURN::Create(CAstNode* pChild, CAstNode* pNext, CBin* pSym, CSection* pSec)
+bool CAct65RETURN::Create(CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pChild, pNext, pSym, pSec);
+	rV = CAstNode::Create(pSym, pSec);
+	
 	return rV;
 }
 
 CValue* CAct65RETURN::Process(SAuxEmitInfo* pAuxInfo)
 {
-	CAstNode* pChild = 0, * pNext = 0;
-	CValue* pValue = 0;
+	CValue* pResultValue = 0;
 
-//	fprintf(CActionApp::Act()->LogFile(), "Process %s Node:%d\n", GetNodeName(), GetID());
-	pChild = GetChild();
-	if (pChild)
-	{
-		pNext = pChild->GetNext();
-	}
-	if (pChild)
-	{
-		m_pChildValue = pChild->Process(pAuxInfo);
-	}
-	if (pNext)
-	{
-		m_pNextValue = pNext->Process(pAuxInfo);
-	}
-	return Emit(m_pChildValue, m_pChildValue, pAuxInfo);
+	fprintf(CActionApp::Act()->LogFile(),
+		"\nCAct65RETURN::Process: Line:%d Col:%d\n\n",
+		GetLine(),
+		GetColumn()
+	);
+	pResultValue = CAstNode::Process(pAuxInfo);
+	return pResultValue;
 }
 
 int CAct65RETURN::Print(char* s, int Strlen, int Indent, const char* pAuxStr, bool* pbNextFlag)
@@ -50,11 +42,12 @@ void CAct65RETURN::PrintNode(FILE* pOut, int Indent, bool* pbNextFlag)
 	CAstNode::PrintNode(pOut, Indent, pbNextFlag);
 }
 
-CValue* CAct65RETURN::Emit(CValue* pVc, CValue* pVn, SAuxEmitInfo* pAuxInfo)
+CValue* CAct65RETURN::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmitInfo* pAuxInfo)
 {
 	CInstruction* pOpCode = 0;
 	ProcType PT = GetProcType();
 
+	CAstNode::EmitExit(pVc, pVn, pVr, pAuxInfo);
 	switch(PT)
 	{
 	case ProcType::IRQPROC:
@@ -131,4 +124,16 @@ CValue* CAct65RETURN::Emit(CValue* pVc, CValue* pVn, SAuxEmitInfo* pAuxInfo)
 		break;
 	}
     return nullptr;
+}
+
+bool CAct65RETURN::EmitEntry(CAstNode* pChildNode, SAuxEmitInfo* pAuxInfo, CValue** ppValue)
+{
+	//------------------------------
+	// Create a temorary value to
+	// store the return value of
+	// the function
+	//------------------------------
+	
+	*ppValue = CActionApp::Act()->GetCodeGen()->GetVirtRegPool()->Lock(CVirtualReg::RegStatus::LOCKED_BYTE, 0);
+    return true;
 }

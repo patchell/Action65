@@ -10,7 +10,9 @@ public:
 	virtual ~CChainSymUsedItem();
 	bool Create();
 	bool Is(const char* pName) {
-		return false;
+		bool rV = false;
+
+		return rV;
 	}
 	virtual bool Compare(const char* pName){
 		return Is(pName);

@@ -12,5 +12,6 @@ CStackDOODItem::~CStackDOODItem()
 bool CStackDOODItem::Create(CValue* pLabelVal)
 {
 	m_pLabelValue = pLabelVal;
-	return false;
+	bool rV = true;
+	return rV;
 }

@@ -135,19 +135,33 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Act65ARRAYdim.cpp" />
+    <ClCompile Include="Act65AsmAbsoluteAdrMode.cpp" />
+    <ClCompile Include="Act65AsmAREG.cpp" />
+    <ClCompile Include="Act65AsmConstADD.cpp" />
+    <ClCompile Include="Act65AsmConstSUB.cpp" />
+    <ClCompile Include="Act65AsmLOWER.cpp" />
+    <ClCompile Include="Act65AsmRelativeAdrMode.cpp" />
+    <ClCompile Include="Act65AsmConst.cpp" />
+    <ClCompile Include="Act65AsmConstBase.cpp" />
+    <ClCompile Include="Act65AsmConstUprLowr.cpp" />
+    <ClCompile Include="Act65AsmImmediate.cpp" />
+    <ClCompile Include="Act65AsmIndirectAddrMode.cpp" />
     <ClCompile Include="Act65AsmModule.cpp" />
+    <ClCompile Include="Act65AsmOperand.cpp" />
+    <ClCompile Include="Act65AsmUPPER.cpp" />
     <ClCompile Include="Act65AssignEQ.cpp" />
     <ClCompile Include="Act65BITS.cpp" />
     <ClCompile Include="Act65CONDITIONAL.cpp" />
     <ClCompile Include="Act65DAS.cpp" />
     <ClCompile Include="Act65DCS.cpp" />
+    <ClCompile Include="Act65FuncIDENT.cpp" />
     <ClCompile Include="Act65IDENTaddress.cpp" />
+    <ClCompile Include="Act65InterruptIDENT.cpp" />
     <ClCompile Include="Act65ProcADDR.cpp" />
     <ClCompile Include="Act65BODY.cpp" />
     <ClCompile Include="Act65DeclareParams.cpp" />
     <ClCompile Include="Act65LocalVariables.cpp" />
     <ClCompile Include="Act65MOD.cpp" />
-    <ClCompile Include="Act65ACC.cpp" />
     <ClCompile Include="Act65ADD.cpp" />
     <ClCompile Include="Act65AddressOF.cpp" />
     <ClCompile Include="Act65AddrOfINTERRUPT.cpp" />
@@ -266,8 +280,8 @@
     <ClCompile Include="Act65W65C816.cpp" />
     <ClCompile Include="Act65WHILE.cpp" />
     <ClCompile Include="Act65XOR.cpp" />
-    <ClCompile Include="Act65XREG.cpp" />
-    <ClCompile Include="Act65YREG.cpp" />
+    <ClCompile Include="Act65AsmXREG.cpp" />
+    <ClCompile Include="Act65AsmYREG.cpp" />
     <ClCompile Include="Act65UpperPart.cpp" />
     <ClCompile Include="Act65BREAK.cpp" />
     <ClCompile Include="Act65ForTO.cpp" />
@@ -344,19 +358,33 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Act65ARRAYdim.h" />
+    <ClInclude Include="Act65AsmAbsoluteAdrMode.h" />
+    <ClInclude Include="Act65AsmConstADD.h" />
+    <ClInclude Include="Act65AsmConstSUB.h" />
+    <ClInclude Include="Act65AsmLOWER.h" />
+    <ClInclude Include="Act65AsmRelativeAdrMode.h" />
+    <ClInclude Include="Act65AsmConst.h" />
+    <ClInclude Include="Act65AsmConstBase.h" />
+    <ClInclude Include="Act65AsmConstUprLowr.h" />
+    <ClInclude Include="Act65AsmImmediate.h" />
+    <ClInclude Include="Act65AsmIndirectAddrMode.h" />
     <ClInclude Include="Act65AsmModule.h" />
+    <ClInclude Include="Act65AsmOperand.h" />
+    <ClInclude Include="Act65AsmUPPER.h" />
     <ClInclude Include="Act65AssignEQ.h" />
     <ClInclude Include="Act65BITS.h" />
     <ClInclude Include="Act65CONDITIONAL.h" />
     <ClInclude Include="Act65DAS.h" />
     <ClInclude Include="Act65DCS.h" />
+    <ClInclude Include="Act65FuncIDENT.h" />
     <ClInclude Include="Act65IDENTaddress.h" />
+    <ClInclude Include="Act65InterruptIDENT.h" />
     <ClInclude Include="Act65ProcADDR.h" />
     <ClInclude Include="Act65BODY.h" />
     <ClInclude Include="Act65DeclareParams.h" />
     <ClInclude Include="Act65LocalVariables.h" />
     <ClInclude Include="Act65MOD.h" />
-    <ClInclude Include="Act65ACC.h" />
+    <ClInclude Include="Act65AsmAREG.h" />
     <ClInclude Include="Act65ADD.h" />
     <ClInclude Include="Act65AddressOF.h" />
     <ClInclude Include="Act65AddrOfINTERRUPT.h" />
@@ -475,8 +503,8 @@
     <ClInclude Include="Act65W65C816.h" />
     <ClInclude Include="Act65WHILE.h" />
     <ClInclude Include="Act65XOR.h" />
-    <ClInclude Include="Act65XREG.h" />
-    <ClInclude Include="Act65YREG.h" />
+    <ClInclude Include="Act65AsmXREG.h" />
+    <ClInclude Include="Act65AsmYREG.h" />
     <ClInclude Include="Act65UpperPart.h" />
     <ClInclude Include="Act65BREAK.h" />
     <ClInclude Include="Act65ForTO.h" />
@@ -574,6 +602,7 @@
     <Text Include="Notes.txt" />
     <Text Include="README.txt" />
     <Text Include="test1.log.txt" />
+    <Text Include="test2.log.txt" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

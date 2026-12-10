@@ -1,6 +1,6 @@
 #include "pch.h"
 
-CAct65VarLocal::CAct65VarLocal() :CAstNode(m_pNodeTyypeName, CAstNode::NodeType::LOCAL_VARIABLE)
+CAct65VarLocal::CAct65VarLocal() :CAstNode(m_pNodeTyypeName, CAstNode::NodeType::VAR_LOCAL)
 {
 }
 
@@ -8,33 +8,18 @@ CAct65VarLocal::~CAct65VarLocal()
 {
 }
 
-bool CAct65VarLocal::Create(CAstNode* pChild, CAstNode* pNext, CBin* pSym, CSection* pSec)
+bool CAct65VarLocal::Create(CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pChild, pNext, pSym, pSec);
+	rV = CAstNode::Create(pSym, pSec);
 	return rV;
 }
 
 CValue* CAct65VarLocal::Process(SAuxEmitInfo* pAuxInfo)
 {
-	CAstNode* pChild = 0, * pNext = 0;
-	CValue* pValue = 0;
-
-	fprintf(CActionApp::Act()->LogFile(), "*CAct65VarLocal::Process* %s Node:%d\n", GetNodeName(), GetID());
-	pChild = GetChild();
-	if (pChild)
-	{
-		pNext = pChild->GetNext();
-	}
-	if (pChild)
-	{
-		m_pChildValue = pChild->Process(pAuxInfo);
-	}
-	if (pNext)
-	{
-		m_pNextValue = pNext->Process(pAuxInfo);
-	}
-	return Emit(m_pChildValue, m_pChildValue, pAuxInfo);
+	CValue* pResultValue = 0;
+	pResultValue = CAstNode::Process(pAuxInfo);
+	return pResultValue;
 }
 
 int CAct65VarLocal::Print(char* s, int Strlen, int Indent, const char* pAuxStr, bool* pbNextFlag)
@@ -62,10 +47,10 @@ void CAct65VarLocal::PrintNode(FILE* pOut, int Indent, bool* pbNextFlag)
 	CAstNode::PrintNode(pOut, Indent, pbNextFlag);
 }
 
-CValue* CAct65VarLocal::Emit(CValue* pVc, CValue* pVn, SAuxEmitInfo* pAuxInfo)
+CValue* CAct65VarLocal::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmitInfo* pAuxInfo)
 {
 	CChainTypeSpec* pTypeChain = 0;
-	CValue* pValue = 0;
+	CValue* pResultValue = 0;
 	char* pStr = 0;
 	int ls = 0, l = 0;
 	int size = 0;
@@ -76,8 +61,13 @@ CValue* CAct65VarLocal::Emit(CValue* pVc, CValue* pVn, SAuxEmitInfo* pAuxInfo)
 	CChainInstructionItem* pCII = 0;
 	AdrModeType AdrMode = AdrModeType::NA;
 
+	CAstNode::EmitExit(pVc, pVn, pVr, pAuxInfo);	// Write out Logging Data
 	pIndentStr = new char[256];
-	CActionApp::Act()->IndentString(pIndentStr, 256, (pAuxInfo->m_Iteration << 1) + Indent,' ');
+
+	if (pAuxInfo)
+		CActionApp::Act()->IndentString(pIndentStr, 256, (pAuxInfo->m_Iteration << 1) + Indent,' ');
+	else
+		CActionApp::Act()->IndentString(pIndentStr, 256, Indent, ' ');
 	l = 2048;
 	pStr = new char[l];
 	memset(pStr, 0, l);
@@ -88,7 +78,10 @@ CValue* CAct65VarLocal::Emit(CValue* pVc, CValue* pVn, SAuxEmitInfo* pAuxInfo)
 		GetValue()->GetName() ? GetValue()->GetName() : "<unnamed>"
 	);
 	Indent += 2;
-	CActionApp::Act()->IndentString(pIndentStr, 256, (pAuxInfo->m_Iteration << 1) + Indent, ' ');
+	if (pAuxInfo)
+		CActionApp::Act()->IndentString(pIndentStr, 256, (pAuxInfo->m_Iteration << 1) + Indent, ' ');
+	else
+		CActionApp::Act()->IndentString(pIndentStr, 256, Indent, ' ');
 	if(!pVc && !pVn)
 	{
 		size = l - ls;
@@ -97,11 +90,14 @@ CValue* CAct65VarLocal::Emit(CValue* pVc, CValue* pVn, SAuxEmitInfo* pAuxInfo)
 			GetID()
 		);
 		Indent += 2;
-		CActionApp::Act()->IndentString(pIndentStr, 256, (pAuxInfo->m_Iteration << 1) + Indent, ' ');
+		if (pAuxInfo)
+			CActionApp::Act()->IndentString(pIndentStr, 256, (pAuxInfo->m_Iteration << 1) + Indent, ' ');
+		else
+			CActionApp::Act()->IndentString(pIndentStr, 256, Indent, ' ');	
 	}
 	else
 	{
-		if (pVn)
+		if (pVn)	//--- This should never happen TODO delete?
 		{
 			ObjectSize = pVn->SizeOf();
 			switch (ObjectSize)
@@ -199,36 +195,48 @@ CValue* CAct65VarLocal::Emit(CValue* pVc, CValue* pVn, SAuxEmitInfo* pAuxInfo)
 			//-------------------------------------------------
 			// Are we looking at a pointer type?
 			//-------------------------------------------------
-			if (pValue &&pValue->GetTypeChain())
+			// TODO: I fucked up something here.
+			if (GetValue() && GetValue()->GetTypeChain())
 			{
-				if (pValue->GetTypeChain()->Is(CChainTypeSpecItem::Spec::POINTER))
+				if (GetValue()->GetTypeChain()->Is(CChainTypeSpecItem::Spec::POINTER))
 				{
+					fprintf(CActionApp::Act()->LogFile(), "\tPointer\n");
 				}
-				else if (pValue->GetTypeChain()->Is(CChainTypeSpecItem::Spec::CARD) || pValue->GetTypeChain()->Is(CChainTypeSpecItem::Spec::INT))
+				else if (GetValue()->GetTypeChain()->Is(CChainTypeSpecItem::Spec::CARD) || 
+					pResultValue->GetTypeChain()->Is(CChainTypeSpecItem::Spec::INT)
+					)
 				{
-
+					fprintf(CActionApp::Act()->LogFile(), "\tCard or Int\n");
 				}
-				else if (pValue->GetTypeChain()->Is(CChainTypeSpecItem::Spec::ARRAY))
+				else if (GetValue()->GetTypeChain()->Is(CChainTypeSpecItem::Spec::ARRAY))
 				{
-
-				}
-				else if (pValue->GetTypeChain()->Is(CChainTypeSpecItem::Spec::ARRAY))
-				{
-
+					fprintf(CActionApp::Act()->LogFile(), "\tArray\n");
 				}
 				else
 				{
-
+					fprintf(CActionApp::Act()->LogFile(), 
+						"CAct65VarLocal::Emit: Who Knows? :Line %d  Col %d",
+						GetLine(),
+						GetColumn()
+					);
 				}
 			}
 			else
 			{
+				//---------------------------------
+				// There is no type chain
+				// associated with this value.
+				//---------------------------------
 			}
 			break;
 		}
 	}
 	else
 	{
+		//--------------------------------
+		// There is no value associated
+		// with this node.
+		//--------------------------------
 	}
 	fprintf(CActionApp::Act()->LogFile(), "%s\n",
 		pStr
@@ -236,4 +244,9 @@ CValue* CAct65VarLocal::Emit(CValue* pVc, CValue* pVn, SAuxEmitInfo* pAuxInfo)
 	delete[] pIndentStr;
 	delete[] pStr;
 	return GetValue();
+}
+
+bool CAct65VarLocal::EmitEntry(CAstNode* pChildNode, SAuxEmitInfo* pAuxInfo, CValue** ppValue)
+{
+    return true;
 }

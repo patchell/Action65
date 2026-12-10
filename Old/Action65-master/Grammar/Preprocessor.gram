@@ -1,0 +1,112 @@
+//---------------------------------------
+// Preprocessor Grammar
+// Version 0.0.1 October 1, 2025
+//---------------------------------------
+
+TERMINALS
+	"STRING",
+	"NUMBER",
+	"SET",
+	"DEFINE",
+	"SECTION",
+	"START",
+	"SIZE",
+	"MODE",
+	"PAGEZERO",
+	"READ_ONLY",
+	"READ_WRITE",
+	"TRUE",
+	"FALSE",
+	"PROCESSOR",
+	"R6502",
+	"WD65C02",
+	"WD65C816",
+	"IDENT"
+
+
+
+GRAMMAR
+
+SubParser	-> Set;
+
+//-----------------------------------------
+// SET
+//-----------------------------------------
+Set		-> Section Set_1;
+Set_1	-> 'SET' SetObjects Section Set_1
+			-> .
+			;
+
+SetObjects	-> .
+			;
+//-------------------------------------------
+Section			-> Define Section_1;
+Section_1		-> 'SECTION' SectionName Define Section_1
+				-> .
+				;
+
+SectionName		-> SectionDef SectionName_1;
+SectionName_1	-> 'STRING' SectionDef
+				-> .
+				;
+			
+SectionDef		-> '[' SectionAtrbutesList
+				-> .
+				;
+
+SectionAtrbutesList		-> SectionAtributes SectionAtrbutesList_1;
+SectionAtrbutesList_1	-> ',' SectionAtributes SectionAtrbutesList_1
+						-> ']'
+						-> .
+						;
+
+SectionAtributes-> 'START' '=' 'NUMBER' 
+				-> 'SIZE' '=' 'NUMBER' 
+				-> 'MODE' '=' Modes 
+				-> 'PAGEZERO' '=' AddressSize 
+				;
+
+Modes			-> 'READ_ONLY'
+				-> 'READ_WRITE'
+				;
+
+AddressSize		-> 'TRUE'
+				-> 'FALSE'
+				;
+//-------------------------------------------
+// DEFINE declaration  Sort of a MACRO definition
+//-------------------------------------------
+Define		-> Processor Define_1;
+Define_1	-> 'DEFINE' DefList Processor Define_1
+			-> .
+			;
+
+DefList		-> Def DefList_1;
+DefList_1	-> ',' Def DefList_1
+			-> .
+			;
+
+Def		-> Ident Def_1;
+Def_1	-> '=' DefMacros
+		-> .
+		;
+
+DefMacros	-> 'IDENT'
+			-> 'STRING'
+			-> 'NUMBER'
+			-> .
+			;
+
+Ident		-> 'IDENT'
+			-> .
+			;
+
+//-------------------------------------------
+// PROCESSOR declaration
+//-------------------------------------------
+
+Processor		-> 'R6502'
+				-> 'WD65C02'
+				-> 'WD65C816'
+				;
+

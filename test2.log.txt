@@ -1,0 +1,2089 @@
+File:Action.Act65_settings has 1186 Bytes
+Section:STACK:Start:$0000 Size:$0100 MODE:R/W:ABSOLUTE Address Size:WORD
+
+Section:LOCALS:Start:$0000 Size:$0100 MODE:R/W:ABSOLUTE Address Size:WORD
+
+Section:PARAMS:Start:$0000 Size:$0020 MODE:R/W:ABSOLUTE Address Size:WORD
+
+Section:GLOBALS:Start:$0000 Size:$0100 MODE:R/W:ABSOLUTE Address Size:WORD
+
+Section:VECTOR:Start:$0000 Size:$0006 MODE:RO:ABSOLUTE Address Size:WORD
+
+Section:CONST:Start:$0000 Size:$0100 MODE:RO:ABSOLUTE Address Size:WORD
+
+Section:STRINGS:Start:$0000 Size:$0100 MODE:RO:ABSOLUTE Address Size:WORD
+
+Section:PAGEZERO:Start:$0000 Size:$00F0 MODE:R/W:ABSOLUTE Address Size:BYTE
+
+Section:CODE:Start:$0000 Size:$0100 MODE:RO:ABSOLUTE Address Size:WORD
+
+Section:NONE:Start:$0000 Size:$0000 MODE:RO:ABSOLUTE Address Size:WORD
+
+Section:VREG:Start:$0000 Size:$0010 MODE:R/W:RELOCATALE Address Size:BYTE
+
+File:Linker.Act65_LinkerScript has 38 Bytes
+Parser Created
+------------  Pass 1:AST Generation  ------------------
+Lexer: Line 2
+Lexer: Line 2
+Lexer: Line 3
+TypeChain:Avar  Avar
+    Chain Item Type:TYPE SPEC: Type:GLOBAL SCOPE
+    Chain Item Type:TYPE SPEC: Type:INT
+    Chain Item Type:TYPE SPEC: Type:POINTER
+    Chain Item Type:TYPE SPEC: Type:ARRAY
+
+TypeChain:xYY  xYY
+    Chain Item Type:TYPE SPEC: Type:GLOBAL SCOPE
+    Chain Item Type:TYPE SPEC: Type:INT
+    Chain Item Type:TYPE SPEC: Type:POINTER
+    Chain Item Type:TYPE SPEC: Type:ARRAY
+
+TypeChain:yYY  yYY
+    Chain Item Type:TYPE SPEC: Type:GLOBAL SCOPE
+    Chain Item Type:TYPE SPEC: Type:INT
+    Chain Item Type:TYPE SPEC: Type:POINTER
+    Chain Item Type:TYPE SPEC: Type:ARRAY
+
+Lexer: Line 4
+TypeChain:zXX  zXX
+    Chain Item Type:TYPE SPEC: Type:GLOBAL SCOPE
+    Chain Item Type:TYPE SPEC: Type:INT
+    Chain Item Type:TYPE SPEC: Type:POINTER
+    Chain Item Type:TYPE SPEC: Type:ARRAY
+
+Lexer: Line 4
+TypeChain:DataBuff  DataBuff
+    Chain Item Type:TYPE SPEC: Type:GLOBAL SCOPE
+    Chain Item Type:TYPE SPEC: Type:CHAR
+    Chain Item Type:TYPE SPEC: Type:ARRAY
+
+Lexer: Line 5
+Lexer: Line 6
+TypeChain:Cvar  Cvar
+    Chain Item Type:TYPE SPEC: Type:GLOBAL SCOPE
+    Chain Item Type:TYPE SPEC: Type:CARD
+
+Lexer: Line 6
+TypeChain:Stuff  Stuff
+    Chain Item Type:TYPE SPEC: Type:GLOBAL SCOPE
+    Chain Item Type:TYPE SPEC: Type:CHAR
+
+Lexer: Line 7
+TypeChain:Yep  Yep
+    Chain Item Type:TYPE SPEC: Type:GLOBAL SCOPE
+    Chain Item Type:TYPE SPEC: Type:CHAR
+
+Lexer: Line 7
+Lexer: Line 8
+TypeChain:q  q
+    Chain Item Type:TYPE SPEC: Type:Dereferenced POINTER
+    Chain Item Type:TYPE SPEC: Type:CHAR
+
+TypeChain:e  e
+    Chain Item Type:TYPE SPEC: Type:Dereferenced POINTER
+    Chain Item Type:TYPE SPEC: Type:CHAR
+
+Lexer: Line 9
+TypeChain:d  d
+    Chain Item Type:TYPE SPEC: Type:Dereferenced POINTER
+    Chain Item Type:TYPE SPEC: Type:CHAR
+
+Lexer: Line 9
+Lexer: Line 10
+TypeChain:pX  pX
+    Chain Item Type:TYPE SPEC: Type:Dereferenced POINTER
+    Chain Item Type:TYPE SPEC: Type:INT
+    Chain Item Type:TYPE SPEC: Type:POINTER
+
+Lexer: Line 10
+Lexer: Line 11
+Lexer: Line 12
+Lexer: Line 13
+Lexer: Line 14
+TypeChain:cx100  cx100
+    Chain Item Type:TYPE SPEC: Type:LOCAL SCOPE
+    Chain Item Type:TYPE SPEC: Type:CARD
+
+Lexer: Line 14
+Lexer: Line 15
+TypeChain:pData  pData
+    Chain Item Type:TYPE SPEC: Type:LOCAL SCOPE
+    Chain Item Type:TYPE SPEC: Type:CHAR
+    Chain Item Type:TYPE SPEC: Type:POINTER
+
+Lexer: Line 15
+TypeChain:aData  aData
+    Chain Item Type:TYPE SPEC: Type:LOCAL SCOPE
+    Chain Item Type:TYPE SPEC: Type:CHAR
+    Chain Item Type:TYPE SPEC: Type:ARRAY
+
+Lexer: Line 16
+Lexer: Line 17
+TypeChain:paData  paData
+    Chain Item Type:TYPE SPEC: Type:LOCAL SCOPE
+    Chain Item Type:TYPE SPEC: Type:CHAR
+    Chain Item Type:TYPE SPEC: Type:POINTER
+    Chain Item Type:TYPE SPEC: Type:ARRAY
+
+Lexer: Line 17
+TypeChain:a  a
+    Chain Item Type:TYPE SPEC: Type:LOCAL SCOPE
+    Chain Item Type:TYPE SPEC: Type:INT
+
+TypeChain:b  b
+    Chain Item Type:TYPE SPEC: Type:LOCAL SCOPE
+    Chain Item Type:TYPE SPEC: Type:INT
+
+TypeChain:c  c
+    Chain Item Type:TYPE SPEC: Type:LOCAL SCOPE
+    Chain Item Type:TYPE SPEC: Type:INT
+
+Lexer: Line 18
+TypeChain:d  d
+    Chain Item Type:TYPE SPEC: Type:LOCAL SCOPE
+    Chain Item Type:TYPE SPEC: Type:INT
+
+Lexer: Line 18
+Lexer: Line 19
+Lexer: Line 20
+Lexer: Line 20
+Lexer: Line 21
+Lexer: Line 21
+Lexer: Line 22
+Lexer: Line 22
+Lexer: Line 23
+Lexer: Line 24
+Lexer: Line 25
+TypeChain:x100  x100
+    Chain Item Type:TYPE SPEC: Type:LOCAL SCOPE
+    Chain Item Type:TYPE SPEC: Type:BYTE
+
+Lexer: Line 25
+Lexer: Line 26
+Lexer: Line 27
+Lexer: Line 27
+Lexer: Line 28
+Lexer: Line 29
+Lexer: Line 30
+Lexer: Line 31
+TypeChain:CrudOne  CrudOne
+    Chain Item Type:TYPE SPEC: Type:Dereferenced POINTER
+    Chain Item Type:TYPE SPEC: Type:INT
+
+Lexer: Line 31
+Lexer: Line 32
+TypeChain:CrudTwo  CrudTwo
+    Chain Item Type:TYPE SPEC: Type:Dereferenced POINTER
+    Chain Item Type:TYPE SPEC: Type:CHAR
+
+Lexer: Line 32
+Lexer: Line 33
+Lexer: Line 34
+TypeChain:cc  cc
+    Chain Item Type:TYPE SPEC: Type:LOCAL SCOPE
+    Chain Item Type:TYPE SPEC: Type:INT
+    Chain Item Type:TYPE SPEC: Type:POINTER
+    Chain Item Type:TYPE SPEC: Type:ARRAY
+    Chain Item Type:TYPE SPEC: Type:POINTER
+
+Lexer: Line 34
+TypeChain:localA  localA
+    Chain Item Type:TYPE SPEC: Type:LOCAL SCOPE
+    Chain Item Type:TYPE SPEC: Type:CHAR
+
+Lexer: Line 35
+TypeChain:localB  localB
+    Chain Item Type:TYPE SPEC: Type:LOCAL SCOPE
+    Chain Item Type:TYPE SPEC: Type:CHAR
+
+Lexer: Line 35
+TypeChain:localC  localC
+    Chain Item Type:TYPE SPEC: Type:LOCAL SCOPE
+    Chain Item Type:TYPE SPEC: Type:CARD
+
+TypeChain:localD  localD
+    Chain Item Type:TYPE SPEC: Type:LOCAL SCOPE
+    Chain Item Type:TYPE SPEC: Type:CARD
+
+Lexer: Line 36
+TypeChain:localE  localE
+    Chain Item Type:TYPE SPEC: Type:LOCAL SCOPE
+    Chain Item Type:TYPE SPEC: Type:CARD
+
+Lexer: Line 36
+Lexer: Line 37
+TypeChain:localF  localF
+    Chain Item Type:TYPE SPEC: Type:LOCAL SCOPE
+    Chain Item Type:TYPE SPEC: Type:BYTE
+
+Lexer: Line 37
+TypeChain:la  la
+    Chain Item Type:TYPE SPEC: Type:LOCAL SCOPE
+    Chain Item Type:TYPE SPEC: Type:CARD
+
+TypeChain:lb  lb
+    Chain Item Type:TYPE SPEC: Type:LOCAL SCOPE
+    Chain Item Type:TYPE SPEC: Type:CARD
+
+TypeChain:lc  lc
+    Chain Item Type:TYPE SPEC: Type:LOCAL SCOPE
+    Chain Item Type:TYPE SPEC: Type:CARD
+
+TypeChain:ld  ld
+    Chain Item Type:TYPE SPEC: Type:LOCAL SCOPE
+    Chain Item Type:TYPE SPEC: Type:CARD
+
+TypeChain:le  le
+    Chain Item Type:TYPE SPEC: Type:LOCAL SCOPE
+    Chain Item Type:TYPE SPEC: Type:CARD
+
+Lexer: Line 38
+TypeChain:lf  lf
+    Chain Item Type:TYPE SPEC: Type:LOCAL SCOPE
+    Chain Item Type:TYPE SPEC: Type:CARD
+
+Lexer: Line 38
+TypeChain:x  x
+    Chain Item Type:TYPE SPEC: Type:LOCAL SCOPE
+    Chain Item Type:TYPE SPEC: Type:INT
+
+TypeChain:y  y
+    Chain Item Type:TYPE SPEC: Type:LOCAL SCOPE
+    Chain Item Type:TYPE SPEC: Type:INT
+
+Lexer: Line 39
+TypeChain:z  z
+    Chain Item Type:TYPE SPEC: Type:LOCAL SCOPE
+    Chain Item Type:TYPE SPEC: Type:INT
+
+Lexer: Line 39
+Lexer: Line 40
+Lexer: Line 41
+	SET Lexer: SET Line 41LexBuff[SET]
+CParser::SubParser::Set: Line 41: Lookahead Token = SET
+CParser::SubParser::SetObjects: Line 41: Lookahead Token = SECTION
+Lexer: Line 42
+LexBuffer: StorageA
+Switching to Section:GLOBALS
+Exit CParser::SubParser::Set: Line 42: Lookahead Token = Global Label
+	SET Lexer:e SET Exit Line 42 LexBuff[StorageA]
+Back Fill StorageA @ 0x0000
+Lexer: Line 43
+Lexer: Line 43
+LexBuffer: StorageB
+Back Fill StorageB @ 0x0000
+Lexer: Line 44
+Lexer: Line 44
+LexBuffer: Second
+Back Fill Second @ 0x0000
+Lexer: Line 45
+Lexer: Line 45
+LexBuffer: ThirdW
+---- -------- DW -------- ----
+	 NUMB  CHILD  NEXT  Line:45  Col:9
+   146    145     -1  +- 'DB' (Section: CODE)CODE'
+   145     -1    144     +- 'NUMBER' (Section: CODE)CODE'$0001
+   144     -1     -1     +- 'LABEL' (Section: GLOBALS)GLOBALS' 'Second'
+---- End ----
+Back Fill ThirdW @ 0x0000
+Lexer: Line 46
+Lexer: Line 46
+	SET Lexer: SET Line 46LexBuff[SET]
+CParser::SubParser::Set: Line 46: Lookahead Token = SET
+CParser::SubParser::SetObjects: Line 46: Lookahead Token = SECTION
+Lexer: Line 47
+Lexer: Line 48
+LexBuffer: First
+Switching to Section:PAGEZERO
+Exit CParser::SubParser::Set: Line 48: Lookahead Token = Global Label
+	SET Lexer:e SET Exit Line 48 LexBuff[First]
+---- -------- DW -------- ----
+	 NUMB  CHILD  NEXT  Line:48  Col:8
+   149    148     -1  +- 'DW' (Section: CODE)CODE'
+   148     -1    147     +- 'NUMBER' (Section: CODE)CODE'$004D
+   147     -1     -1     +- 'LABEL' (Section: GLOBALS)GLOBALS' 'ThirdW'
+---- End ----
+Back Fill First @ 0x0000
+Lexer: Line 49
+Lexer: Line 49
+LexBuffer: ForthL
+---- -------- DW -------- ----
+	 NUMB  CHILD  NEXT  Line:49  Col:9
+   152    151     -1  +- 'DB' (Section: CODE)CODE'
+   151     -1    150     +- 'NUMBER' (Section: CODE)CODE'$0000
+   150     -1     -1     +- 'LABEL' (Section: PAGEZERO)PAGEZERO' 'First'
+---- End ----
+Back Fill ForthL @ 0x0000
+Lexer: Line 50
+Lexer: Line 50
+Lexer: Line 51
+	SET Lexer: SET Line 51LexBuff[SET]
+CParser::SubParser::Set: Line 51: Lookahead Token = SET
+CParser::SubParser::SetObjects: Line 51: Lookahead Token = SECTION
+Lexer: Line 52
+LexBuffer: CodeDB
+Switching to Section:CONST
+Exit CParser::SubParser::Set: Line 52: Lookahead Token = Global Label
+	SET Lexer:e SET Exit Line 52 LexBuff[CodeDB]
+---- -------- DW -------- ----
+	 NUMB  CHILD  NEXT  Line:52  Col:9
+   155    154     -1  +- 'DL' (Section: CODE)CODE'
+   154     -1    153     +- 'NUMBER' (Section: CODE)CODE'$1234FEBA
+   153     -1     -1     +- 'LABEL' (Section: PAGEZERO)PAGEZERO' 'ForthL'
+---- End ----
+Back Fill CodeDB @ 0x0000
+Lexer: Line 53
+	SET Lexer: SET Line 53LexBuff[SET]
+CParser::SubParser::Set: Line 53: Lookahead Token = SET
+CParser::SubParser::SetObjects: Line 53: Lookahead Token = SECTION
+Lexer: Line 54
+LexBuffer: Astring
+Switching to Section:STRINGS
+Exit CParser::SubParser::Set: Line 54: Lookahead Token = Global Label
+	SET Lexer:e SET Exit Line 54 LexBuff[Astring]
+---- -------- DW -------- ----
+	 NUMB  CHILD  NEXT  Line:54  Col:10
+   168    157     -1  +- 'DB' (Section: CODE)CODE'
+   157     -1    158     +- 'NUMBER' (Section: CODE)CODE'$0001
+   158     -1    159     +- 'NUMBER' (Section: CODE)CODE'$0002
+   159     -1    160     +- 'NUMBER' (Section: CODE)CODE'$0003
+   160     -1    161     +- 'NUMBER' (Section: CODE)CODE'$0004
+   161     -1    162     +- 'NUMBER' (Section: CODE)CODE'$0005
+   162     -1    163     +- 'NUMBER' (Section: CODE)CODE'$0006
+   163     -1    164     +- 'NUMBER' (Section: CODE)CODE'$0007
+   164     -1    165     +- 'NUMBER' (Section: CODE)CODE'$0008
+   165     -1    166     +- 'CHAR-CONST' (Section: CODE)CODE'
+   166     -1    167     +- 'CHAR-CONST' (Section: CODE)CODE'
+   167     -1    156     +- 'CHAR-CONST' (Section: CODE)CODE'
+   156     -1     -1     +- 'LABEL' (Section: CONST)CONST' 'CodeDB'
+---- End ----
+Back Fill Astring @ 0x0000
+Lexer: Line 55
+LexBuffer: CString
+Back Fill CString @ 0x0000
+Lexer: Line 56
+	SET Lexer: SET Line 56LexBuff[SET]
+CParser::SubParser::Set: Line 56: Lookahead Token = SET
+CParser::SubParser::SetObjects: Line 56: Lookahead Token = SECTION
+Lexer: Line 57
+LexBuffer: Start
+Switching to Section:CODE
+Exit CParser::SubParser::Set: Line 57: Lookahead Token = Global Label
+	SET Lexer:e SET Exit Line 57 LexBuff[Start]
+---- -------- DW -------- ----
+	 NUMB  CHILD  NEXT  Line:57  Col:6
+   174    173     -1  +- 'DCS' (Section: CODE)CODE'
+   173     -1    172     +- 'STRING' (Section: CODE)CODE':'This is a C String'
+   172     -1     -1     +- 'LABEL' (Section: STRINGS)STRINGS' 'CString'
+---- End ----
+Back Fill Start @ 0x0000
+Lexer: Line 58
+Lexer: Line 58
+---- -------- ALU/etc -------- ----
+	 NUMB  CHILD  NEXT  Line:58  Col:5
+   178    176     -1  +- 'OPCODE' (Section: CODE)CODE' STY ($00) Value Type:SYMBOL <STY >   SECTION:CODE
+   178    176     -1  +- 'OPCODE' (Section: CODE)CODE' STY ($00) Value Type:SYMBOL <STY >   SECTION:CODE
+   177     -1     -1     |  +- 'LABEL' (Section: CODE)CODE' 'First'
+   175     -1     -1     +- 'LABEL' (Section: CODE)CODE' 'Start'
+---- End ----
+Lexer: Line 59
+LexBuffer: Here
+Back Fill Here @ 0x0000
+---- -------- ALU/etc -------- ----
+	 NUMB  CHILD  NEXT  Line:59  Col:5
+   182    179     -1  +- 'OPCODE' (Section: CODE)CODE' STY ($00) Value Type:SYMBOL <STY >   SECTION:CODE
+   182    179     -1  +- 'OPCODE' (Section: CODE)CODE' STY ($00) Value Type:SYMBOL <STY >   SECTION:CODE
+   180    181     -1        +- 'LABEL' (Section: CODE)CODE' 'First'
+   181     -1     -1           +- '.X' (Section: CODE)CODE'
+---- End ----
+Lexer: Line 60
+Lexer: Line 60
+Lexer: Line 61
+---- -------- ALU/etc -------- ----
+	 NUMB  CHILD  NEXT  Line:61  Col:5
+   186    184     -1  +- 'OPCODE' (Section: CODE)CODE' STY ($00) Value Type:SYMBOL <STY >   SECTION:CODE
+   186    184     -1  +- 'OPCODE' (Section: CODE)CODE' STY ($00) Value Type:SYMBOL <STY >   SECTION:CODE
+   185     -1     -1     |  +- 'LABEL' (Section: CODE)CODE' 'Second'
+   183     -1     -1     +- 'LABEL' (Section: CODE)CODE' 'Here'
+---- End ----
+Lexer: Line 62
+Lexer: Line 62
+---- -------- ALU/etc -------- ----
+	 NUMB  CHILD  NEXT  Line:62  Col:5
+   189    187     -1  +- 'OPCODE' (Section: CODE)CODE' STX ($00) Value Type:SYMBOL <STX >   SECTION:CODE
+   189    187     -1  +- 'OPCODE' (Section: CODE)CODE' STX ($00) Value Type:SYMBOL <STX >   SECTION:CODE
+   188     -1     -1        +- 'LABEL' (Section: CODE)CODE' 'First'
+---- End ----
+Lexer: Line 63
+LexBuffer: We
+Back Fill We @ 0x0000
+---- -------- ALU/etc -------- ----
+	 NUMB  CHILD  NEXT  Line:63  Col:3
+   193    190     -1  +- 'OPCODE' (Section: CODE)CODE' STX ($00) Value Type:SYMBOL <STX >   SECTION:CODE
+   193    190     -1  +- 'OPCODE' (Section: CODE)CODE' STX ($00) Value Type:SYMBOL <STX >   SECTION:CODE
+   191    192     -1        +- 'LABEL' (Section: CODE)CODE' 'First'
+   192     -1     -1           +- '.Y' (Section: CODE)CODE'
+---- End ----
+Lexer: Line 64
+Lexer: Line 64
+Lexer: Line 65
+---- -------- ALU/etc -------- ----
+	 NUMB  CHILD  NEXT  Line:65  Col:5
+   197    195     -1  +- 'OPCODE' (Section: CODE)CODE' STX ($00) Value Type:SYMBOL <STX >   SECTION:CODE
+   197    195     -1  +- 'OPCODE' (Section: CODE)CODE' STX ($00) Value Type:SYMBOL <STX >   SECTION:CODE
+   196     -1     -1     |  +- 'LABEL' (Section: CODE)CODE' 'Second'
+   194     -1     -1     +- 'LABEL' (Section: CODE)CODE' 'We'
+---- End ----
+Lexer: Line 66
+Lexer: Line 67
+Lexer: Line 68
+Lexer: Line 69
+Lexer: Line 70
+Lexer: Line 70
+Lexer: Line 71
+Lexer: Line 71
+LexBuffer: Are
+Back Fill Are @ 0x0000
+---- -------- ALU/etc -------- ----
+	 NUMB  CHILD  NEXT  Line:71  Col:4
+   213    212     -1  +- 'OPCODE' (Section: CODE)CODE' JSR ($00) Value Type:SYMBOL <JSR >   SECTION:CODE
+   213    212     -1  +- 'OPCODE' (Section: CODE)CODE' JSR ($00) Value Type:SYMBOL <JSR >   SECTION:CODE
+---- End ----
+Lexer: Line 72
+Lexer: Line 72
+Lexer: Line 73
+---- -------- ALU/etc -------- ----
+	 NUMB  CHILD  NEXT  Line:73  Col:5
+   216    215     -1  +- 'OPCODE' (Section: CODE)CODE' JSR ($00) Value Type:SYMBOL <JSR >   SECTION:CODE
+   216    215     -1  +- 'OPCODE' (Section: CODE)CODE' JSR ($00) Value Type:SYMBOL <JSR >   SECTION:CODE
+   214     -1     -1     +- 'LABEL' (Section: CODE)CODE' 'Are'
+---- End ----
+Lexer: Line 74
+Lexer: Line 74
+---- -------- ALU/etc -------- ----
+	 NUMB  CHILD  NEXT  Line:74  Col:5
+   219    217     -1  +- 'OPCODE' (Section: CODE)CODE' JMP ($00) Value Type:SYMBOL <JMP >   SECTION:CODE
+   219    217     -1  +- 'OPCODE' (Section: CODE)CODE' JMP ($00) Value Type:SYMBOL <JMP >   SECTION:CODE
+   218     -1     -1        +- 'LABEL' (Section: CODE)CODE' 'First'
+---- End ----
+Lexer: Line 75
+Lexer: Line 75
+---- -------- ALU/etc -------- ----
+	 NUMB  CHILD  NEXT  Line:75  Col:5
+   222    220     -1  +- 'OPCODE' (Section: CODE)CODE' JMP ($00) Value Type:SYMBOL <JMP >   SECTION:CODE
+   222    220     -1  +- 'OPCODE' (Section: CODE)CODE' JMP ($00) Value Type:SYMBOL <JMP >   SECTION:CODE
+   221     -1     -1        +- 'LABEL' (Section: CODE)CODE' 'Second'
+---- End ----
+Lexer: Line 76
+---- -------- ALU/etc -------- ----
+	 NUMB  CHILD  NEXT  Line:76  Col:5
+   226    223     -1  +- 'OPCODE' (Section: CODE)CODE' JMP ($00) Value Type:SYMBOL <JMP >   SECTION:CODE
+   226    223     -1  +- 'OPCODE' (Section: CODE)CODE' JMP ($00) Value Type:SYMBOL <JMP >   SECTION:CODE
+   226    223     -1  +- 'OPCODE' (Section: CODE)CODE' JMP ($00) Value Type:SYMBOL <JMP >   SECTION:CODE
+   224     -1     -1           +- 'LABEL' (Section: CODE)CODE' 'First'
+---- End ----
+Lexer: Line 77
+Lexer: Line 78
+---- -------- ALU/etc -------- ----
+	 NUMB  CHILD  NEXT  Line:78  Col:5
+   230    227     -1  +- 'OPCODE' (Section: CODE)CODE' JMP ($00) Value Type:SYMBOL <JMP >   SECTION:CODE
+   230    227     -1  +- 'OPCODE' (Section: CODE)CODE' JMP ($00) Value Type:SYMBOL <JMP >   SECTION:CODE
+   230    227     -1  +- 'OPCODE' (Section: CODE)CODE' JMP ($00) Value Type:SYMBOL <JMP >   SECTION:CODE
+   228     -1     -1           +- 'LABEL' (Section: CODE)CODE' 'Second'
+---- End ----
+Lexer: Line 79
+Lexer: Line 79
+Lexer: Line 80
+Lexer: Line 80
+Lexer: Line 81
+Lexer: Line 81
+Lexer: Line 82
+Lexer: Line 82
+Lexer: Line 83
+Lexer: Line 83
+Lexer: Line 84
+Lexer: Line 84
+Lexer: Line 85
+LexBuffer: Go
+Back Fill Go @ 0x0000
+Back Fill Go @ 0x0000
+Lexer: Line 86
+Lexer: Line 86
+---- -------- ALU/etc -------- ----
+	 NUMB  CHILD  NEXT  Line:86  Col:5
+   252    250     -1  +- 'OPCODE' (Section: CODE)CODE' DEC ($00) Value Type:SYMBOL <DEC >   SECTION:CODE
+   252    250     -1  +- 'OPCODE' (Section: CODE)CODE' DEC ($00) Value Type:SYMBOL <DEC >   SECTION:CODE
+   251     -1     -1     |  +- 'LABEL' (Section: CODE)CODE' 'First'
+   249     -1     -1     +- 'LABEL' (Section: CODE)CODE' 'Go'
+---- End ----
+Lexer: Line 87
+LexBuffer: Again
+Back Fill Again @ 0x0000
+Back Fill Again @ 0x0000
+---- -------- ALU/etc -------- ----
+	 NUMB  CHILD  NEXT  Line:87  Col:6
+   256    253     -1  +- 'OPCODE' (Section: CODE)CODE' DEC ($00) Value Type:SYMBOL <DEC >   SECTION:CODE
+   256    253     -1  +- 'OPCODE' (Section: CODE)CODE' DEC ($00) Value Type:SYMBOL <DEC >   SECTION:CODE
+   254    255     -1        +- 'LABEL' (Section: CODE)CODE' 'First'
+   255     -1     -1           +- '.X' (Section: CODE)CODE'
+---- End ----
+Lexer: Line 88
+Lexer: Line 88
+---- -------- ALU/etc -------- ----
+	 NUMB  CHILD  NEXT  Line:88  Col:5
+   260    258     -1  +- 'OPCODE' (Section: CODE)CODE' DEC ($00) Value Type:SYMBOL <DEC >   SECTION:CODE
+   260    258     -1  +- 'OPCODE' (Section: CODE)CODE' DEC ($00) Value Type:SYMBOL <DEC >   SECTION:CODE
+   259     -1     -1     |  +- 'LABEL' (Section: CODE)CODE' 'Second'
+   257     -1     -1     +- 'LABEL' (Section: CODE)CODE' 'Again'
+---- End ----
+Lexer: Line 89
+Lexer: Line 90
+---- -------- ALU/etc -------- ----
+	 NUMB  CHILD  NEXT  Line:90  Col:5
+   264    261     -1  +- 'OPCODE' (Section: CODE)CODE' DEC ($00) Value Type:SYMBOL <DEC >   SECTION:CODE
+   264    261     -1  +- 'OPCODE' (Section: CODE)CODE' DEC ($00) Value Type:SYMBOL <DEC >   SECTION:CODE
+   262    263     -1        +- 'LABEL' (Section: CODE)CODE' 'Second'
+   263     -1     -1           +- '.X' (Section: CODE)CODE'
+---- End ----
+Lexer: Line 91
+Lexer: Line 91
+---- -------- ALU/etc -------- ----
+	 NUMB  CHILD  NEXT  Line:91  Col:5
+   267    265     -1  +- 'OPCODE' (Section: CODE)CODE' INC ($00) Value Type:SYMBOL <INC >   SECTION:CODE
+   267    265     -1  +- 'OPCODE' (Section: CODE)CODE' INC ($00) Value Type:SYMBOL <INC >   SECTION:CODE
+   266     -1     -1        +- 'LABEL' (Section: CODE)CODE' 'First'
+---- End ----
+Lexer: Line 92
+---- -------- ALU/etc -------- ----
+	 NUMB  CHILD  NEXT  Line:92  Col:5
+   271    268     -1  +- 'OPCODE' (Section: CODE)CODE' INC ($00) Value Type:SYMBOL <INC >   SECTION:CODE
+   271    268     -1  +- 'OPCODE' (Section: CODE)CODE' INC ($00) Value Type:SYMBOL <INC >   SECTION:CODE
+   269    270     -1        +- 'LABEL' (Section: CODE)CODE' 'First'
+   270     -1     -1           +- '.X' (Section: CODE)CODE'
+---- End ----
+Lexer: Line 93
+Lexer: Line 93
+---- -------- ALU/etc -------- ----
+	 NUMB  CHILD  NEXT  Line:93  Col:5
+   274    272     -1  +- 'OPCODE' (Section: CODE)CODE' INC ($00) Value Type:SYMBOL <INC >   SECTION:CODE
+   274    272     -1  +- 'OPCODE' (Section: CODE)CODE' INC ($00) Value Type:SYMBOL <INC >   SECTION:CODE
+   273     -1     -1        +- 'LABEL' (Section: CODE)CODE' 'Second'
+---- End ----
+Lexer: Line 94
+Lexer: Line 95
+---- -------- ALU/etc -------- ----
+	 NUMB  CHILD  NEXT  Line:95  Col:5
+   278    275     -1  +- 'OPCODE' (Section: CODE)CODE' INC ($00) Value Type:SYMBOL <INC >   SECTION:CODE
+   278    275     -1  +- 'OPCODE' (Section: CODE)CODE' INC ($00) Value Type:SYMBOL <INC >   SECTION:CODE
+   276    277     -1        +- 'LABEL' (Section: CODE)CODE' 'Second'
+   277     -1     -1           +- '.X' (Section: CODE)CODE'
+---- End ----
+Lexer: Line 96
+Lexer: Line 96
+---- -------- ALU/etc -------- ----
+	 NUMB  CHILD  NEXT  Line:96  Col:5
+   282    279     -1  +- 'OPCODE' (Section: CODE)CODE' CPY ($00) Value Type:SYMBOL <CPY >   SECTION:CODE
+   282    279     -1  +- 'OPCODE' (Section: CODE)CODE' CPY ($00) Value Type:SYMBOL <CPY >   SECTION:CODE
+   282    279     -1  +- 'OPCODE' (Section: CODE)CODE' CPY ($00) Value Type:SYMBOL <CPY >   SECTION:CODE
+   280     -1     -1           +- 'NUMBER' (Section: CODE)CODE'$004A
+---- End ----
+Lexer: Line 97
+Lexer: Line 97
+---- -------- ALU/etc -------- ----
+	 NUMB  CHILD  NEXT  Line:97  Col:5
+   285    283     -1  +- 'OPCODE' (Section: CODE)CODE' CPY ($00) Value Type:SYMBOL <CPY >   SECTION:CODE
+   285    283     -1  +- 'OPCODE' (Section: CODE)CODE' CPY ($00) Value Type:SYMBOL <CPY >   SECTION:CODE
+   284     -1     -1        +- 'LABEL' (Section: CODE)CODE' 'First'
+---- End ----
+Lexer: Line 98
+Lexer: Line 98
+Lexer: Line 99
+---- -------- ALU/etc -------- ----
+	 NUMB  CHILD  NEXT  Line:99  Col:5
+   288    286     -1  +- 'OPCODE' (Section: CODE)CODE' CPY ($00) Value Type:SYMBOL <CPY >   SECTION:CODE
+   288    286     -1  +- 'OPCODE' (Section: CODE)CODE' CPY ($00) Value Type:SYMBOL <CPY >   SECTION:CODE
+   287     -1     -1        +- 'LABEL' (Section: CODE)CODE' 'Second'
+---- End ----
+Lexer: Line 100
+Lexer: Line 100
+---- -------- ALU/etc -------- ----
+	 NUMB  CHILD  NEXT  Line:100  Col:5
+   292    289     -1  +- 'OPCODE' (Section: CODE)CODE' CPX ($00) Value Type:SYMBOL <CPX >   SECTION:CODE
+   292    289     -1  +- 'OPCODE' (Section: CODE)CODE' CPX ($00) Value Type:SYMBOL <CPX >   SECTION:CODE
+   292    289     -1  +- 'OPCODE' (Section: CODE)CODE' CPX ($00) Value Type:SYMBOL <CPX >   SECTION:CODE
+   290     -1     -1           +- 'NUMBER' (Section: CODE)CODE'$006B
+---- End ----
+Lexer: Line 101
+Lexer: Line 101
+---- -------- ALU/etc -------- ----
+	 NUMB  CHILD  NEXT  Line:101  Col:5
+   295    293     -1  +- 'OPCODE' (Section: CODE)CODE' CPX ($00) Value Type:SYMBOL <CPX >   SECTION:CODE
+   295    293     -1  +- 'OPCODE' (Section: CODE)CODE' CPX ($00) Value Type:SYMBOL <CPX >   SECTION:CODE
+   294     -1     -1        +- 'LABEL' (Section: CODE)CODE' 'First'
+---- End ----
+Lexer: Line 102
+Lexer: Line 102
+Lexer: Line 103
+---- -------- ALU/etc -------- ----
+	 NUMB  CHILD  NEXT  Line:103  Col:5
+   298    296     -1  +- 'OPCODE' (Section: CODE)CODE' CPX ($00) Value Type:SYMBOL <CPX >   SECTION:CODE
+   298    296     -1  +- 'OPCODE' (Section: CODE)CODE' CPX ($00) Value Type:SYMBOL <CPX >   SECTION:CODE
+   297     -1     -1        +- 'LABEL' (Section: CODE)CODE' 'Second'
+---- End ----
+Lexer: Line 104
+Lexer: Line 104
+---- -------- ALU/etc -------- ----
+	 NUMB  CHILD  NEXT  Line:104  Col:5
+   301    299     -1  +- 'OPCODE' (Section: CODE)CODE' BIT ($00) Value Type:SYMBOL <BIT >   SECTION:CODE
+   301    299     -1  +- 'OPCODE' (Section: CODE)CODE' BIT ($00) Value Type:SYMBOL <BIT >   SECTION:CODE
+   300     -1     -1        +- 'LABEL' (Section: CODE)CODE' 'First'
+---- End ----
+Lexer: Line 105
+Lexer: Line 105
+Lexer: Line 106
+---- -------- ALU/etc -------- ----
+	 NUMB  CHILD  NEXT  Line:106  Col:5
+   304    302     -1  +- 'OPCODE' (Section: CODE)CODE' BIT ($00) Value Type:SYMBOL <BIT >   SECTION:CODE
+   304    302     -1  +- 'OPCODE' (Section: CODE)CODE' BIT ($00) Value Type:SYMBOL <BIT >   SECTION:CODE
+   303     -1     -1        +- 'LABEL' (Section: CODE)CODE' 'Second'
+---- End ----
+Lexer: Line 107
+---- -------- ALU/etc -------- ----
+	 NUMB  CHILD  NEXT  Line:107  Col:5
+   307    305     -1  +- 'OPCODE' (Section: CODE)CODE' ASL ($00) Value Type:SYMBOL <ASL >   SECTION:CODE
+   307    305     -1  +- 'OPCODE' (Section: CODE)CODE' ASL ($00) Value Type:SYMBOL <ASL >   SECTION:CODE
+   307    305     -1  +- 'OPCODE' (Section: CODE)CODE' ASL ($00) Value Type:SYMBOL <ASL >   SECTION:CODE
+---- End ----
+Lexer: Line 108
+---- -------- ALU/etc -------- ----
+	 NUMB  CHILD  NEXT  Line:108  Col:5
+   310    308     -1  +- 'OPCODE' (Section: CODE)CODE' LSR ($00) Value Type:SYMBOL <LSR >   SECTION:CODE
+   310    308     -1  +- 'OPCODE' (Section: CODE)CODE' LSR ($00) Value Type:SYMBOL <LSR >   SECTION:CODE
+   310    308     -1  +- 'OPCODE' (Section: CODE)CODE' LSR ($00) Value Type:SYMBOL <LSR >   SECTION:CODE
+---- End ----
+Lexer: Line 109
+---- -------- ALU/etc -------- ----
+	 NUMB  CHILD  NEXT  Line:109  Col:5
+   313    311     -1  +- 'OPCODE' (Section: CODE)CODE' ROR ($00) Value Type:SYMBOL <ROR >   SECTION:CODE
+   313    311     -1  +- 'OPCODE' (Section: CODE)CODE' ROR ($00) Value Type:SYMBOL <ROR >   SECTION:CODE
+   313    311     -1  +- 'OPCODE' (Section: CODE)CODE' ROR ($00) Value Type:SYMBOL <ROR >   SECTION:CODE
+---- End ----
+Lexer: Line 110
+---- -------- ALU/etc -------- ----
+	 NUMB  CHILD  NEXT  Line:110  Col:5
+   316    314     -1  +- 'OPCODE' (Section: CODE)CODE' ROL ($00) Value Type:SYMBOL <ROL >   SECTION:CODE
+   316    314     -1  +- 'OPCODE' (Section: CODE)CODE' ROL ($00) Value Type:SYMBOL <ROL >   SECTION:CODE
+   316    314     -1  +- 'OPCODE' (Section: CODE)CODE' ROL ($00) Value Type:SYMBOL <ROL >   SECTION:CODE
+---- End ----
+Lexer: Line 111
+Lexer: Line 111
+---- -------- ALU/etc -------- ----
+	 NUMB  CHILD  NEXT  Line:111  Col:5
+   319    317     -1  +- 'OPCODE' (Section: CODE)CODE' ASL ($00) Value Type:SYMBOL <ASL >   SECTION:CODE
+   319    317     -1  +- 'OPCODE' (Section: CODE)CODE' ASL ($00) Value Type:SYMBOL <ASL >   SECTION:CODE
+   318     -1     -1        +- 'LABEL' (Section: CODE)CODE' 'First'
+---- End ----
+Lexer: Line 112
+---- -------- ALU/etc -------- ----
+	 NUMB  CHILD  NEXT  Line:112  Col:5
+   323    320     -1  +- 'OPCODE' (Section: CODE)CODE' ASL ($00) Value Type:SYMBOL <ASL >   SECTION:CODE
+   323    320     -1  +- 'OPCODE' (Section: CODE)CODE' ASL ($00) Value Type:SYMBOL <ASL >   SECTION:CODE
+   321    322     -1        +- 'LABEL' (Section: CODE)CODE' 'First'
+   322     -1     -1           +- '.X' (Section: CODE)CODE'
+---- End ----
+Lexer: Line 113
+Lexer: Line 113
+---- -------- ALU/etc -------- ----
+	 NUMB  CHILD  NEXT  Line:113  Col:5
+   326    324     -1  +- 'OPCODE' (Section: CODE)CODE' ASL ($00) Value Type:SYMBOL <ASL >   SECTION:CODE
+   326    324     -1  +- 'OPCODE' (Section: CODE)CODE' ASL ($00) Value Type:SYMBOL <ASL >   SECTION:CODE
+   325     -1     -1        +- 'LABEL' (Section: CODE)CODE' 'Second'
+---- End ----
+Lexer: Line 114
+Lexer: Line 115
+---- -------- ALU/etc -------- ----
+	 NUMB  CHILD  NEXT  Line:115  Col:5
+   330    327     -1  +- 'OPCODE' (Section: CODE)CODE' ASL ($00) Value Type:SYMBOL <ASL >   SECTION:CODE
+   330    327     -1  +- 'OPCODE' (Section: CODE)CODE' ASL ($00) Value Type:SYMBOL <ASL >   SECTION:CODE
+   328    329     -1        +- 'LABEL' (Section: CODE)CODE' 'Second'
+   329     -1     -1           +- '.X' (Section: CODE)CODE'
+---- End ----
+Lexer: Line 116
+Lexer: Line 117
+Lexer: Line 117
+Lexer: Line 118
+Lexer: Line 118
+Lexer: Line 119
+Lexer: Line 119
+Lexer: Line 120
+Lexer: Line 120
+Lexer: Line 121
+Lexer: Line 121
+Lexer: Line 122
+Lexer: Line 122
+Lexer: Line 123
+Lexer: Line 123
+Lexer: Line 124
+Lexer: Line 124
+Lexer: Line 125
+Lexer: Line 125
+Lexer: Line 126
+Lexer: Line 126
+Lexer: Line 127
+Lexer: Line 127
+Lexer: Line 128
+Lexer: Line 128
+Lexer: Line 129
+Lexer: Line 129
+Lexer: Line 130
+Lexer: Line 130
+Lexer: Line 131
+Lexer: Line 131
+Lexer: Line 132
+Lexer: Line 132
+Lexer: Line 133
+Lexer: Line 134
+Lexer: Line 134
+Lexer: Line 135
+Lexer: Line 135
+Lexer: Line 136
+Lexer: Line 136
+Lexer: Line 137
+Lexer: Line 137
+Lexer: Line 138
+Lexer: Line 138
+Lexer: Line 139
+Lexer: Line 139
+Lexer: Line 140
+Lexer: Line 140
+Lexer: Line 141
+Lexer: Line 142
+Lexer: Line 142
+---- -------- ALU/etc -------- ----
+	 NUMB  CHILD  NEXT  Line:142  Col:5
+   358    355     -1  +- 'OPCODE' (Section: CODE)CODE' LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   358    355     -1  +- 'OPCODE' (Section: CODE)CODE' LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   358    355     -1  +- 'OPCODE' (Section: CODE)CODE' LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   356     -1     -1           +- 'NUMBER' (Section: CODE)CODE'$004A
+---- End ----
+Lexer: Line 143
+---- -------- ALU/etc -------- ----
+	 NUMB  CHILD  NEXT  Line:143  Col:5
+   363    359     -1  +- 'OPCODE' (Section: CODE)CODE' LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   363    359     -1  +- 'OPCODE' (Section: CODE)CODE' LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   363    359     -1  +- 'OPCODE' (Section: CODE)CODE' LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   361     -1    360           +- '.Y' (Section: CODE)CODE'
+   360     -1     -1           +- 'LABEL' (Section: CODE)CODE' 'First'
+---- End ----
+Lexer: Line 144
+Lexer: Line 144
+---- -------- ALU/etc -------- ----
+	 NUMB  CHILD  NEXT  Line:144  Col:5
+   368    364     -1  +- 'OPCODE' (Section: CODE)CODE' LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   368    364     -1  +- 'OPCODE' (Section: CODE)CODE' LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   368    364     -1  +- 'OPCODE' (Section: CODE)CODE' LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   366     -1     -1           +- 'NUMBER' (Section: CODE)CODE'$ABCD
+---- End ----
+Lexer: Line 145
+Lexer: Line 145
+---- -------- ALU/etc -------- ----
+	 NUMB  CHILD  NEXT  Line:145  Col:5
+   373    369     -1  +- 'OPCODE' (Section: CODE)CODE' LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   373    369     -1  +- 'OPCODE' (Section: CODE)CODE' LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   373    369     -1  +- 'OPCODE' (Section: CODE)CODE' LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   373    369     -1  +- 'OPCODE' (Section: CODE)CODE' LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   371     -1     -1              +- 'NUMBER' (Section: CODE)CODE'$ABCD
+---- End ----
+Lexer: Line 146
+Lexer: Line 146
+---- -------- ALU/etc -------- ----
+	 NUMB  CHILD  NEXT  Line:146  Col:5
+   376    374     -1  +- 'OPCODE' (Section: CODE)CODE' LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   376    374     -1  +- 'OPCODE' (Section: CODE)CODE' LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   375     -1     -1        +- 'LABEL' (Section: CODE)CODE' 'First'
+---- End ----
+Lexer: Line 147
+---- -------- ALU/etc -------- ----
+	 NUMB  CHILD  NEXT  Line:147  Col:5
+   380    377     -1  +- 'OPCODE' (Section: CODE)CODE' LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   380    377     -1  +- 'OPCODE' (Section: CODE)CODE' LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   378    379     -1        +- 'LABEL' (Section: CODE)CODE' 'First'
+   379     -1     -1           +- '.X' (Section: CODE)CODE'
+---- End ----
+Lexer: Line 148
+Lexer: Line 148
+---- -------- ALU/etc -------- ----
+	 NUMB  CHILD  NEXT  Line:148  Col:5
+   383    381     -1  +- 'OPCODE' (Section: CODE)CODE' LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   383    381     -1  +- 'OPCODE' (Section: CODE)CODE' LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   382     -1     -1        +- 'LABEL' (Section: CODE)CODE' 'Second'
+---- End ----
+Lexer: Line 149
+---- -------- ALU/etc -------- ----
+	 NUMB  CHILD  NEXT  Line:149  Col:5
+   387    384     -1  +- 'OPCODE' (Section: CODE)CODE' LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   387    384     -1  +- 'OPCODE' (Section: CODE)CODE' LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   385    386     -1        +- 'LABEL' (Section: CODE)CODE' 'Second'
+   386     -1     -1           +- '.X' (Section: CODE)CODE'
+---- End ----
+Lexer: Line 150
+---- -------- ALU/etc -------- ----
+	 NUMB  CHILD  NEXT  Line:150  Col:5
+   391    388     -1  +- 'OPCODE' (Section: CODE)CODE' LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   391    388     -1  +- 'OPCODE' (Section: CODE)CODE' LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   389    390     -1        +- 'LABEL' (Section: CODE)CODE' 'Second'
+   390     -1     -1           +- '.Y' (Section: CODE)CODE'
+---- End ----
+Lexer: Line 151
+---- -------- ALU/etc -------- ----
+	 NUMB  CHILD  NEXT  Line:151  Col:5
+   396    392     -1  +- 'OPCODE' (Section: CODE)CODE' LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   396    392     -1  +- 'OPCODE' (Section: CODE)CODE' LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   396    392     -1  +- 'OPCODE' (Section: CODE)CODE' LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   394     -1    393           +- '.X' (Section: CODE)CODE'
+   393     -1     -1           +- 'LABEL' (Section: CODE)CODE' 'First'
+---- End ----
+Lexer: Line 152
+Lexer: Line 152
+Lexer: Line 153
+---- -------- ALU/etc -------- ----
+	 NUMB  CHILD  NEXT  Line:153  Col:5
+   401    397     -1  +- 'OPCODE' (Section: CODE)CODE' LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   401    397     -1  +- 'OPCODE' (Section: CODE)CODE' LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+---- End ----
+Lexer: Line 154
+Lexer: Line 154
+---- -------- ALU/etc -------- ----
+	 NUMB  CHILD  NEXT  Line:154  Col:5
+   405    402     -1  +- 'OPCODE' (Section: CODE)CODE' LDX ($00) Value Type:SYMBOL <LDX >   SECTION:CODE
+   405    402     -1  +- 'OPCODE' (Section: CODE)CODE' LDX ($00) Value Type:SYMBOL <LDX >   SECTION:CODE
+   405    402     -1  +- 'OPCODE' (Section: CODE)CODE' LDX ($00) Value Type:SYMBOL <LDX >   SECTION:CODE
+   403     -1     -1           +- 'NUMBER' (Section: CODE)CODE'$0045
+---- End ----
+Lexer: Line 155
+Lexer: Line 155
+---- -------- ALU/etc -------- ----
+	 NUMB  CHILD  NEXT  Line:155  Col:5
+   408    406     -1  +- 'OPCODE' (Section: CODE)CODE' LDX ($00) Value Type:SYMBOL <LDX >   SECTION:CODE
+   408    406     -1  +- 'OPCODE' (Section: CODE)CODE' LDX ($00) Value Type:SYMBOL <LDX >   SECTION:CODE
+   407     -1     -1        +- 'LABEL' (Section: CODE)CODE' 'First'
+---- End ----
+Lexer: Line 156
+---- -------- ALU/etc -------- ----
+	 NUMB  CHILD  NEXT  Line:156  Col:5
+   412    409     -1  +- 'OPCODE' (Section: CODE)CODE' LDX ($00) Value Type:SYMBOL <LDX >   SECTION:CODE
+   412    409     -1  +- 'OPCODE' (Section: CODE)CODE' LDX ($00) Value Type:SYMBOL <LDX >   SECTION:CODE
+   410    411     -1        +- 'LABEL' (Section: CODE)CODE' 'First'
+   411     -1     -1           +- '.Y' (Section: CODE)CODE'
+---- End ----
+Lexer: Line 157
+Lexer: Line 157
+---- -------- ALU/etc -------- ----
+	 NUMB  CHILD  NEXT  Line:157  Col:5
+   415    413     -1  +- 'OPCODE' (Section: CODE)CODE' LDX ($00) Value Type:SYMBOL <LDX >   SECTION:CODE
+   415    413     -1  +- 'OPCODE' (Section: CODE)CODE' LDX ($00) Value Type:SYMBOL <LDX >   SECTION:CODE
+   414     -1     -1        +- 'LABEL' (Section: CODE)CODE' 'Second'
+---- End ----
+Lexer: Line 158
+Lexer: Line 159
+---- -------- ALU/etc -------- ----
+	 NUMB  CHILD  NEXT  Line:159  Col:5
+   419    416     -1  +- 'OPCODE' (Section: CODE)CODE' LDX ($00) Value Type:SYMBOL <LDX >   SECTION:CODE
+   419    416     -1  +- 'OPCODE' (Section: CODE)CODE' LDX ($00) Value Type:SYMBOL <LDX >   SECTION:CODE
+   417    418     -1        +- 'LABEL' (Section: CODE)CODE' 'Second'
+   418     -1     -1           +- '.Y' (Section: CODE)CODE'
+---- End ----
+Lexer: Line 160
+Lexer: Line 160
+---- -------- ALU/etc -------- ----
+	 NUMB  CHILD  NEXT  Line:160  Col:5
+   423    420     -1  +- 'OPCODE' (Section: CODE)CODE' LDY ($00) Value Type:SYMBOL <LDY >   SECTION:CODE
+   423    420     -1  +- 'OPCODE' (Section: CODE)CODE' LDY ($00) Value Type:SYMBOL <LDY >   SECTION:CODE
+   423    420     -1  +- 'OPCODE' (Section: CODE)CODE' LDY ($00) Value Type:SYMBOL <LDY >   SECTION:CODE
+   421     -1     -1           +- 'NUMBER' (Section: CODE)CODE'$0061
+---- End ----
+Lexer: Line 161
+Lexer: Line 161
+---- -------- ALU/etc -------- ----
+	 NUMB  CHILD  NEXT  Line:161  Col:5
+   426    424     -1  +- 'OPCODE' (Section: CODE)CODE' LDY ($00) Value Type:SYMBOL <LDY >   SECTION:CODE
+   426    424     -1  +- 'OPCODE' (Section: CODE)CODE' LDY ($00) Value Type:SYMBOL <LDY >   SECTION:CODE
+   425     -1     -1        +- 'LABEL' (Section: CODE)CODE' 'First'
+---- End ----
+Lexer: Line 162
+---- -------- ALU/etc -------- ----
+	 NUMB  CHILD  NEXT  Line:162  Col:5
+   430    427     -1  +- 'OPCODE' (Section: CODE)CODE' LDY ($00) Value Type:SYMBOL <LDY >   SECTION:CODE
+   430    427     -1  +- 'OPCODE' (Section: CODE)CODE' LDY ($00) Value Type:SYMBOL <LDY >   SECTION:CODE
+   428    429     -1        +- 'LABEL' (Section: CODE)CODE' 'First'
+   429     -1     -1           +- '.X' (Section: CODE)CODE'
+---- End ----
+Lexer: Line 163
+Lexer: Line 163
+---- -------- ALU/etc -------- ----
+	 NUMB  CHILD  NEXT  Line:163  Col:5
+   433    431     -1  +- 'OPCODE' (Section: CODE)CODE' LDY ($00) Value Type:SYMBOL <LDY >   SECTION:CODE
+   433    431     -1  +- 'OPCODE' (Section: CODE)CODE' LDY ($00) Value Type:SYMBOL <LDY >   SECTION:CODE
+   432     -1     -1        +- 'LABEL' (Section: CODE)CODE' 'Second'
+---- End ----
+Lexer: Line 164
+---- -------- ALU/etc -------- ----
+	 NUMB  CHILD  NEXT  Line:164  Col:2
+   437    434     -1  +- 'OPCODE' (Section: CODE)CODE' LDY ($00) Value Type:SYMBOL <LDY >   SECTION:CODE
+   437    434     -1  +- 'OPCODE' (Section: CODE)CODE' LDY ($00) Value Type:SYMBOL <LDY >   SECTION:CODE
+   435    436     -1        +- 'LABEL' (Section: CODE)CODE' 'Second'
+   436     -1     -1           +- '.X' (Section: CODE)CODE'
+---- End ----
+Lexer: Line 165
+Lexer: Line 166
+Lexer: Line 166
+Lexer: Line 167
+Lexer: Line 167
+Lexer: Line 168
+Lexer: Line 168
+Lexer: Line 169
+Lexer: Line 169
+Lexer: Line 170
+Lexer: Line 170
+Lexer: Line 171
+Lexer: Line 171
+Lexer: Line 172
+Lexer: Line 172
+Lexer: Line 173
+Lexer: Line 173
+Lexer: Line 174
+Lexer: Line 174
+Lexer: Line 175
+Lexer: Line 175
+Lexer: Line 176
+Lexer: Line 176
+Lexer: Line 177
+Lexer: Line 177
+Lexer: Line 178
+Lexer: Line 178
+Lexer: Line 179
+Lexer: Line 179
+Lexer: Line 180
+Lexer: Line 180
+Lexer: Line 181
+Lexer: Line 181
+Lexer: Line 182
+Lexer: Line 182
+Lexer: Line 183
+Lexer: Line 183
+Lexer: Line 184
+Lexer: Line 184
+Lexer: Line 185
+Lexer: Line 185
+Lexer: Line 186
+Lexer: Line 186
+Lexer: Line 187
+Lexer: Line 187
+Lexer: Line 188
+Lexer: Line 188
+Lexer: Line 189
+Lexer: Line 189
+Lexer: Line 190
+Lexer: Line 190
+Lexer: Line 191
+Lexer: Line 191
+Lexer: Line 192
+Lexer: Line 192
+Lexer: Line 193
+Lexer: Line 193
+Lexer: Line 194
+Lexer: Line 194
+Lexer: Line 195
+Lexer: Line 195
+Lexer: Line 196
+Lexer: Line 197
+Lexer: Line 197
+Lexer: Line 198
+Lexer: Line 198
+Lexer: Line 199
+Lexer: Line 199
+Lexer: Line 200
+Lexer: Line 200
+Lexer: Line 201
+Lexer: Line 201
+Lexer: Line 202
+Lexer: Line 202
+Lexer: Line 203
+Lexer: Line 203
+Lexer: Line 204
+Lexer: Line 204
+Lexer: Line 205
+Lexer: Line 206
+Lexer: Line 206
+TypeChain:xyx  xyx
+    Chain Item Type:TYPE SPEC: Type:GLOBAL SCOPE
+    Chain Item Type:TYPE SPEC: Type:CHAR
+
+Lexer: Line 207
+TypeChain:yxy  yxy
+    Chain Item Type:TYPE SPEC: Type:GLOBAL SCOPE
+    Chain Item Type:TYPE SPEC: Type:CHAR
+
+Lexer: Line 207
+TypeChain:one  one
+    Chain Item Type:TYPE SPEC: Type:GLOBAL SCOPE
+    Chain Item Type:TYPE SPEC: Type:CARD
+
+TypeChain:two  two
+    Chain Item Type:TYPE SPEC: Type:GLOBAL SCOPE
+    Chain Item Type:TYPE SPEC: Type:CARD
+
+Lexer: Line 208
+TypeChain:three  three
+    Chain Item Type:TYPE SPEC: Type:GLOBAL SCOPE
+    Chain Item Type:TYPE SPEC: Type:CARD
+
+Lexer: Line 208
+Lexer: Line 209
+Lexer: Line 210
+------------ Symbol Table --------------
+------------- Start -------------
+Start:      Start:Section = CODE
+      Address = $0000
+      Symbol is used AT:
+
+
+------------- First -------------
+First:      First:Section = PAGEZERO
+      Address = $0000
+      Symbol is used AT:
+
+
+------------- LOCALS -------------
+LOCALSSection:LOCALS:Start:$0000 Size:$0100 MODE:R/W:ABSOLUTE Address Size:WORD
+
+------------- xyx -------------
+xyx:      xyx:Section = GLOBALS
+        Chain Item Type:TYPE SPEC: Type:GLOBAL SCOPE
+        Chain Item Type:TYPE SPEC: Type:CHAR
+      Address = $0000
+      Symbol is used AT:
+
+
+------------- one -------------
+one:      one:Section = GLOBALS
+        Chain Item Type:TYPE SPEC: Type:GLOBAL SCOPE
+        Chain Item Type:TYPE SPEC: Type:CARD
+      Address = $0000
+      Symbol is used AT:
+
+
+------------- NONE -------------
+NONESection:NONE:Start:$0000 Size:$0000 MODE:RO:ABSOLUTE Address Size:WORD
+
+------------- ThirdW -------------
+ThirdW:      ThirdW:Section = GLOBALS
+      Address = $0000
+      Symbol is used AT:
+
+
+------------- zXX -------------
+zXX:      zXX:Section = GLOBALS
+        Chain Item Type:TYPE SPEC: Type:GLOBAL SCOPE
+        Chain Item Type:TYPE SPEC: Type:INT
+        Chain Item Type:TYPE SPEC: Type:POINTER
+        Chain Item Type:TYPE SPEC: Type:ARRAY
+      Address = $0000
+      Symbol is used AT:
+
+
+------------- Astring -------------
+Astring:      Astring:Section = STRINGS
+      Address = $0000
+      Symbol is used AT:
+
+
+------------- Here -------------
+Here:      Here:Section = CODE
+      Address = $0000
+      Symbol is used AT:
+
+
+------------- STRINGS -------------
+STRINGSSection:STRINGS:Start:$0000 Size:$0100 MODE:RO:ABSOLUTE Address Size:WORD
+
+------------- three -------------
+three:      three:Section = GLOBALS
+        Chain Item Type:TYPE SPEC: Type:GLOBAL SCOPE
+        Chain Item Type:TYPE SPEC: Type:CARD
+      Address = $0000
+      Symbol is used AT:
+
+
+------------- Second -------------
+Second:      Second:Section = GLOBALS
+      Address = $0000
+      Symbol is used AT:
+
+
+------------- We -------------
+We:      We:Section = CODE
+      Address = $0000
+      Symbol is used AT:
+
+
+------------- two -------------
+two:      two:Section = GLOBALS
+        Chain Item Type:TYPE SPEC: Type:GLOBAL SCOPE
+        Chain Item Type:TYPE SPEC: Type:CARD
+      Address = $0000
+      Symbol is used AT:
+
+
+------------- DataBuff -------------
+DataBuff:      DataBuff:Section = GLOBALS
+        Chain Item Type:TYPE SPEC: Type:GLOBAL SCOPE
+        Chain Item Type:TYPE SPEC: Type:CHAR
+        Chain Item Type:TYPE SPEC: Type:ARRAY
+      Address = $0000
+      Symbol is used AT:
+
+
+------------- PAGEZERO -------------
+PAGEZEROSection:PAGEZERO:Start:$0000 Size:$00F0 MODE:R/W:ABSOLUTE Address Size:BYTE
+
+------------- ProcNum1 -------------
+ProcNum1:      Address = $0000
+      Parameters:
+		        Address = $0000
+        Symbol is used AT:
+
+
+		        Address = $0000
+        Symbol is used AT:
+
+
+		        Address = $0000
+        Symbol is used AT:
+
+      Symbol is used AT:
+
+Proceedure Local Variables:
+      ------------ x100 -----------
+        x100:Section = LOCALS
+          Chain Item Type:TYPE SPEC: Type:LOCAL SCOPE
+          Chain Item Type:TYPE SPEC: Type:BYTE
+        Address = $0000
+        Symbol is used AT:
+
+
+------------- StorageA -------------
+StorageA:      StorageA:Section = GLOBALS
+      Address = $0000
+      Symbol is used AT:
+
+
+------------- CString -------------
+CString:      CString:Section = STRINGS
+      Address = $0000
+      Symbol is used AT:
+
+
+------------- StorageB -------------
+StorageB:      StorageB:Section = GLOBALS
+      Address = $0000
+      Symbol is used AT:
+
+
+------------- CONST -------------
+CONSTSection:CONST:Start:$0000 Size:$0100 MODE:RO:ABSOLUTE Address Size:WORD
+
+------------- Yep -------------
+Yep:      Yep:Section = GLOBALS
+        Chain Item Type:TYPE SPEC: Type:GLOBAL SCOPE
+        Chain Item Type:TYPE SPEC: Type:CHAR
+      Address = $0000
+      Symbol is used AT:
+
+
+------------- Go -------------
+Go:      Go:Section = CODE
+      Address = $0000
+      Symbol is used AT:
+
+
+------------- Hey -------------
+Hey:      Hey:Section = CODE
+      Address = $0000
+      Symbol is used AT:
+
+Proceedure Local Variables:
+      ------------ cc -----------
+        cc:Section = LOCALS
+          Chain Item Type:TYPE SPEC: Type:LOCAL SCOPE
+          Chain Item Type:TYPE SPEC: Type:INT
+          Chain Item Type:TYPE SPEC: Type:POINTER
+          Chain Item Type:TYPE SPEC: Type:ARRAY
+          Chain Item Type:TYPE SPEC: Type:POINTER
+        Address = $0000
+        Symbol is used AT:
+
+
+      ------------ localA -----------
+        localA:Section = LOCALS
+          Chain Item Type:TYPE SPEC: Type:LOCAL SCOPE
+          Chain Item Type:TYPE SPEC: Type:CHAR
+        Address = $0000
+        Symbol is used AT:
+
+
+      ------------ localB -----------
+        localB:Section = LOCALS
+          Chain Item Type:TYPE SPEC: Type:LOCAL SCOPE
+          Chain Item Type:TYPE SPEC: Type:CHAR
+        Address = $0000
+        Symbol is used AT:
+
+
+      ------------ localC -----------
+        localC:Section = LOCALS
+          Chain Item Type:TYPE SPEC: Type:LOCAL SCOPE
+          Chain Item Type:TYPE SPEC: Type:CARD
+        Address = $0000
+        Symbol is used AT:
+
+
+      ------------ localD -----------
+        localD:Section = LOCALS
+          Chain Item Type:TYPE SPEC: Type:LOCAL SCOPE
+          Chain Item Type:TYPE SPEC: Type:CARD
+        Address = $0000
+        Symbol is used AT:
+
+
+      ------------ localE -----------
+        localE:Section = LOCALS
+          Chain Item Type:TYPE SPEC: Type:LOCAL SCOPE
+          Chain Item Type:TYPE SPEC: Type:CARD
+        Address = $0000
+        Symbol is used AT:
+
+
+      ------------ localF -----------
+        localF:Section = LOCALS
+          Chain Item Type:TYPE SPEC: Type:LOCAL SCOPE
+          Chain Item Type:TYPE SPEC: Type:BYTE
+        Address = $0000
+        Symbol is used AT:
+
+
+      ------------ la -----------
+        la:Section = LOCALS
+          Chain Item Type:TYPE SPEC: Type:LOCAL SCOPE
+          Chain Item Type:TYPE SPEC: Type:CARD
+        Address = $0000
+        Symbol is used AT:
+
+
+      ------------ lb -----------
+        lb:Section = LOCALS
+          Chain Item Type:TYPE SPEC: Type:LOCAL SCOPE
+          Chain Item Type:TYPE SPEC: Type:CARD
+        Address = $0000
+        Symbol is used AT:
+
+
+      ------------ lc -----------
+        lc:Section = LOCALS
+          Chain Item Type:TYPE SPEC: Type:LOCAL SCOPE
+          Chain Item Type:TYPE SPEC: Type:CARD
+        Address = $0000
+        Symbol is used AT:
+
+
+      ------------ ld -----------
+        ld:Section = LOCALS
+          Chain Item Type:TYPE SPEC: Type:LOCAL SCOPE
+          Chain Item Type:TYPE SPEC: Type:CARD
+        Address = $0000
+        Symbol is used AT:
+
+
+      ------------ le -----------
+        le:Section = LOCALS
+          Chain Item Type:TYPE SPEC: Type:LOCAL SCOPE
+          Chain Item Type:TYPE SPEC: Type:CARD
+        Address = $0000
+        Symbol is used AT:
+
+
+      ------------ lf -----------
+        lf:Section = LOCALS
+          Chain Item Type:TYPE SPEC: Type:LOCAL SCOPE
+          Chain Item Type:TYPE SPEC: Type:CARD
+        Address = $0000
+        Symbol is used AT:
+
+
+      ------------ x -----------
+        x:Section = LOCALS
+          Chain Item Type:TYPE SPEC: Type:LOCAL SCOPE
+          Chain Item Type:TYPE SPEC: Type:INT
+        Address = $0000
+        Symbol is used AT:
+
+
+      ------------ y -----------
+        y:Section = LOCALS
+          Chain Item Type:TYPE SPEC: Type:LOCAL SCOPE
+          Chain Item Type:TYPE SPEC: Type:INT
+        Address = $0000
+        Symbol is used AT:
+
+
+      ------------ z -----------
+        z:Section = LOCALS
+          Chain Item Type:TYPE SPEC: Type:LOCAL SCOPE
+          Chain Item Type:TYPE SPEC: Type:INT
+        Address = $0000
+        Symbol is used AT:
+
+
+------------- Again -------------
+Again:      Again:Section = CODE
+      Address = $0000
+      Symbol is used AT:
+
+
+------------- yxy -------------
+yxy:      yxy:Section = GLOBALS
+        Chain Item Type:TYPE SPEC: Type:GLOBAL SCOPE
+        Chain Item Type:TYPE SPEC: Type:CHAR
+      Address = $0000
+      Symbol is used AT:
+
+
+------------- FuncName2 -------------
+FuncName2:      Address = $0000
+      Parameters:
+		        Address = $0000
+        Symbol is used AT:
+
+
+		        Address = $0000
+        Symbol is used AT:
+
+
+		        Address = $0000
+        Symbol is used AT:
+
+      Symbol is used AT:
+
+Proceedure Local Variables:
+      ------------ cx100 -----------
+        cx100:Section = LOCALS
+          Chain Item Type:TYPE SPEC: Type:LOCAL SCOPE
+          Chain Item Type:TYPE SPEC: Type:CARD
+        Address = $0000
+        Symbol is used AT:
+
+
+      ------------ pData -----------
+        pData:Section = LOCALS
+          Chain Item Type:TYPE SPEC: Type:LOCAL SCOPE
+          Chain Item Type:TYPE SPEC: Type:CHAR
+          Chain Item Type:TYPE SPEC: Type:POINTER
+        Address = $0000
+        Symbol is used AT:
+
+
+      ------------ aData -----------
+        aData:Section = LOCALS
+          Chain Item Type:TYPE SPEC: Type:LOCAL SCOPE
+          Chain Item Type:TYPE SPEC: Type:CHAR
+          Chain Item Type:TYPE SPEC: Type:ARRAY
+        Address = $0000
+        Symbol is used AT:
+
+
+      ------------ paData -----------
+        paData:Section = LOCALS
+          Chain Item Type:TYPE SPEC: Type:LOCAL SCOPE
+          Chain Item Type:TYPE SPEC: Type:CHAR
+          Chain Item Type:TYPE SPEC: Type:POINTER
+          Chain Item Type:TYPE SPEC: Type:ARRAY
+        Address = $0000
+        Symbol is used AT:
+
+
+      ------------ a -----------
+        a:Section = LOCALS
+          Chain Item Type:TYPE SPEC: Type:LOCAL SCOPE
+          Chain Item Type:TYPE SPEC: Type:INT
+        Address = $0000
+        Symbol is used AT:
+
+
+      ------------ b -----------
+        b:Section = LOCALS
+          Chain Item Type:TYPE SPEC: Type:LOCAL SCOPE
+          Chain Item Type:TYPE SPEC: Type:INT
+        Address = $0000
+        Symbol is used AT:
+
+
+      ------------ c -----------
+        c:Section = LOCALS
+          Chain Item Type:TYPE SPEC: Type:LOCAL SCOPE
+          Chain Item Type:TYPE SPEC: Type:INT
+        Address = $0000
+        Symbol is used AT:
+
+
+      ------------ d -----------
+        d:Section = LOCALS
+          Chain Item Type:TYPE SPEC: Type:LOCAL SCOPE
+          Chain Item Type:TYPE SPEC: Type:INT
+        Address = $0000
+        Symbol is used AT:
+
+
+------------- VECTOR -------------
+VECTORSection:VECTOR:Start:$0000 Size:$0006 MODE:RO:ABSOLUTE Address Size:WORD
+
+------------- Are -------------
+Are:      Are:Section = CODE
+      Address = $0000
+      Symbol is used AT:
+
+
+------------- CodeDB -------------
+CodeDB:      CodeDB:Section = CONST
+      Address = $0000
+      Symbol is used AT:
+
+
+------------- Stuff -------------
+Stuff:      Stuff:Section = GLOBALS
+        Chain Item Type:TYPE SPEC: Type:GLOBAL SCOPE
+        Chain Item Type:TYPE SPEC: Type:CHAR
+      Address = $0000
+      Symbol is used AT:
+
+
+------------- PARAMS -------------
+PARAMSSection:PARAMS:Start:$0000 Size:$0020 MODE:R/W:ABSOLUTE Address Size:WORD
+
+------------- STACK -------------
+STACKSection:STACK:Start:$0000 Size:$0100 MODE:R/W:ABSOLUTE Address Size:WORD
+
+------------- yYY -------------
+yYY:      yYY:Section = GLOBALS
+        Chain Item Type:TYPE SPEC: Type:GLOBAL SCOPE
+        Chain Item Type:TYPE SPEC: Type:INT
+        Chain Item Type:TYPE SPEC: Type:POINTER
+        Chain Item Type:TYPE SPEC: Type:ARRAY
+      Address = $0000
+      Symbol is used AT:
+
+
+------------- xYY -------------
+xYY:      xYY:Section = GLOBALS
+        Chain Item Type:TYPE SPEC: Type:GLOBAL SCOPE
+        Chain Item Type:TYPE SPEC: Type:INT
+        Chain Item Type:TYPE SPEC: Type:POINTER
+        Chain Item Type:TYPE SPEC: Type:ARRAY
+      Address = $0000
+      Symbol is used AT:
+
+
+------------- VREG -------------
+VREGSection:VREG:Start:$0000 Size:$0010 MODE:R/W:RELOCATALE Address Size:BYTE
+
+------------- Avar -------------
+Avar:      Avar:Section = GLOBALS
+        Chain Item Type:TYPE SPEC: Type:GLOBAL SCOPE
+        Chain Item Type:TYPE SPEC: Type:INT
+        Chain Item Type:TYPE SPEC: Type:POINTER
+        Chain Item Type:TYPE SPEC: Type:ARRAY
+      Address = $0000
+      Symbol is used AT:
+
+
+------------- GLOBALS -------------
+GLOBALSSection:GLOBALS:Start:$0000 Size:$0100 MODE:R/W:ABSOLUTE Address Size:WORD
+
+------------- ForthL -------------
+ForthL:      ForthL:Section = PAGEZERO
+      Address = $0000
+      Symbol is used AT:
+
+
+------------- Cvar -------------
+Cvar:      Cvar:Section = GLOBALS
+        Chain Item Type:TYPE SPEC: Type:GLOBAL SCOPE
+        Chain Item Type:TYPE SPEC: Type:CARD
+      Address = $0000
+      Symbol is used AT:
+
+
+------------- CODE -------------
+CODESection:CODE:Start:$0000 Size:$0100 MODE:RO:ABSOLUTE Address Size:WORD
+
+	 NUMB  CHILD  NEXT
+     1      2     -1  +- 'ROOT'
+     2      3    563     +- 'MODULE' (Section: NONE)NONE'
+     3      4     10     |  +- 'INT' (Section: CODE)CODE'
+     4      5     -1     |  |  +- 'POINTER' (Section: CODE)CODE'
+     5      6     -1     |  |     +- 'ARRAY' (Section: CODE)CODE'
+     6     -1      7     |  |        +- 'IDENT' (Section: CODE)CODE': Avar
+     7     -1      8     |  |        +- 'IDENT' (Section: CODE)CODE': xYY
+     8     -1      9     |  |        +- 'IDENT' (Section: CODE)CODE': yYY
+     9     -1     -1     |  |        +- 'IDENT' (Section: CODE)CODE': zXX
+    10     11     15     |  +- 'CHAR' (Section: CODE)CODE'
+    11     12     -1     |  |  +- 'ARRAY' (Section: CODE)CODE'
+    12     13     -1     |  |     +- 'IDENT' (Section: CODE)CODE': DataBuff
+    13     14     -1     |  |        +- 'ARRAY Dim' (Section: CODE)CODE'
+    14     -1     -1     |  |           +- 'NUMBER' (Section: CODE)CODE'$0064
+    15     16     17     |  +- 'CARD' (Section: CODE)CODE'
+    16     -1     -1     |  |  +- 'IDENT' (Section: CODE)CODE': Cvar
+    17     18     30     |  +- 'CHAR' (Section: CODE)CODE'
+    18     -1     19     |  |  +- 'IDENT' (Section: CODE)CODE': Stuff
+    19     -1     -1     |  |  +- 'IDENT' (Section: CODE)CODE': Yep
+    30     20     31     |  +- 'TYPE' (Section: CODE)CODE'
+    20     28     -1     |  |  +- 'TYPE Name' (Section: CODE)CODE': Junk
+    28     24     29     |  |     +- 'FIELDS' (Section: CODE)CODE'
+    24     21     27     |  |     |  +- 'CHAR' (Section: CODE)CODE'
+    21     -1     22     |  |     |  |  +- 'IDENT' (Section: CODE)CODE': q
+    22     -1     23     |  |     |  |  +- 'IDENT' (Section: CODE)CODE': e
+    23     -1     -1     |  |     |  |  +- 'IDENT' (Section: CODE)CODE': d
+    27     25     -1     |  |     |  +- 'INT' (Section: CODE)CODE'
+    25     26     -1     |  |     |     +- 'POINTER' (Section: CODE)CODE'
+    26     -1     -1     |  |     |        +- 'IDENT' (Section: CODE)CODE': pX
+    29     -1     -1     |  |     +- 'TYPE Fields End' (Section: CODE)CODE'
+    31     84     85     |  +- 'INT' (Section: CODE)CODE'
+    84     32     -1     |  |  +- 'FUNC' (Section: CODE)CODE'
+    32     -1     41     |  |     +- 'IDENT' (Section: CODE)CODE': FuncName2
+    41     36     43     |  |     +- 'Param LIST' (Section: CODE)CODE'
+    36     35     40     |  |     |  +- 'CARD' (Section: CODE)CODE'
+    35     33     -1     |  |     |  |  +- 'POINTER' (Section: CODE)CODE'
+    33     -1     34     |  |     |  |     +- 'IDENT' (Section: CODE)CODE': FuncName2
+    34     -1     -1     |  |     |  |     +- 'IDENT' (Section: CODE)CODE': FuncName2
+    40     37     -1     |  |     |  +- 'CHAR' (Section: CODE)CODE'
+    37     39     -1     |  |     |     +- 'ARRAY' (Section: CODE)CODE': FuncName2
+    39     38     -1     |  |     |        +- 'POINTER' (Section: CODE)CODE'
+    38     -1     -1     |  |     |           +- 'IDENT' (Section: CODE)CODE': FuncName2
+    43     42     -1     |  |     +- 'Body' (Section: CODE)CODE'
+    42     45     63     |  |        +- 'LOCAL Variables' (Section: CODE)CODE'
+    45     44     48     |  |        |  +- 'CARD' (Section: CODE)CODE'
+    44     -1     -1     |  |        |  |  +- 'IDENT' (Section: CODE)CODE': cx100
+    48     46     53     |  |        |  +- 'CHAR' (Section: CODE)CODE'
+    46     47     -1     |  |        |  |  +- 'POINTER' (Section: CODE)CODE'
+    47     -1     -1     |  |        |  |     +- 'IDENT' (Section: CODE)CODE': pData
+    53     49     57     |  |        |  +- 'CHAR' (Section: CODE)CODE'
+    49     50     -1     |  |        |  |  +- 'ARRAY' (Section: CODE)CODE': FuncName2
+    50     51     -1     |  |        |  |     +- 'IDENT' (Section: CODE)CODE': aData
+    51     52     -1     |  |        |  |        +- 'ARRAY Dim' (Section: CODE)CODE'
+    52     -1     -1     |  |        |  |           +- 'NUMBER' (Section: CODE)CODE'$0000
+    57     54     62     |  |        |  +- 'CHAR' (Section: CODE)CODE'
+    54     55     -1     |  |        |  |  +- 'POINTER' (Section: CODE)CODE'
+    55     56     -1     |  |        |  |     +- 'ARRAY' (Section: CODE)CODE': FuncName2
+    56     -1     -1     |  |        |  |        +- 'IDENT' (Section: CODE)CODE': paData
+    62     58     -1     |  |        |  +- 'INT' (Section: CODE)CODE'
+    58     -1     59     |  |        |     +- 'IDENT' (Section: CODE)CODE': a
+    59     -1     60     |  |        |     +- 'IDENT' (Section: CODE)CODE': b
+    60     -1     61     |  |        |     +- 'IDENT' (Section: CODE)CODE': c
+    61     -1     -1     |  |        |     +- 'IDENT' (Section: CODE)CODE': d
+    63     65     -1     |  |        +- 'STATEMENTS' (Section: CODE)CODE'
+    65     64     74     |  |           +- 'Assign =' (Section: CODE)CODE'
+    64     69     -1     |  |           |  +- 'LOCAL Variable' (Section: CODE)CODE': a
+    69     71     -1     |  |           |     +- 'SUB' (Section: CODE)CODE'
+    71     72     67     |  |           |        +- 'MUL' (Section: CODE)CODE'
+    72     -1     70     |  |           |        |  +- 'LOCAL Variable' (Section: CODE)CODE': d
+    70     -1     -1     |  |           |        |  +- 'LOCAL Variable' (Section: CODE)CODE': c
+    67     68     -1     |  |           |        +- 'ADD' (Section: CODE)CODE': FuncName2
+    68     -1     66     |  |           |           +- 'LOCAL Variable' (Section: CODE)CODE': b
+    66     -1     -1     |  |           |           +- 'LOCAL Variable' (Section: CODE)CODE': a
+    74     73     80     |  |           +- 'Assign =' (Section: CODE)CODE'
+    73     76     -1     |  |           |  +- 'LOCAL Variable' (Section: CODE)CODE': a
+    76     78     -1     |  |           |     +- 'SUB' (Section: CODE)CODE'
+    78     79     75     |  |           |        +- 'MUL' (Section: CODE)CODE'
+    79     -1     77     |  |           |        |  +- 'LOCAL Variable' (Section: CODE)CODE': d
+    77     -1     -1     |  |           |        |  +- 'LOCAL Variable' (Section: CODE)CODE': c
+    75     -1     -1     |  |           |        +- 'LOCAL Variable' (Section: CODE)CODE': b
+    80     82     -1     |  |           +- 'RETURN' (Section: CODE)CODE'
+    82     83     -1     |  |              +- 'SUB' (Section: CODE)CODE'
+    83     -1     81     |  |                 +- 'GLOBAL VAR' (Section: CODE)CODE'
+    81     -1     -1     |  |                 +- 'LOCAL Variable' (Section: CODE)CODE': cx100
+    85     86    100     |  +- 'PROC' (Section: CODE)CODE'
+    86     92     -1     |  |  +- 'IDENT' (Section: CODE)CODE': ProcNum1
+    92     89     94     |  |     +- 'Param LIST' (Section: CODE)CODE'
+    89     87     91     |  |     |  +- 'BYTE' (Section: CODE)CODE'
+    87     -1     88     |  |     |  |  +- 'IDENT' (Section: CODE)CODE': ProcNum1
+    88     -1     -1     |  |     |  |  +- 'IDENT' (Section: CODE)CODE': ProcNum1
+    91     90     -1     |  |     |  +- 'INT' (Section: CODE)CODE'
+    90     -1     -1     |  |     |     +- 'IDENT' (Section: CODE)CODE': ProcNum1
+    94     93     -1     |  |     +- 'Body' (Section: CODE)CODE'
+    93     96     97     |  |        +- 'LOCAL Variables' (Section: CODE)CODE'
+    96     95     -1     |  |        |  +- 'BYTE' (Section: CODE)CODE'
+    95     -1     -1     |  |        |     +- 'IDENT' (Section: CODE)CODE': x100
+    97     98     -1     |  |        +- 'STATEMENTS' (Section: CODE)CODE'
+    98     -1     -1     |  |           +- 'RETURN' (Section: CODE)CODE'
+   100     99     -1     |  +- 'IRQ-PROC' (Section: CODE)CODE'
+    99     -1    101     |     +- 'IDENT' (Section: CODE)CODE': Hey
+   101    102     -1     |     +- 'Body' (Section: CODE)CODE'
+   102     -1    115     |        +- 'Param LIST' (Section: CODE)CODE'
+   115    111    118     |        +- 'INT' (Section: CODE)CODE'
+   111    112     -1     |        |  +- 'POINTER' (Section: CODE)CODE'
+   112    113     -1     |        |     +- 'ARRAY' (Section: CODE)CODE': Hey
+   113    114     -1     |        |        +- 'POINTER' (Section: CODE)CODE'
+   114     -1     -1     |        |           +- 'IDENT' (Section: CODE)CODE': cc
+   118    116    122     |        +- 'CHAR' (Section: CODE)CODE'
+   116     -1    117     |        |  +- 'IDENT' (Section: CODE)CODE': localA
+   117     -1     -1     |        |  +- 'IDENT' (Section: CODE)CODE': localB
+   122    119    124     |        +- 'CARD' (Section: CODE)CODE'
+   119     -1    120     |        |  +- 'IDENT' (Section: CODE)CODE': localC
+   120     -1    121     |        |  +- 'IDENT' (Section: CODE)CODE': localD
+   121     -1     -1     |        |  +- 'IDENT' (Section: CODE)CODE': localE
+   124    123    131     |        +- 'BYTE' (Section: CODE)CODE'
+   123     -1     -1     |        |  +- 'IDENT' (Section: CODE)CODE': localF
+   131    125    135     |        +- 'CARD' (Section: CODE)CODE'
+   125     -1    126     |        |  +- 'IDENT' (Section: CODE)CODE': la
+   126     -1    127     |        |  +- 'IDENT' (Section: CODE)CODE': lb
+   127     -1    128     |        |  +- 'IDENT' (Section: CODE)CODE': lc
+   128     -1    129     |        |  +- 'IDENT' (Section: CODE)CODE': ld
+   129     -1    130     |        |  +- 'IDENT' (Section: CODE)CODE': le
+   130     -1     -1     |        |  +- 'IDENT' (Section: CODE)CODE': lf
+   135    132    110     |        +- 'INT' (Section: CODE)CODE'
+   132     -1    133     |        |  +- 'IDENT' (Section: CODE)CODE': x
+   133     -1    134     |        |  +- 'IDENT' (Section: CODE)CODE': y
+   134     -1     -1     |        |  +- 'IDENT' (Section: CODE)CODE': z
+   110    103    136     |        +- 'TYPE' (Section: CODE)CODE' Hey
+   103    108     -1     |        |  +- 'TYPE Name' (Section: CODE)CODE': Crud
+   108    105    109     |        |     +- 'FIELDS' (Section: CODE)CODE'
+   105    104    107     |        |     |  +- 'INT' (Section: CODE)CODE'
+   104     -1     -1     |        |     |  |  +- 'IDENT' (Section: CODE)CODE': CrudOne
+   107    106     -1     |        |     |  +- 'CHAR' (Section: CODE)CODE'
+   106     -1     -1     |        |     |     +- 'IDENT' (Section: CODE)CODE': CrudTwo
+   109     -1     -1     |        |     +- 'TYPE Fields End' (Section: CODE)CODE'
+   136    137     -1     |        +- 'STATEMENTS' (Section: CODE)CODE'
+   137    140    438     |           +- 'ASM' (Section: CODE)CODE': Hey
+   140    139    143     |           |  +- 'DS' (Section: CODE)CODE'
+   139     -1    138     |           |  |  +- 'NUMBER' (Section: CODE)CODE'$0040
+   138     -1     -1     |           |  |  +- 'LABEL' (Section: GLOBALS)GLOBALS' 'StorageA'
+   143    142    146     |           |  +- 'DS' (Section: CODE)CODE'
+   142     -1    141     |           |  |  +- 'NUMBER' (Section: CODE)CODE'$0010
+   141     -1     -1     |           |  |  +- 'LABEL' (Section: GLOBALS)GLOBALS' 'StorageB'
+   146    145    149     |           |  +- 'DB' (Section: CODE)CODE'
+   145     -1    144     |           |  |  +- 'NUMBER' (Section: CODE)CODE'$0001
+   144     -1     -1     |           |  |  +- 'LABEL' (Section: GLOBALS)GLOBALS' 'Second'
+   149    148    152     |           |  +- 'DW' (Section: CODE)CODE'
+   148     -1    147     |           |  |  +- 'NUMBER' (Section: CODE)CODE'$004D
+   147     -1     -1     |           |  |  +- 'LABEL' (Section: GLOBALS)GLOBALS' 'ThirdW'
+   152    151    155     |           |  +- 'DB' (Section: CODE)CODE'
+   151     -1    150     |           |  |  +- 'NUMBER' (Section: CODE)CODE'$0000
+   150     -1     -1     |           |  |  +- 'LABEL' (Section: PAGEZERO)PAGEZERO' 'First'
+   155    154    168     |           |  +- 'DL' (Section: CODE)CODE'
+   154     -1    153     |           |  |  +- 'NUMBER' (Section: CODE)CODE'$1234FEBA
+   153     -1     -1     |           |  |  +- 'LABEL' (Section: PAGEZERO)PAGEZERO' 'ForthL'
+   168    157    171     |           |  +- 'DB' (Section: CODE)CODE'
+   157     -1    158     |           |  |  +- 'NUMBER' (Section: CODE)CODE'$0001
+   158     -1    159     |           |  |  +- 'NUMBER' (Section: CODE)CODE'$0002
+   159     -1    160     |           |  |  +- 'NUMBER' (Section: CODE)CODE'$0003
+   160     -1    161     |           |  |  +- 'NUMBER' (Section: CODE)CODE'$0004
+   161     -1    162     |           |  |  +- 'NUMBER' (Section: CODE)CODE'$0005
+   162     -1    163     |           |  |  +- 'NUMBER' (Section: CODE)CODE'$0006
+   163     -1    164     |           |  |  +- 'NUMBER' (Section: CODE)CODE'$0007
+   164     -1    165     |           |  |  +- 'NUMBER' (Section: CODE)CODE'$0008
+   165     -1    166     |           |  |  +- 'CHAR-CONST' (Section: CODE)CODE'
+   166     -1    167     |           |  |  +- 'CHAR-CONST' (Section: CODE)CODE'
+   167     -1    156     |           |  |  +- 'CHAR-CONST' (Section: CODE)CODE'
+   156     -1     -1     |           |  |  +- 'LABEL' (Section: CONST)CONST' 'CodeDB'
+   171    170    174     |           |  +- 'DAS' (Section: CODE)CODE'
+   170     -1    169     |           |  |  +- 'STRING' (Section: CODE)CODE':'This is an ACTION! string'
+   169     -1     -1     |           |  |  +- 'LABEL' (Section: STRINGS)STRINGS' 'Astring'
+   174    173    178     |           |  +- 'DCS' (Section: CODE)CODE'
+   173     -1    172     |           |  |  +- 'STRING' (Section: CODE)CODE':'This is a C String'
+   172     -1     -1     |           |  |  +- 'LABEL' (Section: STRINGS)STRINGS' 'CString'
+   178    176    182     |           |  +- 'OPCODE' (Section: CODE)CODE' STY ($00) Value Type:SYMBOL <STY >   SECTION:CODE
+   178    176    182     |           |  +- 'OPCODE' (Section: CODE)CODE' STY ($00) Value Type:SYMBOL <STY >   SECTION:CODE
+   177     -1     -1     |           |  |  |  +- 'LABEL' (Section: CODE)CODE' 'First'
+   175     -1     -1     |           |  |  +- 'LABEL' (Section: CODE)CODE' 'Start'
+   182    179    186     |           |  +- 'OPCODE' (Section: CODE)CODE' STY ($00) Value Type:SYMBOL <STY >   SECTION:CODE
+   182    179    186     |           |  +- 'OPCODE' (Section: CODE)CODE' STY ($00) Value Type:SYMBOL <STY >   SECTION:CODE
+   180    181     -1     |           |  |     +- 'LABEL' (Section: CODE)CODE' 'First'
+   181     -1     -1     |           |  |        +- '.X' (Section: CODE)CODE'
+   186    184    189     |           |  +- 'OPCODE' (Section: CODE)CODE' STY ($00) Value Type:SYMBOL <STY >   SECTION:CODE
+   186    184    189     |           |  +- 'OPCODE' (Section: CODE)CODE' STY ($00) Value Type:SYMBOL <STY >   SECTION:CODE
+   185     -1     -1     |           |  |  |  +- 'LABEL' (Section: CODE)CODE' 'Second'
+   183     -1     -1     |           |  |  +- 'LABEL' (Section: CODE)CODE' 'Here'
+   189    187    193     |           |  +- 'OPCODE' (Section: CODE)CODE' STX ($00) Value Type:SYMBOL <STX >   SECTION:CODE
+   189    187    193     |           |  +- 'OPCODE' (Section: CODE)CODE' STX ($00) Value Type:SYMBOL <STX >   SECTION:CODE
+   188     -1     -1     |           |  |     +- 'LABEL' (Section: CODE)CODE' 'First'
+   193    190    197     |           |  +- 'OPCODE' (Section: CODE)CODE' STX ($00) Value Type:SYMBOL <STX >   SECTION:CODE
+   193    190    197     |           |  +- 'OPCODE' (Section: CODE)CODE' STX ($00) Value Type:SYMBOL <STX >   SECTION:CODE
+   191    192     -1     |           |  |     +- 'LABEL' (Section: CODE)CODE' 'First'
+   192     -1     -1     |           |  |        +- '.Y' (Section: CODE)CODE'
+   197    195    198     |           |  +- 'OPCODE' (Section: CODE)CODE' STX ($00) Value Type:SYMBOL <STX >   SECTION:CODE
+   197    195    198     |           |  +- 'OPCODE' (Section: CODE)CODE' STX ($00) Value Type:SYMBOL <STX >   SECTION:CODE
+   196     -1     -1     |           |  |  |  +- 'LABEL' (Section: CODE)CODE' 'Second'
+   194     -1     -1     |           |  |  +- 'LABEL' (Section: CODE)CODE' 'We'
+   198    199    200     |           |  +- 'POP' (Section: CODE)CODE'
+   198    199    200     |           |  +- 'POP' (Section: CODE)CODE'
+   200    201    202     |           |  +- 'POP' (Section: CODE)CODE'
+   201     -1     -1     |           |  |  +- '.Y' (Section: CODE)CODE'
+   202    203    204     |           |  +- 'PUSH' (Section: CODE)CODE'
+   203     -1     -1     |           |  |  +- '.X' (Section: CODE)CODE'
+   204    207    213     |           |  +- 'IFF' (Section: CODE)CODE'
+   207    206    208     |           |  |  +- 'EQU-TO' (Section: CODE)CODE'
+   206     -1    205     |           |  |  |  +- 'LABEL' (Section: CODE)CODE' 'First'
+   206     -1    205     |           |  |  |  +- 'LABEL' (Section: CODE)CODE' 'First'
+   208    209    211     |           |  |  +- 'THEN' (Section: CODE)CODE'
+   209    210     -1     |           |  |  |  +- 'LABEL' (Section: CODE)CODE' 'Hey'
+   210     -1     -1     |           |  |  |     +- 'LABEL' (Section: CODE)CODE' 'We'
+   211     -1     -1     |           |  |  +- 'FFI' (Section: CODE)CODE'
+   213    212    216     |           |  +- 'OPCODE' (Section: CODE)CODE' JSR ($00) Value Type:SYMBOL <JSR >   SECTION:CODE
+   213    212    216     |           |  +- 'OPCODE' (Section: CODE)CODE' JSR ($00) Value Type:SYMBOL <JSR >   SECTION:CODE
+   216    215    219     |           |  +- 'OPCODE' (Section: CODE)CODE' JSR ($00) Value Type:SYMBOL <JSR >   SECTION:CODE
+   216    215    219     |           |  +- 'OPCODE' (Section: CODE)CODE' JSR ($00) Value Type:SYMBOL <JSR >   SECTION:CODE
+   214     -1     -1     |           |  |  +- 'LABEL' (Section: CODE)CODE' 'Are'
+   219    217    222     |           |  +- 'OPCODE' (Section: CODE)CODE' JMP ($00) Value Type:SYMBOL <JMP >   SECTION:CODE
+   219    217    222     |           |  +- 'OPCODE' (Section: CODE)CODE' JMP ($00) Value Type:SYMBOL <JMP >   SECTION:CODE
+   218     -1     -1     |           |  |     +- 'LABEL' (Section: CODE)CODE' 'First'
+   222    220    226     |           |  +- 'OPCODE' (Section: CODE)CODE' JMP ($00) Value Type:SYMBOL <JMP >   SECTION:CODE
+   222    220    226     |           |  +- 'OPCODE' (Section: CODE)CODE' JMP ($00) Value Type:SYMBOL <JMP >   SECTION:CODE
+   221     -1     -1     |           |  |     +- 'LABEL' (Section: CODE)CODE' 'Second'
+   226    223    230     |           |  +- 'OPCODE' (Section: CODE)CODE' JMP ($00) Value Type:SYMBOL <JMP >   SECTION:CODE
+   226    223    230     |           |  +- 'OPCODE' (Section: CODE)CODE' JMP ($00) Value Type:SYMBOL <JMP >   SECTION:CODE
+   226    223    230     |           |  +- 'OPCODE' (Section: CODE)CODE' JMP ($00) Value Type:SYMBOL <JMP >   SECTION:CODE
+   224     -1     -1     |           |  |        +- 'LABEL' (Section: CODE)CODE' 'First'
+   230    227    232     |           |  +- 'OPCODE' (Section: CODE)CODE' JMP ($00) Value Type:SYMBOL <JMP >   SECTION:CODE
+   230    227    232     |           |  +- 'OPCODE' (Section: CODE)CODE' JMP ($00) Value Type:SYMBOL <JMP >   SECTION:CODE
+   230    227    232     |           |  +- 'OPCODE' (Section: CODE)CODE' JMP ($00) Value Type:SYMBOL <JMP >   SECTION:CODE
+   228     -1     -1     |           |  |        +- 'LABEL' (Section: CODE)CODE' 'Second'
+   228     -1     -1     |           |  |        +- 'LABEL' (Section: CODE)CODE' 'Second'
+   231     -1     -1     |           |  |  +- 'LABEL' (Section: CODE)CODE' 'Are'
+   231     -1     -1     |           |  |  +- 'LABEL' (Section: CODE)CODE' 'Are'
+   234     -1     -1     |           |  |  +- 'LABEL' (Section: CODE)CODE' 'Are'
+   234     -1     -1     |           |  |  +- 'LABEL' (Section: CODE)CODE' 'Are'
+   237     -1     -1     |           |  |  +- 'LABEL' (Section: CODE)CODE' 'Are'
+   237     -1     -1     |           |  |  +- 'LABEL' (Section: CODE)CODE' 'Are'
+   240     -1     -1     |           |  |  +- 'LABEL' (Section: CODE)CODE' 'Are'
+   240     -1     -1     |           |  |  +- 'LABEL' (Section: CODE)CODE' 'Are'
+   243     -1     -1     |           |  |  +- 'LABEL' (Section: CODE)CODE' 'Are'
+   243     -1     -1     |           |  |  +- 'LABEL' (Section: CODE)CODE' 'Are'
+   246     -1     -1     |           |  |  +- 'LABEL' (Section: CODE)CODE' 'Are'
+   252    250    256     |           |  +- 'OPCODE' (Section: CODE)CODE' DEC ($00) Value Type:SYMBOL <DEC >   SECTION:CODE
+   252    250    256     |           |  +- 'OPCODE' (Section: CODE)CODE' DEC ($00) Value Type:SYMBOL <DEC >   SECTION:CODE
+   251     -1     -1     |           |  |  |  +- 'LABEL' (Section: CODE)CODE' 'First'
+   249     -1     -1     |           |  |  +- 'LABEL' (Section: CODE)CODE' 'Go'
+   256    253    260     |           |  +- 'OPCODE' (Section: CODE)CODE' DEC ($00) Value Type:SYMBOL <DEC >   SECTION:CODE
+   256    253    260     |           |  +- 'OPCODE' (Section: CODE)CODE' DEC ($00) Value Type:SYMBOL <DEC >   SECTION:CODE
+   254    255     -1     |           |  |     +- 'LABEL' (Section: CODE)CODE' 'First'
+   255     -1     -1     |           |  |        +- '.X' (Section: CODE)CODE'
+   260    258    264     |           |  +- 'OPCODE' (Section: CODE)CODE' DEC ($00) Value Type:SYMBOL <DEC >   SECTION:CODE
+   260    258    264     |           |  +- 'OPCODE' (Section: CODE)CODE' DEC ($00) Value Type:SYMBOL <DEC >   SECTION:CODE
+   259     -1     -1     |           |  |  |  +- 'LABEL' (Section: CODE)CODE' 'Second'
+   257     -1     -1     |           |  |  +- 'LABEL' (Section: CODE)CODE' 'Again'
+   264    261    267     |           |  +- 'OPCODE' (Section: CODE)CODE' DEC ($00) Value Type:SYMBOL <DEC >   SECTION:CODE
+   264    261    267     |           |  +- 'OPCODE' (Section: CODE)CODE' DEC ($00) Value Type:SYMBOL <DEC >   SECTION:CODE
+   262    263     -1     |           |  |     +- 'LABEL' (Section: CODE)CODE' 'Second'
+   263     -1     -1     |           |  |        +- '.X' (Section: CODE)CODE'
+   267    265    271     |           |  +- 'OPCODE' (Section: CODE)CODE' INC ($00) Value Type:SYMBOL <INC >   SECTION:CODE
+   267    265    271     |           |  +- 'OPCODE' (Section: CODE)CODE' INC ($00) Value Type:SYMBOL <INC >   SECTION:CODE
+   266     -1     -1     |           |  |     +- 'LABEL' (Section: CODE)CODE' 'First'
+   271    268    274     |           |  +- 'OPCODE' (Section: CODE)CODE' INC ($00) Value Type:SYMBOL <INC >   SECTION:CODE
+   271    268    274     |           |  +- 'OPCODE' (Section: CODE)CODE' INC ($00) Value Type:SYMBOL <INC >   SECTION:CODE
+   269    270     -1     |           |  |     +- 'LABEL' (Section: CODE)CODE' 'First'
+   270     -1     -1     |           |  |        +- '.X' (Section: CODE)CODE'
+   274    272    278     |           |  +- 'OPCODE' (Section: CODE)CODE' INC ($00) Value Type:SYMBOL <INC >   SECTION:CODE
+   274    272    278     |           |  +- 'OPCODE' (Section: CODE)CODE' INC ($00) Value Type:SYMBOL <INC >   SECTION:CODE
+   273     -1     -1     |           |  |     +- 'LABEL' (Section: CODE)CODE' 'Second'
+   278    275    282     |           |  +- 'OPCODE' (Section: CODE)CODE' INC ($00) Value Type:SYMBOL <INC >   SECTION:CODE
+   278    275    282     |           |  +- 'OPCODE' (Section: CODE)CODE' INC ($00) Value Type:SYMBOL <INC >   SECTION:CODE
+   276    277     -1     |           |  |     +- 'LABEL' (Section: CODE)CODE' 'Second'
+   277     -1     -1     |           |  |        +- '.X' (Section: CODE)CODE'
+   282    279    285     |           |  +- 'OPCODE' (Section: CODE)CODE' CPY ($00) Value Type:SYMBOL <CPY >   SECTION:CODE
+   282    279    285     |           |  +- 'OPCODE' (Section: CODE)CODE' CPY ($00) Value Type:SYMBOL <CPY >   SECTION:CODE
+   282    279    285     |           |  +- 'OPCODE' (Section: CODE)CODE' CPY ($00) Value Type:SYMBOL <CPY >   SECTION:CODE
+   280     -1     -1     |           |  |        +- 'NUMBER' (Section: CODE)CODE'$004A
+   285    283    288     |           |  +- 'OPCODE' (Section: CODE)CODE' CPY ($00) Value Type:SYMBOL <CPY >   SECTION:CODE
+   285    283    288     |           |  +- 'OPCODE' (Section: CODE)CODE' CPY ($00) Value Type:SYMBOL <CPY >   SECTION:CODE
+   284     -1     -1     |           |  |     +- 'LABEL' (Section: CODE)CODE' 'First'
+   288    286    292     |           |  +- 'OPCODE' (Section: CODE)CODE' CPY ($00) Value Type:SYMBOL <CPY >   SECTION:CODE
+   288    286    292     |           |  +- 'OPCODE' (Section: CODE)CODE' CPY ($00) Value Type:SYMBOL <CPY >   SECTION:CODE
+   287     -1     -1     |           |  |     +- 'LABEL' (Section: CODE)CODE' 'Second'
+   292    289    295     |           |  +- 'OPCODE' (Section: CODE)CODE' CPX ($00) Value Type:SYMBOL <CPX >   SECTION:CODE
+   292    289    295     |           |  +- 'OPCODE' (Section: CODE)CODE' CPX ($00) Value Type:SYMBOL <CPX >   SECTION:CODE
+   292    289    295     |           |  +- 'OPCODE' (Section: CODE)CODE' CPX ($00) Value Type:SYMBOL <CPX >   SECTION:CODE
+   290     -1     -1     |           |  |        +- 'NUMBER' (Section: CODE)CODE'$006B
+   295    293    298     |           |  +- 'OPCODE' (Section: CODE)CODE' CPX ($00) Value Type:SYMBOL <CPX >   SECTION:CODE
+   295    293    298     |           |  +- 'OPCODE' (Section: CODE)CODE' CPX ($00) Value Type:SYMBOL <CPX >   SECTION:CODE
+   294     -1     -1     |           |  |     +- 'LABEL' (Section: CODE)CODE' 'First'
+   298    296    301     |           |  +- 'OPCODE' (Section: CODE)CODE' CPX ($00) Value Type:SYMBOL <CPX >   SECTION:CODE
+   298    296    301     |           |  +- 'OPCODE' (Section: CODE)CODE' CPX ($00) Value Type:SYMBOL <CPX >   SECTION:CODE
+   297     -1     -1     |           |  |     +- 'LABEL' (Section: CODE)CODE' 'Second'
+   301    299    304     |           |  +- 'OPCODE' (Section: CODE)CODE' BIT ($00) Value Type:SYMBOL <BIT >   SECTION:CODE
+   301    299    304     |           |  +- 'OPCODE' (Section: CODE)CODE' BIT ($00) Value Type:SYMBOL <BIT >   SECTION:CODE
+   300     -1     -1     |           |  |     +- 'LABEL' (Section: CODE)CODE' 'First'
+   304    302    307     |           |  +- 'OPCODE' (Section: CODE)CODE' BIT ($00) Value Type:SYMBOL <BIT >   SECTION:CODE
+   304    302    307     |           |  +- 'OPCODE' (Section: CODE)CODE' BIT ($00) Value Type:SYMBOL <BIT >   SECTION:CODE
+   303     -1     -1     |           |  |     +- 'LABEL' (Section: CODE)CODE' 'Second'
+   307    305    310     |           |  +- 'OPCODE' (Section: CODE)CODE' ASL ($00) Value Type:SYMBOL <ASL >   SECTION:CODE
+   307    305    310     |           |  +- 'OPCODE' (Section: CODE)CODE' ASL ($00) Value Type:SYMBOL <ASL >   SECTION:CODE
+   307    305    310     |           |  +- 'OPCODE' (Section: CODE)CODE' ASL ($00) Value Type:SYMBOL <ASL >   SECTION:CODE
+   310    308    313     |           |  +- 'OPCODE' (Section: CODE)CODE' LSR ($00) Value Type:SYMBOL <LSR >   SECTION:CODE
+   310    308    313     |           |  +- 'OPCODE' (Section: CODE)CODE' LSR ($00) Value Type:SYMBOL <LSR >   SECTION:CODE
+   310    308    313     |           |  +- 'OPCODE' (Section: CODE)CODE' LSR ($00) Value Type:SYMBOL <LSR >   SECTION:CODE
+   313    311    316     |           |  +- 'OPCODE' (Section: CODE)CODE' ROR ($00) Value Type:SYMBOL <ROR >   SECTION:CODE
+   313    311    316     |           |  +- 'OPCODE' (Section: CODE)CODE' ROR ($00) Value Type:SYMBOL <ROR >   SECTION:CODE
+   313    311    316     |           |  +- 'OPCODE' (Section: CODE)CODE' ROR ($00) Value Type:SYMBOL <ROR >   SECTION:CODE
+   316    314    319     |           |  +- 'OPCODE' (Section: CODE)CODE' ROL ($00) Value Type:SYMBOL <ROL >   SECTION:CODE
+   316    314    319     |           |  +- 'OPCODE' (Section: CODE)CODE' ROL ($00) Value Type:SYMBOL <ROL >   SECTION:CODE
+   316    314    319     |           |  +- 'OPCODE' (Section: CODE)CODE' ROL ($00) Value Type:SYMBOL <ROL >   SECTION:CODE
+   319    317    323     |           |  +- 'OPCODE' (Section: CODE)CODE' ASL ($00) Value Type:SYMBOL <ASL >   SECTION:CODE
+   319    317    323     |           |  +- 'OPCODE' (Section: CODE)CODE' ASL ($00) Value Type:SYMBOL <ASL >   SECTION:CODE
+   318     -1     -1     |           |  |     +- 'LABEL' (Section: CODE)CODE' 'First'
+   323    320    326     |           |  +- 'OPCODE' (Section: CODE)CODE' ASL ($00) Value Type:SYMBOL <ASL >   SECTION:CODE
+   323    320    326     |           |  +- 'OPCODE' (Section: CODE)CODE' ASL ($00) Value Type:SYMBOL <ASL >   SECTION:CODE
+   321    322     -1     |           |  |     +- 'LABEL' (Section: CODE)CODE' 'First'
+   322     -1     -1     |           |  |        +- '.X' (Section: CODE)CODE'
+   326    324    330     |           |  +- 'OPCODE' (Section: CODE)CODE' ASL ($00) Value Type:SYMBOL <ASL >   SECTION:CODE
+   326    324    330     |           |  +- 'OPCODE' (Section: CODE)CODE' ASL ($00) Value Type:SYMBOL <ASL >   SECTION:CODE
+   325     -1     -1     |           |  |     +- 'LABEL' (Section: CODE)CODE' 'Second'
+   330    327    331     |           |  +- 'OPCODE' (Section: CODE)CODE' ASL ($00) Value Type:SYMBOL <ASL >   SECTION:CODE
+   330    327    331     |           |  +- 'OPCODE' (Section: CODE)CODE' ASL ($00) Value Type:SYMBOL <ASL >   SECTION:CODE
+   328    329     -1     |           |  |     +- 'LABEL' (Section: CODE)CODE' 'Second'
+   329     -1     -1     |           |  |        +- '.X' (Section: CODE)CODE'
+   331     -1    332     |           |  +- 'OPCODE' (Section: CODE)CODE' BRK ($00) Value Type:SYMBOL <BRK >   SECTION:CODE
+   332     -1    333     |           |  +- 'OPCODE' (Section: CODE)CODE' CLC ($00) Value Type:SYMBOL <CLC >   SECTION:CODE
+   333     -1    334     |           |  +- 'OPCODE' (Section: CODE)CODE' CLD ($00) Value Type:SYMBOL <CLD >   SECTION:CODE
+   334     -1    335     |           |  +- 'OPCODE' (Section: CODE)CODE' CLI ($00) Value Type:SYMBOL <CLI >   SECTION:CODE
+   335     -1    336     |           |  +- 'OPCODE' (Section: CODE)CODE' CLV ($00) Value Type:SYMBOL <CLV >   SECTION:CODE
+   336     -1    337     |           |  +- 'OPCODE' (Section: CODE)CODE' DEX ($00) Value Type:SYMBOL <DEX >   SECTION:CODE
+   337     -1    338     |           |  +- 'OPCODE' (Section: CODE)CODE' DEY ($00) Value Type:SYMBOL <DEY >   SECTION:CODE
+   338     -1    339     |           |  +- 'OPCODE' (Section: CODE)CODE' INX ($00) Value Type:SYMBOL <INX >   SECTION:CODE
+   339     -1    340     |           |  +- 'OPCODE' (Section: CODE)CODE' INY ($00) Value Type:SYMBOL <INY >   SECTION:CODE
+   340     -1    341     |           |  +- 'OPCODE' (Section: CODE)CODE' NOP ($00) Value Type:SYMBOL <NOP >   SECTION:CODE
+   341     -1    342     |           |  +- 'OPCODE' (Section: CODE)CODE' PHA ($00) Value Type:SYMBOL <PHA >   SECTION:CODE
+   342     -1    343     |           |  +- 'OPCODE' (Section: CODE)CODE' PLA ($00) Value Type:SYMBOL <PLA >   SECTION:CODE
+   343     -1    344     |           |  +- 'OPCODE' (Section: CODE)CODE' PHP ($00) Value Type:SYMBOL <PHP >   SECTION:CODE
+   344     -1    345     |           |  +- 'OPCODE' (Section: CODE)CODE' PLP ($00) Value Type:SYMBOL <PLP >   SECTION:CODE
+   345     -1    346     |           |  +- 'OPCODE' (Section: CODE)CODE' RTI ($00) Value Type:SYMBOL <RTI >   SECTION:CODE
+   346     -1    347     |           |  +- 'OPCODE' (Section: CODE)CODE' RTS ($00) Value Type:SYMBOL <RTS >   SECTION:CODE
+   347     -1    348     |           |  +- 'OPCODE' (Section: CODE)CODE' SEC ($00) Value Type:SYMBOL <SEC >   SECTION:CODE
+   348     -1    349     |           |  +- 'OPCODE' (Section: CODE)CODE' SEI ($00) Value Type:SYMBOL <SEI >   SECTION:CODE
+   349     -1    350     |           |  +- 'OPCODE' (Section: CODE)CODE' TAX ($00) Value Type:SYMBOL <TAX >   SECTION:CODE
+   350     -1    351     |           |  +- 'OPCODE' (Section: CODE)CODE' TAY ($00) Value Type:SYMBOL <TAY >   SECTION:CODE
+   351     -1    352     |           |  +- 'OPCODE' (Section: CODE)CODE' TXA ($00) Value Type:SYMBOL <TXA >   SECTION:CODE
+   352     -1    353     |           |  +- 'OPCODE' (Section: CODE)CODE' TYA ($00) Value Type:SYMBOL <TYA >   SECTION:CODE
+   353     -1    354     |           |  +- 'OPCODE' (Section: CODE)CODE' TXS ($00) Value Type:SYMBOL <TXS >   SECTION:CODE
+   354     -1    358     |           |  +- 'OPCODE' (Section: CODE)CODE' TSX ($00) Value Type:SYMBOL <TSX >   SECTION:CODE
+   358    355    363     |           |  +- 'OPCODE' (Section: CODE)CODE' LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   358    355    363     |           |  +- 'OPCODE' (Section: CODE)CODE' LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   358    355    363     |           |  +- 'OPCODE' (Section: CODE)CODE' LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   356     -1     -1     |           |  |        +- 'NUMBER' (Section: CODE)CODE'$004A
+   363    359    368     |           |  +- 'OPCODE' (Section: CODE)CODE' LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   363    359    368     |           |  +- 'OPCODE' (Section: CODE)CODE' LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   363    359    368     |           |  +- 'OPCODE' (Section: CODE)CODE' LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   361     -1    360     |           |  |        +- '.Y' (Section: CODE)CODE'
+   360     -1     -1     |           |  |        +- 'LABEL' (Section: CODE)CODE' 'First'
+   368    364    373     |           |  +- 'OPCODE' (Section: CODE)CODE' LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   368    364    373     |           |  +- 'OPCODE' (Section: CODE)CODE' LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   368    364    373     |           |  +- 'OPCODE' (Section: CODE)CODE' LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   366     -1     -1     |           |  |        +- 'NUMBER' (Section: CODE)CODE'$ABCD
+   373    369    376     |           |  +- 'OPCODE' (Section: CODE)CODE' LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   373    369    376     |           |  +- 'OPCODE' (Section: CODE)CODE' LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   373    369    376     |           |  +- 'OPCODE' (Section: CODE)CODE' LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   373    369    376     |           |  +- 'OPCODE' (Section: CODE)CODE' LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   371     -1     -1     |           |  |           +- 'NUMBER' (Section: CODE)CODE'$ABCD
+   376    374    380     |           |  +- 'OPCODE' (Section: CODE)CODE' LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   376    374    380     |           |  +- 'OPCODE' (Section: CODE)CODE' LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   375     -1     -1     |           |  |     +- 'LABEL' (Section: CODE)CODE' 'First'
+   380    377    383     |           |  +- 'OPCODE' (Section: CODE)CODE' LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   380    377    383     |           |  +- 'OPCODE' (Section: CODE)CODE' LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   378    379     -1     |           |  |     +- 'LABEL' (Section: CODE)CODE' 'First'
+   379     -1     -1     |           |  |        +- '.X' (Section: CODE)CODE'
+   383    381    387     |           |  +- 'OPCODE' (Section: CODE)CODE' LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   383    381    387     |           |  +- 'OPCODE' (Section: CODE)CODE' LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   382     -1     -1     |           |  |     +- 'LABEL' (Section: CODE)CODE' 'Second'
+   387    384    391     |           |  +- 'OPCODE' (Section: CODE)CODE' LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   387    384    391     |           |  +- 'OPCODE' (Section: CODE)CODE' LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   385    386     -1     |           |  |     +- 'LABEL' (Section: CODE)CODE' 'Second'
+   386     -1     -1     |           |  |        +- '.X' (Section: CODE)CODE'
+   391    388    396     |           |  +- 'OPCODE' (Section: CODE)CODE' LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   391    388    396     |           |  +- 'OPCODE' (Section: CODE)CODE' LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   389    390     -1     |           |  |     +- 'LABEL' (Section: CODE)CODE' 'Second'
+   390     -1     -1     |           |  |        +- '.Y' (Section: CODE)CODE'
+   396    392    401     |           |  +- 'OPCODE' (Section: CODE)CODE' LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   396    392    401     |           |  +- 'OPCODE' (Section: CODE)CODE' LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   396    392    401     |           |  +- 'OPCODE' (Section: CODE)CODE' LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   394     -1    393     |           |  |        +- '.X' (Section: CODE)CODE'
+   393     -1     -1     |           |  |        +- 'LABEL' (Section: CODE)CODE' 'First'
+   401    397    405     |           |  +- 'OPCODE' (Section: CODE)CODE' LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   401    397    405     |           |  +- 'OPCODE' (Section: CODE)CODE' LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   405    402    408     |           |  +- 'OPCODE' (Section: CODE)CODE' LDX ($00) Value Type:SYMBOL <LDX >   SECTION:CODE
+   405    402    408     |           |  +- 'OPCODE' (Section: CODE)CODE' LDX ($00) Value Type:SYMBOL <LDX >   SECTION:CODE
+   405    402    408     |           |  +- 'OPCODE' (Section: CODE)CODE' LDX ($00) Value Type:SYMBOL <LDX >   SECTION:CODE
+   403     -1     -1     |           |  |        +- 'NUMBER' (Section: CODE)CODE'$0045
+   408    406    412     |           |  +- 'OPCODE' (Section: CODE)CODE' LDX ($00) Value Type:SYMBOL <LDX >   SECTION:CODE
+   408    406    412     |           |  +- 'OPCODE' (Section: CODE)CODE' LDX ($00) Value Type:SYMBOL <LDX >   SECTION:CODE
+   407     -1     -1     |           |  |     +- 'LABEL' (Section: CODE)CODE' 'First'
+   412    409    415     |           |  +- 'OPCODE' (Section: CODE)CODE' LDX ($00) Value Type:SYMBOL <LDX >   SECTION:CODE
+   412    409    415     |           |  +- 'OPCODE' (Section: CODE)CODE' LDX ($00) Value Type:SYMBOL <LDX >   SECTION:CODE
+   410    411     -1     |           |  |     +- 'LABEL' (Section: CODE)CODE' 'First'
+   411     -1     -1     |           |  |        +- '.Y' (Section: CODE)CODE'
+   415    413    419     |           |  +- 'OPCODE' (Section: CODE)CODE' LDX ($00) Value Type:SYMBOL <LDX >   SECTION:CODE
+   415    413    419     |           |  +- 'OPCODE' (Section: CODE)CODE' LDX ($00) Value Type:SYMBOL <LDX >   SECTION:CODE
+   414     -1     -1     |           |  |     +- 'LABEL' (Section: CODE)CODE' 'Second'
+   419    416    423     |           |  +- 'OPCODE' (Section: CODE)CODE' LDX ($00) Value Type:SYMBOL <LDX >   SECTION:CODE
+   419    416    423     |           |  +- 'OPCODE' (Section: CODE)CODE' LDX ($00) Value Type:SYMBOL <LDX >   SECTION:CODE
+   417    418     -1     |           |  |     +- 'LABEL' (Section: CODE)CODE' 'Second'
+   418     -1     -1     |           |  |        +- '.Y' (Section: CODE)CODE'
+   423    420    426     |           |  +- 'OPCODE' (Section: CODE)CODE' LDY ($00) Value Type:SYMBOL <LDY >   SECTION:CODE
+   423    420    426     |           |  +- 'OPCODE' (Section: CODE)CODE' LDY ($00) Value Type:SYMBOL <LDY >   SECTION:CODE
+   423    420    426     |           |  +- 'OPCODE' (Section: CODE)CODE' LDY ($00) Value Type:SYMBOL <LDY >   SECTION:CODE
+   421     -1     -1     |           |  |        +- 'NUMBER' (Section: CODE)CODE'$0061
+   426    424    430     |           |  +- 'OPCODE' (Section: CODE)CODE' LDY ($00) Value Type:SYMBOL <LDY >   SECTION:CODE
+   426    424    430     |           |  +- 'OPCODE' (Section: CODE)CODE' LDY ($00) Value Type:SYMBOL <LDY >   SECTION:CODE
+   425     -1     -1     |           |  |     +- 'LABEL' (Section: CODE)CODE' 'First'
+   430    427    433     |           |  +- 'OPCODE' (Section: CODE)CODE' LDY ($00) Value Type:SYMBOL <LDY >   SECTION:CODE
+   430    427    433     |           |  +- 'OPCODE' (Section: CODE)CODE' LDY ($00) Value Type:SYMBOL <LDY >   SECTION:CODE
+   428    429     -1     |           |  |     +- 'LABEL' (Section: CODE)CODE' 'First'
+   429     -1     -1     |           |  |        +- '.X' (Section: CODE)CODE'
+   433    431    437     |           |  +- 'OPCODE' (Section: CODE)CODE' LDY ($00) Value Type:SYMBOL <LDY >   SECTION:CODE
+   433    431    437     |           |  +- 'OPCODE' (Section: CODE)CODE' LDY ($00) Value Type:SYMBOL <LDY >   SECTION:CODE
+   432     -1     -1     |           |  |     +- 'LABEL' (Section: CODE)CODE' 'Second'
+   437    434     -1     |           |  +- 'OPCODE' (Section: CODE)CODE' LDY ($00) Value Type:SYMBOL <LDY >   SECTION:CODE
+   437    434     -1     |           |  +- 'OPCODE' (Section: CODE)CODE' LDY ($00) Value Type:SYMBOL <LDY >   SECTION:CODE
+   435    436     -1     |           |        +- 'LABEL' (Section: CODE)CODE' 'Second'
+   436     -1     -1     |           |           +- '.X' (Section: CODE)CODE'
+   438    439    444     |           +- 'DO' (Section: CODE)CODE'
+   439    440    443     |           |  +- 'STATEMENTS' (Section: CODE)CODE'
+   440    441     -1     |           |  |  +- 'DO' (Section: CODE)CODE'
+   441     -1    442     |           |  |     +- 'STATEMENTS' (Section: CODE)CODE'
+   442     -1     -1     |           |  |     +- 'OD' (Section: CODE)CODE'
+   443     -1     -1     |           |  +- 'OD' (Section: CODE)CODE'
+   444    446    481     |           +- 'IF' (Section: CODE)CODE'
+   446    447    455     |           |  +- 'EQU-TO' (Section: CODE)CODE'
+   447     -1    445     |           |  |  +- 'LOCAL Variable' (Section: CODE)CODE': lb
+   445     -1    454     |           |  |  +- 'LOCAL Variable' (Section: CODE)CODE': la
+   454    448     -1     |           |  |  +- 'THEN' (Section: CODE)CODE'
+   448    450     -1     |           |  |     +- 'STATEMENTS' (Section: CODE)CODE'
+   450    449     -1     |           |  |        +- '=ADD' (Section: CODE)CODE'
+   449    452     -1     |           |  |           +- 'LOCAL Variable' (Section: CODE)CODE': la
+   452    453     -1     |           |  |              +- 'SUB' (Section: CODE)CODE'
+   453     -1    451     |           |  |                 +- 'LOCAL Variable' (Section: CODE)CODE': le
+   451     -1     -1     |           |  |                 +- 'LOCAL Variable' (Section: CODE)CODE': lb
+   455    457    466     |           |  +- 'ELSEIF' (Section: CODE)CODE'
+   457    458     -1     |           |  |  +- '<' (Section: CODE)CODE'
+   458     -1    456     |           |  |     +- 'LOCAL Variable' (Section: CODE)CODE': lf
+   456     -1    465     |           |  |     +- 'LOCAL Variable' (Section: CODE)CODE': ld
+   465    459     -1     |           |  |     +- 'THEN' (Section: CODE)CODE'
+   459    461     -1     |           |  |        +- 'STATEMENTS' (Section: CODE)CODE'
+   461    460     -1     |           |  |           +- 'Assign =' (Section: CODE)CODE'
+   460    463     -1     |           |  |              +- 'LOCAL Variable' (Section: CODE)CODE': la
+   463    464     -1     |           |  |                 +- 'MUL' (Section: CODE)CODE'
+   464     -1    462     |           |  |                    +- 'LOCAL Variable' (Section: CODE)CODE': le
+   462     -1     -1     |           |  |                    +- 'LOCAL Variable' (Section: CODE)CODE': lb
+   466    468    479     |           |  +- 'ELSEIF' (Section: CODE)CODE'
+   468    469     -1     |           |  |  +- '>' (Section: CODE)CODE'
+   469     -1    467     |           |  |     +- 'LOCAL Variable' (Section: CODE)CODE': lf
+   467     -1    476     |           |  |     +- 'LOCAL Variable' (Section: CODE)CODE': ld
+   476    470     -1     |           |  |     +- 'THEN' (Section: CODE)CODE'
+   470    472     -1     |           |  |        +- 'STATEMENTS' (Section: CODE)CODE'
+   472    471     -1     |           |  |           +- 'Assign =' (Section: CODE)CODE'
+   471    474     -1     |           |  |              +- 'LOCAL Variable' (Section: CODE)CODE': la
+   474    475     -1     |           |  |                 +- 'DIV' (Section: CODE)CODE'
+   475     -1    473     |           |  |                    +- 'LOCAL Variable' (Section: CODE)CODE': le
+   473     -1     -1     |           |  |                    +- 'LOCAL Variable' (Section: CODE)CODE': lb
+   479    477    480     |           |  +- 'ELSE' (Section: CODE)CODE'
+   477    478     -1     |           |  |  +- 'STATEMENTS' (Section: CODE)CODE'
+   478     -1     -1     |           |  |     +- 'EXIT' (Section: CODE)CODE'
+   480     -1     -1     |           |  +- 'FI' (Section: CODE)CODE'
+   481    482    496     |           +- 'FOR' (Section: CODE)CODE'
+   482    483    484     |           |  +- 'IDENT' (Section: CODE)CODE': lf
+   483     -1     -1     |           |  |  +- 'NUMBER' (Section: CODE)CODE'$0000
+   484    485    487     |           |  +- 'TO' (Section: CODE)CODE'
+   485     -1     -1     |           |  |  +- 'NUMBER' (Section: CODE)CODE'$000E
+   487    486    488     |           |  +- 'STEP' (Section: CODE)CODE'
+   486     -1     -1     |           |  |  +- 'NUMBER' (Section: CODE)CODE'$0002
+   488    490     -1     |           |  +- 'DO' (Section: CODE)CODE'
+   490    492    489     |           |     +- 'STATEMENTS' (Section: CODE)CODE'
+   492    491     -1     |           |     |  +- 'Assign =' (Section: CODE)CODE'
+   491    494     -1     |           |     |     +- 'LOCAL Variable' (Section: CODE)CODE': la
+   494    495     -1     |           |     |        +- 'RSH' (Section: CODE)CODE'
+   495     -1    493     |           |     |           +- 'LOCAL Variable' (Section: CODE)CODE': ld
+   493     -1     -1     |           |     |           +- 'LOCAL Variable' (Section: CODE)CODE': lf
+   489     -1     -1     |           |     +- 'OD' (Section: CODE)CODE'
+   496    498    508     |           +- 'WHILE' (Section: CODE)CODE'
+   498    499    506     |           |  +- '<' (Section: CODE)CODE'
+   499     -1    497     |           |  |  +- 'LOCAL Variable' (Section: CODE)CODE': ld
+   497     -1     -1     |           |  |  +- 'LOCAL Variable' (Section: CODE)CODE': lc
+   506    500     -1     |           |  +- 'DO' (Section: CODE)CODE'
+   500    502    507     |           |     +- 'STATEMENTS' (Section: CODE)CODE'
+   502    501     -1     |           |     |  +- 'Assign =' (Section: CODE)CODE'
+   501    504     -1     |           |     |     +- 'LOCAL Variable' (Section: CODE)CODE': la
+   504    505     -1     |           |     |        +- 'LSH' (Section: CODE)CODE'
+   505     -1    503     |           |     |           +- 'LOCAL Variable' (Section: CODE)CODE': ld
+   503     -1     -1     |           |     |           +- 'LOCAL Variable' (Section: CODE)CODE': lf
+   507     -1     -1     |           |     +- 'OD' (Section: CODE)CODE'
+   508    509    519     |           +- 'DO' (Section: CODE)CODE'
+   509    511    518     |           |  +- 'STATEMENTS' (Section: CODE)CODE'
+   511    510    517     |           |  |  +- 'Assign =' (Section: CODE)CODE'
+   510    515     -1     |           |  |  |  +- 'LOCAL Variable' (Section: CODE)CODE': la
+   515    516     -1     |           |  |  |     +- 'SUB' (Section: CODE)CODE'
+   516     -1    513     |           |  |  |        +- 'LOCAL Variable' (Section: CODE)CODE': lf
+   513    514     -1     |           |  |  |        +- 'MUL' (Section: CODE)CODE'
+   514     -1    512     |           |  |  |           +- 'LOCAL Variable' (Section: CODE)CODE': lc
+   512     -1     -1     |           |  |  |           +- 'LOCAL Variable' (Section: CODE)CODE': lb
+   517     -1     -1     |           |  |  +- 'EXIT' (Section: CODE)CODE'
+   518     -1     -1     |           |  +- 'OD' (Section: CODE)CODE'
+   519     -1    520     |           +- 'BREAK' (Section: CODE)CODE'
+   520     -1    521     |           +- 'RTI' (Section: CODE)CODE'
+   521     -1    522     |           +- 'EXIT' (Section: CODE)CODE'
+   522     -1    523     |           +- 'RETURN' (Section: CODE)CODE'
+   523    525    528     |           +- 'RETURN' (Section: CODE)CODE'
+   525    526     -1     |           |  +- 'SUB' (Section: CODE)CODE'
+   526     -1    524     |           |     +- 'LOCAL Variable' (Section: CODE)CODE': lb
+   524     -1     -1     |           |     +- 'LOCAL Variable' (Section: CODE)CODE': la
+   528    527    533     |           +- 'Assign =' (Section: CODE)CODE'
+   527    530     -1     |           |  +- 'GLOBAL VAR' (Section: CODE)CODE'
+   530    531     -1     |           |     +- 'ADD' (Section: CODE)CODE': Hey
+   531     -1    529     |           |        +- 'LOCAL Variable' (Section: CODE)CODE': y
+   529     -1     -1     |           |        +- 'LOCAL Variable' (Section: CODE)CODE': x
+   533    532    538     |           +- '=SUB' (Section: CODE)CODE'
+   532    535     -1     |           |  +- 'GLOBAL VAR' (Section: CODE)CODE'
+   535    536     -1     |           |     +- 'ADD' (Section: CODE)CODE': Hey
+   536     -1    534     |           |        +- 'LOCAL Variable' (Section: CODE)CODE': y
+   534     -1     -1     |           |        +- 'LOCAL Variable' (Section: CODE)CODE': x
+   538    537    543     |           +- '=AND' (Section: CODE)CODE'
+   537    540     -1     |           |  +- 'GLOBAL VAR' (Section: CODE)CODE'
+   540    541     -1     |           |     +- 'ADD' (Section: CODE)CODE': Hey
+   541     -1    539     |           |        +- 'LOCAL Variable' (Section: CODE)CODE': y
+   539     -1     -1     |           |        +- 'LOCAL Variable' (Section: CODE)CODE': x
+   543    542    548     |           +- '=OR' (Section: CODE)CODE'
+   542    545     -1     |           |  +- 'GLOBAL VAR' (Section: CODE)CODE'
+   545    546     -1     |           |     +- 'ADD' (Section: CODE)CODE': Hey
+   546     -1    544     |           |        +- 'LOCAL Variable' (Section: CODE)CODE': y
+   544     -1     -1     |           |        +- 'LOCAL Variable' (Section: CODE)CODE': x
+   548    547    553     |           +- '=LSH' (Section: CODE)CODE'
+   547    550     -1     |           |  +- 'GLOBAL VAR' (Section: CODE)CODE'
+   550    551     -1     |           |     +- 'ADD' (Section: CODE)CODE': Hey
+   551     -1    549     |           |        +- 'LOCAL Variable' (Section: CODE)CODE': y
+   549     -1     -1     |           |        +- 'LOCAL Variable' (Section: CODE)CODE': x
+   553    552    558     |           +- '=XOR' (Section: CODE)CODE'
+   552    555     -1     |           |  +- 'GLOBAL VAR' (Section: CODE)CODE'
+   555    556     -1     |           |     +- 'ADD' (Section: CODE)CODE': Hey
+   556     -1    554     |           |        +- 'LOCAL Variable' (Section: CODE)CODE': y
+   554     -1     -1     |           |        +- 'LOCAL Variable' (Section: CODE)CODE': x
+   558    557    562     |           +- '=MOD' (Section: CODE)CODE'
+   557    560     -1     |           |  +- 'GLOBAL VAR' (Section: CODE)CODE'
+   560    561     -1     |           |     +- 'ADD' (Section: CODE)CODE': Hey
+   561     -1    559     |           |        +- 'LOCAL Variable' (Section: CODE)CODE': y
+   559     -1     -1     |           |        +- 'LOCAL Variable' (Section: CODE)CODE': x
+   562     -1     -1     |           +- 'RETURN' (Section: CODE)CODE'
+   563    564     -1     +- 'MODULE' (Section: NONE)NONE'
+   564    565    567        +- 'CHAR' (Section: CODE)CODE'
+   565     -1    566        |  +- 'IDENT' (Section: CODE)CODE': xyx
+   566     -1     -1        |  +- 'IDENT' (Section: CODE)CODE': yxy
+   567    568     -1        +- 'CARD' (Section: CODE)CODE'
+   568     -1    569           +- 'IDENT' (Section: CODE)CODE': one
+   569     -1    570           +- 'IDENT' (Section: CODE)CODE': two
+   570     -1     -1           +- 'IDENT' (Section: CODE)CODE': three

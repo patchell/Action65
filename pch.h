@@ -188,6 +188,7 @@ enum  class Token
 	LOCAL_LABEL,
 	GLOBAL_LABEL,
 	LABEL,
+	PROCNAME,
 	//-------- Status Register bits
 	NEG,
 	ZERO,
@@ -473,6 +474,13 @@ public:
 		CODEGEN_NO_SECTION,
 		CVALUE_NO_SYMBOL,
 		CODEGEN_UNKNOWN_BYTE_ORDER,
+		CODEGEN_NO_CHILD_VALUE,
+		CODEGEN_NO_NEXT_VALUE,
+		CODEGEN_ILLEGAL_ACCUMULATOR_OP,
+		CODEGEN_ILLEGAL_IMPLIED_OP,
+		CODEGEN_ILLEGAL_BRANCH_OP,
+		CODEGEN_ILLEGAL_SHIFT_OP,
+		CODEGEN_ILLEGAL_INCDEC_OP,
 		//--------------------
 		// Initialization Exceptions
 		//--------------------
@@ -518,6 +526,13 @@ public:
 		{ ExceptionType::CODEGEN_NO_SECTION, "CodeGen: No Section Defined::ERROR!" },
 		{ ExceptionType::CVALUE_NO_SYMBOL, "CValue: No Symbol Defined::ERROR!" },
 		{ ExceptionType::CODEGEN_UNKNOWN_BYTE_ORDER, "CodeGen: Unknown Byte Order::ERROR!" },
+		{ ExceptionType::CODEGEN_NO_CHILD_VALUE, "CodeGen: No Child Value::ERROR!" },
+		{ ExceptionType::CODEGEN_NO_NEXT_VALUE, "CodeGen: No Next Value::ERROR!" },
+		{ ExceptionType::CODEGEN_ILLEGAL_ACCUMULATOR_OP, "CodeGen: Illegal Accumulator Operation::ERROR!" },
+		{ ExceptionType::CODEGEN_ILLEGAL_IMPLIED_OP, "CodeGen: Illegal Implied Operation::ERROR!" },
+		{ ExceptionType::CODEGEN_ILLEGAL_BRANCH_OP, "CodeGen: Illegal Branch Operation::ERROR!" },
+		{ ExceptionType::CODEGEN_ILLEGAL_SHIFT_OP, "CodeGen: Illegal Shift Operation::ERROR!" },
+		{ ExceptionType::CODEGEN_ILLEGAL_INCDEC_OP, "CodeGen: Illegal INC/DEC Operation::ERROR!" },
 		{ ExceptionType::INIT_INPUT_FILE, "Initialization: Input File Error::ERROR!" },
 		{ ExceptionType::INIT_SYMTAB, "Initialization: Symbol Table Error::ERROR!" },
 		{ ExceptionType::UNDEFINED_SECTION_NAME, "Undefined Section Name::ERROR!" },
@@ -621,7 +636,6 @@ public:
 //----------------------------------------
 //------------- AST Node Classes ---------
 //----------------------------------------
-#include "Act65ACC.h"
 #include "Act65ADD.h"
 #include "Act65AddressOF.h"
 #include "Act65AdrOfCONST.h"
@@ -629,10 +643,29 @@ public:
 #include "Act65ARRAY.h"
 #include "Act65ARRAYdim.h"
 #include "Act65ArrayINDEX.h"
+
 #include "Act65ASM.h"
+#include "Act65AsmAbsoluteAdrMode.h"
+#include "Act65AsmConstADD.h"
+#include "Act65AsmAREG.h"
+#include "Act65AsmRelativeAdrMode.h"
+#include "Act65AsmAREG.h"
+#include "Act65AsmConst.h"
+#include "Act65AsmConstUprLowr.h"
+#include "Act65AsmConstBase.h"
+#include "Act65AsmIndirectAddrMode.h"
 #include "Act65AsmModule.h"
-#include "Act65ASMstatement.h"
-#include "Act65ASMPROC.h"
+#include "Act65AsmImmediate.h"
+#include "Act65AsmLOWER.h"
+#include "Act65AsmOperand.h"
+#include "Act65AsmPROC.h"
+#include "Act65AsmStatement.h"
+#include "Act65AsmConstSUB.h"
+#include "Act65AsmUPPER.h"
+#include "Act65AsmXREG.h"
+#include "Act65AsmYREG.h"
+
+
 #include "Act65Assignment.h"
 #include "Act65AssignADD.h"
 #include "Act65AssignAND.h"
@@ -694,6 +727,7 @@ public:
 #include "Act65FUNC.h"
 #include "Act65FuncADDR.h"
 #include "Act65FuncCall.h"
+#include "Act65FuncIDENT.h"
 #include "Act65GreaterTHAN.h"
 #include "Act65GTEQ.h"
 #include "Act65IDENT.h"
@@ -704,6 +738,7 @@ public:
 #include "Act65InitDATA.h"
 #include "Act65INT.h"
 #include "Act65INTERRUPT.h"
+#include "Act65InterruptIDENT.h"
 #include "Act65Label.h"
 #include "Act65LessTHAN.h"
 #include "Act65LocalVariables.h"
@@ -771,8 +806,6 @@ public:
 #include "Act65W65C816.h"
 #include "Act65WHILE.h"
 #include "Act65XOR.h"
-#include "Act65XREG.h"
-#include "Act65YREG.h"
 //-------------------------------------
 // Stack Class
 //-------------------------------------

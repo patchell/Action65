@@ -39,7 +39,7 @@ class CAct65Opcode : public CAstNode
 	int m_ColumnNumber;
 	//------------------------
 	Token m_OpcodeToken;
-	KeyWord* m_pKeyWord;
+	KeyWord* m_pKeyWord;		// The Keyword associated with this instruction
 	AdrModeType m_AdressMode;
 	int m_OpCode;
 	int m_ByteCount;
@@ -51,21 +51,24 @@ public:
 	CAct65Opcode();
 	void Reset();
 	virtual ~CAct65Opcode();
-	virtual bool Create(CAstNode* pChild, CAstNode* pNext, CBin* pSym, CSection* pSec);
+	virtual bool Create(
+		CBin* pSym = nullptr,
+		CSection* pSec = nullptr
+	);
+
 	//-----------------------------
 	// Node Processor
 	//-----------------------------
 	virtual CValue* Process(SAuxEmitInfo* pAuxInfo);
 	virtual void PrintNode(FILE* pOut, int Indent, bool* pbNextFlag);
-	virtual CValue* Emit(CValue* pVc, CValue* pVn, SAuxEmitInfo* pAuxInfo);
+	virtual CValue* EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmitInfo* pAuxInfo);
+	virtual bool EmitEntry(CAstNode* pChildNode, SAuxEmitInfo* pAuxInfo = 0, CValue** ppValue = 0);
 	virtual int Print(char* s, int l, int Indent, const char* pAuxStr, bool* pbNextFlag);
 	int AddressModeString(char* pS, int StrLen, AdrModeType AdrMode);
 	virtual const char* GetNodeName() { return m_pNodeTyypeName; }
 	virtual void PrepareInstruction(
-		Token Tk,					// Opcode Token
 		AdrModeType AddressMode,	// Operand Addressing Mode, Redundant?
 		CValue* pOperandValue_Node,	// The Operand Value Node
-		CSection* pSection,			// Section where instruction is to be put
 		CValue* pLabel = 0			// Label associated with this instruction
 	);
 	//-----------------------------
@@ -73,8 +76,8 @@ public:
 	//-----------------------------
 	int GetInstructionAddress() const { return m_InstructionAddress; }
 	void SetInstructionAddress(int Adr);
-	Token GetToken() const { return m_OpcodeToken; }
-	void SetToken(Token t) { m_OpcodeToken = t; }
+	Token GetOpCodeToken() const { return m_OpcodeToken; }
+	void SetOpCodeToken(Token t);
 	int GetLineNumber() const  { return m_LineNumber; }
 	void SetLineNumber(int n) { m_LineNumber = n; }
 	int GetColumnNumber() const { return m_ColumnNumber; }

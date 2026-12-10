@@ -358,13 +358,10 @@
     <ClCompile Include="Act65Private.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Act65XREG.cpp">
+    <ClCompile Include="Act65AsmXREG.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Act65YREG.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Act65ACC.cpp">
+    <ClCompile Include="Act65AsmYREG.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Act65CharConstant.cpp">
@@ -662,6 +659,51 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="ChainCollection.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Act65AsmConst.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Act65AsmConstUprLowr.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Act65AsmConstBase.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Act65AsmOperand.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Act65AsmRelativeAdrMode.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Act65AsmAbsoluteAdrMode.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Act65AsmIndirectAddrMode.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Act65AsmImmediate.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Act65FuncIDENT.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Act65InterruptIDENT.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Act65AsmConstADD.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Act65AsmConstSUB.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Act65AsmUPPER.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Act65AsmLOWER.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Act65AsmAREG.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
@@ -981,13 +1023,13 @@
     <ClInclude Include="Act65Private.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Act65XREG.h">
+    <ClInclude Include="Act65AsmXREG.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Act65YREG.h">
+    <ClInclude Include="Act65AsmYREG.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Act65ACC.h">
+    <ClInclude Include="Act65AsmAREG.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Act65CharConstant.h">
@@ -1284,6 +1326,48 @@
     <ClInclude Include="ChainCollection.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="Act65AsmConst.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Act65AsmConstUprLowr.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Act65AsmConstBase.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Act65AsmOperand.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Act65AsmRelativeAdrMode.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Act65AsmAbsoluteAdrMode.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Act65AsmIndirectAddrMode.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Act65AsmImmediate.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Act65FuncIDENT.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Act65InterruptIDENT.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Act65AsmConstADD.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Act65AsmConstSUB.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Act65AsmUPPER.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Act65AsmLOWER.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="Grammar\Action.gram">
@@ -1349,6 +1433,9 @@
       <Filter>Notes</Filter>
     </Text>
     <Text Include="test1.log.txt">
+      <Filter>LogFiles</Filter>
+    </Text>
+    <Text Include="test2.log.txt">
       <Filter>LogFiles</Filter>
     </Text>
   </ItemGroup>

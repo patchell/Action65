@@ -1,6 +1,6 @@
 #include "pch.h"
 
-CAct65VarGlobal::CAct65VarGlobal()
+CAct65VarGlobal::CAct65VarGlobal() :CAstNode(m_pNodeTyypeName, NodeType::VAR_GLOBAL)
 {
 }
 
@@ -8,31 +8,18 @@ CAct65VarGlobal::~CAct65VarGlobal()
 {
 }
 
-bool CAct65VarGlobal::Create(CAstNode* pChild, CAstNode* pNext, CBin* pSym, CSection* pSec)
+bool CAct65VarGlobal::Create(CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pChild, pNext, pSym, pSec);
+	rV = CAstNode::Create(pSym, pSec);
 	return rV;
 }
 
 CValue* CAct65VarGlobal::Process(SAuxEmitInfo* pAuxInfo)
 {
-	CAstNode* pChild = 0, * pNext = 0;
-	CValue* pValue = 0;
-	pChild = GetChild();
-	if (pChild)
-	{
-		pNext = pChild->GetNext();
-	}
-	if (pChild)
-	{
-		m_pChildValue = pChild->Process(pAuxInfo);
-	}
-	if (pNext)
-	{
-		m_pNextValue = pNext->Process(pAuxInfo);
-	}
-	return Emit(m_pChildValue, m_pChildValue, pAuxInfo);
+	CValue* pResultValue = 0;
+	pResultValue = CAstNode::Process(pAuxInfo);
+	return pResultValue;
 }
 
 int CAct65VarGlobal::Print(char* s, int Strlen, int Indent, const char* pAuxStr, bool* pbNextFlag)
@@ -47,7 +34,15 @@ void CAct65VarGlobal::PrintNode(FILE* pOut, int Indent, bool* pbNextFlag)
 	CAstNode::PrintNode(pOut, Indent, pbNextFlag);
 }
 
-CValue* CAct65VarGlobal::Emit(CValue* pVc, CValue* pVn, SAuxEmitInfo* pAuxInfo)
+CValue* CAct65VarGlobal::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmitInfo* pAuxInfo)
 {
-	return nullptr;
+	CValue* pResultValue = 0;
+	CAstNode::EmitExit(pVc, pVn, pVr, pAuxInfo);
+	pResultValue = GetValue();
+	return pResultValue;
+}
+
+bool CAct65VarGlobal::EmitEntry(CAstNode* pChildNode, SAuxEmitInfo* pAuxInfo, CValue** ppValue)
+{
+    return true;
 }

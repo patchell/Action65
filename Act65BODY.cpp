@@ -8,35 +8,28 @@ CAct65BODY::~CAct65BODY()
 {
 }
 
-bool CAct65BODY::Create(CAstNode* pChild, CAstNode* pNext, CBin* pSym, CSection* pSec)
+bool CAct65BODY::Create(CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pChild, pNext, pSym, pSec);
+	rV = CAstNode::Create(pSym, pSec);
 	return rV;
 }
 
 CValue* CAct65BODY::Process(SAuxEmitInfo* pAuxInfo)
 {
-	CAstNode* pChild = 0, * pNext = 0;
-	CValue* pValue = 0;
-
-	fprintf(CActionApp::Act()->LogFile(), "CAct65BODY::Process %s Node:%d\n", GetNodeName(), GetID());
-	Emit(0, 0, pAuxInfo);
-	pChild = GetChild();
-	if (pChild)
-	{
-		pNext = pChild->GetNext();
-	}
-	if (pChild)
-	{
-		m_pChildValue = pChild->Process(pAuxInfo);
-	}
-	while (pNext)
-	{
-		m_pNextValue = pNext->Process(pAuxInfo);
-		pNext = pNext->GetNext();
-	}
-	return nullptr;
+	fprintf(CActionApp::Act()->LogFile(),
+		"\n************************** ENTER CAct65BODY::Process: Line:%d Col:%d ***********************************\n\n",
+		GetLine(),
+		GetColumn()
+	);
+	CValue* pResultValue = 0;
+	pResultValue = CAstNode::Process(pAuxInfo);
+	fprintf(CActionApp::Act()->LogFile(),
+		"\n************************** EXIT CAct65BODY::Process: Line:%d Col:%d ***********************************\n\n",
+		GetLine(),
+		GetColumn()
+	);
+	return pResultValue;
 }
 
 int CAct65BODY::Print(char* s, int Strlen, int Indent, const char* pAuxStr, bool* pbNextFlag)
@@ -52,7 +45,7 @@ void CAct65BODY::PrintNode(FILE* pOut, int Indent, bool* pbNextFlag)
 	CAstNode::PrintNode(pOut, Indent, pbNextFlag);
 }
 
-CValue* CAct65BODY::Emit(CValue* pVc, CValue* pVn, SAuxEmitInfo* pAuxInfo)
+CValue* CAct65BODY::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmitInfo* pAuxInfo)
 {
 	//-------------------------------
 	// Emit code for entry into an
@@ -63,6 +56,13 @@ CValue* CAct65BODY::Emit(CValue* pVc, CValue* pVn, SAuxEmitInfo* pAuxInfo)
 	CInstruction* pInst = 0;
 	int Address = 0;
 
+	fprintf(CActionApp::Act()->LogFile(),
+		"\n************************** ENTER CAct65BODY::EmitExit: Line:%d Col:%d ***********************************\n\n",
+		GetLine(),
+		GetColumn()
+	);
+
+	CAstNode::EmitExit(pVc, pVn, pVr, pAuxInfo);
 	Address = GetSection()->GetLocationCounter();
 	pLabelVal = new CValue;
 	pSym = GetProcSym();
@@ -113,5 +113,25 @@ CValue* CAct65BODY::Emit(CValue* pVc, CValue* pVn, SAuxEmitInfo* pAuxInfo)
 	);
 	GetSection()->AddInstruction(pInst);
 	//-------------------------------
-    return nullptr;
+	fprintf(CActionApp::Act()->LogFile(),
+		"\n************************** ENTER CAct65BODY::EmitExit: Line:%d Col:%d ***********************************\n\n",
+		GetLine(),
+		GetColumn()
+	);
+	return nullptr;
+}
+
+bool CAct65BODY::EmitEntry(CAstNode* pChildNode, SAuxEmitInfo* pAuxInfo, CValue**ppValue)
+{
+	fprintf(CActionApp::Act()->LogFile(),
+		"\n************************** ENTER CAct65BODY::EmitEntry: Line:%d Col:%d ***********************************\n\n",
+		GetLine(),
+		GetColumn()
+	);
+	fprintf(CActionApp::Act()->LogFile(),
+		"\n************************** EXIT CAct65BODY::EmitEntry: Line:%d Col:%d ***********************************\n\n",
+		GetLine(),
+		GetColumn()
+	);
+	return true;
 }

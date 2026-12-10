@@ -46,7 +46,7 @@ void CSymbol::BackFillUnresolved()
 	Address = GetAddress();
 	fprintf(
 		CActionApp::Act()->	LogFile(),
-		"Back Fill %s @ 0x%4x\n",
+		"Back Fill %s @ 0x%04x\n",
 		GetName(),
 		Address
 	);

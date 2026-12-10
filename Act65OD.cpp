@@ -8,32 +8,18 @@ CAct65OD::~CAct65OD()
 {
 }
 
-bool CAct65OD::Create(CAstNode* pChild, CAstNode* pNext, CBin* pSym, CSection* pSec)
+bool CAct65OD::Create(CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pChild, pNext, pSym, pSec);
+	rV = CAstNode::Create(pSym, pSec);
 	return rV;
 }
 
 CValue* CAct65OD::Process(SAuxEmitInfo* pAuxInfo)
 {
-	CAstNode* pChild = 0, * pNext = 0;
-	CValue* pValue = 0;
-
-	pChild = GetChild();
-	if (pChild)
-	{
-		pNext = pChild->GetNext();
-	}
-	if (pChild)
-	{
-		m_pChildValue = pChild->Process(pAuxInfo);
-	}
-	if (pNext)
-	{
-		m_pNextValue = pNext->Process(pAuxInfo);
-	}
-	return Emit(m_pChildValue, m_pChildValue, pAuxInfo);
+	CValue* pResultValue = 0;
+	pResultValue = CAstNode::Process(pAuxInfo);
+	return pResultValue;
 }
 
 int CAct65OD::Print(char* s, int Strlen, int Indent, const char* pAuxStr, bool* pbNextFlag)
@@ -49,11 +35,12 @@ void CAct65OD::PrintNode(FILE* pOut, int Indent, bool* pbNextFlag)
 	CAstNode::PrintNode(pOut, Indent, pbNextFlag);
 }
 
-CValue* CAct65OD::Emit(CValue* pVc, CValue* pVn, SAuxEmitInfo* pAuxInfo)
+CValue* CAct65OD::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmitInfo* pAuxInfo)
 {
 	CStackDOODItem* pDOODItem = 0;
 	CInstruction* pOpCode = 0;
 
+	CAstNode::EmitExit(pVc, pVn, pVr, pAuxInfo);
 	pDOODItem = (CStackDOODItem*)CActionApp::Act()->GetDOODStack()->Pop();
 	if (pDOODItem)
 	{
@@ -67,4 +54,9 @@ CValue* CAct65OD::Emit(CValue* pVc, CValue* pVn, SAuxEmitInfo* pAuxInfo)
 		GetSection()->AddInstruction(pOpCode);
 	}
 	return nullptr;
+}
+
+bool CAct65OD::EmitEntry(CAstNode* pChildNode, SAuxEmitInfo* pAuxInfo, CValue** ppValue)
+{
+    return true;
 }

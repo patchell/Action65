@@ -16,7 +16,8 @@ bool CLinker::Create()
 
 bool CLinker::Run()
 {
-	return false;
+	bool rV = false;
+	return rV;
 }
 
 
@@ -365,7 +366,8 @@ CLinker::ParserLnk::~ParserLnk()
 bool CLinker::ParserLnk::Create()
 {
 	GetLexer()->Create();
-	return false;
+	bool rV = false;
+	return rV;
 }
 
 bool CLinker::ParserLnk::Accept(CLinker::LexerLnk::Token Expected)

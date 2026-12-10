@@ -8,33 +8,18 @@ CAct65IDENT::~CAct65IDENT()
 {
 }
 
-bool CAct65IDENT::Create(CAstNode* pChild, CAstNode* pNext, CBin* pSym, CSection* pSec)
+bool CAct65IDENT::Create(CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pChild, pNext, pSym, pSec);
+	rV = CAstNode::Create(pSym, pSec);
 	return rV;
 }
 
 CValue* CAct65IDENT::Process(SAuxEmitInfo* pAuxInfo)
 {
-	CAstNode* pChild = 0, * pNext = 0;
-	CValue* pValue = 0;
-
-	pChild = GetChild();
-	if (pChild)
-	{
-		pNext = pChild->GetNext();
-	}
-	if (pChild)
-	{
-		m_pChildValue = pChild->Process(pAuxInfo);
-	}
-	while (pNext)
-	{
-		m_pNextValue = pNext->Process(pAuxInfo);
-		pNext = pNext->GetNext();
-	}
-	return Emit(m_pChildValue, m_pChildValue, pAuxInfo);
+	CValue* pResultValue = 0;
+	pResultValue = CAstNode::Process(pAuxInfo);
+	return pResultValue;
 }
 
 int CAct65IDENT::Print(char* s, int Strlen, int Indent, const char* pAuxStr, bool* pbNextFlag)
@@ -62,13 +47,14 @@ void CAct65IDENT::PrintNode(FILE* pOut, int Indent, bool* pbNextFlag)
 	CAstNode::PrintNode(pOut, Indent, pbNextFlag);
 }
 
-CValue* CAct65IDENT::Emit(CValue* pVc, CValue* pVn, SAuxEmitInfo* pAuxInfo)
+CValue* CAct65IDENT::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmitInfo* pAuxInfo)
 {
 	CChainTypeSpec* pTypeSpecChain = 0;
 	CChainStorageItem* pStorageItem = 0;
 
 	int ObjectSize = 0;
 
+	CAstNode::EmitExit(pVc, pVn, pVr, pAuxInfo);
 	if (GetValue())
 	{
 		pTypeSpecChain = GetValue()->GetTypeChain();
@@ -84,6 +70,14 @@ CValue* CAct65IDENT::Emit(CValue* pVc, CValue* pVn, SAuxEmitInfo* pAuxInfo)
 				GetSection()->IncrementLocationCounterBy(ObjectSize);
 				pStorageItem->SetLabelValue(GetValue());
 				GetSection()->GetSectionDataChain()->AddToTail(pStorageItem);
+				fprintf(CActionApp::Act()->LogFile(),
+					"\tCAct65IDENT::EmitExit: Line:%d Col:%d: Symbol:%s Address:$%04X Size:%d\n",
+					GetLine(),
+					GetColumn(),
+					GetValue()->GetSymbol()->GetName(),
+					GetValue()->GetAddress(),
+					ObjectSize
+				);
 				break;
 			case CValue::ValueType::VIRTUAL_REGISTER:
 				break;
@@ -110,4 +104,9 @@ CValue* CAct65IDENT::Emit(CValue* pVc, CValue* pVn, SAuxEmitInfo* pAuxInfo)
 		throw(ThrownException);
 	}
     return GetValue();
+}
+
+bool CAct65IDENT::EmitEntry(CAstNode* pChildNode, SAuxEmitInfo* pAuxInfo, CValue**ppValue)
+{
+    return true;
 }

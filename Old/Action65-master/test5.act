@@ -1,0 +1,25 @@
+INT aa,bb,cc
+CARD dd,ee
+CHAR ff
+BYTE gg,hh,ii,jj,kk
+
+MODULE
+
+INTERRUPT AnInteruption()
+	CHAR a
+	INT x,xx,xxx
+	INT c
+	CHAR d
+	CHAR e
+
+	PUSH .A,.X,.Y,.P
+	DO
+		xyz = a + x - c + d - e
+		UNTIL xyz = e
+	OD
+	POP .Y,.X,.A
+	BREAK
+	EXIT
+	RTI
+
+INT qr,st

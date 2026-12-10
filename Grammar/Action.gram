@@ -884,84 +884,85 @@ BaseCompConst	-> 'NUMBER'
 //--------------------------------------
 // Opcodes
 //--------------------------------------
-Asm				-> OptLabel Asm_1;
+Asm				-> AsmStmts Asm_1;
 Asm_1			-> '}'
 				-> AsmStmts Asm_1
 				;
 
-OptLabel		-> AsmStmts OptLabel1;
-OptLabel1		-> 'LOCAL_LABEL' AsmStmts OptLabel1
-				-> 'GLOBAL_LABEL' AsmStmts OptLabel1
+
+AsmStmts		-> OptLabel AsmStmts_1;
+AsmStmts_1		-> 'ADC'  Operand  OptLabel AsmStmts_1 //ALU Opcodes		
+				-> 'AND'  Operand  OptLabel AsmStmts_1				
+				-> 'EOR'  Operand OptLabel AsmStmts_1
+				-> 'ORA'  Operand 	OptLabel AsmStmts_1
+				-> 'CMP'  Operand OptLabel AsmStmts_1
+				-> 'SBC'  Operand OptLabel AsmStmts_1	
+				-> 'LDA'  Operand OptLabel AsmStmts_1
+				-> 'STA'  Operand OptLabel AsmStmts_1
+				-> 'ASL' Operand OptLabel AsmStmts_1			//shift addressing modes
+				-> 'ROL' Operand OptLabel AsmStmts_1
+				-> 'LSR' Operand OptLabel AsmStmts_1
+				-> 'ROR' Operand OptLabel AsmStmts_1
+				-> 'BCC' RelAddressingMode OptLabel AsmStmts_1				// Branch Op Codes
+				-> 'BCS' RelAddressingMode OptLabel AsmStmts_1
+				-> 'BEQ' RelAddressingMode OptLabel AsmStmts_1
+				-> 'BMI' RelAddressingMode OptLabel AsmStmts_1
+				-> 'BNE' RelAddressingMode OptLabel AsmStmts_1
+				-> 'BPL' RelAddressingMode OptLabel AsmStmts_1
+				-> 'BVC' RelAddressingMode OptLabel AsmStmts_1
+				-> 'BVS' RelAddressingMode OptLabel AsmStmts_1
+				-> 'BIT' Operand OptLabel AsmStmts_1			//BIT opcode
+				-> 'BRK' OptLabel AsmStmts_1				//Implied Addressing Mode 
+				-> 'CLC' OptLabel AsmStmts_1	 
+				-> 'CLD' OptLabel AsmStmts_1	
+				-> 'CLI' OptLabel AsmStmts_1	
+				-> 'CLV' OptLabel AsmStmts_1	
+				-> 'DEX' OptLabel AsmStmts_1
+				-> 'DEY' OptLabel AsmStmts_1
+				-> 'INX' OptLabel AsmStmts_1
+				-> 'INY' OptLabel AsmStmts_1
+				-> 'NOP' OptLabel AsmStmts_1
+				-> 'PHA' OptLabel AsmStmts_1
+				-> 'PLA' OptLabel AsmStmts_1
+				-> 'PHP' OptLabel AsmStmts_1
+				-> 'PLP' OptLabel AsmStmts_1
+				-> 'RTI' OptLabel AsmStmts_1
+				-> 'RTS' OptLabel AsmStmts_1
+				-> 'SEC' OptLabel AsmStmts_1
+				-> 'SED' OptLabel AsmStmts_1
+				-> 'SEI' OptLabel AsmStmts_1
+				-> 'TAX' OptLabel AsmStmts_1
+				-> 'TAY' OptLabel AsmStmts_1
+				-> 'TXA' OptLabel AsmStmts_1
+				-> 'TYA' OptLabel AsmStmts_1
+				-> 'TXS' OptLabel AsmStmts_1
+				-> 'TSX' OptLabel AsmStmts_1
+				-> 'INC' Operand OptLabel AsmStmts_1			//Inc/Dec Addressing Modes
+				-> 'DEC' Operand OptLabel AsmStmts_1	
+				-> 'JMP' Operand OptLabel AsmStmts_1		// Jump
+				-> 'JSR' Operand OptLabel AsmStmts_1			// Jump To Subroutine
+				-> 'CPX'  Operand OptLabel AsmStmts_1	
+				-> 'CPY'  Operand OptLabel AsmStmts_1	 
+				-> 'LDX' Operand OptLabel AsmStmts_1	
+				-> 'LDY' Operand OptLabel AsmStmts_1	
+				-> 'STX' Operand OptLabel AsmStmts_1	
+				-> 'STY' Operand OptLabel AsmStmts_1
+				-> 'PROC' AsmProcEnd OptLabel AsmStmts_1
+				-> 'DS' AsmConstant OptLabel AsmStmts_1
+				-> 'DB' AsmConstList OptLabel AsmStmts_1
+				-> 'DW' AsmConstList OptLabel AsmStmts_1
+				-> 'DL' AsmConstList OptLabel AsmStmts_1
+				-> 'DAS' 'STRING' OptLabel AsmStmts_1
+				-> 'DCS' 'STRING' OptLabel AsmStmts_1
+				-> 'ORG' AsmConstant OptLabel AsmStmts_1
+				-> 'PUSH' PushSourceList OptLabel AsmStmts_1
+				-> 'POP' PopDestList OptLabel AsmStmts_1
+				-> 'IFF' IFFend OptLabel AsmStmts_1
 				-> .
 				;
 
-AsmStmts		-> 'ADC'  Operand   AsmStmts //ALU Opcodes		
-				-> 'AND'  Operand  AsmStmts				
-				-> 'EOR'  Operand AsmStmts
-				-> 'ORA'  Operand 	AsmStmts
-				-> 'CMP'  Operand AsmStmts
-				-> 'SBC'  Operand AsmStmts	
-				-> 'LDA'  Operand AsmStmts	
-				-> 'STA'  Operand AsmStmts	
-				-> 'ASL' Operand AsmStmts			//shift addressing modes
-				-> 'ROL' Operand AsmStmts	
-				-> 'LSR' Operand AsmStmts 
-				-> 'ROR' Operand AsmStmts	 
-				-> 'BCC' RelAddressingMode AsmStmts				// Branch Op Codes
-				-> 'BCS' RelAddressingMode AsmStmts	 
-				-> 'BEQ' RelAddressingMode AsmStmts
-				-> 'BMI' RelAddressingMode AsmStmts
-				-> 'BNE' RelAddressingMode AsmStmts
-				-> 'BPL' RelAddressingMode AsmStmts
-				-> 'BVC' RelAddressingMode AsmStmts
-				-> 'BVS' RelAddressingMode AsmStmts
-				-> 'BIT' Operand AsmStmts			//BIT opcode
-				-> 'BRK' AsmStmts				//Implied Addressing Mode 
-				-> 'CLC' AsmStmts	 
-				-> 'CLD' AsmStmts	
-				-> 'CLI' AsmStmts	
-				-> 'CLV' AsmStmts	
-				-> 'DEX' AsmStmts	
-				-> 'DEY' AsmStmts	
-				-> 'INX' AsmStmts	
-				-> 'INY' AsmStmts	
-				-> 'NOP' AsmStmts	
-				-> 'PHA' AsmStmts	
-				-> 'PLA' AsmStmts	
-				-> 'PHP' AsmStmts	
-				-> 'PLP' AsmStmts	
-				-> 'RTI' AsmStmts	
-				-> 'RTS' AsmStmts	
-				-> 'SEC' AsmStmts	
-				-> 'SED' AsmStmts
-				-> 'SEI' AsmStmts	
-				-> 'TAX' AsmStmts	
-				-> 'TAY' AsmStmts	
-				-> 'TXA' AsmStmts	
-				-> 'TYA' AsmStmts	
-				-> 'TXS' AsmStmts	
-				-> 'TSX' AsmStmts	
-				-> 'INC' Operand AsmStmts			//Inc/Dec Addressing Modes
-				-> 'DEC' Operand AsmStmts	
-				-> 'JMP' Operand AsmStmts		// Jump
-				-> 'JSR' Operand AsmStmts			// Jump To Subroutine
-				-> 'CPX'  Operand AsmStmts	
-				-> 'CPY'  Operand AsmStmts	 
-				-> 'LDX' Operand AsmStmts	
-				-> 'LDY' Operand AsmStmts	
-				-> 'STX' Operand AsmStmts	
-				-> 'STY' Operand AsmStmts
-				-> 'PROC' AsmProcEnd AsmStmts
-				-> 'DS' AsmConstant AsmStmts
-				-> 'DB' AsmConstList AsmStmts 
-				-> 'DW' AsmConstList AsmStmts
-				-> 'DL' AsmConstList AsmStmts
-				-> 'DAS' 'STRING' AsmStmts
-				-> 'DCS' 'STRING' AsmStmts
-				-> 'ORG' AsmConstant  AsmStmts
-				-> 'PUSH' PushSourceList  AsmStmts
-				-> 'POP' PopDestList  AsmStmts
-				-> 'IFF' IFFend  AsmStmts
+OptLabel		-> 'LOCAL_LABEL' OptLabel
+				-> 'GLOBAL_LABEL' OptLabel
 				-> .
 				;
 
@@ -974,18 +975,41 @@ Operand_1	-> '#' Immediate
 			-> 'AREG'
 			-> .
 			;
+
+//--------------------------------------
+// Addressing Modes
+//--------------------------------------
+Indirect	-> AsmConstant  Indirect_1;
+Indirect_1	-> ')' Indirect_2
+			-> ',' XReg ')'
+			-> .
+			;
+Indirect_2	-> ',' YReg
+			-> .
+			;
+			
+Immediate		-> AsmConstant;
+
+Absolute		-> AsmConstant Absolute_1;
+Absolute_1		-> ',' IndexReg
+				-> .
+				;
+
+
+IndexReg		-> YReg XReg;
+XReg			-> 'XREG'
+				-> .
+				;
+
+YReg			-> 'YREG'
+				-> .
+				;
+
+
 //------------------------------------------
 // Branch Instructions Addressing Mode
 //------------------------------------------
 RelAddressingMode	-> AsmConstant;
-
-//---------------------------------------------
-//	Optional Index Registers
-//---------------------------------------------
-
-OptIndexReg		-> 'XREG'
-				-> 'YREG'
-				;
 
 //-------------------------------------------------
 // IFF Statement
@@ -1081,22 +1105,20 @@ AsmProcName		-> 'IDENT';
 //---------------------------------------
 // Assembler Constants
 //---------------------------------------
-AsmConstList	-> 'STRING'
-				-> AsmConstList_1
-				;
-AsmConstList_1	-> AsmConstant AsmConstList_2;
-AsmConstList_2	-> ',' AsmConstant AsmConstList_2
+AsmConstList	-> AsmConstant AsmConstList_1;
+AsmConstList_1	-> ','AsmConstant AsmConstList_1
 				-> .
 				;
 
-AsmConstant			-> AsmConstUpLow AsmConstAddSub_1;
-AsmConstAddSub_1	-> '+' AsmConstUpLow AsmConstAddSub_1
-					-> '-' AsmConstUpLow AsmConstAddSub_1
-					-> .
-					;
+AsmConstant		-> AsmConstUpLow AsmConstant_1;
+AsmConstant_1	-> '+' AsmConstUpLow AsmConstant_1
+				-> '-' AsmConstUpLow AsmConstant_1
+				-> .
+				;
 
-AsmConstUpLow	-> '>' AsmConstUpLow //Lower Part
-				-> '<' AsmConstUpLow //Upper Part
+AsmConstUpLow	-> '>'  AsmConstUpLow //Lower Part
+				-> '<'  AsmConstUpLow //Upper Part
+				-> '-'  AsmConstUpLow //Lower Part
 				-> BaseAsmConstant
 				;
 
@@ -1104,25 +1126,12 @@ BaseAsmConstant		-> 'NUMBER'
 					-> 'CHAR_CONSTANT'
 					-> '*'				//current location counter
 					-> 'LABEL'
+					-> 'LOCAL_LABEL'
+					-> 'GLOBAL_LABEL'
 					-> 'IDENT'
+					-> 'FUNC_IDENT'
+					-> 'PROC_IDENT'
+					-> 'INTERRUPT_IDENT'
+					-> 'STRING'
 					;
-
-//--------------------------------------
-// Addressing Modes
-//--------------------------------------
-Indirect	-> AsmConstant  Indirect_1;
-Indirect_1	-> ')' Indirect_2
-			-> ',' 'XREG' ')'
-			-> .
-			;
-Indirect_2	-> ',' 'YREG'
-			-> .
-			;
-			
-Immediate		-> AsmConstant;
-
-Absolute		-> AsmConstant Absolute_1;
-Absolute_1		-> ',' OptIndexReg
-				-> .
-				;
 

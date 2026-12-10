@@ -8,37 +8,18 @@ CAct65XOR::~CAct65XOR()
 {
 }
 
-bool CAct65XOR::Create(CAstNode* pChild, CAstNode* pNext, CBin* pSym, CSection* pSec)
+bool CAct65XOR::Create(CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pChild, pNext, pSym, pSec);
+	rV = CAstNode::Create(pSym, pSec);
 	return rV;
 }
 
 CValue* CAct65XOR::Process(SAuxEmitInfo* pAuxInfo)
 {
-	CAstNode* pChild = 0, * pNext = 0;
-	CValue* pValue = 0;
-
-	fprintf(CActionApp::Act()->LogFile(), "Process %s Node:%d\n", GetNodeName(), GetID());
-	pChild = GetChild();
-	if (pChild)
-	{
-		pNext = pChild->GetNext();
-	}
-	if (pChild)
-	{
-		m_pChildValue = pChild->Process(pAuxInfo);
-	}
-	if (pNext)
-	{
-		m_pNextValue = pNext->Process(pAuxInfo);
-	}
-	if (pNext->GetNext())
-	{
-		m_pResultValue = pNext->GetNext()->Process(pAuxInfo);
-	}
-	return Emit(m_pChildValue, m_pNextValue, m_pResultValue);
+	CValue* pResultValue = 0;
+	pResultValue = CAstNode::Process(pAuxInfo);
+	return pResultValue;
 }
 
 int CAct65XOR::Print(char* s, int Strlen, int Indent, const char* pAuxStr, bool* pbNextFlag)
@@ -54,8 +35,9 @@ void CAct65XOR::PrintNode(FILE* pOut, int Indent, bool* pbNextFlag)
 	CAstNode::PrintNode(pOut, Indent, pbNextFlag);
 }
 
-CValue* CAct65XOR::Emit(CValue* pVc, CValue* pVn, CValue* pVr)
+CValue* CAct65XOR::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmitInfo* pAuxInfo)
 {
+	CAstNode::EmitExit(pVc, pVn, pVr, pAuxInfo);
 	return GetCodeGen()->EmitBinaryOp(
 		Token::EOR, 
 		pVc, 
@@ -63,4 +45,9 @@ CValue* CAct65XOR::Emit(CValue* pVc, CValue* pVn, CValue* pVr)
 		pVr, 
 		GetSection()
 	);
+}
+
+bool CAct65XOR::EmitEntry(CAstNode* pChildNode, SAuxEmitInfo* pAuxInfo, CValue** ppValue)
+{
+    return true;
 }

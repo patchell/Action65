@@ -1,0 +1,89 @@
+TERMINALS
+	"NUMBER" = 256,
+	"STRING",
+	"SECTION",
+	"CODE",
+	"GLOBAL",
+	"ZERO",
+	"STACK",
+	"LOCAL",
+	"VECTOR",
+	"VREG",
+	"NAME",
+	"START",
+	"SIZE",
+	"MODE",
+	"PAGEZERO",
+	"SIXTEENBITS",
+	"EIGHTBITS",
+	"READONLY",
+	"READWRITE",
+	"TYPE",
+	"ABSOLUTE",
+	"RELOCATABLE",
+	"KIND",
+	"STACK",
+	"CONST",
+	"STRINGS",
+	"PAGE_ZERO",
+	"VECTOR",
+	"GLOBALS",
+	"PARAMS",
+	"LOCALS",
+	"CODE"
+
+GRAMMAR
+
+Section		-> SectionKind Section_1;
+Section_1	-> 'SECTION' SectionKind Section_1
+			-> .
+			;
+
+
+SectionKind		-> SectionName SectionKind_1;
+SectionKind_1	-> 'KIND' KindType SectionName
+				-> .
+				;
+
+KindType		-> 'CODE'
+				-> 'STACK'
+				-> 'CONST'
+				-> 'STRINGS'
+				-> 'PAGE_ZERO'
+				-> 'VECTOR'
+				-> 'GLOBALS'
+				-> 'PARAMS'
+				-> 'LOCALS'
+				-> .
+				;
+				
+SectionName		-> SectionParams SectionName_1;
+SectionName_1	-> 'NAME' '(' 'STRING' ')' ParamBlock
+				-> .
+				;
+
+ParamBlock		-> '[' SectionParams ']';
+
+SectionParams	-> Param SectionParams_1;
+SectionParams_1	-> ',' Param SectionParams_1
+				-> .
+				;
+
+Param			-> 'START' '=' 'NUMBER'
+				-> 'SIZE' '=' 'NUMBER'
+				-> 'TYPE' '=' Type
+				-> 'MODE' '=' Mode
+				-> 'PAGEZERO' '=' PageZero
+				-> .
+				;
+
+Mode			-> 'READONLY'
+				-> 'READWRITE'
+				;
+
+PageZero		-> 'EIGHTBITS'
+				-> 'SIXTEENBITS'
+				;
+
+Type			-> 'ABSOLUTE'
+				-> 'RELOCATABLE'

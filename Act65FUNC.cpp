@@ -8,33 +8,28 @@ CAct65FUNC::~CAct65FUNC()
 {
 }
 
-bool CAct65FUNC::Create(CAstNode* pChild, CAstNode* pNext, CBin* pSym, CSection* pSec)
+bool CAct65FUNC::Create(CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pChild, pNext, pSym, pSec);
+	rV = CAstNode::Create(pSym, pSec);
 	return rV;
 }
 
 CValue* CAct65FUNC::Process(SAuxEmitInfo* pAuxInfo)
 {
-	CAstNode* pChild = 0, * pNext = 0;
-	CValue* pValue = 0;
-
-	fprintf(CActionApp::Act()->LogFile(), "Process %s Node:%d\n", GetNodeName(), GetID());
-	pChild = GetChild();
-	if (pChild)
-	{
-		pNext = pChild->GetNext();
-	}
-	if (pChild)
-	{
-		m_pChildValue = pChild->Process(pAuxInfo);
-	}
-	if (pNext)
-	{
-		m_pNextValue = pNext->Process(pAuxInfo);
-	}
-	return Emit(m_pChildValue, m_pChildValue, pAuxInfo);
+	fprintf(CActionApp::Act()->LogFile(),
+		"\n************************** ENTER CAct65FUNC::Process: Line:%d Col:%d ***********************************\n\n",
+		GetLine(),
+		GetColumn()
+	);
+	CValue* pResultValue = 0;
+	pResultValue = CAstNode::Process(pAuxInfo);
+	fprintf(CActionApp::Act()->LogFile(),
+		"\n************************** EXIT CAct65FUNC::Process: Line:%d Col:%d ***********************************\n\n",
+		GetLine(),
+		GetColumn()
+	);
+	return pResultValue;
 }
 
 int CAct65FUNC::Print(char* s, int Strlen, int Indent, const char* pAuxStr, bool* pbNextFlag)
@@ -50,7 +45,18 @@ void CAct65FUNC::PrintNode(FILE* pOut, int Indent, bool* pbNextFlag)
 	CAstNode::PrintNode(pOut, Indent, pbNextFlag);
 }
 
-CValue* CAct65FUNC::Emit(CValue* pVc, CValue* pVn, SAuxEmitInfo* pAuxInfo)
+CValue* CAct65FUNC::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmitInfo* pAuxInfo)
 {
-	return nullptr;
+	fprintf(CActionApp::Act()->LogFile(),
+		"\n************************** CAct65FUNC::EmitExit: Line:%d Col:%d ***********************************\n\n",
+		GetLine(),
+		GetColumn()
+	);
+	CAstNode::EmitExit(pVc, pVn, pVr, pAuxInfo);
+    return nullptr;
+}
+
+bool CAct65FUNC::EmitEntry(CAstNode* pChildNode, SAuxEmitInfo* pAuxInfo, CValue**ppValue)
+{
+    return true;
 }

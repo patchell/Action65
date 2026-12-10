@@ -13,7 +13,7 @@ CChainCollection::~CChainCollection()
 
 bool CChainCollection::Create()
 {
-	return false;
+	return true;
 }
 
 void CChainCollection::AddToTail(CChain* pC)

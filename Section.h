@@ -1,6 +1,6 @@
 #pragma once
 
-constexpr auto SETTINGS_DEFAULT_SECTIONS = 9;
+constexpr auto SETTINGS_DEFAULT_SECTIONS = 11;
 
 class CAct65Opcode;
 class CAstNode;
@@ -294,15 +294,17 @@ private:
 	// Default Section Settings Data
 	//----------------------------------------
 	inline static SectionSettings DefaultLUT[SETTINGS_DEFAULT_SECTIONS] = {
-		{"CONST", 0xe000, 0x2000, SectionMode::MODE_READ_ONLY, SectionAddressSize::ADDRESSSIZE_WORD, SectionKinds::CONST},
-		{"STRING", 0xe000, 0x2000, SectionMode::MODE_READ_ONLY, SectionAddressSize::ADDRESSSIZE_WORD, SectionKinds::STRINGS},
-		{"GLOBAL", 0x200, 0x200, SectionMode::MODE_READ_WRITE, SectionAddressSize::ADDRESSSIZE_WORD, SectionKinds::GLOBALS},
-		{"ZERO", 0x0010, 0x00F0, SectionMode::MODE_READ_WRITE, SectionAddressSize::ADDRESSSIZE_ZEROPAGE, SectionKinds::PAGE_ZERO},
-		{"STACK", 0x0100, 0x0100, SectionMode::MODE_READ_WRITE, SectionAddressSize::ADDRESSSIZE_WORD, SectionKinds::STACK},
-		{"LOCAL", 0x0400, 0x200, SectionMode::MODE_READ_WRITE, SectionAddressSize::ADDRESSSIZE_WORD, SectionKinds::LOCALS},
-		{"VECTOR", 0xfffa, 6, SectionMode::MODE_READ_WRITE, SectionAddressSize::ADDRESSSIZE_WORD, SectionKinds::VECTOR},
+		{"CONST", 0, 0x100, SectionMode::MODE_READ_ONLY, SectionAddressSize::ADDRESSSIZE_WORD, SectionKinds::CONST},
+		{"STRINGS", 0, 0x100, SectionMode::MODE_READ_ONLY, SectionAddressSize::ADDRESSSIZE_WORD, SectionKinds::STRINGS},
+		{"GLOBALS", 0, 0x100, SectionMode::MODE_READ_WRITE, SectionAddressSize::ADDRESSSIZE_WORD, SectionKinds::GLOBALS},
+		{"PAGEZERO", 0, 0x00F0, SectionMode::MODE_READ_WRITE, SectionAddressSize::ADDRESSSIZE_ZEROPAGE, SectionKinds::PAGE_ZERO},
+		{"STACK", 0, 0x0100, SectionMode::MODE_READ_WRITE, SectionAddressSize::ADDRESSSIZE_WORD, SectionKinds::STACK},
+		{"LOCAL", 0, 0x100, SectionMode::MODE_READ_WRITE, SectionAddressSize::ADDRESSSIZE_WORD, SectionKinds::LOCALS},
+		{ "PARAMS", 0, 0x20, SectionMode::MODE_READ_WRITE, SectionAddressSize::ADDRESSSIZE_WORD, SectionKinds::PARAMS },
+		{"VECTOR", 0, 6, SectionMode::MODE_READ_WRITE, SectionAddressSize::ADDRESSSIZE_WORD, SectionKinds::VECTOR},
 		{"VREG", 0, 0x0010, SectionMode::MODE_READ_WRITE, SectionAddressSize::ADDRESSSIZE_ZEROPAGE, SectionKinds::VREG},
-		{"CODE", 0xe000, 0x2000, SectionMode::MODE_READ_ONLY, SectionAddressSize::ADDRESSSIZE_WORD, SectionKinds::CODE},
+		{ "NONE", 0, 0, SectionMode::MODE_READ_ONLY, SectionAddressSize::ADDRESSSIZE_WORD, SectionKinds::NONE },
+		{"CODE", 0, 0x100, SectionMode::MODE_READ_ONLY, SectionAddressSize::ADDRESSSIZE_WORD, SectionKinds::CODE},
 	};
 	Parser m_Parser;
 	//--------------------------------------

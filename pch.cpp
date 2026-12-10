@@ -69,10 +69,10 @@ bool AdressModeLUT::ValidAddressingMode(AdrModeType AMT) const
 	{
 		pName2 = AdrModeToTextLUT::LookupAddressingMode(m_pModeInc[i].Mode);
 		fprintf(CActionApp::Act()->LogFile(), 
-			"ValidAddressingMode?: %s == %s Line %d\n", 
+			"ValidAddressingMode?: %s == %s\n", 
 			pName, 
-			pName2,
-			CParser::GetLexer()->GetLineNumber());
+			pName2
+		);
 		if (m_pModeInc[i].Mode == AMT)
 		{
 			rV = true;

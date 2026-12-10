@@ -1,0 +1,72 @@
+File:test1.act has 2603 Bytes
+File:Action.Act65_settings has 1194 Bytes
+Section:STACK:Start:$0100 Size:$0100 MODE:R/W:ABSOLUTE Address Size:WORD
+
+Section:LOCALS:Start:$1200 Size:$0800 MODE:R/W:ABSOLUTE Address Size:WORD
+
+Section:PARAMS:Start:$0A00 Size:$0800 MODE:R/W:ABSOLUTE Address Size:WORD
+
+Section:GLOBALS:Start:$0200 Size:$0800 MODE:R/W:ABSOLUTE Address Size:WORD
+
+Section:VECTOR:Start:$FFFA Size:$0006 MODE:RO:ABSOLUTE Address Size:WORD
+
+Section:CONST:Start:$F800 Size:$0800 MODE:RO:ABSOLUTE Address Size:WORD
+
+Section:STRINGS:Start:$F800 Size:$0800 MODE:RO:ABSOLUTE Address Size:WORD
+
+Section:PAGEZERO:Start:$0000 Size:$0100 MODE:R/W:ABSOLUTE Address Size:BYTE
+
+Section:CODE:Start:$F800 Size:$0800 MODE:RO:ABSOLUTE Address Size:WORD
+
+Section:NONE:Start:$0000 Size:$0000 MODE:RO:ABSOLUTE Address Size:WORD
+
+Section:VREG:Start:$0000 Size:$0100 MODE:R/W:RELOCATALE Address Size:BYTE
+
+File:Linker.Act65_LinkerScript has 38 Bytes
+Parser Created
+------------  Pass 1:AST Generation  ------------------
+TypeChain:Avar  Avar
+    Chain Item Type:TYPE SPEC: Type:GLOBAL SCOPE
+    Chain Item Type:TYPE SPEC: Type:INT
+    Chain Item Type:TYPE SPEC: Type:POINTER
+    Chain Item Type:TYPE SPEC: Type:ARRAY
+
+TypeChain:xYY  xYY
+    Chain Item Type:TYPE SPEC: Type:GLOBAL SCOPE
+    Chain Item Type:TYPE SPEC: Type:INT
+    Chain Item Type:TYPE SPEC: Type:POINTER
+    Chain Item Type:TYPE SPEC: Type:ARRAY
+
+TypeChain:yYY  yYY
+    Chain Item Type:TYPE SPEC: Type:GLOBAL SCOPE
+    Chain Item Type:TYPE SPEC: Type:INT
+    Chain Item Type:TYPE SPEC: Type:POINTER
+    Chain Item Type:TYPE SPEC: Type:ARRAY
+
+TypeChain:zXX  zXX
+    Chain Item Type:TYPE SPEC: Type:GLOBAL SCOPE
+    Chain Item Type:TYPE SPEC: Type:INT
+    Chain Item Type:TYPE SPEC: Type:POINTER
+    Chain Item Type:TYPE SPEC: Type:ARRAY
+
+TypeChain:DataBuff  DataBuff
+    Chain Item Type:TYPE SPEC: Type:GLOBAL SCOPE
+    Chain Item Type:TYPE SPEC: Type:CHAR
+    Chain Item Type:TYPE SPEC: Type:ARRAY
+
+TypeChain:Cvar  Cvar
+    Chain Item Type:TYPE SPEC: Type:GLOBAL SCOPE
+    Chain Item Type:TYPE SPEC: Type:CARD
+
+TypeChain:Stuff  Stuff
+    Chain Item Type:TYPE SPEC: Type:GLOBAL SCOPE
+    Chain Item Type:TYPE SPEC: Type:CHAR
+
+TypeChain:Yep  Yep
+    Chain Item Type:TYPE SPEC: Type:GLOBAL SCOPE
+    Chain Item Type:TYPE SPEC: Type:CHAR
+
+TypeChain:q  q
+    Chain Item Type:TYPE SPEC: Type:Dereferenced POINTER
+    Chain Item Type:TYPE SPEC: Type:CHAR
+

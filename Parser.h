@@ -32,7 +32,9 @@ private:
 public:
 	class CLexer
 	{
+		//------------------------------
 		//alu access modes
+		//------------------------------
 		static inline AdressModeItem Order8[8] = {
 			{AdrModeType::INDEXED_INDIRECT_X_ADR, 0, 2},
 			{AdrModeType::ZERO_PAGE_ADR, 4, 2},
@@ -45,7 +47,9 @@ public:
 		};
 		static inline AdressModeLUT LUT_Order8 = { 8, Order8 };
 
+		//------------------------------
 		// sta address modes
+		//------------------------------
 		static inline AdressModeItem Order7[7] = {
 			{AdrModeType::INDEXED_INDIRECT_X_ADR, 0,2},
 			{AdrModeType::ZERO_PAGE_ADR, 4,2},
@@ -67,7 +71,9 @@ public:
 			{AdrModeType::ABSOLUTE_X_ADR, 24,3}
 		};
 		static inline AdressModeLUT LUT_Order5 = { 5, Order5 };
-		//----------------------------------------------
+		//------------------------------
+		// LDY
+		//------------------------------
 		static inline AdressModeItem Order5_LDY[5] = {
 			{AdrModeType::IMMEDIATE_ADR,0,2},
 			{AdrModeType::ZERO_PAGE_ADR, 4,2},
@@ -76,7 +82,9 @@ public:
 			{AdrModeType::ABSOLUTE_X_ADR, 28,3}
 		};
 		static inline AdressModeLUT LUT_Order5_LDY = { 5, Order5_LDY };
-		//---------------------------------------------
+		//------------------------------
+		// LDX
+		//------------------------------
 		static inline AdressModeItem Order5_LDX[5] = {
 			{AdrModeType::IMMEDIATE_ADR,0,2},
 			{AdrModeType::ZERO_PAGE_ADR, 4,2},
@@ -85,7 +93,9 @@ public:
 			{AdrModeType::ABSOLUTE_Y_ADR, 28,3}
 		};
 		static inline AdressModeLUT LUT_Order5_LDX = { 5, Order5_LDX };
-		//---------------------------------------------
+		//------------------------------
+		// DEC, INC
+		//------------------------------
 		static inline AdressModeItem Order4[4] = {
 			{AdrModeType::ZERO_PAGE_ADR, 0,2},
 			{AdrModeType::ABSOLUTE_ADR, 8,3},
@@ -93,50 +103,64 @@ public:
 			{AdrModeType::ABSOLUTE_X_ADR, 24,3}
 		};
 		static inline AdressModeLUT LUT_Order4 = { 4, Order4 };
-		//---------------------------------------------
+		//------------------------------
+		// STX
+		//------------------------------
 		static inline AdressModeItem Order3_STX[3] = {	//STX
 			{AdrModeType::ZERO_PAGE_ADR, 0,2},
 			{AdrModeType::ZERO_PAGE_Y_ADR,16,2},
 			{AdrModeType::ABSOLUTE_ADR, 8,3},
 		};
 		static inline AdressModeLUT LUT_Order3_STX = { 3, Order3_STX };
-		//---------------------------------------------
+		//------------------------------
+		// STY
+		//------------------------------
 		static inline AdressModeItem Order3_STY[3] = {	//STY
 			{AdrModeType::ZERO_PAGE_ADR, 0, 2},
 			{AdrModeType::ZERO_PAGE_X_ADR, 16, 2},
 			{AdrModeType::ABSOLUTE_ADR, 8, 3},
 		};
 		static inline AdressModeLUT LUT_Order3_STY = { 3, Order3_STY };
-		//---------------------------------------------
+		//------------------------------
+		// CPY, CPX
+		//------------------------------
 		static inline AdressModeItem Order3_CPY_CPX[3] = {	//CPY/CPX
 			{AdrModeType::IMMEDIATE_ADR,0,2},
 			{AdrModeType::ZERO_PAGE_ADR, 4,2},
 			{AdrModeType::ABSOLUTE_ADR, 12,3}
 		};
 		static inline AdressModeLUT LUT_Order3__CPY_CPX = { 3, Order3_CPY_CPX };
-		//---------------------------------------------
+		//------------------------------
+		// JMP
+		//------------------------------
 		static inline AdressModeItem Order2[2] = {
 			{AdrModeType::ABSOLUTE_ADR,0,3 },
 			{AdrModeType::INDIRECT_ADR,32,3 }
 		};
 		static inline AdressModeLUT LUT_Order2 = { 2, Order2 };
-		//---------------------------------------------
+		//------------------------------
+		// BIT
+		//------------------------------
 		static inline AdressModeItem Order2_BIT[2] = {
 			{AdrModeType::ZERO_PAGE_ADR,0,2 },
 			{AdrModeType::ABSOLUTE_ADR,8,3 }
 		};
 		static inline AdressModeLUT LUT_Order2_BIT = { 2, Order2_BIT };
-		//---------------------------------------------
+		//------------------------------
+		// JSR
+		//------------------------------
 		static inline AdressModeItem Order1[1] = {
 			{AdrModeType::ABSOLUTE_ADR,0 ,3}
 		};
 		static inline AdressModeLUT LUT_Order1 = { 1, Order1 };
-		//-------------------------------------------------
+		//------------------------------
+		//------------------------------
 		static inline AdressModeItem Order_BRANCH[1] = {
 			{AdrModeType::RELATIVE, 0, 2}
 		};
 		static inline AdressModeLUT LUT_Relative = { 1, Order_BRANCH };
-		//------------------------------------------------00
+		//------------------------------
+		//------------------------------
 		static inline AdressModeItem Implied[1] = {
 			{AdrModeType::IMPLIED, 0, 1}
 		};
@@ -376,6 +400,7 @@ public:
 			{ Token::LOCAL_LABEL,"Local Label", KeyWord::KeyWordType::NONE, 0,0,Processor::ALL,NULL,0 },
 			{ Token::GLOBAL_LABEL,"Global Label", KeyWord::KeyWordType::NONE, 0,0,Processor::ALL,NULL,0 },
 			{ Token::LABEL,"LABEL", KeyWord::KeyWordType::NONE, 0,0,Processor::ALL,NULL,0 },
+			{ Token::PROCNAME,"PROCNAME", KeyWord::KeyWordType::NONE, 0,0,Processor::ALL,NULL,0 },
 			//----------------------------------
 			// Misc
 			//----------------------------------
@@ -842,11 +867,22 @@ private:
 	//--------------------------------------
 	CAstNode* Asm();
 	CAstNode* OptLabel();
-	CAstNode* AsmStatements(CAstNode* pLabelNode);
+	CAstNode* AsmStatements();
 	//------------------------------------------
 	// Operand (addressing modes)
 	//------------------------------------------
-	CAstNode* Operand(Token OpCodeToken, CAstNode* pLabel);
+	CAstNode* Operand();
+	CAstNode* JmpOperand();
+	//------------------------------------------------
+	// Addressing Modes
+	//--------------------------------------
+	CAstNode* Indirect();
+	CAstNode* IndirectY();
+	CAstNode* IndexedIndirectX();
+	CAstNode* Immediate();
+	CAstNode* Absolute();
+	CAstNode* IndexRegister();
+	CAstNode* YReg();
 	//------------------------------------------
 	// Branch Instructions Addressing Mode
 	//------------------------------------------
@@ -882,18 +918,9 @@ private:
 	// Assembler Constants
 	//---------------------------------------
 	CAstNode* AsmConstList();
-	CAstNode* AsmConstList_1();
-	CValue* AsmConstant();
-	CValue* AsmConstUpLow();
-	CValue* BaseAsmConstant();
-	//------------------------------------------------
-	// Addressing Modes
-	//--------------------------------------
-	CAstNode*  Indirect(Token  OpCodeToken, CAstNode* pLabel);
-	CAstNode* Indirect_2(Token  OpCodeToken, CAstNode* pLabel);
-	CAstNode*  Immediate(Token OpCodeToken, CAstNode* pLabel);
-	CAstNode*  Absolute(Token  OpCodeToken, CAstNode* pLabel);
-	CAstNode* Accumulator(Token OpCodeToken, CAstNode* pLabel);
+	CAstNode* AsmConstant();
+	CAstNode* AsmConstUpLow();
+	CAstNode* BaseAsmConstant();
 	//---------------- Debug Utillity ----------------------
 public:
 	void NextPass();

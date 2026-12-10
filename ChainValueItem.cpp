@@ -26,7 +26,8 @@ void CChainValueItem::Copy(CChainItem* pI)
 
 bool CChainValueItem::Compare(const char* pName)
 {
-	return false;
+	bool rV = false;
+	return rV;
 }
 
 int CChainValueItem::Print(char* pSO, int l, int Indent, const char* s)
