@@ -54,5 +54,6 @@ CValue* CAct65ASMstatement::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAux
 
 bool CAct65ASMstatement::EmitEntry(CAstNode* pChildNode, SAuxEmitInfo* pAuxInfo, CValue**ppValue)
 {
-	return true;
+	bool rV = true;
+	return rV;
 }

@@ -157,6 +157,7 @@
     <ClCompile Include="Act65FuncIDENT.cpp" />
     <ClCompile Include="Act65IDENTaddress.cpp" />
     <ClCompile Include="Act65InterruptIDENT.cpp" />
+    <ClCompile Include="Act65PopDestList.cpp" />
     <ClCompile Include="Act65ProcADDR.cpp" />
     <ClCompile Include="Act65BODY.cpp" />
     <ClCompile Include="Act65DeclareParams.cpp" />
@@ -250,6 +251,7 @@
     <ClCompile Include="Act65PSReg.cpp" />
     <ClCompile Include="Act65PUSH.cpp" />
     <ClCompile Include="Act65PushSource.cpp" />
+    <ClCompile Include="Act65PushSourceList.cpp" />
     <ClCompile Include="Act65R6502.cpp" />
     <ClCompile Include="Act65RECTYPE.cpp" />
     <ClCompile Include="Act65AssignLSh.cpp" />
@@ -379,6 +381,7 @@
     <ClInclude Include="Act65FuncIDENT.h" />
     <ClInclude Include="Act65IDENTaddress.h" />
     <ClInclude Include="Act65InterruptIDENT.h" />
+    <ClInclude Include="Act65PopDestList.h" />
     <ClInclude Include="Act65ProcADDR.h" />
     <ClInclude Include="Act65BODY.h" />
     <ClInclude Include="Act65DeclareParams.h" />
@@ -473,6 +476,7 @@
     <ClInclude Include="Act65PSReg.h" />
     <ClInclude Include="Act65PUSH.h" />
     <ClInclude Include="Act65PushSource.h" />
+    <ClInclude Include="Act65PushSourceList.h" />
     <ClInclude Include="Act65R6502.h" />
     <ClInclude Include="Act65RECTYPE.h" />
     <ClInclude Include="Act65AssignLSH.h" />

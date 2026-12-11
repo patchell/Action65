@@ -706,6 +706,12 @@
     <ClCompile Include="Act65AsmAREG.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="Act65PopDestList.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Act65PushSourceList.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h">
@@ -1366,6 +1372,12 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Act65AsmLOWER.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Act65PopDestList.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Act65PushSourceList.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

@@ -2,7 +2,7 @@
 
 class CAct65AsmRelativeAdrMode : public CAstNode
 {
-	inline static const char* m_pNodeTyypeName = "AddressingMode";
+	inline static const char* m_pNodeTyypeName = "Relative Address Mode";
 public:
 	CAct65AsmRelativeAdrMode();
 	virtual ~CAct65AsmRelativeAdrMode();
@@ -11,7 +11,7 @@ public:
 		CSection* pSec = nullptr
 	);
 	virtual CValue* Process(SAuxEmitInfo* pAuxInfo);
-	virtual int Print(char* s, int l, int Indent, const char* pAuxStr, bool* pbNextFlag);
+	virtual int Print(char* s, int Strlen, int Indent, const char* pAuxStr, bool* pbNextFlag);
 	virtual void PrintNode(FILE* pOut, int Indent, bool* pbNextFlag);
 	virtual const char* GetNodeName() { return m_pNodeTyypeName; }
 	virtual CValue* EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmitInfo* pAuxInfo);

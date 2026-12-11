@@ -251,21 +251,39 @@ int CAstNode::Print(char* s, int strLen, int Indent, const char* pAuxStr, bool* 
 	else
 		Next = -1;
 	size = strLen - l;
-	l += sprintf_s(&s[l], size, "%6d %6d %6d  ", Id, Child, Next);
+	l += sprintf_s(
+		&s[l], size, 
+		"%6d %6d %6d  ", 
+		Id, 
+		Child, 
+		Next
+	);
 	size = strLen - l;
 	l += MakeIndentString(&s[l], size, Indent, pbNextFlag);
 	size = strLen - l;
-	l += sprintf_s(&s[l], size, "+- \'%s\'", GetNodeName());
+	l += sprintf_s(
+		&s[l], 
+		size, 
+		"+- \'%s\'", 
+		GetNodeName()
+	);
 	if(GetSection() && GetSection()->GetName())
 	{
 		size = strLen - l;
-		l += sprintf_s(&s[l], size, " (Section: ");
+		l += sprintf_s(
+			&s[l], 
+			size, 
+			" (Section: "
+		);
 		size = strLen - l;
-		l += sprintf_s(&s[l], size, "%s)", GetSection()->GetName());
+		l += sprintf_s(
+			&s[l], 
+			size, 
+			"%s Line %d)", 
+			GetSection()->GetName(),
+			GetLine()
+		);
 	}
-	size = strLen - l;
-	if (GetSection() && GetSection()->GetName())
-		l += sprintf_s(&s[l], size, "%s\'", GetSection()->GetName());
 	return l;
 }
 

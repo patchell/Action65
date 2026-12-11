@@ -62,9 +62,10 @@ INTERRUPT Hey()
 		STX First, .Y
 :We		STX	Second
 
-		POP .A
-		POP .Y
+		POP .A,.Y, .X
+:BO		POP .Y
 		PUSH .X
+:Miss	PUSH .A, .Y, .X
 
 		IFF .A = First THEN We FFI
 		JSR Again

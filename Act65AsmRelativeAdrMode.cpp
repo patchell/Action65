@@ -15,16 +15,23 @@ bool CAct65AsmRelativeAdrMode::Create(CBin * pSym, CSection * pSec)
 
 CValue* CAct65AsmRelativeAdrMode::Process(SAuxEmitInfo* pAuxInfo)
 {
-	return nullptr;
+	CValue* pResultValue = 0;
+	pResultValue = CAstNode::Process(pAuxInfo);
+	return pResultValue;
 }
 
-int CAct65AsmRelativeAdrMode::Print(char* s, int l, int Indent, const char* pAuxStr, bool* pbNextFlag)
+int CAct65AsmRelativeAdrMode::Print(char* s, int Strlen, int Indent, const char* pAuxStr, bool* pbNextFlag)
 {
-	return 0;
+	int l = 0;
+
+	l = CAstNode::Print(s, Strlen, Indent, pAuxStr, pbNextFlag);
+	return l;
 }
 
 void CAct65AsmRelativeAdrMode::PrintNode(FILE* pOut, int Indent, bool* pbNextFlag)
-{}
+{
+	CAstNode::PrintNode(pOut, Indent, pbNextFlag);
+}
 
 CValue* CAct65AsmRelativeAdrMode::EmitExit(CValue * pVc, CValue * pVn, CValue * pVr, SAuxEmitInfo * pAuxInfo)
 {
