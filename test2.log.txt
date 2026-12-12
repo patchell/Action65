@@ -1645,16 +1645,16 @@ CODESection:CODE:Start:$0000 Size:$0100 MODE:RO:ABSOLUTE Address Size:WORD
     29     -1     -1     |  |     +- 'TYPE Fields End' (Section: CODE Line 12)
     31     84     85     |  +- 'INT' (Section: CODE Line 12)
     84     32     -1     |  |  +- 'FUNC' (Section: CODE Line 23)
-    32     -1     41     |  |     +- 'IDENT' (Section: CODE Line 12): FuncName2
+    32     -1     41     |  |     +- 'FuncIDENT' (Section: CODE Line 12)
     41     36     43     |  |     +- 'Param LIST' (Section: CODE Line 12)
     36     35     40     |  |     |  +- 'CARD' (Section: CODE Line 12)
     35     33     -1     |  |     |  |  +- 'POINTER' (Section: CODE Line 12)
-    33     -1     34     |  |     |  |     +- 'IDENT' (Section: CODE Line 12): FuncName2
-    34     -1     -1     |  |     |  |     +- 'IDENT' (Section: CODE Line 12): FuncName2
+    33     -1     34     |  |     |  |     +- 'PARAM VAR' (Section: CODE Line 12)
+    34     -1     -1     |  |     |  |     +- 'PARAM VAR' (Section: CODE Line 12)
     40     37     -1     |  |     |  +- 'CHAR' (Section: CODE Line 12)
     37     39     -1     |  |     |     +- 'ARRAY' (Section: CODE Line 12): FuncName2
     39     38     -1     |  |     |        +- 'POINTER' (Section: CODE Line 12)
-    38     -1     -1     |  |     |           +- 'IDENT' (Section: CODE Line 12): FuncName2
+    38     -1     -1     |  |     |           +- 'PARAM VAR' (Section: CODE Line 12)
     43     42     -1     |  |     +- 'Body' (Section: CODE Line 13)
     42     45     63     |  |        +- 'LOCAL Vars DECL' (Section: CODE Line 13)
     45     44     48     |  |        |  +- 'CARD' (Section: CODE Line 14)
@@ -1698,13 +1698,13 @@ CODESection:CODE:Start:$0000 Size:$0100 MODE:RO:ABSOLUTE Address Size:WORD
     83     -1     81     |  |                 +- 'GLOBAL VAR' (Section: CODE Line 23)
     81     -1     -1     |  |                 +- 'LOCAL Variable' (Section: CODE Line 21): cx100
     85     86    100     |  +- 'PROC' (Section: CODE Line 23)
-    86     92     -1     |  |  +- 'IDENT' (Section: CODE Line 23): ProcNum1
+    86     92     -1     |  |  +- 'PROC name' (Section: CODE Line 23) - 'ProcNum1'
     92     89     94     |  |     +- 'Param LIST' (Section: CODE Line 23)
     89     87     91     |  |     |  +- 'BYTE' (Section: CODE Line 23)
-    87     -1     88     |  |     |  |  +- 'IDENT' (Section: CODE Line 23): ProcNum1
-    88     -1     -1     |  |     |  |  +- 'IDENT' (Section: CODE Line 23): ProcNum1
+    87     -1     88     |  |     |  |  +- 'PARAM VAR' (Section: CODE Line 23)
+    88     -1     -1     |  |     |  |  +- 'PARAM VAR' (Section: CODE Line 23)
     91     90     -1     |  |     |  +- 'INT' (Section: CODE Line 23)
-    90     -1     -1     |  |     |     +- 'IDENT' (Section: CODE Line 23): ProcNum1
+    90     -1     -1     |  |     |     +- 'PARAM VAR' (Section: CODE Line 23)
     94     93     -1     |  |     +- 'Body' (Section: CODE Line 24)
     93     96     97     |  |        +- 'LOCAL Vars DECL' (Section: CODE Line 24)
     96     95     -1     |  |        |  +- 'BYTE' (Section: CODE Line 26)
@@ -1712,7 +1712,7 @@ CODESection:CODE:Start:$0000 Size:$0100 MODE:RO:ABSOLUTE Address Size:WORD
     97     98     -1     |  |        +- 'STATEMENTS' (Section: CODE Line 26)
     98     -1     -1     |  |           +- 'RETURN' (Section: CODE Line 28)
    100     99     -1     |  +- 'IRQ-PROC' (Section: CODE Line 28)
-    99     -1    101     |     +- 'IDENT' (Section: CODE Line 28): Hey
+    99     -1    101     |     +- 'InterruptIDENT' (Section: CODE Line 28)
    101    102     -1     |     +- 'Body' (Section: CODE Line 28)
    102     -1    115     |        +- 'Param LIST' (Section: CODE Line 28)
    115    111    118     |        +- 'INT' (Section: CODE Line 34)

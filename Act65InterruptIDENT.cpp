@@ -17,19 +17,28 @@ bool CAct65InterruptIDENT::Create(CBin * pSym, CSection * pSec)
 
 CValue* CAct65InterruptIDENT::Process(SAuxEmitInfo* pAuxInfo)
 {
-	return nullptr;
+	CValue* pResultValue = 0;
+	pResultValue = CAstNode::Process(pAuxInfo);
+	return pResultValue;
 }
 
-int CAct65InterruptIDENT::Print(char* s, int l, int Indent, const char* pAuxStr, bool* pbNextFlag)
+int CAct65InterruptIDENT::Print(char* s, int Strlen, int Indent, const char* pAuxStr, bool* pbNextFlag)
 {
-	return 0;
+	int l = 0;
+
+	l = CAstNode::Print(s, Strlen, Indent, pAuxStr, pbNextFlag);
+	return l;
 }
 
 void CAct65InterruptIDENT::PrintNode(FILE* pOut, int Indent, bool* pbNextFlag)
-{}
+{
+	CAstNode::PrintNode(pOut, Indent, pbNextFlag);
+}
 
 CValue* CAct65InterruptIDENT::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmitInfo* pAuxInfo)
 {
+	fprintf(CActionApp::Act()->LogFile(), "CAct65LocalVar::Emit %s Node:%d\n", GetNodeName(), GetID());
+	CAstNode::EmitExit(pVc, pVn, pVr, pAuxInfo);
 	return nullptr;
 }
 

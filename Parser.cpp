@@ -4907,7 +4907,14 @@ CAstNode* CParser::FundamentalDecl()
 			Expect(Token::INTERRUPT);
 			pChild = IrqDecl(pTC);
 			pN = new CAct65INTERRUPT;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, CBin::IdentScope::NONE));
+			pN->Create(
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					CBin::IdentScope::NONE
+				)
+			);
 			//------------Abstract syntax Tree Node -----------
 			pN->SetChild(pChild);
 			pOtherNode = IrqBody();
@@ -5237,6 +5244,9 @@ CAstNode* CParser::Ident(CChainTypeSpec* pTypeChain)
 		//--------------Create AST Node -------------------
 		pNext = pN->SetChild(pChild);
 		break;
+		//--------------------------------------------------------------
+		// Function Declaration.
+		//----------------------------------------------------------------
 	case Token::FUNC:
 		//-------------- Declaration -------------------
 		pOTC = new CChainTypeSpecItem;
@@ -5380,12 +5390,19 @@ CAstNode* CParser::IrqDecl(CChainTypeSpec* pTypeChain)
 		// when the nodes are created
 		//--------------------------
 		SetCurrentProc(pSym);
-		GetLexer()->GetSymTab()->AddSymbol(pSym, CBin::BinType::SYMBOL, CBin::IdentScope::GLOBAL);
+		GetSymTab()->AddSymbol(pSym, CBin::BinType::SYMBOL, CBin::IdentScope::GLOBAL);
 		//------------- Parsing ------------
 		Expect(Token::IDENT);
 		//------- Abstract Syntax Tree Node ---------
-		pNext = new CAct65IDENT;
-		pNext->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, CBin::IdentScope::NONE));
+		pNext = new CAct65InterruptIDENT;
+		pNext->Create(
+			GetCurrentProc(), 
+			(CSection*)GetSymTab()->FindSymbol(
+				"CODE", 
+				CBin::BinType::SECTION, 
+				CBin::IdentScope::NONE
+			)
+		);
 		pNext->CreateValue(pSym);
 		pInit = OptInit();
 		pNext->SetChild(pInit);
@@ -5472,8 +5489,15 @@ CAstNode* CParser::ProcDecl(CChainTypeSpec* pTypeChain)
 		GetLexer()->GetSymTab()->AddSymbol(pSym, CBin::BinType::SYMBOL, CBin::IdentScope::GLOBAL);
 		//-------------- Parse ------------------------
 		Expect(Token::IDENT);
-		pN = new CAct65IDENT;
-		pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, CBin::IdentScope::NONE));
+		pN = new CAct65PROCname;
+		pN->Create(
+			GetCurrentProc(), 
+			(CSection*)GetSymTab()->FindSymbol(
+				"CODE", 
+				CBin::BinType::SECTION, 
+				CBin::IdentScope::NONE
+			)
+		);
 		pN->SetSymbol(pSym);
 		if (Accept(Token('=')))
 		{
@@ -5578,8 +5602,15 @@ CAstNode* CParser::FuncDecl(CChainTypeSpec* pTypeChain)
 		GetLexer()->GetSymTab()->AddSymbol(pSym, CBin::BinType::SYMBOL, CBin::IdentScope::GLOBAL);
 		Expect(Token::IDENT);
 		pInit = OptInit();
-		pN = new CAct65IDENT;
-		pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, CBin::IdentScope::NONE));
+		pN = new CAct65FuncIDENT;
+		pN->Create(
+			GetCurrentProc(), 
+			(CSection*)GetSymTab()->FindSymbol(
+				"CODE", 
+				CBin::BinType::SECTION, 
+				CBin::IdentScope::NONE
+			)
+		);
 		pN->SetSymbol(pSym);
 		pN->SetChild(pInit);
 		pChild = FuncDeclParams(pSym);
@@ -5979,11 +6010,12 @@ CAstNode* CParser::DefineParamIdent(CChainTypeSpec* pTypeChain, CSymbol* pFuncSy
 	case Token::IDENT:
 		//--------------- Declaration -----------------
 		pSym = GetLexer()->GetLexSymbol();
+		pSym->SetToken(Token::VAR_PARAM);
 		pFuncSym->AddToTail(pSym, CBin::SubList::PARAMETERS);
 		//--------------------- Parse ------------------------
 		Expect(Token::IDENT);
 		//--------------- Abstract Syntax  --------------------
-		pN = new CAct65IDENT;
+		pN = new CAct65VarParameter;
 		pN->SetSymbol(pSym);
 		pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, CBin::IdentScope::NONE));
 		break;
