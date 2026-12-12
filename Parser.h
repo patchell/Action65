@@ -804,7 +804,6 @@ private:
 	// Identifiers
 	//----------------------------------
 	CAstNode*  IdentList(CChainTypeSpec* pTypeChain);
-	void MakeIdent(CChainTypeSpec* pTypeChain);
 	CAstNode*  Ident( CChainTypeSpec* pTypeChain);
 	CAstNode*  IdentInitType();
 	CAstNode*  InitData();

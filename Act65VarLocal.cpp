@@ -50,7 +50,6 @@ void CAct65VarLocal::PrintNode(FILE* pOut, int Indent, bool* pbNextFlag)
 CValue* CAct65VarLocal::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmitInfo* pAuxInfo)
 {
 	CChainTypeSpec* pTypeChain = 0;
-	CValue* pResultValue = 0;
 	char* pStr = 0;
 	int ls = 0, l = 0;
 	int size = 0;
@@ -134,7 +133,10 @@ CValue* CAct65VarLocal::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmit
 				break;
 			}
 			size = l - ls;
-			ls += sprintf_s(&pStr[ls], size, "%s*CAct65VarLocal::Emit* Node:%d+%s: Object Size %d\n",
+			ls += sprintf_s(
+				&pStr[ls], 
+				size, 
+				"%s*CAct65VarLocal::Emit* Node:%d+%s: Object Size %d\n",
 				pIndentStr,
 				GetID(),
 				pVc->GetName() ? pVn->GetName() : "<unnamed>",
@@ -202,9 +204,7 @@ CValue* CAct65VarLocal::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmit
 				{
 					fprintf(CActionApp::Act()->LogFile(), "\tPointer\n");
 				}
-				else if (GetValue()->GetTypeChain()->Is(CChainTypeSpecItem::Spec::CARD) || 
-					pResultValue->GetTypeChain()->Is(CChainTypeSpecItem::Spec::INT)
-					)
+				else if (GetValue()->GetTypeChain()->Is(CChainTypeSpecItem::Spec::CARD))
 				{
 					fprintf(CActionApp::Act()->LogFile(), "\tCard or Int\n");
 				}
@@ -214,11 +214,11 @@ CValue* CAct65VarLocal::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmit
 				}
 				else
 				{
-					fprintf(CActionApp::Act()->LogFile(), 
+/*					fprintf(CActionApp::Act()->LogFile(), 
 						"CAct65VarLocal::Emit: Who Knows? :Line %d  Col %d",
 						GetLine(),
 						GetColumn()
-					);
+					);*/
 				}
 			}
 			else

@@ -1618,30 +1618,30 @@ CODESection:CODE:Start:$0000 Size:$0100 MODE:RO:ABSOLUTE Address Size:WORD
      3      4     10     |  +- 'INT' (Section: CODE Line 3)
      4      5     -1     |  |  +- 'POINTER' (Section: CODE Line 3)
      5      6     -1     |  |     +- 'ARRAY' (Section: CODE Line 3)
-     6     -1      7     |  |        +- 'IDENT' (Section: CODE Line 3): Avar
-     7     -1      8     |  |        +- 'IDENT' (Section: CODE Line 3): xYY
-     8     -1      9     |  |        +- 'IDENT' (Section: CODE Line 3): yYY
-     9     -1     -1     |  |        +- 'IDENT' (Section: CODE Line 4): zXX
+     6     -1      7     |  |        +- 'GLOBAL VAR' (Section: GLOBALS Line 3)
+     7     -1      8     |  |        +- 'GLOBAL VAR' (Section: GLOBALS Line 3)
+     8     -1      9     |  |        +- 'GLOBAL VAR' (Section: GLOBALS Line 3)
+     9     -1     -1     |  |        +- 'GLOBAL VAR' (Section: GLOBALS Line 3)
     10     11     15     |  +- 'CHAR' (Section: CODE Line 4)
     11     12     -1     |  |  +- 'ARRAY' (Section: CODE Line 4)
-    12     13     -1     |  |     +- 'IDENT' (Section: CODE Line 4): DataBuff
+    12     13     -1     |  |     +- 'GLOBAL VAR' (Section: GLOBALS Line 4)
     13     14     -1     |  |        +- 'ARRAY Dim' (Section: CODE Line 4)
     14     -1     -1     |  |           +- 'NUMBER' (Section: CODE Line 4)$0064
     15     16     17     |  +- 'CARD' (Section: CODE Line 5)
-    16     -1     -1     |  |  +- 'IDENT' (Section: CODE Line 6): Cvar
+    16     -1     -1     |  |  +- 'GLOBAL VAR' (Section: GLOBALS Line 5)
     17     18     30     |  +- 'CHAR' (Section: CODE Line 6)
-    18     -1     19     |  |  +- 'IDENT' (Section: CODE Line 6): Stuff
-    19     -1     -1     |  |  +- 'IDENT' (Section: CODE Line 7): Yep
+    18     -1     19     |  |  +- 'GLOBAL VAR' (Section: GLOBALS Line 6)
+    19     -1     -1     |  |  +- 'GLOBAL VAR' (Section: GLOBALS Line 6)
     30     20     31     |  +- 'TYPE' (Section: CODE Line 12)
     20     28     -1     |  |  +- 'TYPE Name' (Section: CODE Line 7): Junk
     28     24     29     |  |     +- 'FIELDS' (Section: CODE Line 10)
     24     21     27     |  |     |  +- 'CHAR' (Section: CODE Line 9)
-    21     -1     22     |  |     |  |  +- 'IDENT' (Section: CODE Line 8): q
-    22     -1     23     |  |     |  |  +- 'IDENT' (Section: CODE Line 8): e
-    23     -1     -1     |  |     |  |  +- 'IDENT' (Section: CODE Line 9): d
+    21     -1     22     |  |     |  |  +- 'FIELD IDENT' (Section: CODE Line 8)
+    22     -1     23     |  |     |  |  +- 'FIELD IDENT' (Section: CODE Line 8)
+    23     -1     -1     |  |     |  |  +- 'FIELD IDENT' (Section: CODE Line 8)
     27     25     -1     |  |     |  +- 'INT' (Section: CODE Line 10)
     25     26     -1     |  |     |     +- 'POINTER' (Section: CODE Line 9)
-    26     -1     -1     |  |     |        +- 'IDENT' (Section: CODE Line 10): pX
+    26     -1     -1     |  |     |        +- 'FIELD IDENT' (Section: CODE Line 9)
     29     -1     -1     |  |     +- 'TYPE Fields End' (Section: CODE Line 12)
     31     84     85     |  +- 'INT' (Section: CODE Line 12)
     84     32     -1     |  |  +- 'FUNC' (Section: CODE Line 23)
@@ -1656,26 +1656,26 @@ CODESection:CODE:Start:$0000 Size:$0100 MODE:RO:ABSOLUTE Address Size:WORD
     39     38     -1     |  |     |        +- 'POINTER' (Section: CODE Line 12)
     38     -1     -1     |  |     |           +- 'IDENT' (Section: CODE Line 12): FuncName2
     43     42     -1     |  |     +- 'Body' (Section: CODE Line 13)
-    42     45     63     |  |        +- 'LOCAL Variables' (Section: CODE Line 13)
+    42     45     63     |  |        +- 'LOCAL Vars DECL' (Section: CODE Line 13)
     45     44     48     |  |        |  +- 'CARD' (Section: CODE Line 14)
-    44     -1     -1     |  |        |  |  +- 'IDENT' (Section: CODE Line 14): cx100
+    44     -1     -1     |  |        |  |  +- 'LOCAL Variable' (Section: LOCALS Line 13): cx100
     48     46     53     |  |        |  +- 'CHAR' (Section: CODE Line 15)
     46     47     -1     |  |        |  |  +- 'POINTER' (Section: CODE Line 14)
-    47     -1     -1     |  |        |  |     +- 'IDENT' (Section: CODE Line 15): pData
+    47     -1     -1     |  |        |  |     +- 'LOCAL Variable' (Section: LOCALS Line 14): pData
     53     49     57     |  |        |  +- 'CHAR' (Section: CODE Line 16)
     49     50     -1     |  |        |  |  +- 'ARRAY' (Section: CODE Line 15): FuncName2
-    50     51     -1     |  |        |  |     +- 'IDENT' (Section: CODE Line 15): aData
+    50     51     -1     |  |        |  |     +- 'LOCAL Variable' (Section: LOCALS Line 15): aData
     51     52     -1     |  |        |  |        +- 'ARRAY Dim' (Section: CODE Line 15)
     52     -1     -1     |  |        |  |           +- 'NUMBER' (Section: CODE Line 15)$0000
     57     54     62     |  |        |  +- 'CHAR' (Section: CODE Line 17)
     54     55     -1     |  |        |  |  +- 'POINTER' (Section: CODE Line 16)
     55     56     -1     |  |        |  |     +- 'ARRAY' (Section: CODE Line 16): FuncName2
-    56     -1     -1     |  |        |  |        +- 'IDENT' (Section: CODE Line 17): paData
+    56     -1     -1     |  |        |  |        +- 'LOCAL Variable' (Section: LOCALS Line 16): paData
     62     58     -1     |  |        |  +- 'INT' (Section: CODE Line 19)
-    58     -1     59     |  |        |     +- 'IDENT' (Section: CODE Line 17): a
-    59     -1     60     |  |        |     +- 'IDENT' (Section: CODE Line 17): b
-    60     -1     61     |  |        |     +- 'IDENT' (Section: CODE Line 17): c
-    61     -1     -1     |  |        |     +- 'IDENT' (Section: CODE Line 19): d
+    58     -1     59     |  |        |     +- 'LOCAL Variable' (Section: LOCALS Line 17): a
+    59     -1     60     |  |        |     +- 'LOCAL Variable' (Section: LOCALS Line 17): b
+    60     -1     61     |  |        |     +- 'LOCAL Variable' (Section: LOCALS Line 17): c
+    61     -1     -1     |  |        |     +- 'LOCAL Variable' (Section: LOCALS Line 17): d
     63     65     -1     |  |        +- 'STATEMENTS' (Section: CODE Line 19)
     65     64     74     |  |           +- 'Assign =' (Section: CODE Line 19)
     64     69     -1     |  |           |  +- 'LOCAL Variable' (Section: CODE Line 19): a
@@ -1706,9 +1706,9 @@ CODESection:CODE:Start:$0000 Size:$0100 MODE:RO:ABSOLUTE Address Size:WORD
     91     90     -1     |  |     |  +- 'INT' (Section: CODE Line 23)
     90     -1     -1     |  |     |     +- 'IDENT' (Section: CODE Line 23): ProcNum1
     94     93     -1     |  |     +- 'Body' (Section: CODE Line 24)
-    93     96     97     |  |        +- 'LOCAL Variables' (Section: CODE Line 24)
+    93     96     97     |  |        +- 'LOCAL Vars DECL' (Section: CODE Line 24)
     96     95     -1     |  |        |  +- 'BYTE' (Section: CODE Line 26)
-    95     -1     -1     |  |        |     +- 'IDENT' (Section: CODE Line 26): x100
+    95     -1     -1     |  |        |     +- 'LOCAL Variable' (Section: LOCALS Line 24): x100
     97     98     -1     |  |        +- 'STATEMENTS' (Section: CODE Line 26)
     98     -1     -1     |  |           +- 'RETURN' (Section: CODE Line 28)
    100     99     -1     |  +- 'IRQ-PROC' (Section: CODE Line 28)
@@ -1719,34 +1719,34 @@ CODESection:CODE:Start:$0000 Size:$0100 MODE:RO:ABSOLUTE Address Size:WORD
    111    112     -1     |        |  +- 'POINTER' (Section: CODE Line 33)
    112    113     -1     |        |     +- 'ARRAY' (Section: CODE Line 33): Hey
    113    114     -1     |        |        +- 'POINTER' (Section: CODE Line 33)
-   114     -1     -1     |        |           +- 'IDENT' (Section: CODE Line 34): cc
+   114     -1     -1     |        |           +- 'LOCAL Variable' (Section: LOCALS Line 33): cc
    118    116    122     |        +- 'CHAR' (Section: CODE Line 35)
-   116     -1    117     |        |  +- 'IDENT' (Section: CODE Line 34): localA
-   117     -1     -1     |        |  +- 'IDENT' (Section: CODE Line 35): localB
+   116     -1    117     |        |  +- 'LOCAL Variable' (Section: LOCALS Line 34): localA
+   117     -1     -1     |        |  +- 'LOCAL Variable' (Section: LOCALS Line 34): localB
    122    119    124     |        +- 'CARD' (Section: CODE Line 36)
-   119     -1    120     |        |  +- 'IDENT' (Section: CODE Line 35): localC
-   120     -1    121     |        |  +- 'IDENT' (Section: CODE Line 35): localD
-   121     -1     -1     |        |  +- 'IDENT' (Section: CODE Line 36): localE
+   119     -1    120     |        |  +- 'LOCAL Variable' (Section: LOCALS Line 35): localC
+   120     -1    121     |        |  +- 'LOCAL Variable' (Section: LOCALS Line 35): localD
+   121     -1     -1     |        |  +- 'LOCAL Variable' (Section: LOCALS Line 35): localE
    124    123    131     |        +- 'BYTE' (Section: CODE Line 37)
-   123     -1     -1     |        |  +- 'IDENT' (Section: CODE Line 37): localF
+   123     -1     -1     |        |  +- 'LOCAL Variable' (Section: LOCALS Line 36): localF
    131    125    135     |        +- 'CARD' (Section: CODE Line 38)
-   125     -1    126     |        |  +- 'IDENT' (Section: CODE Line 37): la
-   126     -1    127     |        |  +- 'IDENT' (Section: CODE Line 37): lb
-   127     -1    128     |        |  +- 'IDENT' (Section: CODE Line 37): lc
-   128     -1    129     |        |  +- 'IDENT' (Section: CODE Line 37): ld
-   129     -1    130     |        |  +- 'IDENT' (Section: CODE Line 37): le
-   130     -1     -1     |        |  +- 'IDENT' (Section: CODE Line 38): lf
+   125     -1    126     |        |  +- 'LOCAL Variable' (Section: LOCALS Line 37): la
+   126     -1    127     |        |  +- 'LOCAL Variable' (Section: LOCALS Line 37): lb
+   127     -1    128     |        |  +- 'LOCAL Variable' (Section: LOCALS Line 37): lc
+   128     -1    129     |        |  +- 'LOCAL Variable' (Section: LOCALS Line 37): ld
+   129     -1    130     |        |  +- 'LOCAL Variable' (Section: LOCALS Line 37): le
+   130     -1     -1     |        |  +- 'LOCAL Variable' (Section: LOCALS Line 37): lf
    135    132    110     |        +- 'INT' (Section: CODE Line 40)
-   132     -1    133     |        |  +- 'IDENT' (Section: CODE Line 38): x
-   133     -1    134     |        |  +- 'IDENT' (Section: CODE Line 38): y
-   134     -1     -1     |        |  +- 'IDENT' (Section: CODE Line 40): z
+   132     -1    133     |        |  +- 'LOCAL Variable' (Section: LOCALS Line 38): x
+   133     -1    134     |        |  +- 'LOCAL Variable' (Section: LOCALS Line 38): y
+   134     -1     -1     |        |  +- 'LOCAL Variable' (Section: LOCALS Line 38): z
    110    103    136     |        +- 'TYPE' (Section: CODE Line 33) Hey
    103    108     -1     |        |  +- 'TYPE Name' (Section: CODE Line 29): Crud
    108    105    109     |        |     +- 'FIELDS' (Section: CODE Line 32)
    105    104    107     |        |     |  +- 'INT' (Section: CODE Line 31)
-   104     -1     -1     |        |     |  |  +- 'IDENT' (Section: CODE Line 31): CrudOne
+   104     -1     -1     |        |     |  |  +- 'FIELD IDENT' (Section: CODE Line 30)
    107    106     -1     |        |     |  +- 'CHAR' (Section: CODE Line 32)
-   106     -1     -1     |        |     |     +- 'IDENT' (Section: CODE Line 32): CrudTwo
+   106     -1     -1     |        |     |     +- 'FIELD IDENT' (Section: CODE Line 31)
    109     -1     -1     |        |     +- 'TYPE Fields End' (Section: CODE Line 33)
    136    137     -1     |        +- 'STATEMENTS' (Section: CODE Line 40)
    137    140    492     |           +- 'ASM' (Section: CODE Line 40): Hey
@@ -2227,9 +2227,9 @@ CODESection:CODE:Start:$0000 Size:$0100 MODE:RO:ABSOLUTE Address Size:WORD
    616     -1     -1     |           +- 'RETURN' (Section: CODE Line 206)
    617    618     -1     +- 'MODULE' (Section: NONE Line 207)
    618    619    621        +- 'CHAR' (Section: CODE Line 207)
-   619     -1    620        |  +- 'IDENT' (Section: CODE Line 207): xyx
-   620     -1     -1        |  +- 'IDENT' (Section: CODE Line 208): yxy
+   619     -1    620        |  +- 'GLOBAL VAR' (Section: GLOBALS Line 207)
+   620     -1     -1        |  +- 'GLOBAL VAR' (Section: GLOBALS Line 207)
    621    622     -1        +- 'CARD' (Section: CODE Line 208)
-   622     -1    623           +- 'IDENT' (Section: CODE Line 208): one
-   623     -1    624           +- 'IDENT' (Section: CODE Line 208): two
-   624     -1     -1           +- 'IDENT' (Section: CODE Line 211): three
+   622     -1    623           +- 'GLOBAL VAR' (Section: GLOBALS Line 208)
+   623     -1    624           +- 'GLOBAL VAR' (Section: GLOBALS Line 208)
+   624     -1     -1           +- 'GLOBAL VAR' (Section: GLOBALS Line 208)

@@ -218,6 +218,8 @@ void CValue::SetTypeChain(CChain* pTC)
 char* CValue::GetName()
 {
 	char* pName = 0;
+
+	fflush(CActionApp::Act()->LogFile());
 	if (GetSymbol())
 		pName = GetSymbol()->GetName();
 	else

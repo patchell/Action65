@@ -7,6 +7,8 @@ CSymbol::CSymbol() : CBin(CBin::BinType::SYMBOL)
 	m_pSection = 0;
 	m_UnResolved = true;
 	m_Size = 0;
+	m_pProceedure = 0;
+	m_pSymTab = 0;
 /*	m_pTypeChain = 0;
 	m_pParamChain = 0;
 	m_pTypeDefFieldChain = 0;
@@ -94,6 +96,18 @@ void CSymbol::BackFillUnresolved()
 	//	pWSIU = (CWhereSymbolIsUsed*)pWSIU->GetNext();
 	//}
 	//SetResolved();
+}
+
+bool CSymbol::CreatePrivateSymTab(int Size)
+{
+	bool rV = false;
+
+	if (!m_pSymTab)
+	{
+		m_pSymTab = new CSymTab;
+		rV = m_pSymTab->Create(Size);
+	}
+	return rV;
 }
 
 void CSymbol::Print(FILE* pOut, const char* s)

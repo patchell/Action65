@@ -38,8 +38,46 @@ void CAct65SUB::PrintNode(FILE* pOut, int Indent, bool* pbNextFlag)
 
 CValue* CAct65SUB::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmitInfo* pAuxInfo)
 {
+	CValue* pResultValue = 0;
+
 	CAstNode::EmitExit(pVc, pVn, pVr, pAuxInfo);
-	return GetCodeGen()->EmitBinaryOp(Token::SBC, pVc, pVn, pVr, GetSection(), Token::SEC);
+	if (!pVc)
+	{
+		ThrownException.SetXCeptType(Exception::ExceptionType::INTERNAL_VALUE_NULL);
+		sprintf_s(
+			ThrownException.GetErrorString(),
+			ThrownException.GetMaxStringLen(),
+			"Internal Error:SUB op Next Value is NULL  Line:%d Col:%d\n",
+			GetLine(),
+			GetColumn()
+		);
+		fprintf(CActionApp::Act()->LogFile(), "%s\n", ThrownException.GetErrorString());
+		CActionApp::Act()->Exit(EXITCODE_INTERNAL_ERROR);
+		//		throw(ThrownException);
+	}
+	if (!pVn)
+	{
+		ThrownException.SetXCeptType(Exception::ExceptionType::CODEGEN_UNKNOWN_BYTE_ORDER);
+		sprintf_s(
+			ThrownException.GetErrorString(),
+			ThrownException.GetMaxStringLen(),
+			"Internal Error:SUB op Next Value is NULL  Line:%d Col:%d\n",
+			GetLine(),
+			GetColumn()
+		);
+		fprintf(CActionApp::Act()->LogFile(), "%s\n", ThrownException.GetErrorString());
+		CActionApp::Act()->Exit(EXITCODE_INTERNAL_ERROR);
+		//		throw(ThrownException);
+	}
+	pResultValue = CActionApp::Act()->GetCodeGen()->EmitBinaryOp(
+		Token::SBC, 
+		pVc, 
+		pVn, 
+		pVr, 
+		GetSection(), 
+		Token::SEC
+	);
+	return pResultValue;
 }
 
 bool CAct65SUB::EmitEntry(CAstNode* pChildNode, SAuxEmitInfo* pAuxInfo, CValue** ppValue)

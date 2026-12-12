@@ -37,8 +37,30 @@ void CAct65MUL::PrintNode(FILE* pOut, int Indent, bool* pbNextFlag)
 
 CValue* CAct65MUL::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmitInfo* pAuxInfo)
 {
+	CValue* pResultValue = 0;
+	CVirtualReg* pVReg = 0;
+	CChainTypeSpec* pTypeChain = 0;
+	CChainTypeSpecItem* pCI = 0;
+
+	pTypeChain = new CChainTypeSpec;
+	pTypeChain->Create();
+
+	pCI = new CChainTypeSpecItem;
+	pCI->Create();
+	pCI->SetSpec(CChainTypeSpecItem::Spec::VIRTUAL_REG);
+	pTypeChain->AddToTail(pCI);
+
+	pCI = new CChainTypeSpecItem;
+	pCI->Create();
+	pCI->SetSpec(CChainTypeSpecItem::Spec::INT);
+	pTypeChain->AddToTail(pCI);
+
+	pVReg = CActionApp::Act()->GetCodeGen()->GetVirtRegPool();
+
+	pResultValue =pVReg->Lock(CVirtualReg::RegStatus::LOCKED_WORD,0);
+	pResultValue->SetTypeChain(pTypeChain);
 	CAstNode::EmitExit(pVc, pVn, pVr, pAuxInfo);
-    return nullptr;
+    return pResultValue;
 }
 
 bool CAct65MUL::EmitEntry(CAstNode* pChildNode, SAuxEmitInfo* pAuxInfo, CValue** ppValue)

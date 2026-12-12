@@ -2,7 +2,12 @@
 
 class CAct65LocalVariables : public CAstNode
 {
-	inline static const char* m_pNodeTyypeName = "LOCAL Variables";
+	//-------------------------------------------------------------
+	// This class represents a list of lccal variables declared
+	// in a function or procedure. It is used to manage the
+	// local variable declarations and their associated values.
+	//-------------------------------------------------------------
+	inline static const char* m_pNodeTyypeName = "LOCAL Vars DECL";
 public:
 	CAct65LocalVariables();
 	virtual ~CAct65LocalVariables();

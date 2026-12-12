@@ -2,6 +2,10 @@
 
 class CAct65VarLocal : public CAstNode
 {
+	//-------------------------------------------------------------
+	// This class represents a local variable that has been
+	// declared..
+	//-------------------------------------------------------------
 	inline static const char* m_pNodeTyypeName = "LOCAL Variable";
 public:
 	CAct65VarLocal();

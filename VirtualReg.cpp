@@ -196,5 +196,6 @@ bool CVirtualReg::VREG::Create(RegStatus Size, int Address, int TableIndex)
 	pSym->GetTypeChain()->AddToHead(pOTC);
 	CActionApp::Act()->GetParser()->GetLexer()->GetSymTab()->AddSymbol(pSym, CBin::BinType::SYMBOL, CBin::IdentScope::LOCAL);
 	SetSymbol(pSym);
+	delete[] m_pName;
 	return true;
 }

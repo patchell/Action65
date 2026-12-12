@@ -621,7 +621,7 @@ Token CParser::CLexer::Lex()
 			// First check to see if it is a
 			// Keyword
 			//---------------------------------
-			if (strcmp("Miss", m_aLexBuff) == 0)
+			if (strcmp("Stuff", m_aLexBuff) == 0)
 				printf("Breakpoint %s\n", m_aLexBuff);
 			TokenValue = LookupKeyword(m_aLexBuff);
 			if (int(TokenValue))
@@ -5043,14 +5043,6 @@ CAstNode* CParser::IdentList(CChainTypeSpec* pTypeChain)
 	return pNext;
 }
 
-void CParser::MakeIdent(CChainTypeSpec* pTypeChain)
-{
-	CChainTypeSpecItem::Spec TypeSpec = CChainTypeSpecItem::Spec::NONE;
-
-
-
-}
-
 CAstNode* CParser::Ident(CChainTypeSpec* pTypeChain)
 {
 	//--------------------------------------------
@@ -5087,8 +5079,12 @@ CAstNode* CParser::Ident(CChainTypeSpec* pTypeChain)
 			Size = pTypeChain->SizeOf();
 			pSym->SetSize(Size);
 			// Add to Symbol Table
-			GetLexer()->GetSymTab()->AddSymbol(pSym, CBin::BinType::SYMBOL, CBin::IdentScope::GLOBAL);
-			pSym->SetSection(FindSection("GLOBALS"));
+			GetSymTab()->AddSymbol(pSym, CBin::BinType::SYMBOL, CBin::IdentScope::GLOBAL);
+			pN = new CAct65VarGlobal();
+			pN->Create(
+				GetCurrentProc(), 
+				pSym->GetSection()
+			);
 			break;
 		case CChainTypeSpecItem::Spec::LOCAL_SCOPE:
 			pSym->SetSection(FindSection("LOCALS"));
@@ -5100,6 +5096,17 @@ CAstNode* CParser::Ident(CChainTypeSpec* pTypeChain)
 			if (GetCurrentProc())
 			{
 				GetCurrentProc()->AddToTail(pSym, CBin::SubList::LOCALS);
+				//------------------------------------------------
+				// Do Not Add Local Symbol to Global Symbol Table
+				// Rather, Add to PROC's Local Symbol Table.
+				//------------------------------------------------
+				if(GetCurrentProc()->GetPrivateSymTab() == NULL)
+					GetCurrentProc()->CreatePrivateSymTab();
+				GetCurrentProc()->GetPrivateSymTab()->AddSymbol(
+					pSym, 
+					CBin::BinType::SYMBOL, 
+					CBin::IdentScope::LOCAL
+				);
 			}
 			else
 			{
@@ -5109,7 +5116,11 @@ CAstNode* CParser::Ident(CChainTypeSpec* pTypeChain)
 				);
 				CActionApp::Act()->Exit(EXITCODE_INTERNAL_ERROR);
 			}
-			// Do Not Add Local Symbol to Symbol Table
+			pN = new CAct65VarLocal();
+			pN->Create(
+				GetCurrentProc(),
+				pSym->GetSection()
+			);
 			break;
 		case CChainTypeSpecItem::Spec::PARAM_SCOPE:
 			pSym->SetSection(FindSection("PARAMETERS"));
@@ -5120,6 +5131,10 @@ CAstNode* CParser::Ident(CChainTypeSpec* pTypeChain)
 			pSym->SetSize(Size);
 			if (GetCurrentProc())
 			{
+				//------------------------------------------------
+				// Do Not Add Parameter Symbol to Global Symbol
+				// Rather, Add to PROC's Parameter Symbol List
+				//------------------------------------------------
 				GetCurrentProc()->AddToTail(pSym, CBin::SubList::PARAMETERS);
 			}
 			else
@@ -5130,21 +5145,58 @@ CAstNode* CParser::Ident(CChainTypeSpec* pTypeChain)
 				);
 				CActionApp::Act()->Exit(EXITCODE_INTERNAL_ERROR);
 			}
+			pN = new CAct65VarParameter();
+			pN->Create(
+				GetCurrentProc(),
+				pSym->GetSection()
+			);
 			break;
 		case CChainTypeSpecItem::Spec::PROC_SCOPE:
 			pSym->SetIdentType(CBin::IdentType::PROC);
 			pSym->SetToken(Token::PROC_IDENT);
+			pSym->CreatePrivateSymTab();
 			GetLexer()->GetSymTab()->AddSymbol(pSym, CBin::BinType::SYMBOL, CBin::IdentScope::GLOBAL);
+			pN = new CAct65PROCname;
+			pN->Create(
+				NULL, 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					CBin::IdentScope::NONE
+				)
+			);
 			break;
 		case CChainTypeSpecItem::Spec::FUNC_SCOPE:
 			pSym->SetIdentType(CBin::IdentType::FUNC);
 			pSym->SetToken(Token::FUNC_IDENT);
 			GetLexer()->GetSymTab()->AddSymbol(pSym, CBin::BinType::SYMBOL, CBin::IdentScope::GLOBAL);
+			pN = new CAct65FuncIDENT;
+			pN->Create(
+				NULL,
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE",
+					CBin::BinType::SECTION,
+					CBin::IdentScope::NONE
+				)
+			);
 			break;
 		case CChainTypeSpecItem::Spec::INTERRUPT_SCOPE:
 			pSym->SetIdentType(CBin::IdentType::IRQPROC);
 			pSym->SetToken(Token::INTERRUPT_IDENT);
-			GetLexer()->GetSymTab()->AddSymbol(pSym, CBin::BinType::SYMBOL, CBin::IdentScope::GLOBAL);
+			GetLexer()->GetSymTab()->AddSymbol(
+				pSym, 
+				CBin::BinType::SYMBOL, 
+				CBin::IdentScope::GLOBAL
+			);
+			pN = new CAct65InterruptIDENT;
+			pN->Create(
+				NULL,
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE",
+					CBin::BinType::SECTION,
+					CBin::IdentScope::NONE
+				)
+			);
 			break;
 		case CChainTypeSpecItem::Spec::TYPE_FIELD:
 			pSym->SetIdentType(CBin::IdentType::TYPE_FIELD);
@@ -5158,10 +5210,20 @@ CAstNode* CParser::Ident(CChainTypeSpec* pTypeChain)
 			}
 			else
 			{
-				pSym->SetIdentType(CBin::IdentType::IRQPROC);
-				pSym->SetToken(Token::INTERRUPT_IDENT);
-				GetLexer()->GetSymTab()->AddSymbol(pSym, CBin::BinType::SYMBOL, CBin::IdentScope::GLOBAL);
+				fprintf(CActionApp::Act()->LogFile(), "Type Field, But no TYPEDEF? Symbol:%s Line:%dn",
+					pSym->GetName(),
+					GetLexer()->GetLineNumber()
+				);
 			}
+			pN = new CAct65TYPEFieldIDENT();
+			pN->Create(
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					CBin::IdentScope::NONE
+				)
+			);
 			break;
 		default:
 			fprintf(stderr, "Ident: Unknown Scope Type:%d\n", pTypeChain->GetScope());
@@ -5170,8 +5232,6 @@ CAstNode* CParser::Ident(CChainTypeSpec* pTypeChain)
 		}
 		//---------------- Parse --------------------------
 		Expect(Token::IDENT);
-		pN = new CAct65IDENT;
-		pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, CBin::IdentScope::NONE));
 		pN->SetSymbol(pSym);
 		pChild = IdentInitType(); //TODO Add Later
 		//--------------Create AST Node -------------------

@@ -66,7 +66,9 @@ CValue* CCodeGeneration::EmitBinaryOp(
 			ThrownException.GetMaxStringLen(),
 			"CCodeGeneration::EmitBinaryOp: No Child Value\n"
 		);
-		throw(ThrownException);
+		fprintf(CActionApp::Act()->LogFile(), "%s\n", ThrownException.GetErrorString());
+		CActionApp::Act()->Exit(EXITCODE_INTERNAL_ERROR);
+//		throw(ThrownException);
 	}
 	if (pVn)
 		pTypeChainNext = pVn->GetTypeChain();
@@ -78,7 +80,9 @@ CValue* CCodeGeneration::EmitBinaryOp(
 			ThrownException.GetMaxStringLen(),
 			"CCodeGeneration::EmitBinaryOp: No Next Value\n"
 		);
-		throw(ThrownException);
+		fprintf(CActionApp::Act()->LogFile(), "%s\n", ThrownException.GetErrorString());
+		CActionApp::Act()->Exit(EXITCODE_INTERNAL_ERROR);
+//		throw(ThrownException);
 	}
 	pLabel = GetPendingLabel();
 	if (OpAux > Token::NONE)

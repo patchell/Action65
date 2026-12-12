@@ -48,7 +48,15 @@ void CAct65ADD::PrintNode(FILE* pOut, int Indent, bool* pbNextFlag)
 
 CValue* CAct65ADD::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmitInfo* pAuxInfo)
 {
-	CAstNode::Process( pAuxInfo);
+	static int RecursionCount = 0;
+	CValue* pResultValue = 0;
+
+	++RecursionCount;
+	if (RecursionCount > 100)
+	{
+		fprintf(CActionApp::Act()->LogFile(), "CAct65ADD::Emit Excessive Recursions NODE ID:%d\n", GetID());
+		CActionApp::Act()->Exit(EXITCODE_INTERNAL_ERROR);
+	}
 	CAstNode::EmitExit(pVc, pVn, pVr, pAuxInfo);
 	if (!pVc)
 	{
@@ -60,7 +68,9 @@ CValue* CAct65ADD::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmitInfo*
 			GetLine(),
 			GetColumn()
 		);
-		throw(ThrownException);
+		fprintf(CActionApp::Act()->LogFile(), "%s\n", ThrownException.GetErrorString());
+		CActionApp::Act()->Exit(EXITCODE_INTERNAL_ERROR);
+//		throw(ThrownException);
 	}
 	if (!pVn)
 	{
@@ -72,9 +82,13 @@ CValue* CAct65ADD::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmitInfo*
 			GetLine(), 
 			GetColumn()
 		);
-		throw(ThrownException);
+		fprintf(CActionApp::Act()->LogFile(), "%s\n", ThrownException.GetErrorString());
+		CActionApp::Act()->Exit(EXITCODE_INTERNAL_ERROR);
+//		throw(ThrownException);
 	}
-	return CActionApp::Act()->GetCodeGen()->EmitBinaryOp(Token::ADC, pVc, pVn, pVr, GetSection(),Token::CLC);
+	pResultValue = CActionApp::Act()->GetCodeGen()->EmitBinaryOp(Token::ADC, pVc, pVn, pVr, GetSection(), Token::CLC);
+	RecursionCount--;
+	return pResultValue;
 }
 
 bool CAct65ADD::EmitEntry(CAstNode* pChildNode, SAuxEmitInfo* pAuxInfo, CValue**ppValue)

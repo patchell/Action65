@@ -6,6 +6,7 @@ constexpr auto SYMBOL_SCOPE_GLOBAL = 1;
 constexpr auto SYMBOL_SCOPE_LOCAKL = 2;
 
 class CSection;
+class CSymTab;
 
 class CSymbol: public CBin
 {
@@ -14,6 +15,8 @@ class CSymbol: public CBin
 	bool m_UnResolved;	//Unresolved/Not Defined
 	bool m_bDefined;	//The address has been defined has been defined
 	int m_Size;		//Size of the symbol, if it is a data object
+	CSymbol* m_pProceedure;	//If this symbol is a local variable, this is the procedure it belongs to
+	CSymTab* m_pSymTab; // These are the symbols that belong to this symbol, if it is a PROC or a TYPE
 	//-------------------------------
 	// Chain List for where symbol
 	// is used
@@ -70,5 +73,10 @@ public:
 	// Type chain methods
 	//-----------------------------------
 	CChainTypeSpec* GetTypeChain() { return &m_TypeChain; }
+	//-----------------------------------
+	CSymTab* GetPrivateSymTab() { return m_pSymTab; }
+	bool CreatePrivateSymTab(int Size = 7);
+	void SetParentProc(CSymbol* pProc) { m_pProceedure = pProc; }
+	CSymbol* GetParentProc() { return m_pProceedure; }
 };
 

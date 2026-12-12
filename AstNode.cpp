@@ -164,9 +164,13 @@ CValue* CAstNode::Process(SAuxEmitInfo* pAuxInfo)
 	bool bNT = false;
 	NodeType NT = GetNodeType();
 	int Iteration = 0;
+	int ID = GetID();
 
-	if (NT == NodeType::FUNCTION)
-		bNT = true;
+	if (ID == 64 ||ID == 65)
+	{
+		printf("Bad Node Break Point\n");
+	}
+
 	Log(CActionApp::Act()->LogFile(), pAuxInfo);
 
 
@@ -613,7 +617,7 @@ void CAstNode::Log(FILE* pOut, SAuxEmitInfo* pAux)
 				GetChild()->GetNodeName(), 
 				GetChild()->GetID()
 			);
-			if (GetChild()->GetValue())
+/*			if (GetChild()->GetValue())
 			{
 				if (GetChild()->GetValue()->GetSymbol())
 				{
@@ -622,7 +626,7 @@ void CAstNode::Log(FILE* pOut, SAuxEmitInfo* pAux)
 						GetChild()->GetValue()->GetSymbol()->GetName()
 					);
 				}
-			}
+			}*/
 			if (GetChild()->GetNext())
 			{
 				fprintf(pOut,
@@ -630,7 +634,7 @@ void CAstNode::Log(FILE* pOut, SAuxEmitInfo* pAux)
 					GetChild()->GetNext()->GetNodeName(),
 					GetChild()->GetNext()->GetID()
 				);
-				if (GetChild()->GetNext()->GetValue())
+/*				if (GetChild()->GetNext()->GetValue())
 				{
 					if (GetChild()->GetNext()->GetValue()->GetSymbol())
 					{
@@ -639,7 +643,7 @@ void CAstNode::Log(FILE* pOut, SAuxEmitInfo* pAux)
 							GetChild()->GetNext()->GetValue()->GetSymbol()->GetName()
 						);
 					}
-				}
+				} */
 			}
 		}
 		fprintf(pOut, "\n");

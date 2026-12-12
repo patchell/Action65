@@ -793,6 +793,7 @@ public:
 #include "Act65TYPE.h"
 #include "Act65TYPEDEF.h"
 #include "Act65TypeDotField.h"
+#include "Act65TYPEFieldIDENT.h"
 #include "Act65TypeFIELDS.h"
 #include "Act65TypeFIELD.h"
 #include "Act65TypeFieldsEND.h"
