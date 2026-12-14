@@ -36,6 +36,7 @@ CValue* CVirtualReg::Lock(RegStatus size, CChain* pTC)
 	VREG* pVReg = 0;
 	CValue* pValue = 0;
 
+	DumpLockTable(CActionApp::Act()->LogFile(), "Before Lock");
 	for (i = 0; (i < m_MaxRegs) && (0 > Reg); ++i)
 	{
 		if (m_pLockTabel[i] == RegStatus::FREE)
@@ -60,7 +61,7 @@ CValue* CVirtualReg::Lock(RegStatus size, CChain* pTC)
 	//------------------------------------------
 	// Create register
 	//------------------------------------------
-	if (Reg >= 0)
+	if (Reg >= 0 && Reg < m_MaxRegs)
 	{
 		pVReg = new CVirtualReg::VREG;
 		pVReg->Create(size,m_BaseAddress + Reg, Reg);
@@ -71,6 +72,22 @@ CValue* CVirtualReg::Lock(RegStatus size, CChain* pTC)
 		if (pTC)
 			pVReg->GetSymbol()->GetTypeChain()->MoveTypeChain(pTC);
 	}
+	if (!pValue)
+	{
+		fprintf(CActionApp::Act()->LogFile(), "CVirtualReg::Lock Virtual Register All Gone\n");
+		CActionApp::Act()->Exit(EXITCODE_INTERNAL_ERROR);
+	}
+	else
+	{
+		fprintf(
+			CActionApp::Act()->LogFile(),
+			"CVirtualReg::Lock Virtual Register ID=%d Name=%s Size=%s\n",
+			pVReg->GetTableIndex(),
+			pVReg->GetSymbol()->GetName(),
+			pVReg->GetStatusName()
+		);
+	}
+	DumpLockTable(CActionApp::Act()->LogFile(), "After Lock");
 	return pValue;
 }
 
@@ -81,18 +98,33 @@ bool CVirtualReg::UnLock(CValue* pVRegValue)
 	RegStatus Size;
 	int TableIndex = 0;
 
-	pVReg = pVRegValue->GetVirtualReg();
+	pVReg = pVRegValue->CVirtualReg();
+	fprintf(
+		CActionApp::Act()->LogFile(), 
+		"CVirtualReg::UnLock Virtual Register ID=%d Name=%s Size=%s\n", 
+		pVReg->GetTableIndex(), 
+		pVReg->GetSymbol()->GetName(),
+		pVReg->GetStatusName()
+	);
+	DumpLockTable(CActionApp::Act()->LogFile(), "Before UnLock");
 	if (pVReg)	//Is this value a vertual register?
 	{
 		Size = pVReg->GetSize();
 		TableIndex = pVReg->GetTableIndex();
+		fprintf(
+			CActionApp::Act()->LogFile(),
+			"Size=%d:%s Table[%d] = %s Table[%d] = %s\n",
+			int(Size), RegStatusLUT[int(Size)].m_pName,
+			TableIndex, RegStatusLUT[TableIndex].m_pName,
+			TableIndex + 1, RegStatusLUT[TableIndex + 1].m_pName
+		);
 		if (Size == m_pLockTabel[TableIndex])
 		{
 			if (Size == RegStatus::LOCKED_WORD)
 			{
 				if (TableIndex + 1 < m_MaxRegs)
 				{
-					if (Size == m_pLockTabel[TableIndex] + 1)
+					if (Size == m_pLockTabel[TableIndex + 1])
 					{
 						m_pLockTabel[TableIndex] = FREE;
 						m_pLockTabel[TableIndex + 1] = FREE;
@@ -101,13 +133,22 @@ bool CVirtualReg::UnLock(CValue* pVRegValue)
 					}
 					else
 					{
-						fprintf(CActionApp::Act()->LogFile(), "Internal Error:Virtual Register Lock Type Mismatch ID=%d\n", pVReg->GetTableIndex());
+						fprintf(
+							CActionApp::Act()->LogFile(), 
+							"CVirtualReg::UnLock->Register Lock Type Mismatch ID=%d Name=%s Size=%s\n", 
+							pVReg->GetTableIndex(),
+							pVReg->GetSymbol()->GetName(),
+							pVReg->GetStatusName()
+						);
 						CActionApp::Act()->Exit(EXITCODE_INTERNAL_ERROR);
 					}
 				}
 				else
 				{
-					fprintf(CActionApp::Act()->LogFile(), "Internal Error:Virtual Reg Tabel Index Exceeds Max Entries\n");
+					fprintf(
+						CActionApp::Act()->LogFile(), 
+						"Internal Error:Virtual Reg Tabel Index Exceeds Max Entries\n"
+					);
 					CActionApp::Act()->Exit(EXITCODE_INTERNAL_ERROR);
 				}
 			}
@@ -121,7 +162,13 @@ bool CVirtualReg::UnLock(CValue* pVRegValue)
 				}
 				else
 				{
-					fprintf(CActionApp::Act()->LogFile(), "Internal Error:Virtual Register Lock Type Mismatch ID=%d\n", pVReg->GetTableIndex());
+					fprintf(
+						CActionApp::Act()->LogFile(), 
+						"Internal Error:Virtual Register Lock Type Mismatch ID=%d Name=%s Size=%s\n", 
+						pVReg->GetTableIndex(),
+						pVReg->GetSymbol()->GetName(),
+						pVReg->GetStatusName()
+					);
 					CActionApp::Act()->Exit(EXITCODE_INTERNAL_ERROR);
 				}
 			}
@@ -164,7 +211,19 @@ bool CVirtualReg::UnLock(CValue* pVRegValue)
 		}
 		CActionApp::Act()->Exit(EXITCODE_INTERNAL_ERROR);
 	}
+	DumpLockTable(CActionApp::Act()->LogFile(), "After UnLock");
 	return rV;
+}
+
+void CVirtualReg::DumpLockTable(FILE* pOut, const char* pTitle)
+{
+	int i = 0;
+
+	fprintf(pOut, "----- Virtual Register Lock Table ----%s----\n", pTitle ? pTitle : "");
+	for (i = 0; i < m_MaxRegs; ++i)
+	{
+		fprintf(pOut, "Table[%d] = %s\n", i, RegStatusLUT[m_pLockTabel[i]].m_pName);
+	}
 }
 
 bool CVirtualReg::VREG::Create(RegStatus Size, int Address, int TableIndex)
@@ -198,4 +257,9 @@ bool CVirtualReg::VREG::Create(RegStatus Size, int Address, int TableIndex)
 	SetSymbol(pSym);
 	delete[] m_pName;
 	return true;
+}
+
+const char* CVirtualReg::VREG::GetStatusName()
+{
+	return RegStatusLUT[m_nBytes].m_pName;
 }

@@ -224,6 +224,17 @@ CValue* CAstNode::Process(SAuxEmitInfo* pAuxInfo)
 		}
 		m_pResultValue = EmitExit(0, 0, 0, pAuxInfo);
 	}
+	if (m_pChildValue && m_pChildValue->GetValueType() == CValue::ValueType::VIRTUAL_REGISTER)
+	{
+		GetCodeGen()->GetVirtRegPool()->UnLock(m_pChildValue);
+		m_pChildValue = 0;
+	}
+	if (m_pNextValue && m_pNextValue->GetValueType() == CValue::ValueType::VIRTUAL_REGISTER)
+	{
+		GetCodeGen()->GetVirtRegPool()->UnLock(m_pNextValue);
+		m_pNextValue = 0;
+	}
+
 	return m_pResultValue;
 }
 

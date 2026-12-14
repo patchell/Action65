@@ -57,7 +57,7 @@ CValue* CAct65MUL::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmitInfo*
 
 	pVReg = CActionApp::Act()->GetCodeGen()->GetVirtRegPool();
 
-	pResultValue =pVReg->Lock(CVirtualReg::RegStatus::LOCKED_WORD,0);
+	pResultValue = pVReg->Lock(CVirtualReg::RegStatus::LOCKED_WORD,0);
 	pResultValue->SetTypeChain(pTypeChain);
 	CAstNode::EmitExit(pVc, pVn, pVr, pAuxInfo);
     return pResultValue;

@@ -383,7 +383,7 @@ Lexer: Line 58
 ---- -------- ALU/etc -------- ----
 	 NUMB  CHILD  NEXT  Line:58  Col:5
    179    176     -1  +- 'OPCODE' (Section: CODE Line 58) STY ($00) Value Type:SYMBOL <STY >   SECTION:CODE
-   179    176     -1  +- 'OPCODE' (Section: CODE Line 58) STY ($00) Value Type:SYMBOL <STY >   SECTION:CODE
+   176    178    175     +- 'Operand' (Section: CODE Line 57)
    178    177     -1     |  +- 'Absolute' (Section: CODE Line 58)
    177     -1     -1     |     +- 'LABEL' (Section: CODE Line 57) 'First'
    175     -1     -1     +- 'LABEL' (Section: CODE Line 57) 'Start'
@@ -394,7 +394,7 @@ Back Fill Here @ 0x0000
 ---- -------- ALU/etc -------- ----
 	 NUMB  CHILD  NEXT  Line:59  Col:5
    184    180     -1  +- 'OPCODE' (Section: CODE Line 59) STY ($00) Value Type:SYMBOL <STY >   SECTION:CODE
-   184    180     -1  +- 'OPCODE' (Section: CODE Line 59) STY ($00) Value Type:SYMBOL <STY >   SECTION:CODE
+   180    183     -1     +- 'Operand' (Section: CODE Line 58)
    183    181     -1        +- 'Absolute' (Section: CODE Line 59)
    181    182     -1           +- 'LABEL' (Section: CODE Line 58) 'First'
    182     -1     -1              +- '.X' (Section: CODE Line 59)
@@ -405,7 +405,7 @@ Lexer: Line 61
 ---- -------- ALU/etc -------- ----
 	 NUMB  CHILD  NEXT  Line:61  Col:5
    189    186     -1  +- 'OPCODE' (Section: CODE Line 61) STY ($00) Value Type:SYMBOL <STY >   SECTION:CODE
-   189    186     -1  +- 'OPCODE' (Section: CODE Line 61) STY ($00) Value Type:SYMBOL <STY >   SECTION:CODE
+   186    188    185     +- 'Operand' (Section: CODE Line 59)
    188    187     -1     |  +- 'Absolute' (Section: CODE Line 61)
    187     -1     -1     |     +- 'LABEL' (Section: CODE Line 59) 'Second'
    185     -1     -1     +- 'LABEL' (Section: CODE Line 59) 'Here'
@@ -415,7 +415,7 @@ Lexer: Line 62
 ---- -------- ALU/etc -------- ----
 	 NUMB  CHILD  NEXT  Line:62  Col:5
    193    190     -1  +- 'OPCODE' (Section: CODE Line 62) STX ($00) Value Type:SYMBOL <STX >   SECTION:CODE
-   193    190     -1  +- 'OPCODE' (Section: CODE Line 62) STX ($00) Value Type:SYMBOL <STX >   SECTION:CODE
+   190    192     -1     +- 'Operand' (Section: CODE Line 61)
    192    191     -1        +- 'Absolute' (Section: CODE Line 62)
    191     -1     -1           +- 'LABEL' (Section: CODE Line 61) 'First'
 ---- End ----
@@ -425,7 +425,7 @@ Back Fill We @ 0x0000
 ---- -------- ALU/etc -------- ----
 	 NUMB  CHILD  NEXT  Line:63  Col:3
    198    194     -1  +- 'OPCODE' (Section: CODE Line 63) STX ($00) Value Type:SYMBOL <STX >   SECTION:CODE
-   198    194     -1  +- 'OPCODE' (Section: CODE Line 63) STX ($00) Value Type:SYMBOL <STX >   SECTION:CODE
+   194    197     -1     +- 'Operand' (Section: CODE Line 62)
    197    195     -1        +- 'Absolute' (Section: CODE Line 63)
    195    196     -1           +- 'LABEL' (Section: CODE Line 62) 'First'
    196     -1     -1              +- '.Y' (Section: CODE Line 63)
@@ -436,7 +436,7 @@ Lexer: Line 65
 ---- -------- ALU/etc -------- ----
 	 NUMB  CHILD  NEXT  Line:65  Col:5
    203    200     -1  +- 'OPCODE' (Section: CODE Line 65) STX ($00) Value Type:SYMBOL <STX >   SECTION:CODE
-   203    200     -1  +- 'OPCODE' (Section: CODE Line 65) STX ($00) Value Type:SYMBOL <STX >   SECTION:CODE
+   200    202    199     +- 'Operand' (Section: CODE Line 63)
    202    201     -1     |  +- 'Absolute' (Section: CODE Line 65)
    201     -1     -1     |     +- 'LABEL' (Section: CODE Line 63) 'Second'
    199     -1     -1     +- 'LABEL' (Section: CODE Line 63) 'We'
@@ -486,7 +486,7 @@ Back Fill Are @ 0x0000
 ---- -------- ALU/etc -------- ----
 	 NUMB  CHILD  NEXT  Line:72  Col:4
    232    230     -1  +- 'OPCODE' (Section: CODE Line 72) JSR ($00) Value Type:SYMBOL <JSR >   SECTION:CODE
-   232    230     -1  +- 'OPCODE' (Section: CODE Line 72) JSR ($00) Value Type:SYMBOL <JSR >   SECTION:CODE
+   230    231     -1     +- 'Operand' (Section: CODE Line 71)
    231     -1     -1        +- 'Absolute' (Section: CODE Line 72)
 ---- End ----
 Lexer: Line 73
@@ -495,7 +495,7 @@ Lexer: Line 74
 ---- -------- ALU/etc -------- ----
 	 NUMB  CHILD  NEXT  Line:74  Col:5
    236    234     -1  +- 'OPCODE' (Section: CODE Line 74) JSR ($00) Value Type:SYMBOL <JSR >   SECTION:CODE
-   236    234     -1  +- 'OPCODE' (Section: CODE Line 74) JSR ($00) Value Type:SYMBOL <JSR >   SECTION:CODE
+   234    235    233     +- 'Operand' (Section: CODE Line 72)
    235     -1     -1     |  +- 'Absolute' (Section: CODE Line 74)
    233     -1     -1     +- 'LABEL' (Section: CODE Line 72) 'Are'
 ---- End ----
@@ -504,7 +504,7 @@ Lexer: Line 75
 ---- -------- ALU/etc -------- ----
 	 NUMB  CHILD  NEXT  Line:75  Col:5
    240    237     -1  +- 'OPCODE' (Section: CODE Line 75) JMP ($00) Value Type:SYMBOL <JMP >   SECTION:CODE
-   240    237     -1  +- 'OPCODE' (Section: CODE Line 75) JMP ($00) Value Type:SYMBOL <JMP >   SECTION:CODE
+   237    239     -1     +- 'Operand' (Section: CODE Line 74)
    239    238     -1        +- 'Absolute' (Section: CODE Line 75)
    238     -1     -1           +- 'LABEL' (Section: CODE Line 74) 'First'
 ---- End ----
@@ -513,7 +513,7 @@ Lexer: Line 76
 ---- -------- ALU/etc -------- ----
 	 NUMB  CHILD  NEXT  Line:76  Col:5
    244    241     -1  +- 'OPCODE' (Section: CODE Line 76) JMP ($00) Value Type:SYMBOL <JMP >   SECTION:CODE
-   244    241     -1  +- 'OPCODE' (Section: CODE Line 76) JMP ($00) Value Type:SYMBOL <JMP >   SECTION:CODE
+   241    243     -1     +- 'Operand' (Section: CODE Line 75)
    243    242     -1        +- 'Absolute' (Section: CODE Line 76)
    242     -1     -1           +- 'LABEL' (Section: CODE Line 75) 'Second'
 ---- End ----
@@ -521,7 +521,7 @@ Lexer: Line 77
 ---- -------- ALU/etc -------- ----
 	 NUMB  CHILD  NEXT  Line:77  Col:5
    248    245     -1  +- 'OPCODE' (Section: CODE Line 77) JMP ($00) Value Type:SYMBOL <JMP >   SECTION:CODE
-   248    245     -1  +- 'OPCODE' (Section: CODE Line 77) JMP ($00) Value Type:SYMBOL <JMP >   SECTION:CODE
+   245    247     -1     +- 'Operand' (Section: CODE Line 76)
    247    246     -1        +- 'Indirect' (Section: CODE Line 77)
    246     -1     -1           +- 'LABEL' (Section: CODE Line 76) 'First'
 ---- End ----
@@ -530,7 +530,7 @@ Lexer: Line 79
 ---- -------- ALU/etc -------- ----
 	 NUMB  CHILD  NEXT  Line:79  Col:5
    252    249     -1  +- 'OPCODE' (Section: CODE Line 79) JMP ($00) Value Type:SYMBOL <JMP >   SECTION:CODE
-   252    249     -1  +- 'OPCODE' (Section: CODE Line 79) JMP ($00) Value Type:SYMBOL <JMP >   SECTION:CODE
+   249    251     -1     +- 'Operand' (Section: CODE Line 77)
    251    250     -1        +- 'Indirect' (Section: CODE Line 79)
    250     -1     -1           +- 'LABEL' (Section: CODE Line 77) 'Second'
 ---- End ----
@@ -555,7 +555,7 @@ Lexer: Line 87
 ---- -------- ALU/etc -------- ----
 	 NUMB  CHILD  NEXT  Line:87  Col:5
    275    272     -1  +- 'OPCODE' (Section: CODE Line 87) DEC ($00) Value Type:SYMBOL <DEC >   SECTION:CODE
-   275    272     -1  +- 'OPCODE' (Section: CODE Line 87) DEC ($00) Value Type:SYMBOL <DEC >   SECTION:CODE
+   272    274    271     +- 'Operand' (Section: CODE Line 86)
    274    273     -1     |  +- 'Absolute' (Section: CODE Line 87)
    273     -1     -1     |     +- 'LABEL' (Section: CODE Line 86) 'First'
    271     -1     -1     +- 'LABEL' (Section: CODE Line 86) 'Go'
@@ -567,7 +567,7 @@ Back Fill Again @ 0x0000
 ---- -------- ALU/etc -------- ----
 	 NUMB  CHILD  NEXT  Line:88  Col:6
    280    276     -1  +- 'OPCODE' (Section: CODE Line 88) DEC ($00) Value Type:SYMBOL <DEC >   SECTION:CODE
-   280    276     -1  +- 'OPCODE' (Section: CODE Line 88) DEC ($00) Value Type:SYMBOL <DEC >   SECTION:CODE
+   276    279     -1     +- 'Operand' (Section: CODE Line 87)
    279    277     -1        +- 'Absolute' (Section: CODE Line 88)
    277    278     -1           +- 'LABEL' (Section: CODE Line 87) 'First'
    278     -1     -1              +- '.X' (Section: CODE Line 88)
@@ -577,7 +577,7 @@ Lexer: Line 89
 ---- -------- ALU/etc -------- ----
 	 NUMB  CHILD  NEXT  Line:89  Col:5
    285    282     -1  +- 'OPCODE' (Section: CODE Line 89) DEC ($00) Value Type:SYMBOL <DEC >   SECTION:CODE
-   285    282     -1  +- 'OPCODE' (Section: CODE Line 89) DEC ($00) Value Type:SYMBOL <DEC >   SECTION:CODE
+   282    284    281     +- 'Operand' (Section: CODE Line 88)
    284    283     -1     |  +- 'Absolute' (Section: CODE Line 89)
    283     -1     -1     |     +- 'LABEL' (Section: CODE Line 88) 'Second'
    281     -1     -1     +- 'LABEL' (Section: CODE Line 88) 'Again'
@@ -587,7 +587,7 @@ Lexer: Line 91
 ---- -------- ALU/etc -------- ----
 	 NUMB  CHILD  NEXT  Line:91  Col:5
    290    286     -1  +- 'OPCODE' (Section: CODE Line 91) DEC ($00) Value Type:SYMBOL <DEC >   SECTION:CODE
-   290    286     -1  +- 'OPCODE' (Section: CODE Line 91) DEC ($00) Value Type:SYMBOL <DEC >   SECTION:CODE
+   286    289     -1     +- 'Operand' (Section: CODE Line 89)
    289    287     -1        +- 'Absolute' (Section: CODE Line 91)
    287    288     -1           +- 'LABEL' (Section: CODE Line 89) 'Second'
    288     -1     -1              +- '.X' (Section: CODE Line 91)
@@ -597,7 +597,7 @@ Lexer: Line 92
 ---- -------- ALU/etc -------- ----
 	 NUMB  CHILD  NEXT  Line:92  Col:5
    294    291     -1  +- 'OPCODE' (Section: CODE Line 92) INC ($00) Value Type:SYMBOL <INC >   SECTION:CODE
-   294    291     -1  +- 'OPCODE' (Section: CODE Line 92) INC ($00) Value Type:SYMBOL <INC >   SECTION:CODE
+   291    293     -1     +- 'Operand' (Section: CODE Line 91)
    293    292     -1        +- 'Absolute' (Section: CODE Line 92)
    292     -1     -1           +- 'LABEL' (Section: CODE Line 91) 'First'
 ---- End ----
@@ -605,7 +605,7 @@ Lexer: Line 93
 ---- -------- ALU/etc -------- ----
 	 NUMB  CHILD  NEXT  Line:93  Col:5
    299    295     -1  +- 'OPCODE' (Section: CODE Line 93) INC ($00) Value Type:SYMBOL <INC >   SECTION:CODE
-   299    295     -1  +- 'OPCODE' (Section: CODE Line 93) INC ($00) Value Type:SYMBOL <INC >   SECTION:CODE
+   295    298     -1     +- 'Operand' (Section: CODE Line 92)
    298    296     -1        +- 'Absolute' (Section: CODE Line 93)
    296    297     -1           +- 'LABEL' (Section: CODE Line 92) 'First'
    297     -1     -1              +- '.X' (Section: CODE Line 93)
@@ -615,7 +615,7 @@ Lexer: Line 94
 ---- -------- ALU/etc -------- ----
 	 NUMB  CHILD  NEXT  Line:94  Col:5
    303    300     -1  +- 'OPCODE' (Section: CODE Line 94) INC ($00) Value Type:SYMBOL <INC >   SECTION:CODE
-   303    300     -1  +- 'OPCODE' (Section: CODE Line 94) INC ($00) Value Type:SYMBOL <INC >   SECTION:CODE
+   300    302     -1     +- 'Operand' (Section: CODE Line 93)
    302    301     -1        +- 'Absolute' (Section: CODE Line 94)
    301     -1     -1           +- 'LABEL' (Section: CODE Line 93) 'Second'
 ---- End ----
@@ -624,7 +624,7 @@ Lexer: Line 96
 ---- -------- ALU/etc -------- ----
 	 NUMB  CHILD  NEXT  Line:96  Col:5
    308    304     -1  +- 'OPCODE' (Section: CODE Line 96) INC ($00) Value Type:SYMBOL <INC >   SECTION:CODE
-   308    304     -1  +- 'OPCODE' (Section: CODE Line 96) INC ($00) Value Type:SYMBOL <INC >   SECTION:CODE
+   304    307     -1     +- 'Operand' (Section: CODE Line 94)
    307    305     -1        +- 'Absolute' (Section: CODE Line 96)
    305    306     -1           +- 'LABEL' (Section: CODE Line 94) 'Second'
    306     -1     -1              +- '.X' (Section: CODE Line 96)
@@ -634,7 +634,7 @@ Lexer: Line 97
 ---- -------- ALU/etc -------- ----
 	 NUMB  CHILD  NEXT  Line:97  Col:5
    312    309     -1  +- 'OPCODE' (Section: CODE Line 97) CPY ($00) Value Type:SYMBOL <CPY >   SECTION:CODE
-   312    309     -1  +- 'OPCODE' (Section: CODE Line 97) CPY ($00) Value Type:SYMBOL <CPY >   SECTION:CODE
+   309    311     -1     +- 'Operand' (Section: CODE Line 96)
    311    310     -1        +- 'Immediate' (Section: CODE Line 97)
    310     -1     -1           +- 'NUMBER' (Section: CODE Line 97)$004A
 ---- End ----
@@ -643,7 +643,7 @@ Lexer: Line 98
 ---- -------- ALU/etc -------- ----
 	 NUMB  CHILD  NEXT  Line:98  Col:5
    316    313     -1  +- 'OPCODE' (Section: CODE Line 98) CPY ($00) Value Type:SYMBOL <CPY >   SECTION:CODE
-   316    313     -1  +- 'OPCODE' (Section: CODE Line 98) CPY ($00) Value Type:SYMBOL <CPY >   SECTION:CODE
+   313    315     -1     +- 'Operand' (Section: CODE Line 97)
    315    314     -1        +- 'Absolute' (Section: CODE Line 98)
    314     -1     -1           +- 'LABEL' (Section: CODE Line 97) 'First'
 ---- End ----
@@ -653,7 +653,7 @@ Lexer: Line 100
 ---- -------- ALU/etc -------- ----
 	 NUMB  CHILD  NEXT  Line:100  Col:5
    320    317     -1  +- 'OPCODE' (Section: CODE Line 100) CPY ($00) Value Type:SYMBOL <CPY >   SECTION:CODE
-   320    317     -1  +- 'OPCODE' (Section: CODE Line 100) CPY ($00) Value Type:SYMBOL <CPY >   SECTION:CODE
+   317    319     -1     +- 'Operand' (Section: CODE Line 98)
    319    318     -1        +- 'Absolute' (Section: CODE Line 100)
    318     -1     -1           +- 'LABEL' (Section: CODE Line 98) 'Second'
 ---- End ----
@@ -662,7 +662,7 @@ Lexer: Line 101
 ---- -------- ALU/etc -------- ----
 	 NUMB  CHILD  NEXT  Line:101  Col:5
    324    321     -1  +- 'OPCODE' (Section: CODE Line 101) CPX ($00) Value Type:SYMBOL <CPX >   SECTION:CODE
-   324    321     -1  +- 'OPCODE' (Section: CODE Line 101) CPX ($00) Value Type:SYMBOL <CPX >   SECTION:CODE
+   321    323     -1     +- 'Operand' (Section: CODE Line 100)
    323    322     -1        +- 'Immediate' (Section: CODE Line 101)
    322     -1     -1           +- 'NUMBER' (Section: CODE Line 101)$006B
 ---- End ----
@@ -671,7 +671,7 @@ Lexer: Line 102
 ---- -------- ALU/etc -------- ----
 	 NUMB  CHILD  NEXT  Line:102  Col:5
    328    325     -1  +- 'OPCODE' (Section: CODE Line 102) CPX ($00) Value Type:SYMBOL <CPX >   SECTION:CODE
-   328    325     -1  +- 'OPCODE' (Section: CODE Line 102) CPX ($00) Value Type:SYMBOL <CPX >   SECTION:CODE
+   325    327     -1     +- 'Operand' (Section: CODE Line 101)
    327    326     -1        +- 'Absolute' (Section: CODE Line 102)
    326     -1     -1           +- 'LABEL' (Section: CODE Line 101) 'First'
 ---- End ----
@@ -681,7 +681,7 @@ Lexer: Line 104
 ---- -------- ALU/etc -------- ----
 	 NUMB  CHILD  NEXT  Line:104  Col:5
    332    329     -1  +- 'OPCODE' (Section: CODE Line 104) CPX ($00) Value Type:SYMBOL <CPX >   SECTION:CODE
-   332    329     -1  +- 'OPCODE' (Section: CODE Line 104) CPX ($00) Value Type:SYMBOL <CPX >   SECTION:CODE
+   329    331     -1     +- 'Operand' (Section: CODE Line 102)
    331    330     -1        +- 'Absolute' (Section: CODE Line 104)
    330     -1     -1           +- 'LABEL' (Section: CODE Line 102) 'Second'
 ---- End ----
@@ -690,7 +690,7 @@ Lexer: Line 105
 ---- -------- ALU/etc -------- ----
 	 NUMB  CHILD  NEXT  Line:105  Col:5
    336    333     -1  +- 'OPCODE' (Section: CODE Line 105) BIT ($00) Value Type:SYMBOL <BIT >   SECTION:CODE
-   336    333     -1  +- 'OPCODE' (Section: CODE Line 105) BIT ($00) Value Type:SYMBOL <BIT >   SECTION:CODE
+   333    335     -1     +- 'Operand' (Section: CODE Line 104)
    335    334     -1        +- 'Absolute' (Section: CODE Line 105)
    334     -1     -1           +- 'LABEL' (Section: CODE Line 104) 'First'
 ---- End ----
@@ -700,7 +700,7 @@ Lexer: Line 107
 ---- -------- ALU/etc -------- ----
 	 NUMB  CHILD  NEXT  Line:107  Col:5
    340    337     -1  +- 'OPCODE' (Section: CODE Line 107) BIT ($00) Value Type:SYMBOL <BIT >   SECTION:CODE
-   340    337     -1  +- 'OPCODE' (Section: CODE Line 107) BIT ($00) Value Type:SYMBOL <BIT >   SECTION:CODE
+   337    339     -1     +- 'Operand' (Section: CODE Line 105)
    339    338     -1        +- 'Absolute' (Section: CODE Line 107)
    338     -1     -1           +- 'LABEL' (Section: CODE Line 105) 'Second'
 ---- End ----
@@ -708,28 +708,28 @@ Lexer: Line 108
 ---- -------- ALU/etc -------- ----
 	 NUMB  CHILD  NEXT  Line:108  Col:5
    343    341     -1  +- 'OPCODE' (Section: CODE Line 108) ASL ($00) Value Type:SYMBOL <ASL >   SECTION:CODE
-   343    341     -1  +- 'OPCODE' (Section: CODE Line 108) ASL ($00) Value Type:SYMBOL <ASL >   SECTION:CODE
+   341    342     -1     +- 'Operand' (Section: CODE Line 107)
    342     -1     -1        +- '.A' (Section: CODE Line 108)
 ---- End ----
 Lexer: Line 109
 ---- -------- ALU/etc -------- ----
 	 NUMB  CHILD  NEXT  Line:109  Col:5
    346    344     -1  +- 'OPCODE' (Section: CODE Line 109) LSR ($00) Value Type:SYMBOL <LSR >   SECTION:CODE
-   346    344     -1  +- 'OPCODE' (Section: CODE Line 109) LSR ($00) Value Type:SYMBOL <LSR >   SECTION:CODE
+   344    345     -1     +- 'Operand' (Section: CODE Line 108)
    345     -1     -1        +- '.A' (Section: CODE Line 109)
 ---- End ----
 Lexer: Line 110
 ---- -------- ALU/etc -------- ----
 	 NUMB  CHILD  NEXT  Line:110  Col:5
    349    347     -1  +- 'OPCODE' (Section: CODE Line 110) ROR ($00) Value Type:SYMBOL <ROR >   SECTION:CODE
-   349    347     -1  +- 'OPCODE' (Section: CODE Line 110) ROR ($00) Value Type:SYMBOL <ROR >   SECTION:CODE
+   347    348     -1     +- 'Operand' (Section: CODE Line 109)
    348     -1     -1        +- '.A' (Section: CODE Line 110)
 ---- End ----
 Lexer: Line 111
 ---- -------- ALU/etc -------- ----
 	 NUMB  CHILD  NEXT  Line:111  Col:5
    352    350     -1  +- 'OPCODE' (Section: CODE Line 111) ROL ($00) Value Type:SYMBOL <ROL >   SECTION:CODE
-   352    350     -1  +- 'OPCODE' (Section: CODE Line 111) ROL ($00) Value Type:SYMBOL <ROL >   SECTION:CODE
+   350    351     -1     +- 'Operand' (Section: CODE Line 110)
    351     -1     -1        +- '.A' (Section: CODE Line 111)
 ---- End ----
 Lexer: Line 112
@@ -737,7 +737,7 @@ Lexer: Line 112
 ---- -------- ALU/etc -------- ----
 	 NUMB  CHILD  NEXT  Line:112  Col:5
    356    353     -1  +- 'OPCODE' (Section: CODE Line 112) ASL ($00) Value Type:SYMBOL <ASL >   SECTION:CODE
-   356    353     -1  +- 'OPCODE' (Section: CODE Line 112) ASL ($00) Value Type:SYMBOL <ASL >   SECTION:CODE
+   353    355     -1     +- 'Operand' (Section: CODE Line 111)
    355    354     -1        +- 'Absolute' (Section: CODE Line 112)
    354     -1     -1           +- 'LABEL' (Section: CODE Line 111) 'First'
 ---- End ----
@@ -745,7 +745,7 @@ Lexer: Line 113
 ---- -------- ALU/etc -------- ----
 	 NUMB  CHILD  NEXT  Line:113  Col:5
    361    357     -1  +- 'OPCODE' (Section: CODE Line 113) ASL ($00) Value Type:SYMBOL <ASL >   SECTION:CODE
-   361    357     -1  +- 'OPCODE' (Section: CODE Line 113) ASL ($00) Value Type:SYMBOL <ASL >   SECTION:CODE
+   357    360     -1     +- 'Operand' (Section: CODE Line 112)
    360    358     -1        +- 'Absolute' (Section: CODE Line 113)
    358    359     -1           +- 'LABEL' (Section: CODE Line 112) 'First'
    359     -1     -1              +- '.X' (Section: CODE Line 113)
@@ -755,7 +755,7 @@ Lexer: Line 114
 ---- -------- ALU/etc -------- ----
 	 NUMB  CHILD  NEXT  Line:114  Col:5
    365    362     -1  +- 'OPCODE' (Section: CODE Line 114) ASL ($00) Value Type:SYMBOL <ASL >   SECTION:CODE
-   365    362     -1  +- 'OPCODE' (Section: CODE Line 114) ASL ($00) Value Type:SYMBOL <ASL >   SECTION:CODE
+   362    364     -1     +- 'Operand' (Section: CODE Line 113)
    364    363     -1        +- 'Absolute' (Section: CODE Line 114)
    363     -1     -1           +- 'LABEL' (Section: CODE Line 113) 'Second'
 ---- End ----
@@ -764,7 +764,7 @@ Lexer: Line 116
 ---- -------- ALU/etc -------- ----
 	 NUMB  CHILD  NEXT  Line:116  Col:5
    370    366     -1  +- 'OPCODE' (Section: CODE Line 116) ASL ($00) Value Type:SYMBOL <ASL >   SECTION:CODE
-   370    366     -1  +- 'OPCODE' (Section: CODE Line 116) ASL ($00) Value Type:SYMBOL <ASL >   SECTION:CODE
+   366    369     -1     +- 'Operand' (Section: CODE Line 114)
    369    367     -1        +- 'Absolute' (Section: CODE Line 116)
    367    368     -1           +- 'LABEL' (Section: CODE Line 114) 'Second'
    368     -1     -1              +- '.X' (Section: CODE Line 116)
@@ -823,7 +823,7 @@ Lexer: Line 143
 ---- -------- ALU/etc -------- ----
 	 NUMB  CHILD  NEXT  Line:143  Col:5
    398    395     -1  +- 'OPCODE' (Section: CODE Line 143) LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
-   398    395     -1  +- 'OPCODE' (Section: CODE Line 143) LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   395    397     -1     +- 'Operand' (Section: CODE Line 142)
    397    396     -1        +- 'Immediate' (Section: CODE Line 143)
    396     -1     -1           +- 'NUMBER' (Section: CODE Line 143)$004A
 ---- End ----
@@ -831,7 +831,7 @@ Lexer: Line 144
 ---- -------- ALU/etc -------- ----
 	 NUMB  CHILD  NEXT  Line:144  Col:5
    403    399     -1  +- 'OPCODE' (Section: CODE Line 144) LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
-   403    399     -1  +- 'OPCODE' (Section: CODE Line 144) LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   399    402     -1     +- 'Operand' (Section: CODE Line 143)
    402    401     -1        +- 'Indirect' (Section: CODE Line 144)
    401     -1    400           +- '.Y' (Section: CODE Line 144)
    400     -1     -1           +- 'LABEL' (Section: CODE Line 143) 'First'
@@ -841,7 +841,7 @@ Lexer: Line 145
 ---- -------- ALU/etc -------- ----
 	 NUMB  CHILD  NEXT  Line:145  Col:5
    408    404     -1  +- 'OPCODE' (Section: CODE Line 145) LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
-   408    404     -1  +- 'OPCODE' (Section: CODE Line 145) LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   404    407     -1     +- 'Operand' (Section: CODE Line 144)
    407    406     -1        +- 'Immediate' (Section: CODE Line 145)
    406     -1     -1           +- 'NUMBER' (Section: CODE Line 145)$ABCD
 ---- End ----
@@ -850,9 +850,9 @@ Lexer: Line 146
 ---- -------- ALU/etc -------- ----
 	 NUMB  CHILD  NEXT  Line:146  Col:5
    413    409     -1  +- 'OPCODE' (Section: CODE Line 146) LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
-   413    409     -1  +- 'OPCODE' (Section: CODE Line 146) LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   409    412     -1     +- 'Operand' (Section: CODE Line 145)
    412    410     -1        +- 'Immediate' (Section: CODE Line 146)
-   412    410     -1        +- 'Immediate' (Section: CODE Line 146)
+   410    411     -1           +- '(null)' (Section: CODE Line 145)
    411     -1     -1              +- 'NUMBER' (Section: CODE Line 146)$ABCD
 ---- End ----
 Lexer: Line 147
@@ -860,7 +860,7 @@ Lexer: Line 147
 ---- -------- ALU/etc -------- ----
 	 NUMB  CHILD  NEXT  Line:147  Col:5
    417    414     -1  +- 'OPCODE' (Section: CODE Line 147) LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
-   417    414     -1  +- 'OPCODE' (Section: CODE Line 147) LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   414    416     -1     +- 'Operand' (Section: CODE Line 146)
    416    415     -1        +- 'Absolute' (Section: CODE Line 147)
    415     -1     -1           +- 'LABEL' (Section: CODE Line 146) 'First'
 ---- End ----
@@ -868,7 +868,7 @@ Lexer: Line 148
 ---- -------- ALU/etc -------- ----
 	 NUMB  CHILD  NEXT  Line:148  Col:5
    422    418     -1  +- 'OPCODE' (Section: CODE Line 148) LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
-   422    418     -1  +- 'OPCODE' (Section: CODE Line 148) LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   418    421     -1     +- 'Operand' (Section: CODE Line 147)
    421    419     -1        +- 'Absolute' (Section: CODE Line 148)
    419    420     -1           +- 'LABEL' (Section: CODE Line 147) 'First'
    420     -1     -1              +- '.X' (Section: CODE Line 148)
@@ -878,7 +878,7 @@ Lexer: Line 149
 ---- -------- ALU/etc -------- ----
 	 NUMB  CHILD  NEXT  Line:149  Col:5
    426    423     -1  +- 'OPCODE' (Section: CODE Line 149) LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
-   426    423     -1  +- 'OPCODE' (Section: CODE Line 149) LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   423    425     -1     +- 'Operand' (Section: CODE Line 148)
    425    424     -1        +- 'Absolute' (Section: CODE Line 149)
    424     -1     -1           +- 'LABEL' (Section: CODE Line 148) 'Second'
 ---- End ----
@@ -886,7 +886,7 @@ Lexer: Line 150
 ---- -------- ALU/etc -------- ----
 	 NUMB  CHILD  NEXT  Line:150  Col:5
    431    427     -1  +- 'OPCODE' (Section: CODE Line 150) LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
-   431    427     -1  +- 'OPCODE' (Section: CODE Line 150) LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   427    430     -1     +- 'Operand' (Section: CODE Line 149)
    430    428     -1        +- 'Absolute' (Section: CODE Line 150)
    428    429     -1           +- 'LABEL' (Section: CODE Line 149) 'Second'
    429     -1     -1              +- '.X' (Section: CODE Line 150)
@@ -895,7 +895,7 @@ Lexer: Line 151
 ---- -------- ALU/etc -------- ----
 	 NUMB  CHILD  NEXT  Line:151  Col:5
    436    432     -1  +- 'OPCODE' (Section: CODE Line 151) LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
-   436    432     -1  +- 'OPCODE' (Section: CODE Line 151) LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   432    435     -1     +- 'Operand' (Section: CODE Line 150)
    435    433     -1        +- 'Absolute' (Section: CODE Line 151)
    433    434     -1           +- 'LABEL' (Section: CODE Line 150) 'Second'
    434     -1     -1              +- '.Y' (Section: CODE Line 151)
@@ -904,7 +904,7 @@ Lexer: Line 152
 ---- -------- ALU/etc -------- ----
 	 NUMB  CHILD  NEXT  Line:152  Col:5
    441    437     -1  +- 'OPCODE' (Section: CODE Line 152) LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
-   441    437     -1  +- 'OPCODE' (Section: CODE Line 152) LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   437    440     -1     +- 'Operand' (Section: CODE Line 151)
    440    439     -1        +- 'Indirect' (Section: CODE Line 152)
    439     -1    438           +- '.X' (Section: CODE Line 151)
    438     -1     -1           +- 'LABEL' (Section: CODE Line 151) 'First'
@@ -915,7 +915,7 @@ Lexer: Line 154
 ---- -------- ALU/etc -------- ----
 	 NUMB  CHILD  NEXT  Line:154  Col:5
    447    442     -1  +- 'OPCODE' (Section: CODE Line 154) LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
-   447    442     -1  +- 'OPCODE' (Section: CODE Line 154) LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   442    446     -1     +- 'Operand' (Section: CODE Line 152)
    446     -1     -1        +- 'Absolute' (Section: CODE Line 154)
 ---- End ----
 Lexer: Line 155
@@ -923,7 +923,7 @@ Lexer: Line 155
 ---- -------- ALU/etc -------- ----
 	 NUMB  CHILD  NEXT  Line:155  Col:5
    451    448     -1  +- 'OPCODE' (Section: CODE Line 155) LDX ($00) Value Type:SYMBOL <LDX >   SECTION:CODE
-   451    448     -1  +- 'OPCODE' (Section: CODE Line 155) LDX ($00) Value Type:SYMBOL <LDX >   SECTION:CODE
+   448    450     -1     +- 'Operand' (Section: CODE Line 154)
    450    449     -1        +- 'Immediate' (Section: CODE Line 155)
    449     -1     -1           +- 'NUMBER' (Section: CODE Line 155)$0045
 ---- End ----
@@ -932,7 +932,7 @@ Lexer: Line 156
 ---- -------- ALU/etc -------- ----
 	 NUMB  CHILD  NEXT  Line:156  Col:5
    455    452     -1  +- 'OPCODE' (Section: CODE Line 156) LDX ($00) Value Type:SYMBOL <LDX >   SECTION:CODE
-   455    452     -1  +- 'OPCODE' (Section: CODE Line 156) LDX ($00) Value Type:SYMBOL <LDX >   SECTION:CODE
+   452    454     -1     +- 'Operand' (Section: CODE Line 155)
    454    453     -1        +- 'Absolute' (Section: CODE Line 156)
    453     -1     -1           +- 'LABEL' (Section: CODE Line 155) 'First'
 ---- End ----
@@ -940,7 +940,7 @@ Lexer: Line 157
 ---- -------- ALU/etc -------- ----
 	 NUMB  CHILD  NEXT  Line:157  Col:5
    460    456     -1  +- 'OPCODE' (Section: CODE Line 157) LDX ($00) Value Type:SYMBOL <LDX >   SECTION:CODE
-   460    456     -1  +- 'OPCODE' (Section: CODE Line 157) LDX ($00) Value Type:SYMBOL <LDX >   SECTION:CODE
+   456    459     -1     +- 'Operand' (Section: CODE Line 156)
    459    457     -1        +- 'Absolute' (Section: CODE Line 157)
    457    458     -1           +- 'LABEL' (Section: CODE Line 156) 'First'
    458     -1     -1              +- '.Y' (Section: CODE Line 157)
@@ -950,7 +950,7 @@ Lexer: Line 158
 ---- -------- ALU/etc -------- ----
 	 NUMB  CHILD  NEXT  Line:158  Col:5
    464    461     -1  +- 'OPCODE' (Section: CODE Line 158) LDX ($00) Value Type:SYMBOL <LDX >   SECTION:CODE
-   464    461     -1  +- 'OPCODE' (Section: CODE Line 158) LDX ($00) Value Type:SYMBOL <LDX >   SECTION:CODE
+   461    463     -1     +- 'Operand' (Section: CODE Line 157)
    463    462     -1        +- 'Absolute' (Section: CODE Line 158)
    462     -1     -1           +- 'LABEL' (Section: CODE Line 157) 'Second'
 ---- End ----
@@ -959,7 +959,7 @@ Lexer: Line 160
 ---- -------- ALU/etc -------- ----
 	 NUMB  CHILD  NEXT  Line:160  Col:5
    469    465     -1  +- 'OPCODE' (Section: CODE Line 160) LDX ($00) Value Type:SYMBOL <LDX >   SECTION:CODE
-   469    465     -1  +- 'OPCODE' (Section: CODE Line 160) LDX ($00) Value Type:SYMBOL <LDX >   SECTION:CODE
+   465    468     -1     +- 'Operand' (Section: CODE Line 158)
    468    466     -1        +- 'Absolute' (Section: CODE Line 160)
    466    467     -1           +- 'LABEL' (Section: CODE Line 158) 'Second'
    467     -1     -1              +- '.Y' (Section: CODE Line 160)
@@ -969,7 +969,7 @@ Lexer: Line 161
 ---- -------- ALU/etc -------- ----
 	 NUMB  CHILD  NEXT  Line:161  Col:5
    473    470     -1  +- 'OPCODE' (Section: CODE Line 161) LDY ($00) Value Type:SYMBOL <LDY >   SECTION:CODE
-   473    470     -1  +- 'OPCODE' (Section: CODE Line 161) LDY ($00) Value Type:SYMBOL <LDY >   SECTION:CODE
+   470    472     -1     +- 'Operand' (Section: CODE Line 160)
    472    471     -1        +- 'Immediate' (Section: CODE Line 161)
    471     -1     -1           +- 'NUMBER' (Section: CODE Line 161)$0061
 ---- End ----
@@ -978,7 +978,7 @@ Lexer: Line 162
 ---- -------- ALU/etc -------- ----
 	 NUMB  CHILD  NEXT  Line:162  Col:5
    477    474     -1  +- 'OPCODE' (Section: CODE Line 162) LDY ($00) Value Type:SYMBOL <LDY >   SECTION:CODE
-   477    474     -1  +- 'OPCODE' (Section: CODE Line 162) LDY ($00) Value Type:SYMBOL <LDY >   SECTION:CODE
+   474    476     -1     +- 'Operand' (Section: CODE Line 161)
    476    475     -1        +- 'Absolute' (Section: CODE Line 162)
    475     -1     -1           +- 'LABEL' (Section: CODE Line 161) 'First'
 ---- End ----
@@ -986,7 +986,7 @@ Lexer: Line 163
 ---- -------- ALU/etc -------- ----
 	 NUMB  CHILD  NEXT  Line:163  Col:5
    482    478     -1  +- 'OPCODE' (Section: CODE Line 163) LDY ($00) Value Type:SYMBOL <LDY >   SECTION:CODE
-   482    478     -1  +- 'OPCODE' (Section: CODE Line 163) LDY ($00) Value Type:SYMBOL <LDY >   SECTION:CODE
+   478    481     -1     +- 'Operand' (Section: CODE Line 162)
    481    479     -1        +- 'Absolute' (Section: CODE Line 163)
    479    480     -1           +- 'LABEL' (Section: CODE Line 162) 'First'
    480     -1     -1              +- '.X' (Section: CODE Line 163)
@@ -996,7 +996,7 @@ Lexer: Line 164
 ---- -------- ALU/etc -------- ----
 	 NUMB  CHILD  NEXT  Line:164  Col:5
    486    483     -1  +- 'OPCODE' (Section: CODE Line 164) LDY ($00) Value Type:SYMBOL <LDY >   SECTION:CODE
-   486    483     -1  +- 'OPCODE' (Section: CODE Line 164) LDY ($00) Value Type:SYMBOL <LDY >   SECTION:CODE
+   483    485     -1     +- 'Operand' (Section: CODE Line 163)
    485    484     -1        +- 'Absolute' (Section: CODE Line 164)
    484     -1     -1           +- 'LABEL' (Section: CODE Line 163) 'Second'
 ---- End ----
@@ -1004,7 +1004,7 @@ Lexer: Line 165
 ---- -------- ALU/etc -------- ----
 	 NUMB  CHILD  NEXT  Line:165  Col:2
    491    487     -1  +- 'OPCODE' (Section: CODE Line 165) LDY ($00) Value Type:SYMBOL <LDY >   SECTION:CODE
-   491    487     -1  +- 'OPCODE' (Section: CODE Line 165) LDY ($00) Value Type:SYMBOL <LDY >   SECTION:CODE
+   487    490     -1     +- 'Operand' (Section: CODE Line 164)
    490    488     -1        +- 'Absolute' (Section: CODE Line 165)
    488    489     -1           +- 'LABEL' (Section: CODE Line 164) 'Second'
    489     -1     -1              +- '.X' (Section: CODE Line 165)
@@ -1788,31 +1788,31 @@ CODESection:CODE:Start:$0000 Size:$0100 MODE:RO:ABSOLUTE Address Size:WORD
    173     -1    172     |           |  |  +- 'STRING' (Section: CODE Line 57):'This is a C String'
    172     -1     -1     |           |  |  +- 'LABEL' (Section: STRINGS Line 55) 'CString'
    179    176    184     |           |  +- 'OPCODE' (Section: CODE Line 58) STY ($00) Value Type:SYMBOL <STY >   SECTION:CODE
-   179    176    184     |           |  +- 'OPCODE' (Section: CODE Line 58) STY ($00) Value Type:SYMBOL <STY >   SECTION:CODE
+   176    178    175     |           |  |  +- 'Operand' (Section: CODE Line 57)
    178    177     -1     |           |  |  |  +- 'Absolute' (Section: CODE Line 58)
    177     -1     -1     |           |  |  |     +- 'LABEL' (Section: CODE Line 57) 'First'
    175     -1     -1     |           |  |  +- 'LABEL' (Section: CODE Line 57) 'Start'
    184    180    189     |           |  +- 'OPCODE' (Section: CODE Line 59) STY ($00) Value Type:SYMBOL <STY >   SECTION:CODE
-   184    180    189     |           |  +- 'OPCODE' (Section: CODE Line 59) STY ($00) Value Type:SYMBOL <STY >   SECTION:CODE
+   180    183     -1     |           |  |  +- 'Operand' (Section: CODE Line 58)
    183    181     -1     |           |  |     +- 'Absolute' (Section: CODE Line 59)
    181    182     -1     |           |  |        +- 'LABEL' (Section: CODE Line 58) 'First'
    182     -1     -1     |           |  |           +- '.X' (Section: CODE Line 59)
    189    186    193     |           |  +- 'OPCODE' (Section: CODE Line 61) STY ($00) Value Type:SYMBOL <STY >   SECTION:CODE
-   189    186    193     |           |  +- 'OPCODE' (Section: CODE Line 61) STY ($00) Value Type:SYMBOL <STY >   SECTION:CODE
+   186    188    185     |           |  |  +- 'Operand' (Section: CODE Line 59)
    188    187     -1     |           |  |  |  +- 'Absolute' (Section: CODE Line 61)
    187     -1     -1     |           |  |  |     +- 'LABEL' (Section: CODE Line 59) 'Second'
    185     -1     -1     |           |  |  +- 'LABEL' (Section: CODE Line 59) 'Here'
    193    190    198     |           |  +- 'OPCODE' (Section: CODE Line 62) STX ($00) Value Type:SYMBOL <STX >   SECTION:CODE
-   193    190    198     |           |  +- 'OPCODE' (Section: CODE Line 62) STX ($00) Value Type:SYMBOL <STX >   SECTION:CODE
+   190    192     -1     |           |  |  +- 'Operand' (Section: CODE Line 61)
    192    191     -1     |           |  |     +- 'Absolute' (Section: CODE Line 62)
    191     -1     -1     |           |  |        +- 'LABEL' (Section: CODE Line 61) 'First'
    198    194    203     |           |  +- 'OPCODE' (Section: CODE Line 63) STX ($00) Value Type:SYMBOL <STX >   SECTION:CODE
-   198    194    203     |           |  +- 'OPCODE' (Section: CODE Line 63) STX ($00) Value Type:SYMBOL <STX >   SECTION:CODE
+   194    197     -1     |           |  |  +- 'Operand' (Section: CODE Line 62)
    197    195     -1     |           |  |     +- 'Absolute' (Section: CODE Line 63)
    195    196     -1     |           |  |        +- 'LABEL' (Section: CODE Line 62) 'First'
    196     -1     -1     |           |  |           +- '.Y' (Section: CODE Line 63)
    203    200    204     |           |  +- 'OPCODE' (Section: CODE Line 65) STX ($00) Value Type:SYMBOL <STX >   SECTION:CODE
-   203    200    204     |           |  +- 'OPCODE' (Section: CODE Line 65) STX ($00) Value Type:SYMBOL <STX >   SECTION:CODE
+   200    202    199     |           |  |  +- 'Operand' (Section: CODE Line 63)
    202    201     -1     |           |  |  |  +- 'Absolute' (Section: CODE Line 65)
    201     -1     -1     |           |  |  |     +- 'LABEL' (Section: CODE Line 63) 'Second'
    199     -1     -1     |           |  |  +- 'LABEL' (Section: CODE Line 63) 'We'
@@ -1843,26 +1843,26 @@ CODESection:CODE:Start:$0000 Size:$0100 MODE:RO:ABSOLUTE Address Size:WORD
    228     -1     -1     |           |  |  |     +- 'LABEL' (Section: CODE Line 70) 'We'
    229     -1     -1     |           |  |  +- 'FFI' (Section: CODE Line 71)
    232    230    236     |           |  +- 'OPCODE' (Section: CODE Line 72) JSR ($00) Value Type:SYMBOL <JSR >   SECTION:CODE
-   232    230    236     |           |  +- 'OPCODE' (Section: CODE Line 72) JSR ($00) Value Type:SYMBOL <JSR >   SECTION:CODE
+   230    231     -1     |           |  |  +- 'Operand' (Section: CODE Line 71)
    231     -1     -1     |           |  |     +- 'Absolute' (Section: CODE Line 72)
    236    234    240     |           |  +- 'OPCODE' (Section: CODE Line 74) JSR ($00) Value Type:SYMBOL <JSR >   SECTION:CODE
-   236    234    240     |           |  +- 'OPCODE' (Section: CODE Line 74) JSR ($00) Value Type:SYMBOL <JSR >   SECTION:CODE
+   234    235    233     |           |  |  +- 'Operand' (Section: CODE Line 72)
    235     -1     -1     |           |  |  |  +- 'Absolute' (Section: CODE Line 74)
    233     -1     -1     |           |  |  +- 'LABEL' (Section: CODE Line 72) 'Are'
    240    237    244     |           |  +- 'OPCODE' (Section: CODE Line 75) JMP ($00) Value Type:SYMBOL <JMP >   SECTION:CODE
-   240    237    244     |           |  +- 'OPCODE' (Section: CODE Line 75) JMP ($00) Value Type:SYMBOL <JMP >   SECTION:CODE
+   237    239     -1     |           |  |  +- 'Operand' (Section: CODE Line 74)
    239    238     -1     |           |  |     +- 'Absolute' (Section: CODE Line 75)
    238     -1     -1     |           |  |        +- 'LABEL' (Section: CODE Line 74) 'First'
    244    241    248     |           |  +- 'OPCODE' (Section: CODE Line 76) JMP ($00) Value Type:SYMBOL <JMP >   SECTION:CODE
-   244    241    248     |           |  +- 'OPCODE' (Section: CODE Line 76) JMP ($00) Value Type:SYMBOL <JMP >   SECTION:CODE
+   241    243     -1     |           |  |  +- 'Operand' (Section: CODE Line 75)
    243    242     -1     |           |  |     +- 'Absolute' (Section: CODE Line 76)
    242     -1     -1     |           |  |        +- 'LABEL' (Section: CODE Line 75) 'Second'
    248    245    252     |           |  +- 'OPCODE' (Section: CODE Line 77) JMP ($00) Value Type:SYMBOL <JMP >   SECTION:CODE
-   248    245    252     |           |  +- 'OPCODE' (Section: CODE Line 77) JMP ($00) Value Type:SYMBOL <JMP >   SECTION:CODE
+   245    247     -1     |           |  |  +- 'Operand' (Section: CODE Line 76)
    247    246     -1     |           |  |     +- 'Indirect' (Section: CODE Line 77)
    246     -1     -1     |           |  |        +- 'LABEL' (Section: CODE Line 76) 'First'
    252    249    255     |           |  +- 'OPCODE' (Section: CODE Line 79) JMP ($00) Value Type:SYMBOL <JMP >   SECTION:CODE
-   252    249    255     |           |  +- 'OPCODE' (Section: CODE Line 79) JMP ($00) Value Type:SYMBOL <JMP >   SECTION:CODE
+   249    251     -1     |           |  |  +- 'Operand' (Section: CODE Line 77)
    251    250     -1     |           |  |     +- 'Indirect' (Section: CODE Line 79)
    250     -1     -1     |           |  |        +- 'LABEL' (Section: CODE Line 77) 'Second'
    255    254    258     |           |  +- 'OPCODE' (Section: CODE Line 80) BEQ ($00) Value Type:SYMBOL <BEQ >   SECTION:CODE
@@ -1884,102 +1884,102 @@ CODESection:CODE:Start:$0000 Size:$0100 MODE:RO:ABSOLUTE Address Size:WORD
    269    268     -1     |           |  |  +- 'Relative Address Mode' (Section: CODE Line 86)
    268     -1     -1     |           |  |     +- 'LABEL' (Section: CODE Line 84) 'Are'
    275    272    280     |           |  +- 'OPCODE' (Section: CODE Line 87) DEC ($00) Value Type:SYMBOL <DEC >   SECTION:CODE
-   275    272    280     |           |  +- 'OPCODE' (Section: CODE Line 87) DEC ($00) Value Type:SYMBOL <DEC >   SECTION:CODE
+   272    274    271     |           |  |  +- 'Operand' (Section: CODE Line 86)
    274    273     -1     |           |  |  |  +- 'Absolute' (Section: CODE Line 87)
    273     -1     -1     |           |  |  |     +- 'LABEL' (Section: CODE Line 86) 'First'
    271     -1     -1     |           |  |  +- 'LABEL' (Section: CODE Line 86) 'Go'
    280    276    285     |           |  +- 'OPCODE' (Section: CODE Line 88) DEC ($00) Value Type:SYMBOL <DEC >   SECTION:CODE
-   280    276    285     |           |  +- 'OPCODE' (Section: CODE Line 88) DEC ($00) Value Type:SYMBOL <DEC >   SECTION:CODE
+   276    279     -1     |           |  |  +- 'Operand' (Section: CODE Line 87)
    279    277     -1     |           |  |     +- 'Absolute' (Section: CODE Line 88)
    277    278     -1     |           |  |        +- 'LABEL' (Section: CODE Line 87) 'First'
    278     -1     -1     |           |  |           +- '.X' (Section: CODE Line 88)
    285    282    290     |           |  +- 'OPCODE' (Section: CODE Line 89) DEC ($00) Value Type:SYMBOL <DEC >   SECTION:CODE
-   285    282    290     |           |  +- 'OPCODE' (Section: CODE Line 89) DEC ($00) Value Type:SYMBOL <DEC >   SECTION:CODE
+   282    284    281     |           |  |  +- 'Operand' (Section: CODE Line 88)
    284    283     -1     |           |  |  |  +- 'Absolute' (Section: CODE Line 89)
    283     -1     -1     |           |  |  |     +- 'LABEL' (Section: CODE Line 88) 'Second'
    281     -1     -1     |           |  |  +- 'LABEL' (Section: CODE Line 88) 'Again'
    290    286    294     |           |  +- 'OPCODE' (Section: CODE Line 91) DEC ($00) Value Type:SYMBOL <DEC >   SECTION:CODE
-   290    286    294     |           |  +- 'OPCODE' (Section: CODE Line 91) DEC ($00) Value Type:SYMBOL <DEC >   SECTION:CODE
+   286    289     -1     |           |  |  +- 'Operand' (Section: CODE Line 89)
    289    287     -1     |           |  |     +- 'Absolute' (Section: CODE Line 91)
    287    288     -1     |           |  |        +- 'LABEL' (Section: CODE Line 89) 'Second'
    288     -1     -1     |           |  |           +- '.X' (Section: CODE Line 91)
    294    291    299     |           |  +- 'OPCODE' (Section: CODE Line 92) INC ($00) Value Type:SYMBOL <INC >   SECTION:CODE
-   294    291    299     |           |  +- 'OPCODE' (Section: CODE Line 92) INC ($00) Value Type:SYMBOL <INC >   SECTION:CODE
+   291    293     -1     |           |  |  +- 'Operand' (Section: CODE Line 91)
    293    292     -1     |           |  |     +- 'Absolute' (Section: CODE Line 92)
    292     -1     -1     |           |  |        +- 'LABEL' (Section: CODE Line 91) 'First'
    299    295    303     |           |  +- 'OPCODE' (Section: CODE Line 93) INC ($00) Value Type:SYMBOL <INC >   SECTION:CODE
-   299    295    303     |           |  +- 'OPCODE' (Section: CODE Line 93) INC ($00) Value Type:SYMBOL <INC >   SECTION:CODE
+   295    298     -1     |           |  |  +- 'Operand' (Section: CODE Line 92)
    298    296     -1     |           |  |     +- 'Absolute' (Section: CODE Line 93)
    296    297     -1     |           |  |        +- 'LABEL' (Section: CODE Line 92) 'First'
    297     -1     -1     |           |  |           +- '.X' (Section: CODE Line 93)
    303    300    308     |           |  +- 'OPCODE' (Section: CODE Line 94) INC ($00) Value Type:SYMBOL <INC >   SECTION:CODE
-   303    300    308     |           |  +- 'OPCODE' (Section: CODE Line 94) INC ($00) Value Type:SYMBOL <INC >   SECTION:CODE
+   300    302     -1     |           |  |  +- 'Operand' (Section: CODE Line 93)
    302    301     -1     |           |  |     +- 'Absolute' (Section: CODE Line 94)
    301     -1     -1     |           |  |        +- 'LABEL' (Section: CODE Line 93) 'Second'
    308    304    312     |           |  +- 'OPCODE' (Section: CODE Line 96) INC ($00) Value Type:SYMBOL <INC >   SECTION:CODE
-   308    304    312     |           |  +- 'OPCODE' (Section: CODE Line 96) INC ($00) Value Type:SYMBOL <INC >   SECTION:CODE
+   304    307     -1     |           |  |  +- 'Operand' (Section: CODE Line 94)
    307    305     -1     |           |  |     +- 'Absolute' (Section: CODE Line 96)
    305    306     -1     |           |  |        +- 'LABEL' (Section: CODE Line 94) 'Second'
    306     -1     -1     |           |  |           +- '.X' (Section: CODE Line 96)
    312    309    316     |           |  +- 'OPCODE' (Section: CODE Line 97) CPY ($00) Value Type:SYMBOL <CPY >   SECTION:CODE
-   312    309    316     |           |  +- 'OPCODE' (Section: CODE Line 97) CPY ($00) Value Type:SYMBOL <CPY >   SECTION:CODE
+   309    311     -1     |           |  |  +- 'Operand' (Section: CODE Line 96)
    311    310     -1     |           |  |     +- 'Immediate' (Section: CODE Line 97)
    310     -1     -1     |           |  |        +- 'NUMBER' (Section: CODE Line 97)$004A
    316    313    320     |           |  +- 'OPCODE' (Section: CODE Line 98) CPY ($00) Value Type:SYMBOL <CPY >   SECTION:CODE
-   316    313    320     |           |  +- 'OPCODE' (Section: CODE Line 98) CPY ($00) Value Type:SYMBOL <CPY >   SECTION:CODE
+   313    315     -1     |           |  |  +- 'Operand' (Section: CODE Line 97)
    315    314     -1     |           |  |     +- 'Absolute' (Section: CODE Line 98)
    314     -1     -1     |           |  |        +- 'LABEL' (Section: CODE Line 97) 'First'
    320    317    324     |           |  +- 'OPCODE' (Section: CODE Line 100) CPY ($00) Value Type:SYMBOL <CPY >   SECTION:CODE
-   320    317    324     |           |  +- 'OPCODE' (Section: CODE Line 100) CPY ($00) Value Type:SYMBOL <CPY >   SECTION:CODE
+   317    319     -1     |           |  |  +- 'Operand' (Section: CODE Line 98)
    319    318     -1     |           |  |     +- 'Absolute' (Section: CODE Line 100)
    318     -1     -1     |           |  |        +- 'LABEL' (Section: CODE Line 98) 'Second'
    324    321    328     |           |  +- 'OPCODE' (Section: CODE Line 101) CPX ($00) Value Type:SYMBOL <CPX >   SECTION:CODE
-   324    321    328     |           |  +- 'OPCODE' (Section: CODE Line 101) CPX ($00) Value Type:SYMBOL <CPX >   SECTION:CODE
+   321    323     -1     |           |  |  +- 'Operand' (Section: CODE Line 100)
    323    322     -1     |           |  |     +- 'Immediate' (Section: CODE Line 101)
    322     -1     -1     |           |  |        +- 'NUMBER' (Section: CODE Line 101)$006B
    328    325    332     |           |  +- 'OPCODE' (Section: CODE Line 102) CPX ($00) Value Type:SYMBOL <CPX >   SECTION:CODE
-   328    325    332     |           |  +- 'OPCODE' (Section: CODE Line 102) CPX ($00) Value Type:SYMBOL <CPX >   SECTION:CODE
+   325    327     -1     |           |  |  +- 'Operand' (Section: CODE Line 101)
    327    326     -1     |           |  |     +- 'Absolute' (Section: CODE Line 102)
    326     -1     -1     |           |  |        +- 'LABEL' (Section: CODE Line 101) 'First'
    332    329    336     |           |  +- 'OPCODE' (Section: CODE Line 104) CPX ($00) Value Type:SYMBOL <CPX >   SECTION:CODE
-   332    329    336     |           |  +- 'OPCODE' (Section: CODE Line 104) CPX ($00) Value Type:SYMBOL <CPX >   SECTION:CODE
+   329    331     -1     |           |  |  +- 'Operand' (Section: CODE Line 102)
    331    330     -1     |           |  |     +- 'Absolute' (Section: CODE Line 104)
    330     -1     -1     |           |  |        +- 'LABEL' (Section: CODE Line 102) 'Second'
    336    333    340     |           |  +- 'OPCODE' (Section: CODE Line 105) BIT ($00) Value Type:SYMBOL <BIT >   SECTION:CODE
-   336    333    340     |           |  +- 'OPCODE' (Section: CODE Line 105) BIT ($00) Value Type:SYMBOL <BIT >   SECTION:CODE
+   333    335     -1     |           |  |  +- 'Operand' (Section: CODE Line 104)
    335    334     -1     |           |  |     +- 'Absolute' (Section: CODE Line 105)
    334     -1     -1     |           |  |        +- 'LABEL' (Section: CODE Line 104) 'First'
    340    337    343     |           |  +- 'OPCODE' (Section: CODE Line 107) BIT ($00) Value Type:SYMBOL <BIT >   SECTION:CODE
-   340    337    343     |           |  +- 'OPCODE' (Section: CODE Line 107) BIT ($00) Value Type:SYMBOL <BIT >   SECTION:CODE
+   337    339     -1     |           |  |  +- 'Operand' (Section: CODE Line 105)
    339    338     -1     |           |  |     +- 'Absolute' (Section: CODE Line 107)
    338     -1     -1     |           |  |        +- 'LABEL' (Section: CODE Line 105) 'Second'
    343    341    346     |           |  +- 'OPCODE' (Section: CODE Line 108) ASL ($00) Value Type:SYMBOL <ASL >   SECTION:CODE
-   343    341    346     |           |  +- 'OPCODE' (Section: CODE Line 108) ASL ($00) Value Type:SYMBOL <ASL >   SECTION:CODE
+   341    342     -1     |           |  |  +- 'Operand' (Section: CODE Line 107)
    342     -1     -1     |           |  |     +- '.A' (Section: CODE Line 108)
    346    344    349     |           |  +- 'OPCODE' (Section: CODE Line 109) LSR ($00) Value Type:SYMBOL <LSR >   SECTION:CODE
-   346    344    349     |           |  +- 'OPCODE' (Section: CODE Line 109) LSR ($00) Value Type:SYMBOL <LSR >   SECTION:CODE
+   344    345     -1     |           |  |  +- 'Operand' (Section: CODE Line 108)
    345     -1     -1     |           |  |     +- '.A' (Section: CODE Line 109)
    349    347    352     |           |  +- 'OPCODE' (Section: CODE Line 110) ROR ($00) Value Type:SYMBOL <ROR >   SECTION:CODE
-   349    347    352     |           |  +- 'OPCODE' (Section: CODE Line 110) ROR ($00) Value Type:SYMBOL <ROR >   SECTION:CODE
+   347    348     -1     |           |  |  +- 'Operand' (Section: CODE Line 109)
    348     -1     -1     |           |  |     +- '.A' (Section: CODE Line 110)
    352    350    356     |           |  +- 'OPCODE' (Section: CODE Line 111) ROL ($00) Value Type:SYMBOL <ROL >   SECTION:CODE
-   352    350    356     |           |  +- 'OPCODE' (Section: CODE Line 111) ROL ($00) Value Type:SYMBOL <ROL >   SECTION:CODE
+   350    351     -1     |           |  |  +- 'Operand' (Section: CODE Line 110)
    351     -1     -1     |           |  |     +- '.A' (Section: CODE Line 111)
    356    353    361     |           |  +- 'OPCODE' (Section: CODE Line 112) ASL ($00) Value Type:SYMBOL <ASL >   SECTION:CODE
-   356    353    361     |           |  +- 'OPCODE' (Section: CODE Line 112) ASL ($00) Value Type:SYMBOL <ASL >   SECTION:CODE
+   353    355     -1     |           |  |  +- 'Operand' (Section: CODE Line 111)
    355    354     -1     |           |  |     +- 'Absolute' (Section: CODE Line 112)
    354     -1     -1     |           |  |        +- 'LABEL' (Section: CODE Line 111) 'First'
    361    357    365     |           |  +- 'OPCODE' (Section: CODE Line 113) ASL ($00) Value Type:SYMBOL <ASL >   SECTION:CODE
-   361    357    365     |           |  +- 'OPCODE' (Section: CODE Line 113) ASL ($00) Value Type:SYMBOL <ASL >   SECTION:CODE
+   357    360     -1     |           |  |  +- 'Operand' (Section: CODE Line 112)
    360    358     -1     |           |  |     +- 'Absolute' (Section: CODE Line 113)
    358    359     -1     |           |  |        +- 'LABEL' (Section: CODE Line 112) 'First'
    359     -1     -1     |           |  |           +- '.X' (Section: CODE Line 113)
    365    362    370     |           |  +- 'OPCODE' (Section: CODE Line 114) ASL ($00) Value Type:SYMBOL <ASL >   SECTION:CODE
-   365    362    370     |           |  +- 'OPCODE' (Section: CODE Line 114) ASL ($00) Value Type:SYMBOL <ASL >   SECTION:CODE
+   362    364     -1     |           |  |  +- 'Operand' (Section: CODE Line 113)
    364    363     -1     |           |  |     +- 'Absolute' (Section: CODE Line 114)
    363     -1     -1     |           |  |        +- 'LABEL' (Section: CODE Line 113) 'Second'
    370    366    371     |           |  +- 'OPCODE' (Section: CODE Line 116) ASL ($00) Value Type:SYMBOL <ASL >   SECTION:CODE
-   370    366    371     |           |  +- 'OPCODE' (Section: CODE Line 116) ASL ($00) Value Type:SYMBOL <ASL >   SECTION:CODE
+   366    369     -1     |           |  |  +- 'Operand' (Section: CODE Line 114)
    369    367     -1     |           |  |     +- 'Absolute' (Section: CODE Line 116)
    367    368     -1     |           |  |        +- 'LABEL' (Section: CODE Line 114) 'Second'
    368     -1     -1     |           |  |           +- '.X' (Section: CODE Line 116)
@@ -2008,95 +2008,95 @@ CODESection:CODE:Start:$0000 Size:$0100 MODE:RO:ABSOLUTE Address Size:WORD
    393     -1    394     |           |  +- 'OPCODE' (Section: CODE Line 140) TXS ($00) Value Type:SYMBOL <TXS >   SECTION:CODE
    394     -1    398     |           |  +- 'OPCODE' (Section: CODE Line 142) TSX ($00) Value Type:SYMBOL <TSX >   SECTION:CODE
    398    395    403     |           |  +- 'OPCODE' (Section: CODE Line 143) LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
-   398    395    403     |           |  +- 'OPCODE' (Section: CODE Line 143) LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   395    397     -1     |           |  |  +- 'Operand' (Section: CODE Line 142)
    397    396     -1     |           |  |     +- 'Immediate' (Section: CODE Line 143)
    396     -1     -1     |           |  |        +- 'NUMBER' (Section: CODE Line 143)$004A
    403    399    408     |           |  +- 'OPCODE' (Section: CODE Line 144) LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
-   403    399    408     |           |  +- 'OPCODE' (Section: CODE Line 144) LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   399    402     -1     |           |  |  +- 'Operand' (Section: CODE Line 143)
    402    401     -1     |           |  |     +- 'Indirect' (Section: CODE Line 144)
    401     -1    400     |           |  |        +- '.Y' (Section: CODE Line 144)
    400     -1     -1     |           |  |        +- 'LABEL' (Section: CODE Line 143) 'First'
    408    404    413     |           |  +- 'OPCODE' (Section: CODE Line 145) LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
-   408    404    413     |           |  +- 'OPCODE' (Section: CODE Line 145) LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   404    407     -1     |           |  |  +- 'Operand' (Section: CODE Line 144)
    407    406     -1     |           |  |     +- 'Immediate' (Section: CODE Line 145)
    406     -1     -1     |           |  |        +- 'NUMBER' (Section: CODE Line 145)$ABCD
    413    409    417     |           |  +- 'OPCODE' (Section: CODE Line 146) LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
-   413    409    417     |           |  +- 'OPCODE' (Section: CODE Line 146) LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   409    412     -1     |           |  |  +- 'Operand' (Section: CODE Line 145)
    412    410     -1     |           |  |     +- 'Immediate' (Section: CODE Line 146)
-   412    410     -1     |           |  |     +- 'Immediate' (Section: CODE Line 146)
+   410    411     -1     |           |  |        +- '(null)' (Section: CODE Line 145)
    411     -1     -1     |           |  |           +- 'NUMBER' (Section: CODE Line 146)$ABCD
    417    414    422     |           |  +- 'OPCODE' (Section: CODE Line 147) LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
-   417    414    422     |           |  +- 'OPCODE' (Section: CODE Line 147) LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   414    416     -1     |           |  |  +- 'Operand' (Section: CODE Line 146)
    416    415     -1     |           |  |     +- 'Absolute' (Section: CODE Line 147)
    415     -1     -1     |           |  |        +- 'LABEL' (Section: CODE Line 146) 'First'
    422    418    426     |           |  +- 'OPCODE' (Section: CODE Line 148) LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
-   422    418    426     |           |  +- 'OPCODE' (Section: CODE Line 148) LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   418    421     -1     |           |  |  +- 'Operand' (Section: CODE Line 147)
    421    419     -1     |           |  |     +- 'Absolute' (Section: CODE Line 148)
    419    420     -1     |           |  |        +- 'LABEL' (Section: CODE Line 147) 'First'
    420     -1     -1     |           |  |           +- '.X' (Section: CODE Line 148)
    426    423    431     |           |  +- 'OPCODE' (Section: CODE Line 149) LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
-   426    423    431     |           |  +- 'OPCODE' (Section: CODE Line 149) LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   423    425     -1     |           |  |  +- 'Operand' (Section: CODE Line 148)
    425    424     -1     |           |  |     +- 'Absolute' (Section: CODE Line 149)
    424     -1     -1     |           |  |        +- 'LABEL' (Section: CODE Line 148) 'Second'
    431    427    436     |           |  +- 'OPCODE' (Section: CODE Line 150) LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
-   431    427    436     |           |  +- 'OPCODE' (Section: CODE Line 150) LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   427    430     -1     |           |  |  +- 'Operand' (Section: CODE Line 149)
    430    428     -1     |           |  |     +- 'Absolute' (Section: CODE Line 150)
    428    429     -1     |           |  |        +- 'LABEL' (Section: CODE Line 149) 'Second'
    429     -1     -1     |           |  |           +- '.X' (Section: CODE Line 150)
    436    432    441     |           |  +- 'OPCODE' (Section: CODE Line 151) LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
-   436    432    441     |           |  +- 'OPCODE' (Section: CODE Line 151) LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   432    435     -1     |           |  |  +- 'Operand' (Section: CODE Line 150)
    435    433     -1     |           |  |     +- 'Absolute' (Section: CODE Line 151)
    433    434     -1     |           |  |        +- 'LABEL' (Section: CODE Line 150) 'Second'
    434     -1     -1     |           |  |           +- '.Y' (Section: CODE Line 151)
    441    437    447     |           |  +- 'OPCODE' (Section: CODE Line 152) LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
-   441    437    447     |           |  +- 'OPCODE' (Section: CODE Line 152) LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   437    440     -1     |           |  |  +- 'Operand' (Section: CODE Line 151)
    440    439     -1     |           |  |     +- 'Indirect' (Section: CODE Line 152)
    439     -1    438     |           |  |        +- '.X' (Section: CODE Line 151)
    438     -1     -1     |           |  |        +- 'LABEL' (Section: CODE Line 151) 'First'
    447    442    451     |           |  +- 'OPCODE' (Section: CODE Line 154) LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
-   447    442    451     |           |  +- 'OPCODE' (Section: CODE Line 154) LDA ($00) Value Type:SYMBOL <LDA >   SECTION:CODE
+   442    446     -1     |           |  |  +- 'Operand' (Section: CODE Line 152)
    446     -1     -1     |           |  |     +- 'Absolute' (Section: CODE Line 154)
    451    448    455     |           |  +- 'OPCODE' (Section: CODE Line 155) LDX ($00) Value Type:SYMBOL <LDX >   SECTION:CODE
-   451    448    455     |           |  +- 'OPCODE' (Section: CODE Line 155) LDX ($00) Value Type:SYMBOL <LDX >   SECTION:CODE
+   448    450     -1     |           |  |  +- 'Operand' (Section: CODE Line 154)
    450    449     -1     |           |  |     +- 'Immediate' (Section: CODE Line 155)
    449     -1     -1     |           |  |        +- 'NUMBER' (Section: CODE Line 155)$0045
    455    452    460     |           |  +- 'OPCODE' (Section: CODE Line 156) LDX ($00) Value Type:SYMBOL <LDX >   SECTION:CODE
-   455    452    460     |           |  +- 'OPCODE' (Section: CODE Line 156) LDX ($00) Value Type:SYMBOL <LDX >   SECTION:CODE
+   452    454     -1     |           |  |  +- 'Operand' (Section: CODE Line 155)
    454    453     -1     |           |  |     +- 'Absolute' (Section: CODE Line 156)
    453     -1     -1     |           |  |        +- 'LABEL' (Section: CODE Line 155) 'First'
    460    456    464     |           |  +- 'OPCODE' (Section: CODE Line 157) LDX ($00) Value Type:SYMBOL <LDX >   SECTION:CODE
-   460    456    464     |           |  +- 'OPCODE' (Section: CODE Line 157) LDX ($00) Value Type:SYMBOL <LDX >   SECTION:CODE
+   456    459     -1     |           |  |  +- 'Operand' (Section: CODE Line 156)
    459    457     -1     |           |  |     +- 'Absolute' (Section: CODE Line 157)
    457    458     -1     |           |  |        +- 'LABEL' (Section: CODE Line 156) 'First'
    458     -1     -1     |           |  |           +- '.Y' (Section: CODE Line 157)
    464    461    469     |           |  +- 'OPCODE' (Section: CODE Line 158) LDX ($00) Value Type:SYMBOL <LDX >   SECTION:CODE
-   464    461    469     |           |  +- 'OPCODE' (Section: CODE Line 158) LDX ($00) Value Type:SYMBOL <LDX >   SECTION:CODE
+   461    463     -1     |           |  |  +- 'Operand' (Section: CODE Line 157)
    463    462     -1     |           |  |     +- 'Absolute' (Section: CODE Line 158)
    462     -1     -1     |           |  |        +- 'LABEL' (Section: CODE Line 157) 'Second'
    469    465    473     |           |  +- 'OPCODE' (Section: CODE Line 160) LDX ($00) Value Type:SYMBOL <LDX >   SECTION:CODE
-   469    465    473     |           |  +- 'OPCODE' (Section: CODE Line 160) LDX ($00) Value Type:SYMBOL <LDX >   SECTION:CODE
+   465    468     -1     |           |  |  +- 'Operand' (Section: CODE Line 158)
    468    466     -1     |           |  |     +- 'Absolute' (Section: CODE Line 160)
    466    467     -1     |           |  |        +- 'LABEL' (Section: CODE Line 158) 'Second'
    467     -1     -1     |           |  |           +- '.Y' (Section: CODE Line 160)
    473    470    477     |           |  +- 'OPCODE' (Section: CODE Line 161) LDY ($00) Value Type:SYMBOL <LDY >   SECTION:CODE
-   473    470    477     |           |  +- 'OPCODE' (Section: CODE Line 161) LDY ($00) Value Type:SYMBOL <LDY >   SECTION:CODE
+   470    472     -1     |           |  |  +- 'Operand' (Section: CODE Line 160)
    472    471     -1     |           |  |     +- 'Immediate' (Section: CODE Line 161)
    471     -1     -1     |           |  |        +- 'NUMBER' (Section: CODE Line 161)$0061
    477    474    482     |           |  +- 'OPCODE' (Section: CODE Line 162) LDY ($00) Value Type:SYMBOL <LDY >   SECTION:CODE
-   477    474    482     |           |  +- 'OPCODE' (Section: CODE Line 162) LDY ($00) Value Type:SYMBOL <LDY >   SECTION:CODE
+   474    476     -1     |           |  |  +- 'Operand' (Section: CODE Line 161)
    476    475     -1     |           |  |     +- 'Absolute' (Section: CODE Line 162)
    475     -1     -1     |           |  |        +- 'LABEL' (Section: CODE Line 161) 'First'
    482    478    486     |           |  +- 'OPCODE' (Section: CODE Line 163) LDY ($00) Value Type:SYMBOL <LDY >   SECTION:CODE
-   482    478    486     |           |  +- 'OPCODE' (Section: CODE Line 163) LDY ($00) Value Type:SYMBOL <LDY >   SECTION:CODE
+   478    481     -1     |           |  |  +- 'Operand' (Section: CODE Line 162)
    481    479     -1     |           |  |     +- 'Absolute' (Section: CODE Line 163)
    479    480     -1     |           |  |        +- 'LABEL' (Section: CODE Line 162) 'First'
    480     -1     -1     |           |  |           +- '.X' (Section: CODE Line 163)
    486    483    491     |           |  +- 'OPCODE' (Section: CODE Line 164) LDY ($00) Value Type:SYMBOL <LDY >   SECTION:CODE
-   486    483    491     |           |  +- 'OPCODE' (Section: CODE Line 164) LDY ($00) Value Type:SYMBOL <LDY >   SECTION:CODE
+   483    485     -1     |           |  |  +- 'Operand' (Section: CODE Line 163)
    485    484     -1     |           |  |     +- 'Absolute' (Section: CODE Line 164)
    484     -1     -1     |           |  |        +- 'LABEL' (Section: CODE Line 163) 'Second'
    491    487     -1     |           |  +- 'OPCODE' (Section: CODE Line 165) LDY ($00) Value Type:SYMBOL <LDY >   SECTION:CODE
-   491    487     -1     |           |  +- 'OPCODE' (Section: CODE Line 165) LDY ($00) Value Type:SYMBOL <LDY >   SECTION:CODE
+   487    490     -1     |           |     +- 'Operand' (Section: CODE Line 164)
    490    488     -1     |           |        +- 'Absolute' (Section: CODE Line 165)
    488    489     -1     |           |           +- 'LABEL' (Section: CODE Line 164) 'Second'
    489     -1     -1     |           |              +- '.X' (Section: CODE Line 165)
@@ -2233,3 +2233,3427 @@ CODESection:CODE:Start:$0000 Size:$0100 MODE:RO:ABSOLUTE Address Size:WORD
    622     -1    623           +- 'GLOBAL VAR' (Section: GLOBALS Line 208)
    623     -1    624           +- 'GLOBAL VAR' (Section: GLOBALS Line 208)
    624     -1     -1           +- 'GLOBAL VAR' (Section: GLOBALS Line 208)
+------------  Pass 2:AST Optimization  ------------------
+------------  Pass 3:CODE Generation  ------------------
+CAstNode::Process ROOT :1 Count:0 Line:1 Col:0 Child:MODULE:2 Next:MODULE:617
+CAstNode::Process MODULE :2 Count:0 Line:3 Col:3 Child:INT:3 Next:CHAR:10
+CAstNode::Process INT :3 Count:0 Line:3 Col:11 Child:POINTER:4
+CAstNode::Process POINTER :4 Count:0 Line:3 Col:17 Child:ARRAY:5
+CAstNode::Process ARRAY :5 Count:0 Line:3 Col:22 Child:GLOBAL VAR:6 Next:GLOBAL VAR:7
+CAstNode::Process GLOBAL VAR :6 Count:0 Line:3 Col:22
+Emit GLOBAL VAR Node:6 Count:1 Line:3 Col:22
+CAstNode::Process GLOBAL VAR :7 Count:1 Line:3 Col:26
+Emit GLOBAL VAR Node:7 Count:2 Line:3 Col:26
+Emit ARRAY Node:5 Count:3 Line:3 Col:22 Child Symbol:Avar Next Symbol:xYY
+CAstNode::Process GLOBAL VAR :8 Count:3 Line:3 Col:30
+Emit GLOBAL VAR Node:8 Count:4 Line:3 Col:30
+Emit ARRAY Node:5 Count:5 Line:3 Col:22 Child Symbol:Avar Next Symbol:yYY
+CAstNode::Process GLOBAL VAR :9 Count:5 Line:3 Col:0
+Emit GLOBAL VAR Node:9 Count:6 Line:3 Col:0
+Emit ARRAY Node:5 Count:7 Line:3 Col:22 Child Symbol:Avar Next Symbol:zXX
+Emit POINTER Node:4 Count:8 Line:3 Col:17
+Emit INT Node:3 Count:9 Line:3 Col:11
+CAstNode::Process CHAR :10 Count:9 Line:4 Col:10 Child:ARRAY:11
+CAstNode::Process ARRAY :11 Count:9 Line:4 Col:19 Child:GLOBAL VAR:12
+CAstNode::Process GLOBAL VAR :12 Count:9 Line:4 Col:19 Child:ARRAY Dim:13
+CAstNode::Process ARRAY Dim :13 Count:9 Line:4 Col:23 Child:NUMBER:14
+CAstNode::Process NUMBER :14 Count:9 Line:4 Col:23
+Emit NUMBER Node:14 Count:10 Line:4 Col:23
+Emit ARRAY Dim Node:13 Count:11 Line:4 Col:23
+Emit GLOBAL VAR Node:12 Count:12 Line:4 Col:19
+Emit ARRAY Node:11 Count:13 Line:4 Col:19 Child Symbol:DataBuff
+Emit CHAR Node:10 Count:14 Line:4 Col:10
+Emit MODULE Node:2 Count:15 Line:3 Col:3
+CAstNode::Process CARD :15 Count:15 Line:5 Col:0 Child:GLOBAL VAR:16
+CAstNode::Process GLOBAL VAR :16 Count:15 Line:5 Col:0
+Emit GLOBAL VAR Node:16 Count:16 Line:5 Col:0
+Emit CARD Node:15 Count:17 Line:5 Col:0 Child Symbol:Cvar
+Emit MODULE Node:2 Count:18 Line:3 Col:3
+CAstNode::Process CHAR :17 Count:18 Line:6 Col:10 Child:GLOBAL VAR:18 Next:GLOBAL VAR:19
+CAstNode::Process GLOBAL VAR :18 Count:18 Line:6 Col:10
+Emit GLOBAL VAR Node:18 Count:19 Line:6 Col:10
+CAstNode::Process GLOBAL VAR :19 Count:19 Line:6 Col:0
+Emit GLOBAL VAR Node:19 Count:20 Line:6 Col:0
+Emit CHAR Node:17 Count:21 Line:6 Col:10 Child Symbol:Stuff Next Symbol:Yep
+Emit MODULE Node:2 Count:22 Line:3 Col:3
+CAstNode::Process TYPE :30 Count:22 Line:12 Col:3 Child:TYPE Name:20
+CAstNode::Process TYPE Name :20 Count:22 Line:7 Col:12 Child:FIELDS:28 Next:TYPE Fields End:29
+CAstNode::Process FIELDS :28 Count:22 Line:10 Col:1 Child:CHAR:24 Next:INT:27
+CAstNode::Process CHAR :24 Count:22 Line:9 Col:4 Child:FIELD IDENT:21 Next:FIELD IDENT:22
+CAstNode::Process FIELD IDENT :21 Count:22 Line:8 Col:7
+CAct65LocalVar::Emit FIELD IDENT Node:21
+Emit FIELD IDENT Node:21 Count:23 Line:8 Col:7
+CAstNode::Process FIELD IDENT :22 Count:23 Line:8 Col:9
+CAct65LocalVar::Emit FIELD IDENT Node:22
+Emit FIELD IDENT Node:22 Count:24 Line:8 Col:9
+Emit CHAR Node:24 Count:25 Line:9 Col:4
+CAstNode::Process FIELD IDENT :23 Count:25 Line:8 Col:0
+CAct65LocalVar::Emit FIELD IDENT Node:23
+Emit FIELD IDENT Node:23 Count:26 Line:8 Col:0
+Emit CHAR Node:24 Count:27 Line:9 Col:4
+CAstNode::Process INT :27 Count:27 Line:10 Col:1 Child:POINTER:25
+CAstNode::Process POINTER :25 Count:27 Line:9 Col:0 Child:FIELD IDENT:26
+CAstNode::Process FIELD IDENT :26 Count:27 Line:9 Col:0
+CAct65LocalVar::Emit FIELD IDENT Node:26
+Emit FIELD IDENT Node:26 Count:28 Line:9 Col:0
+Emit POINTER Node:25 Count:29 Line:9 Col:0
+Emit INT Node:27 Count:30 Line:10 Col:1
+Emit FIELDS Node:28 Count:31 Line:10 Col:1
+CAstNode::Process TYPE Fields End :29 Count:31 Line:12 Col:3
+Emit TYPE Fields End Node:29 Count:32 Line:12 Col:3
+Emit TYPE Name Node:20 Count:33 Line:7 Col:12
+Emit TYPE Node:30 Count:34 Line:12 Col:3
+Emit MODULE Node:2 Count:35 Line:3 Col:3
+CAstNode::Process INT :31 Count:35 Line:12 Col:8 Child:FUNC:84
+
+************************** ENTER CAct65FUNC::Process: Line:23 Col:4 ***********************************
+
+CAstNode::Process FUNC :84 Count:35 Line:23 Col:4 Child:FuncIDENT:32 Next:Param LIST:41
+CAstNode::Process FuncIDENT :32 Count:35 Line:12 Col:19
+Emit FuncIDENT Node:32 Count:36 Line:12 Col:19
+CAstNode::Process Param LIST :41 Count:36 Line:12 Col:67 Child:CARD:36 Next:CHAR:40
+CAstNode::Process CARD :36 Count:36 Line:12 Col:47 Child:POINTER:35
+CAstNode::Process POINTER :35 Count:36 Line:12 Col:47 Child:PARAM VAR:33 Next:PARAM VAR:34
+CAstNode::Process PARAM VAR :33 Count:36 Line:12 Col:37
+Emit PARAM VAR Node:33 Count:37 Line:12 Col:37
+CAstNode::Process PARAM VAR :34 Count:37 Line:12 Col:47
+Emit PARAM VAR Node:34 Count:38 Line:12 Col:47
+Emit POINTER Node:35 Count:39 Line:12 Col:47
+Emit CARD Node:36 Count:40 Line:12 Col:47
+CAstNode::Process CHAR :40 Count:40 Line:12 Col:67 Child:ARRAY:37
+CAstNode::Process ARRAY :37 Count:40 Line:12 Col:61 Child:POINTER:39
+CAstNode::Process POINTER :39 Count:40 Line:12 Col:67 Child:PARAM VAR:38
+CAstNode::Process PARAM VAR :38 Count:40 Line:12 Col:67
+Emit PARAM VAR Node:38 Count:41 Line:12 Col:67
+Emit POINTER Node:39 Count:42 Line:12 Col:67
+Emit ARRAY Node:37 Count:43 Line:12 Col:61
+Emit CHAR Node:40 Count:44 Line:12 Col:67
+Emit Param LIST Node:41 Count:45 Line:12 Col:67
+
+************************** CAct65FUNC::EmitExit: Line:23 Col:4 ***********************************
+
+Emit FUNC Node:84 Count:46 Line:23 Col:4
+
+************************** ENTER CAct65BODY::Process: Line:13 Col:5 ***********************************
+
+CAstNode::Process Body :43 Count:46 Line:13 Col:5 Child:LOCAL Vars DECL:42 Next:STATEMENTS:63
+
+************************** ENTER CAct65BODY::EmitEntry: Line:13 Col:5 ***********************************
+
+
+************************** EXIT CAct65BODY::EmitEntry: Line:13 Col:5 ***********************************
+
+CAstNode::Process LOCAL Vars DECL :42 Count:46 Line:13 Col:5 Child:CARD:45 Next:CHAR:48
+CAstNode::Process CARD :45 Count:46 Line:14 Col:5 Child:LOCAL Variable:44
+CAstNode::Process LOCAL Variable :44 Count:46 Line:13 Col:0
+Emit LOCAL Variable Node:44 Count:47 Line:13 Col:0
+	Card or Int
+  CAct65VarLocal::Emit Node:44 cx100:
+    CAct65VarLocal::Emit Node:44:No Value Nodes Passed In!
+      cx100:Object Size 2 byte object
+
+Emit CARD Node:45 Count:48 Line:14 Col:5 Child Symbol:cx100
+CAstNode::Process CHAR :48 Count:48 Line:15 Col:5 Child:POINTER:46
+CAstNode::Process POINTER :46 Count:48 Line:14 Col:0 Child:LOCAL Variable:47
+CAstNode::Process LOCAL Variable :47 Count:48 Line:14 Col:0
+Emit LOCAL Variable Node:47 Count:49 Line:14 Col:0
+	Pointer
+  CAct65VarLocal::Emit Node:47 pData:
+    CAct65VarLocal::Emit Node:47:No Value Nodes Passed In!
+      pData:Object Size 2 byte object
+
+Emit POINTER Node:46 Count:50 Line:14 Col:0 Child Symbol:pData
+Emit CHAR Node:48 Count:51 Line:15 Col:5
+CAct65LocalVar::Emit LOCAL Vars DECL Node:42
+Emit LOCAL Vars DECL Node:42 Count:52 Line:13 Col:5
+CAstNode::Process CHAR :53 Count:52 Line:16 Col:5 Child:ARRAY:49
+CAstNode::Process ARRAY :49 Count:52 Line:15 Col:17 Child:LOCAL Variable:50
+CAstNode::Process LOCAL Variable :50 Count:52 Line:15 Col:17 Child:ARRAY Dim:51
+CAstNode::Process ARRAY Dim :51 Count:52 Line:15 Col:20 Child:NUMBER:52
+CAstNode::Process NUMBER :52 Count:52 Line:15 Col:20
+Emit NUMBER Node:52 Count:53 Line:15 Col:20
+Emit ARRAY Dim Node:51 Count:54 Line:15 Col:20
+Emit LOCAL Variable Node:50 Count:55 Line:15 Col:17
+	Array
+  CAct65VarLocal::Emit Node:50 aData:
+    CAct65VarLocal::Emit Node:50:No Value Nodes Passed In!
+      aData:Object Size 2 byte object
+
+Emit ARRAY Node:49 Count:56 Line:15 Col:17 Child Symbol:aData
+Emit CHAR Node:53 Count:57 Line:16 Col:5
+CAct65LocalVar::Emit LOCAL Vars DECL Node:42
+Emit LOCAL Vars DECL Node:42 Count:58 Line:13 Col:5
+CAstNode::Process CHAR :57 Count:58 Line:17 Col:4 Child:POINTER:54
+CAstNode::Process POINTER :54 Count:58 Line:16 Col:19 Child:ARRAY:55
+CAstNode::Process ARRAY :55 Count:58 Line:16 Col:0 Child:LOCAL Variable:56
+CAstNode::Process LOCAL Variable :56 Count:58 Line:16 Col:0
+Emit LOCAL Variable Node:56 Count:59 Line:16 Col:0
+	Pointer
+  CAct65VarLocal::Emit Node:56 paData:
+    CAct65VarLocal::Emit Node:56:No Value Nodes Passed In!
+      paData:Object Size 2 byte object
+
+Emit ARRAY Node:55 Count:60 Line:16 Col:0 Child Symbol:paData
+Emit POINTER Node:54 Count:61 Line:16 Col:19
+Emit CHAR Node:57 Count:62 Line:17 Col:4
+CAct65LocalVar::Emit LOCAL Vars DECL Node:42
+Emit LOCAL Vars DECL Node:42 Count:63 Line:13 Col:5
+CAstNode::Process INT :62 Count:63 Line:19 Col:2 Child:LOCAL Variable:58 Next:LOCAL Variable:59
+CAstNode::Process LOCAL Variable :58 Count:63 Line:17 Col:6
+Emit LOCAL Variable Node:58 Count:64 Line:17 Col:6
+  CAct65VarLocal::Emit Node:58 a:
+    CAct65VarLocal::Emit Node:58:No Value Nodes Passed In!
+      a:Object Size 2 byte object
+
+CAstNode::Process LOCAL Variable :59 Count:64 Line:17 Col:8
+Emit LOCAL Variable Node:59 Count:65 Line:17 Col:8
+  CAct65VarLocal::Emit Node:59 b:
+    CAct65VarLocal::Emit Node:59:No Value Nodes Passed In!
+      b:Object Size 2 byte object
+
+Emit INT Node:62 Count:66 Line:19 Col:2 Child Symbol:a Next Symbol:b
+CAstNode::Process LOCAL Variable :60 Count:66 Line:17 Col:10
+Emit LOCAL Variable Node:60 Count:67 Line:17 Col:10
+  CAct65VarLocal::Emit Node:60 c:
+    CAct65VarLocal::Emit Node:60:No Value Nodes Passed In!
+      c:Object Size 2 byte object
+
+Emit INT Node:62 Count:68 Line:19 Col:2 Child Symbol:a Next Symbol:c
+CAstNode::Process LOCAL Variable :61 Count:68 Line:17 Col:0
+Emit LOCAL Variable Node:61 Count:69 Line:17 Col:0
+  CAct65VarLocal::Emit Node:61 d:
+    CAct65VarLocal::Emit Node:61:No Value Nodes Passed In!
+      d:Object Size 2 byte object
+
+Emit INT Node:62 Count:70 Line:19 Col:2 Child Symbol:a Next Symbol:d
+CAct65LocalVar::Emit LOCAL Vars DECL Node:42
+Emit LOCAL Vars DECL Node:42 Count:71 Line:13 Col:5
+CAstNode::Process STATEMENTS :63 Count:71 Line:19 Col:2 Child:Assign =:65 Next:Assign =:74
+CAstNode::Process Assign = :65 Count:71 Line:19 Col:6 Child:LOCAL Variable:64
+CAstNode::Process LOCAL Variable :64 Count:71 Line:19 Col:4 Child:SUB:69
+CAstNode::Process SUB :69 Count:71 Line:19 Col:14 Child:MUL:71 Next:ADD:67
+CAstNode::Process MUL :71 Count:71 Line:19 Col:0 Child:LOCAL Variable:72 Next:LOCAL Variable:70
+CAstNode::Process LOCAL Variable :72 Count:71 Line:20 Col:2
+Emit LOCAL Variable Node:72 Count:72 Line:20 Col:2
+  CAct65VarLocal::Emit Node:72 d:
+    CAct65VarLocal::Emit Node:72:No Value Nodes Passed In!
+      d:Object Size 2 byte object
+
+CAstNode::Process LOCAL Variable :70 Count:72 Line:19 Col:16
+Emit LOCAL Variable Node:70 Count:73 Line:19 Col:16
+  CAct65VarLocal::Emit Node:70 c:
+    CAct65VarLocal::Emit Node:70:No Value Nodes Passed In!
+      c:Object Size 2 byte object
+
+----- Virtual Register Lock Table ----Before Lock----
+Table[0] = FREE
+Table[1] = FREE
+Table[2] = FREE
+Table[3] = FREE
+Table[4] = FREE
+Table[5] = FREE
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Back Fill VR1_0 @ 0x0000
+CVirtualReg::Lock Virtual Register ID=0 Name=VR1_0 Size=LOCKED WORD
+----- Virtual Register Lock Table ----After Lock----
+Table[0] = LOCKED WORD
+Table[1] = LOCKED WORD
+Table[2] = FREE
+Table[3] = FREE
+Table[4] = FREE
+Table[5] = FREE
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Emit MUL Node:71 Count:74 Line:19 Col:0 Child Symbol:d Next Symbol:c
+CAstNode::Process ADD :67 Count:74 Line:19 Col:10 Child:LOCAL Variable:68 Next:LOCAL Variable:66
+CAstNode::Process LOCAL Variable :68 Count:74 Line:19 Col:12
+Emit LOCAL Variable Node:68 Count:75 Line:19 Col:12
+  CAct65VarLocal::Emit Node:68 b:
+    CAct65VarLocal::Emit Node:68:No Value Nodes Passed In!
+      b:Object Size 2 byte object
+
+CAstNode::Process LOCAL Variable :66 Count:75 Line:19 Col:8
+Emit LOCAL Variable Node:66 Count:76 Line:19 Col:8
+  CAct65VarLocal::Emit Node:66 a:
+    CAct65VarLocal::Emit Node:66:No Value Nodes Passed In!
+      a:Object Size 2 byte object
+
+Emit ADD Node:67 Count:77 Line:19 Col:10 Child Symbol:b Next Symbol:a
+----- Virtual Register Lock Table ----Before Lock----
+Table[0] = LOCKED WORD
+Table[1] = LOCKED WORD
+Table[2] = FREE
+Table[3] = FREE
+Table[4] = FREE
+Table[5] = FREE
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Back Fill VR2_2 @ 0x0002
+CVirtualReg::Lock Virtual Register ID=2 Name=VR2_2 Size=LOCKED WORD
+----- Virtual Register Lock Table ----After Lock----
+Table[0] = LOCKED WORD
+Table[1] = LOCKED WORD
+Table[2] = LOCKED WORD
+Table[3] = LOCKED WORD
+Table[4] = FREE
+Table[5] = FREE
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Emit SUB Node:69 Count:78 Line:19 Col:14 Child Symbol:VR1_0 Next Symbol:VR2_2
+----- Virtual Register Lock Table ----Before Lock----
+Table[0] = LOCKED WORD
+Table[1] = LOCKED WORD
+Table[2] = LOCKED WORD
+Table[3] = LOCKED WORD
+Table[4] = FREE
+Table[5] = FREE
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Back Fill VR3_4 @ 0x0004
+CVirtualReg::Lock Virtual Register ID=4 Name=VR3_4 Size=LOCKED WORD
+----- Virtual Register Lock Table ----After Lock----
+Table[0] = LOCKED WORD
+Table[1] = LOCKED WORD
+Table[2] = LOCKED WORD
+Table[3] = LOCKED WORD
+Table[4] = LOCKED WORD
+Table[5] = LOCKED WORD
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+CVirtualReg::UnLock Virtual Register ID=0 Name=VR1_0 Size=LOCKED WORD
+----- Virtual Register Lock Table ----Before UnLock----
+Table[0] = LOCKED WORD
+Table[1] = LOCKED WORD
+Table[2] = LOCKED WORD
+Table[3] = LOCKED WORD
+Table[4] = LOCKED WORD
+Table[5] = LOCKED WORD
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Size=2:LOCKED WORD Table[0] = FREE Table[1] = LOCKED BYTE
+----- Virtual Register Lock Table ----After UnLock----
+Table[0] = FREE
+Table[1] = FREE
+Table[2] = LOCKED WORD
+Table[3] = LOCKED WORD
+Table[4] = LOCKED WORD
+Table[5] = LOCKED WORD
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+CVirtualReg::UnLock Virtual Register ID=2 Name=VR2_2 Size=LOCKED WORD
+----- Virtual Register Lock Table ----Before UnLock----
+Table[0] = FREE
+Table[1] = FREE
+Table[2] = LOCKED WORD
+Table[3] = LOCKED WORD
+Table[4] = LOCKED WORD
+Table[5] = LOCKED WORD
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Size=2:LOCKED WORD Table[2] = LOCKED WORD Table[3] = (null)
+----- Virtual Register Lock Table ----After UnLock----
+Table[0] = FREE
+Table[1] = FREE
+Table[2] = FREE
+Table[3] = FREE
+Table[4] = LOCKED WORD
+Table[5] = LOCKED WORD
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Emit LOCAL Variable Node:64 Count:79 Line:19 Col:4 Child Symbol:VR3_4
+  CAct65VarLocal::Emit Node:64 a:
+    *CAct65VarLocal::Emit* Node:64+VR3_4: Object Size 2
+    a:Object Size 2 byte object
+
+CVirtualReg::UnLock Virtual Register ID=4 Name=VR3_4 Size=LOCKED WORD
+----- Virtual Register Lock Table ----Before UnLock----
+Table[0] = FREE
+Table[1] = FREE
+Table[2] = FREE
+Table[3] = FREE
+Table[4] = LOCKED WORD
+Table[5] = LOCKED WORD
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Size=2:LOCKED WORD Table[4] = (null) Table[5] = NONE
+----- Virtual Register Lock Table ----After UnLock----
+Table[0] = FREE
+Table[1] = FREE
+Table[2] = FREE
+Table[3] = FREE
+Table[4] = FREE
+Table[5] = FREE
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Emit Assign = Node:65 Count:80 Line:19 Col:6 Child Symbol:a
+CAstNode::Process Assign = :74 Count:80 Line:20 Col:6 Child:LOCAL Variable:73
+CAstNode::Process LOCAL Variable :73 Count:80 Line:20 Col:4 Child:SUB:76
+CAstNode::Process SUB :76 Count:80 Line:20 Col:10 Child:MUL:78 Next:LOCAL Variable:75
+CAstNode::Process MUL :78 Count:80 Line:20 Col:0 Child:LOCAL Variable:79 Next:LOCAL Variable:77
+CAstNode::Process LOCAL Variable :79 Count:80 Line:21 Col:7
+Emit LOCAL Variable Node:79 Count:81 Line:21 Col:7
+  CAct65VarLocal::Emit Node:79 d:
+    CAct65VarLocal::Emit Node:79:No Value Nodes Passed In!
+      d:Object Size 2 byte object
+
+CAstNode::Process LOCAL Variable :77 Count:81 Line:20 Col:12
+Emit LOCAL Variable Node:77 Count:82 Line:20 Col:12
+  CAct65VarLocal::Emit Node:77 c:
+    CAct65VarLocal::Emit Node:77:No Value Nodes Passed In!
+      c:Object Size 2 byte object
+
+----- Virtual Register Lock Table ----Before Lock----
+Table[0] = FREE
+Table[1] = FREE
+Table[2] = FREE
+Table[3] = FREE
+Table[4] = FREE
+Table[5] = FREE
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Back Fill VR4_0 @ 0x0000
+CVirtualReg::Lock Virtual Register ID=0 Name=VR4_0 Size=LOCKED WORD
+----- Virtual Register Lock Table ----After Lock----
+Table[0] = LOCKED WORD
+Table[1] = LOCKED WORD
+Table[2] = FREE
+Table[3] = FREE
+Table[4] = FREE
+Table[5] = FREE
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Emit MUL Node:78 Count:83 Line:20 Col:0 Child Symbol:d Next Symbol:c
+CAstNode::Process LOCAL Variable :75 Count:83 Line:20 Col:8
+Emit LOCAL Variable Node:75 Count:84 Line:20 Col:8
+  CAct65VarLocal::Emit Node:75 b:
+    CAct65VarLocal::Emit Node:75:No Value Nodes Passed In!
+      b:Object Size 2 byte object
+
+Emit SUB Node:76 Count:85 Line:20 Col:10 Child Symbol:VR4_0 Next Symbol:b
+----- Virtual Register Lock Table ----Before Lock----
+Table[0] = LOCKED WORD
+Table[1] = LOCKED WORD
+Table[2] = FREE
+Table[3] = FREE
+Table[4] = FREE
+Table[5] = FREE
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Back Fill VR5_2 @ 0x0002
+CVirtualReg::Lock Virtual Register ID=2 Name=VR5_2 Size=LOCKED WORD
+----- Virtual Register Lock Table ----After Lock----
+Table[0] = LOCKED WORD
+Table[1] = LOCKED WORD
+Table[2] = LOCKED WORD
+Table[3] = LOCKED WORD
+Table[4] = FREE
+Table[5] = FREE
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+CVirtualReg::UnLock Virtual Register ID=0 Name=VR4_0 Size=LOCKED WORD
+----- Virtual Register Lock Table ----Before UnLock----
+Table[0] = LOCKED WORD
+Table[1] = LOCKED WORD
+Table[2] = LOCKED WORD
+Table[3] = LOCKED WORD
+Table[4] = FREE
+Table[5] = FREE
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Size=2:LOCKED WORD Table[0] = FREE Table[1] = LOCKED BYTE
+----- Virtual Register Lock Table ----After UnLock----
+Table[0] = FREE
+Table[1] = FREE
+Table[2] = LOCKED WORD
+Table[3] = LOCKED WORD
+Table[4] = FREE
+Table[5] = FREE
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Emit LOCAL Variable Node:73 Count:86 Line:20 Col:4 Child Symbol:VR5_2
+  CAct65VarLocal::Emit Node:73 a:
+    *CAct65VarLocal::Emit* Node:73+VR5_2: Object Size 2
+    a:Object Size 2 byte object
+
+CVirtualReg::UnLock Virtual Register ID=2 Name=VR5_2 Size=LOCKED WORD
+----- Virtual Register Lock Table ----Before UnLock----
+Table[0] = FREE
+Table[1] = FREE
+Table[2] = LOCKED WORD
+Table[3] = LOCKED WORD
+Table[4] = FREE
+Table[5] = FREE
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Size=2:LOCKED WORD Table[2] = LOCKED WORD Table[3] = (null)
+----- Virtual Register Lock Table ----After UnLock----
+Table[0] = FREE
+Table[1] = FREE
+Table[2] = FREE
+Table[3] = FREE
+Table[4] = FREE
+Table[5] = FREE
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Emit Assign = Node:74 Count:87 Line:20 Col:6 Child Symbol:a
+Emit STATEMENTS Node:63 Count:88 Line:19 Col:2
+
+CAct65RETURN::Process: Line:21 Col:13
+
+CAstNode::Process RETURN :80 Count:88 Line:21 Col:13 Child:SUB:82
+----- Virtual Register Lock Table ----Before Lock----
+Table[0] = FREE
+Table[1] = FREE
+Table[2] = FREE
+Table[3] = FREE
+Table[4] = FREE
+Table[5] = FREE
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Back Fill VR6_0 @ 0x0000
+CVirtualReg::Lock Virtual Register ID=0 Name=VR6_0 Size=LOCKED BYTE
+----- Virtual Register Lock Table ----After Lock----
+Table[0] = LOCKED BYTE
+Table[1] = FREE
+Table[2] = FREE
+Table[3] = FREE
+Table[4] = FREE
+Table[5] = FREE
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+CAstNode::Process SUB :82 Count:88 Line:21 Col:0 Child:GLOBAL VAR:83 Next:LOCAL Variable:81
+CAstNode::Process GLOBAL VAR :83 Count:88 Line:23 Col:4
+Emit GLOBAL VAR Node:83 Count:89 Line:23 Col:4
+CAstNode::Process LOCAL Variable :81 Count:89 Line:21 Col:15
+Emit LOCAL Variable Node:81 Count:90 Line:21 Col:15
+	Card or Int
+  CAct65VarLocal::Emit Node:81 cx100:
+    CAct65VarLocal::Emit Node:81:No Value Nodes Passed In!
+      cx100:Object Size 2 byte object
+
+Emit SUB Node:82 Count:91 Line:21 Col:0 Child Symbol:Stuff Next Symbol:cx100
+----- Virtual Register Lock Table ----Before Lock----
+Table[0] = LOCKED BYTE
+Table[1] = FREE
+Table[2] = FREE
+Table[3] = FREE
+Table[4] = FREE
+Table[5] = FREE
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Back Fill VR7_1 @ 0x0001
+CVirtualReg::Lock Virtual Register ID=1 Name=VR7_1 Size=LOCKED WORD
+----- Virtual Register Lock Table ----After Lock----
+Table[0] = LOCKED BYTE
+Table[1] = LOCKED WORD
+Table[2] = LOCKED WORD
+Table[3] = FREE
+Table[4] = FREE
+Table[5] = FREE
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Emit RETURN Node:80 Count:92 Line:21 Col:13 Child Symbol:VR7_1
+CVirtualReg::UnLock Virtual Register ID=1 Name=VR7_1 Size=LOCKED WORD
+----- Virtual Register Lock Table ----Before UnLock----
+Table[0] = LOCKED BYTE
+Table[1] = LOCKED WORD
+Table[2] = LOCKED WORD
+Table[3] = FREE
+Table[4] = FREE
+Table[5] = FREE
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Size=2:LOCKED WORD Table[1] = LOCKED BYTE Table[2] = LOCKED WORD
+----- Virtual Register Lock Table ----After UnLock----
+Table[0] = LOCKED BYTE
+Table[1] = FREE
+Table[2] = FREE
+Table[3] = FREE
+Table[4] = FREE
+Table[5] = FREE
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Emit STATEMENTS Node:63 Count:93 Line:19 Col:2
+
+************************** ENTER CAct65BODY::EmitExit: Line:13 Col:5 ***********************************
+
+Emit Body Node:43 Count:94 Line:13 Col:5
+
+************************** ENTER CAct65BODY::EmitExit: Line:13 Col:5 ***********************************
+
+
+************************** EXIT CAct65BODY::Process: Line:13 Col:5 ***********************************
+
+
+************************** CAct65FUNC::EmitExit: Line:23 Col:4 ***********************************
+
+Emit FUNC Node:84 Count:95 Line:23 Col:4
+
+************************** EXIT CAct65FUNC::Process: Line:23 Col:4 ***********************************
+
+Emit INT Node:31 Count:96 Line:12 Col:8
+Emit MODULE Node:2 Count:97 Line:3 Col:3
+CAstNode::Process PROC :85 Count:97 Line:23 Col:13 Child:PROC name:86
+CAstNode::Process PROC name :86 Count:97 Line:23 Col:14 Child:Param LIST:92 Next:Body:94
+CAstNode::Process Param LIST :92 Count:97 Line:23 Col:39 Child:BYTE:89 Next:INT:91
+CAstNode::Process BYTE :89 Count:97 Line:23 Col:33 Child:PARAM VAR:87 Next:PARAM VAR:88
+CAstNode::Process PARAM VAR :87 Count:97 Line:23 Col:24
+Emit PARAM VAR Node:87 Count:98 Line:23 Col:24
+CAstNode::Process PARAM VAR :88 Count:98 Line:23 Col:33
+Emit PARAM VAR Node:88 Count:99 Line:23 Col:33
+Emit BYTE Node:89 Count:100 Line:23 Col:33
+CAstNode::Process INT :91 Count:100 Line:23 Col:39 Child:PARAM VAR:90
+CAstNode::Process PARAM VAR :90 Count:100 Line:23 Col:39
+Emit PARAM VAR Node:90 Count:101 Line:23 Col:39
+Emit INT Node:91 Count:102 Line:23 Col:39
+Emit Param LIST Node:92 Count:103 Line:23 Col:39
+
+************************** ENTER CAct65BODY::Process: Line:24 Col:5 ***********************************
+
+CAstNode::Process Body :94 Count:103 Line:24 Col:5 Child:LOCAL Vars DECL:93 Next:STATEMENTS:97
+
+************************** ENTER CAct65BODY::EmitEntry: Line:24 Col:5 ***********************************
+
+
+************************** EXIT CAct65BODY::EmitEntry: Line:24 Col:5 ***********************************
+
+CAstNode::Process LOCAL Vars DECL :93 Count:103 Line:24 Col:5 Child:BYTE:96
+CAstNode::Process BYTE :96 Count:103 Line:26 Col:0 Child:LOCAL Variable:95
+CAstNode::Process LOCAL Variable :95 Count:103 Line:24 Col:0
+Emit LOCAL Variable Node:95 Count:104 Line:24 Col:0
+  CAct65VarLocal::Emit Node:95 x100:
+    CAct65VarLocal::Emit Node:95:No Value Nodes Passed In!
+      x100:Object Size 1 byte object
+
+Emit BYTE Node:96 Count:105 Line:26 Col:0 Child Symbol:x100
+CAct65LocalVar::Emit LOCAL Vars DECL Node:93
+Emit LOCAL Vars DECL Node:93 Count:106 Line:24 Col:5
+CAstNode::Process STATEMENTS :97 Count:106 Line:26 Col:0 Child:RETURN:98
+
+CAct65RETURN::Process: Line:28 Col:9
+
+CAstNode::Process RETURN :98 Count:106 Line:28 Col:9
+----- Virtual Register Lock Table ----Before Lock----
+Table[0] = LOCKED BYTE
+Table[1] = FREE
+Table[2] = FREE
+Table[3] = FREE
+Table[4] = FREE
+Table[5] = FREE
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Back Fill VR8_1 @ 0x0001
+CVirtualReg::Lock Virtual Register ID=1 Name=VR8_1 Size=LOCKED BYTE
+----- Virtual Register Lock Table ----After Lock----
+Table[0] = LOCKED BYTE
+Table[1] = LOCKED BYTE
+Table[2] = FREE
+Table[3] = FREE
+Table[4] = FREE
+Table[5] = FREE
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Emit RETURN Node:98 Count:107 Line:28 Col:9
+Emit STATEMENTS Node:97 Count:108 Line:26 Col:0
+
+************************** ENTER CAct65BODY::EmitExit: Line:24 Col:5 ***********************************
+
+Emit Body Node:94 Count:109 Line:24 Col:5
+
+************************** ENTER CAct65BODY::EmitExit: Line:24 Col:5 ***********************************
+
+
+************************** EXIT CAct65BODY::Process: Line:24 Col:5 ***********************************
+
+Emit PROC name Node:86 Count:110 Line:23 Col:14
+Emit PROC Node:85 Count:111 Line:23 Col:13
+Emit MODULE Node:2 Count:112 Line:3 Col:3
+CAstNode::Process IRQ-PROC :100 Count:112 Line:28 Col:14 Child:InterruptIDENT:99 Next:Body:101
+CAstNode::Process InterruptIDENT :99 Count:112 Line:28 Col:14
+CAct65LocalVar::Emit InterruptIDENT Node:99
+Emit InterruptIDENT Node:99 Count:113 Line:28 Col:14
+
+************************** ENTER CAct65BODY::Process: Line:28 Col:14 ***********************************
+
+CAstNode::Process Body :101 Count:113 Line:28 Col:14 Child:Param LIST:102 Next:INT:115
+
+************************** ENTER CAct65BODY::EmitEntry: Line:28 Col:14 ***********************************
+
+
+************************** EXIT CAct65BODY::EmitEntry: Line:28 Col:14 ***********************************
+
+CAstNode::Process Param LIST :102 Count:113 Line:28 Col:15
+Emit Param LIST Node:102 Count:114 Line:28 Col:15
+CAstNode::Process INT :115 Count:114 Line:34 Col:5 Child:POINTER:111
+CAstNode::Process POINTER :111 Count:114 Line:33 Col:18 Child:ARRAY:112
+CAstNode::Process ARRAY :112 Count:114 Line:33 Col:26 Child:POINTER:113
+CAstNode::Process POINTER :113 Count:114 Line:33 Col:0 Child:LOCAL Variable:114
+CAstNode::Process LOCAL Variable :114 Count:114 Line:33 Col:0
+Emit LOCAL Variable Node:114 Count:115 Line:33 Col:0
+	Pointer
+  CAct65VarLocal::Emit Node:114 cc:
+    CAct65VarLocal::Emit Node:114:No Value Nodes Passed In!
+      cc:Object Size 2 byte object
+
+Emit POINTER Node:113 Count:116 Line:33 Col:0 Child Symbol:cc
+Emit ARRAY Node:112 Count:117 Line:33 Col:26
+Emit POINTER Node:111 Count:118 Line:33 Col:18
+Emit INT Node:115 Count:119 Line:34 Col:5
+
+************************** ENTER CAct65BODY::EmitExit: Line:28 Col:14 ***********************************
+
+Emit Body Node:101 Count:120 Line:28 Col:14
+
+************************** ENTER CAct65BODY::EmitExit: Line:28 Col:14 ***********************************
+
+CAstNode::Process CHAR :118 Count:120 Line:35 Col:5 Child:LOCAL Variable:116 Next:LOCAL Variable:117
+CAstNode::Process LOCAL Variable :116 Count:120 Line:34 Col:12
+Emit LOCAL Variable Node:116 Count:121 Line:34 Col:12
+  CAct65VarLocal::Emit Node:116 localA:
+    CAct65VarLocal::Emit Node:116:No Value Nodes Passed In!
+      localA:Object Size 1 byte object
+
+CAstNode::Process LOCAL Variable :117 Count:121 Line:34 Col:0
+Emit LOCAL Variable Node:117 Count:122 Line:34 Col:0
+  CAct65VarLocal::Emit Node:117 localB:
+    CAct65VarLocal::Emit Node:117:No Value Nodes Passed In!
+      localB:Object Size 1 byte object
+
+Emit CHAR Node:118 Count:123 Line:35 Col:5 Child Symbol:localA Next Symbol:localB
+
+************************** ENTER CAct65BODY::EmitExit: Line:28 Col:14 ***********************************
+
+Emit Body Node:101 Count:124 Line:28 Col:14
+
+************************** ENTER CAct65BODY::EmitExit: Line:28 Col:14 ***********************************
+
+CAstNode::Process CARD :122 Count:124 Line:36 Col:5 Child:LOCAL Variable:119 Next:LOCAL Variable:120
+CAstNode::Process LOCAL Variable :119 Count:124 Line:35 Col:12
+Emit LOCAL Variable Node:119 Count:125 Line:35 Col:12
+	Card or Int
+  CAct65VarLocal::Emit Node:119 localC:
+    CAct65VarLocal::Emit Node:119:No Value Nodes Passed In!
+      localC:Object Size 2 byte object
+
+CAstNode::Process LOCAL Variable :120 Count:125 Line:35 Col:19
+Emit LOCAL Variable Node:120 Count:126 Line:35 Col:19
+	Card or Int
+  CAct65VarLocal::Emit Node:120 localD:
+    CAct65VarLocal::Emit Node:120:No Value Nodes Passed In!
+      localD:Object Size 2 byte object
+
+Emit CARD Node:122 Count:127 Line:36 Col:5 Child Symbol:localC Next Symbol:localD
+CAstNode::Process LOCAL Variable :121 Count:127 Line:35 Col:0
+Emit LOCAL Variable Node:121 Count:128 Line:35 Col:0
+	Card or Int
+  CAct65VarLocal::Emit Node:121 localE:
+    CAct65VarLocal::Emit Node:121:No Value Nodes Passed In!
+      localE:Object Size 2 byte object
+
+Emit CARD Node:122 Count:129 Line:36 Col:5 Child Symbol:localC Next Symbol:localE
+
+************************** ENTER CAct65BODY::EmitExit: Line:28 Col:14 ***********************************
+
+Emit Body Node:101 Count:130 Line:28 Col:14
+
+************************** ENTER CAct65BODY::EmitExit: Line:28 Col:14 ***********************************
+
+CAstNode::Process BYTE :124 Count:130 Line:37 Col:5 Child:LOCAL Variable:123
+CAstNode::Process LOCAL Variable :123 Count:130 Line:36 Col:0
+Emit LOCAL Variable Node:123 Count:131 Line:36 Col:0
+  CAct65VarLocal::Emit Node:123 localF:
+    CAct65VarLocal::Emit Node:123:No Value Nodes Passed In!
+      localF:Object Size 1 byte object
+
+Emit BYTE Node:124 Count:132 Line:37 Col:5 Child Symbol:localF
+
+************************** ENTER CAct65BODY::EmitExit: Line:28 Col:14 ***********************************
+
+Emit Body Node:101 Count:133 Line:28 Col:14
+
+************************** ENTER CAct65BODY::EmitExit: Line:28 Col:14 ***********************************
+
+CAstNode::Process CARD :131 Count:133 Line:38 Col:4 Child:LOCAL Variable:125 Next:LOCAL Variable:126
+CAstNode::Process LOCAL Variable :125 Count:133 Line:37 Col:8
+Emit LOCAL Variable Node:125 Count:134 Line:37 Col:8
+	Card or Int
+  CAct65VarLocal::Emit Node:125 la:
+    CAct65VarLocal::Emit Node:125:No Value Nodes Passed In!
+      la:Object Size 2 byte object
+
+CAstNode::Process LOCAL Variable :126 Count:134 Line:37 Col:11
+Emit LOCAL Variable Node:126 Count:135 Line:37 Col:11
+	Card or Int
+  CAct65VarLocal::Emit Node:126 lb:
+    CAct65VarLocal::Emit Node:126:No Value Nodes Passed In!
+      lb:Object Size 2 byte object
+
+Emit CARD Node:131 Count:136 Line:38 Col:4 Child Symbol:la Next Symbol:lb
+CAstNode::Process LOCAL Variable :127 Count:136 Line:37 Col:14
+Emit LOCAL Variable Node:127 Count:137 Line:37 Col:14
+	Card or Int
+  CAct65VarLocal::Emit Node:127 lc:
+    CAct65VarLocal::Emit Node:127:No Value Nodes Passed In!
+      lc:Object Size 2 byte object
+
+Emit CARD Node:131 Count:138 Line:38 Col:4 Child Symbol:la Next Symbol:lc
+CAstNode::Process LOCAL Variable :128 Count:138 Line:37 Col:17
+Emit LOCAL Variable Node:128 Count:139 Line:37 Col:17
+	Card or Int
+  CAct65VarLocal::Emit Node:128 ld:
+    CAct65VarLocal::Emit Node:128:No Value Nodes Passed In!
+      ld:Object Size 2 byte object
+
+Emit CARD Node:131 Count:140 Line:38 Col:4 Child Symbol:la Next Symbol:ld
+CAstNode::Process LOCAL Variable :129 Count:140 Line:37 Col:20
+Emit LOCAL Variable Node:129 Count:141 Line:37 Col:20
+	Card or Int
+  CAct65VarLocal::Emit Node:129 le:
+    CAct65VarLocal::Emit Node:129:No Value Nodes Passed In!
+      le:Object Size 2 byte object
+
+Emit CARD Node:131 Count:142 Line:38 Col:4 Child Symbol:la Next Symbol:le
+CAstNode::Process LOCAL Variable :130 Count:142 Line:37 Col:0
+Emit LOCAL Variable Node:130 Count:143 Line:37 Col:0
+	Card or Int
+  CAct65VarLocal::Emit Node:130 lf:
+    CAct65VarLocal::Emit Node:130:No Value Nodes Passed In!
+      lf:Object Size 2 byte object
+
+Emit CARD Node:131 Count:144 Line:38 Col:4 Child Symbol:la Next Symbol:lf
+
+************************** ENTER CAct65BODY::EmitExit: Line:28 Col:14 ***********************************
+
+Emit Body Node:101 Count:145 Line:28 Col:14
+
+************************** ENTER CAct65BODY::EmitExit: Line:28 Col:14 ***********************************
+
+CAstNode::Process INT :135 Count:145 Line:40 Col:4 Child:LOCAL Variable:132 Next:LOCAL Variable:133
+CAstNode::Process LOCAL Variable :132 Count:145 Line:38 Col:6
+Emit LOCAL Variable Node:132 Count:146 Line:38 Col:6
+  CAct65VarLocal::Emit Node:132 x:
+    CAct65VarLocal::Emit Node:132:No Value Nodes Passed In!
+      x:Object Size 2 byte object
+
+CAstNode::Process LOCAL Variable :133 Count:146 Line:38 Col:8
+Emit LOCAL Variable Node:133 Count:147 Line:38 Col:8
+  CAct65VarLocal::Emit Node:133 y:
+    CAct65VarLocal::Emit Node:133:No Value Nodes Passed In!
+      y:Object Size 2 byte object
+
+Emit INT Node:135 Count:148 Line:40 Col:4 Child Symbol:x Next Symbol:y
+CAstNode::Process LOCAL Variable :134 Count:148 Line:38 Col:0
+Emit LOCAL Variable Node:134 Count:149 Line:38 Col:0
+  CAct65VarLocal::Emit Node:134 z:
+    CAct65VarLocal::Emit Node:134:No Value Nodes Passed In!
+      z:Object Size 2 byte object
+
+Emit INT Node:135 Count:150 Line:40 Col:4 Child Symbol:x Next Symbol:z
+
+************************** ENTER CAct65BODY::EmitExit: Line:28 Col:14 ***********************************
+
+Emit Body Node:101 Count:151 Line:28 Col:14
+
+************************** ENTER CAct65BODY::EmitExit: Line:28 Col:14 ***********************************
+
+CAstNode::Process TYPE :110 Count:151 Line:33 Col:4 Child:TYPE Name:103
+CAstNode::Process TYPE Name :103 Count:151 Line:29 Col:12 Child:FIELDS:108 Next:TYPE Fields End:109
+CAstNode::Process FIELDS :108 Count:151 Line:32 Col:2 Child:INT:105 Next:CHAR:107
+CAstNode::Process INT :105 Count:151 Line:31 Col:6 Child:FIELD IDENT:104
+CAstNode::Process FIELD IDENT :104 Count:151 Line:30 Col:0
+CAct65LocalVar::Emit FIELD IDENT Node:104
+Emit FIELD IDENT Node:104 Count:152 Line:30 Col:0
+Emit INT Node:105 Count:153 Line:31 Col:6
+CAstNode::Process CHAR :107 Count:153 Line:32 Col:2 Child:FIELD IDENT:106
+CAstNode::Process FIELD IDENT :106 Count:153 Line:31 Col:0
+CAct65LocalVar::Emit FIELD IDENT Node:106
+Emit FIELD IDENT Node:106 Count:154 Line:31 Col:0
+Emit CHAR Node:107 Count:155 Line:32 Col:2
+Emit FIELDS Node:108 Count:156 Line:32 Col:2
+CAstNode::Process TYPE Fields End :109 Count:156 Line:33 Col:4
+Emit TYPE Fields End Node:109 Count:157 Line:33 Col:4
+Emit TYPE Name Node:103 Count:158 Line:29 Col:12
+Emit TYPE Node:110 Count:159 Line:33 Col:4
+
+************************** ENTER CAct65BODY::EmitExit: Line:28 Col:14 ***********************************
+
+Emit Body Node:101 Count:160 Line:28 Col:14
+
+************************** ENTER CAct65BODY::EmitExit: Line:28 Col:14 ***********************************
+
+CAstNode::Process STATEMENTS :136 Count:160 Line:40 Col:4 Child:ASM:137 Next:DO:492
+CAstNode::Process ASM :137 Count:160 Line:40 Col:6 Child:DS:140 Next:DS:143
+CAstNode::Process DS :140 Count:160 Line:43 Col:11 Child:NUMBER:139 Next:LABEL:138
+CAstNode::Process NUMBER :139 Count:160 Line:43 Col:11
+Emit NUMBER Node:139 Count:161 Line:43 Col:11
+CAstNode::Process LABEL :138 Count:161 Line:42 Col:14
+Emit LABEL Node:138 Count:162 Line:42 Col:14
+Emit DS Node:140 Count:163 Line:43 Col:11
+CAstNode::Process DS :143 Count:163 Line:44 Col:9 Child:NUMBER:142 Next:LABEL:141
+CAstNode::Process NUMBER :142 Count:163 Line:44 Col:9
+Emit NUMBER Node:142 Count:164 Line:44 Col:9
+CAstNode::Process LABEL :141 Count:164 Line:43 Col:14
+Emit LABEL Node:141 Count:165 Line:43 Col:14
+Emit DS Node:143 Count:166 Line:44 Col:9
+Emit ASM Node:137 Count:167 Line:40 Col:6
+CAstNode::Process DB :146 Count:167 Line:45 Col:9 Child:NUMBER:145 Next:LABEL:144
+CAstNode::Process NUMBER :145 Count:167 Line:45 Col:9
+Emit NUMBER Node:145 Count:168 Line:45 Col:9
+CAstNode::Process LABEL :144 Count:168 Line:44 Col:12
+Emit LABEL Node:144 Count:169 Line:44 Col:12
+Emit DB Node:146 Count:170 Line:45 Col:9
+Emit ASM Node:137 Count:171 Line:40 Col:6
+CAstNode::Process DW :149 Count:171 Line:48 Col:8 Child:NUMBER:148 Next:LABEL:147
+CAstNode::Process NUMBER :148 Count:171 Line:48 Col:8
+Emit NUMBER Node:148 Count:172 Line:48 Col:8
+CAstNode::Process LABEL :147 Count:172 Line:45 Col:12
+Emit LABEL Node:147 Count:173 Line:45 Col:12
+Emit ASM Node:137 Count:174 Line:40 Col:6
+CAstNode::Process DB :152 Count:174 Line:49 Col:9 Child:NUMBER:151 Next:LABEL:150
+CAstNode::Process NUMBER :151 Count:174 Line:49 Col:9
+Emit NUMBER Node:151 Count:175 Line:49 Col:9
+CAstNode::Process LABEL :150 Count:175 Line:48 Col:11
+Emit LABEL Node:150 Count:176 Line:48 Col:11
+Emit DB Node:152 Count:177 Line:49 Col:9
+Emit ASM Node:137 Count:178 Line:40 Col:6
+CAstNode::Process DL :155 Count:178 Line:52 Col:9 Child:NUMBER:154 Next:LABEL:153
+CAstNode::Process NUMBER :154 Count:178 Line:52 Col:9
+Emit NUMBER Node:154 Count:179 Line:52 Col:9
+CAstNode::Process LABEL :153 Count:179 Line:49 Col:12
+Emit LABEL Node:153 Count:180 Line:49 Col:12
+Emit DL Node:155 Count:181 Line:52 Col:9
+Emit ASM Node:137 Count:182 Line:40 Col:6
+CAstNode::Process DB :168 Count:182 Line:54 Col:10 Child:NUMBER:157 Next:NUMBER:158
+CAstNode::Process NUMBER :157 Count:182 Line:52 Col:15
+Emit NUMBER Node:157 Count:183 Line:52 Col:15
+CAstNode::Process NUMBER :158 Count:183 Line:52 Col:17
+Emit NUMBER Node:158 Count:184 Line:52 Col:17
+Emit DB Node:168 Count:185 Line:54 Col:10
+CAstNode::Process NUMBER :159 Count:185 Line:52 Col:19
+Emit NUMBER Node:159 Count:186 Line:52 Col:19
+Emit DB Node:168 Count:187 Line:54 Col:10
+CAstNode::Process NUMBER :160 Count:187 Line:52 Col:21
+Emit NUMBER Node:160 Count:188 Line:52 Col:21
+Emit DB Node:168 Count:189 Line:54 Col:10
+CAstNode::Process NUMBER :161 Count:189 Line:52 Col:23
+Emit NUMBER Node:161 Count:190 Line:52 Col:23
+Emit DB Node:168 Count:191 Line:54 Col:10
+CAstNode::Process NUMBER :162 Count:191 Line:52 Col:25
+Emit NUMBER Node:162 Count:192 Line:52 Col:25
+Emit DB Node:168 Count:193 Line:54 Col:10
+CAstNode::Process NUMBER :163 Count:193 Line:52 Col:27
+Emit NUMBER Node:163 Count:194 Line:52 Col:27
+Emit DB Node:168 Count:195 Line:54 Col:10
+CAstNode::Process NUMBER :164 Count:195 Line:52 Col:29
+Emit NUMBER Node:164 Count:196 Line:52 Col:29
+Emit DB Node:168 Count:197 Line:54 Col:10
+CAstNode::Process CHAR-CONST :165 Count:197 Line:52 Col:33
+Emit CHAR-CONST Node:165 Count:198 Line:52 Col:33
+Emit DB Node:168 Count:199 Line:54 Col:10
+CAstNode::Process CHAR-CONST :166 Count:199 Line:52 Col:37
+Emit CHAR-CONST Node:166 Count:200 Line:52 Col:37
+Emit DB Node:168 Count:201 Line:54 Col:10
+CAstNode::Process CHAR-CONST :167 Count:201 Line:54 Col:10
+Emit CHAR-CONST Node:167 Count:202 Line:54 Col:10
+Emit DB Node:168 Count:203 Line:54 Col:10
+CAstNode::Process LABEL :156 Count:203 Line:52 Col:12
+Emit LABEL Node:156 Count:204 Line:52 Col:12
+Emit DB Node:168 Count:205 Line:54 Col:10
+Emit ASM Node:137 Count:206 Line:40 Col:6
+CAstNode::Process DAS :171 Count:206 Line:55 Col:10 Child:STRING:170 Next:LABEL:169
+CAstNode::Process STRING :170 Count:206 Line:55 Col:10
+Emit STRING Node:170 Count:207 Line:55 Col:10
+CAstNode::Process LABEL :169 Count:207 Line:54 Col:14
+Emit LABEL Node:169 Count:208 Line:54 Col:14
+Emit DAS Node:171 Count:209 Line:55 Col:10 Child Value:25
+Emit ASM Node:137 Count:210 Line:40 Col:6
+CAstNode::Process DCS :174 Count:210 Line:57 Col:6 Child:STRING:173 Next:LABEL:172
+CAstNode::Process STRING :173 Count:210 Line:57 Col:6
+Emit STRING Node:173 Count:211 Line:57 Col:6
+CAstNode::Process LABEL :172 Count:211 Line:55 Col:14
+Emit LABEL Node:172 Count:212 Line:55 Col:14
+Emit DCS Node:174 Count:213 Line:57 Col:6 Child Value:18
+Emit ASM Node:137 Count:214 Line:40 Col:6
+CAstNode::Process OPCODE :179 Count:214 Line:58 Col:5 Child:Operand:176 Next:LABEL:175
+CAstNode::Process Operand :176 Count:214 Line:57 Col:0 Child:Absolute:178
+CAstNode::Process Absolute :178 Count:214 Line:58 Col:5 Child:LABEL:177
+CAstNode::Process LABEL :177 Count:214 Line:57 Col:0
+Emit LABEL Node:177 Count:215 Line:57 Col:0
+Emit Absolute Node:178 Count:216 Line:58 Col:5
+Emit Operand Node:176 Count:217 Line:57 Col:0
+CAstNode::Process LABEL :175 Count:217 Line:57 Col:10
+Emit LABEL Node:175 Count:218 Line:57 Col:10
+Emit OPCODE Node:179 Count:219 Line:58 Col:5
+Emit ASM Node:137 Count:220 Line:40 Col:6
+CAstNode::Process OPCODE :184 Count:220 Line:59 Col:5 Child:Operand:180
+CAstNode::Process Operand :180 Count:220 Line:58 Col:11 Child:Absolute:183
+CAstNode::Process Absolute :183 Count:220 Line:59 Col:5 Child:LABEL:181
+CAstNode::Process LABEL :181 Count:220 Line:58 Col:11 Child:.X:182
+CAstNode::Process .X :182 Count:220 Line:59 Col:5
+Emit .X Node:182 Count:221 Line:59 Col:5
+Emit LABEL Node:181 Count:222 Line:58 Col:11
+Emit Absolute Node:183 Count:223 Line:59 Col:5
+Emit Operand Node:180 Count:224 Line:58 Col:11
+Emit OPCODE Node:184 Count:225 Line:59 Col:5
+Emit ASM Node:137 Count:226 Line:40 Col:6
+CAstNode::Process OPCODE :189 Count:226 Line:61 Col:5 Child:Operand:186 Next:LABEL:185
+CAstNode::Process Operand :186 Count:226 Line:59 Col:0 Child:Absolute:188
+CAstNode::Process Absolute :188 Count:226 Line:61 Col:5 Child:LABEL:187
+CAstNode::Process LABEL :187 Count:226 Line:59 Col:0
+Emit LABEL Node:187 Count:227 Line:59 Col:0
+Emit Absolute Node:188 Count:228 Line:61 Col:5
+Emit Operand Node:186 Count:229 Line:59 Col:0
+CAstNode::Process LABEL :185 Count:229 Line:59 Col:9
+Emit LABEL Node:185 Count:230 Line:59 Col:9
+Emit OPCODE Node:189 Count:231 Line:61 Col:5
+Emit ASM Node:137 Count:232 Line:40 Col:6
+CAstNode::Process OPCODE :193 Count:232 Line:62 Col:5 Child:Operand:190
+CAstNode::Process Operand :190 Count:232 Line:61 Col:0 Child:Absolute:192
+CAstNode::Process Absolute :192 Count:232 Line:62 Col:5 Child:LABEL:191
+CAstNode::Process LABEL :191 Count:232 Line:61 Col:0
+Emit LABEL Node:191 Count:233 Line:61 Col:0
+Emit Absolute Node:192 Count:234 Line:62 Col:5
+Emit Operand Node:190 Count:235 Line:61 Col:0
+Emit OPCODE Node:193 Count:236 Line:62 Col:5
+Emit ASM Node:137 Count:237 Line:40 Col:6
+CAstNode::Process OPCODE :198 Count:237 Line:63 Col:3 Child:Operand:194
+CAstNode::Process Operand :194 Count:237 Line:62 Col:11 Child:Absolute:197
+CAstNode::Process Absolute :197 Count:237 Line:63 Col:3 Child:LABEL:195
+CAstNode::Process LABEL :195 Count:237 Line:62 Col:11 Child:.Y:196
+CAstNode::Process .Y :196 Count:237 Line:63 Col:3
+Emit .Y Node:196 Count:238 Line:63 Col:3
+Emit LABEL Node:195 Count:239 Line:62 Col:11
+Emit Absolute Node:197 Count:240 Line:63 Col:3
+Emit Operand Node:194 Count:241 Line:62 Col:11
+Emit OPCODE Node:198 Count:242 Line:63 Col:3
+Emit ASM Node:137 Count:243 Line:40 Col:6
+CAstNode::Process OPCODE :203 Count:243 Line:65 Col:5 Child:Operand:200 Next:LABEL:199
+CAstNode::Process Operand :200 Count:243 Line:63 Col:0 Child:Absolute:202
+CAstNode::Process Absolute :202 Count:243 Line:65 Col:5 Child:LABEL:201
+CAstNode::Process LABEL :201 Count:243 Line:63 Col:0
+Emit LABEL Node:201 Count:244 Line:63 Col:0
+Emit Absolute Node:202 Count:245 Line:65 Col:5
+Emit Operand Node:200 Count:246 Line:63 Col:0
+CAstNode::Process LABEL :199 Count:246 Line:63 Col:8
+Emit LABEL Node:199 Count:247 Line:63 Col:8
+Emit OPCODE Node:203 Count:248 Line:65 Col:5
+Emit ASM Node:137 Count:249 Line:40 Col:6
+CAstNode::Process POP :204 Count:249 Line:65 Col:7 Child:POP DEST LIST:208
+CAstNode::Process POP DEST LIST :208 Count:249 Line:66 Col:3 Child:.A:205 Next:.Y:206
+CAstNode::Process .A :205 Count:249 Line:65 Col:7
+Emit .A Node:205 Count:250 Line:65 Col:7
+CAstNode::Process .Y :206 Count:250 Line:65 Col:9
+Emit .Y Node:206 Count:251 Line:65 Col:9
+Emit POP DEST LIST Node:208 Count:252 Line:66 Col:3
+CAstNode::Process .X :207 Count:252 Line:65 Col:12
+Emit .X Node:207 Count:253 Line:65 Col:12
+Emit POP DEST LIST Node:208 Count:254 Line:66 Col:3
+Emit POP Node:204 Count:255 Line:65 Col:7
+Emit ASM Node:137 Count:256 Line:40 Col:6
+CAstNode::Process POP :210 Count:256 Line:66 Col:10 Child:POP DEST LIST:212 Next:LABEL:209
+CAstNode::Process POP DEST LIST :212 Count:256 Line:67 Col:6 Child:.Y:211
+CAstNode::Process .Y :211 Count:256 Line:66 Col:10
+Emit .Y Node:211 Count:257 Line:66 Col:10
+Emit POP DEST LIST Node:212 Count:258 Line:67 Col:6
+CAstNode::Process LABEL :209 Count:258 Line:66 Col:8
+Emit LABEL Node:209 Count:259 Line:66 Col:8
+Emit POP Node:210 Count:260 Line:66 Col:10
+Emit ASM Node:137 Count:261 Line:40 Col:6
+CAstNode::Process PUSH :213 Count:261 Line:67 Col:8 Child:PUSH SOURCE LIST:214
+CAstNode::Process PUSH SOURCE LIST :214 Count:261 Line:67 Col:8 Child:.X:215
+CAstNode::Process .X :215 Count:261 Line:67 Col:8
+Emit .X Node:215 Count:262 Line:67 Col:8
+Emit PUSH SOURCE LIST Node:214 Count:263 Line:67 Col:8
+Emit PUSH Node:213 Count:264 Line:67 Col:8
+Emit ASM Node:137 Count:265 Line:40 Col:6
+CAstNode::Process PUSH :217 Count:265 Line:68 Col:12 Child:PUSH SOURCE LIST:218 Next:LABEL:216
+CAstNode::Process PUSH SOURCE LIST :218 Count:265 Line:68 Col:12 Child:.A:219 Next:.Y:220
+CAstNode::Process .A :219 Count:265 Line:68 Col:12
+Emit .A Node:219 Count:266 Line:68 Col:12
+CAstNode::Process .Y :220 Count:266 Line:68 Col:15
+Emit .Y Node:220 Count:267 Line:68 Col:15
+Emit PUSH SOURCE LIST Node:218 Count:268 Line:68 Col:12
+CAstNode::Process .X :221 Count:268 Line:68 Col:18
+Emit .X Node:221 Count:269 Line:68 Col:18
+Emit PUSH SOURCE LIST Node:218 Count:270 Line:68 Col:12
+CAstNode::Process LABEL :216 Count:270 Line:68 Col:10
+Emit LABEL Node:216 Count:271 Line:68 Col:10
+Emit PUSH Node:217 Count:272 Line:68 Col:12
+Emit ASM Node:137 Count:273 Line:40 Col:6
+CAstNode::Process IFF :222 Count:273 Line:70 Col:7 Child:EQU-TO:225 Next:THEN:226
+CAstNode::Process EQU-TO :225 Count:273 Line:70 Col:20 Child:LABEL:224 Next:.A:223
+CAstNode::Process LABEL :224 Count:273 Line:70 Col:20
+Emit LABEL Node:224 Count:274 Line:70 Col:20
+CAstNode::Process .A :223 Count:274 Line:70 Col:9
+Emit .A Node:223 Count:275 Line:70 Col:9
+Emit EQU-TO Node:225 Count:276 Line:70 Col:20
+CAstNode::Process THEN :226 Count:276 Line:70 Col:23 Child:LABEL:227
+CAstNode::Process LABEL :227 Count:276 Line:70 Col:23 Child:LABEL:228
+CAstNode::Process LABEL :228 Count:276 Line:70 Col:23
+Emit LABEL Node:228 Count:277 Line:70 Col:23
+Emit LABEL Node:227 Count:278 Line:70 Col:23
+Emit THEN Node:226 Count:279 Line:70 Col:23
+Emit IFF Node:222 Count:280 Line:70 Col:7
+CAstNode::Process FFI :229 Count:280 Line:71 Col:5
+Emit FFI Node:229 Count:281 Line:71 Col:5
+Emit IFF Node:222 Count:282 Line:70 Col:7
+Emit ASM Node:137 Count:283 Line:40 Col:6
+CAstNode::Process OPCODE :232 Count:283 Line:72 Col:4 Child:Operand:230
+CAstNode::Process Operand :230 Count:283 Line:71 Col:0 Child:Absolute:231
+CAstNode::Process Absolute :231 Count:283 Line:72 Col:4
+Emit Absolute Node:231 Count:284 Line:72 Col:4
+Emit Operand Node:230 Count:285 Line:71 Col:0
+Emit OPCODE Node:232 Count:286 Line:72 Col:4
+Emit ASM Node:137 Count:287 Line:40 Col:6
+CAstNode::Process OPCODE :236 Count:287 Line:74 Col:5 Child:Operand:234 Next:LABEL:233
+CAstNode::Process Operand :234 Count:287 Line:72 Col:0 Child:Absolute:235
+CAstNode::Process Absolute :235 Count:287 Line:74 Col:5
+Emit Absolute Node:235 Count:288 Line:74 Col:5
+Emit Operand Node:234 Count:289 Line:72 Col:0
+CAstNode::Process LABEL :233 Count:289 Line:72 Col:8
+Emit LABEL Node:233 Count:290 Line:72 Col:8
+Emit OPCODE Node:236 Count:291 Line:74 Col:5
+Emit ASM Node:137 Count:292 Line:40 Col:6
+CAstNode::Process OPCODE :240 Count:292 Line:75 Col:5 Child:Operand:237
+CAstNode::Process Operand :237 Count:292 Line:74 Col:0 Child:Absolute:239
+CAstNode::Process Absolute :239 Count:292 Line:75 Col:5 Child:LABEL:238
+CAstNode::Process LABEL :238 Count:292 Line:74 Col:0
+Emit LABEL Node:238 Count:293 Line:74 Col:0
+Emit Absolute Node:239 Count:294 Line:75 Col:5
+Emit Operand Node:237 Count:295 Line:74 Col:0
+Emit OPCODE Node:240 Count:296 Line:75 Col:5
+Emit ASM Node:137 Count:297 Line:40 Col:6
+CAstNode::Process OPCODE :244 Count:297 Line:76 Col:5 Child:Operand:241
+CAstNode::Process Operand :241 Count:297 Line:75 Col:0 Child:Absolute:243
+CAstNode::Process Absolute :243 Count:297 Line:76 Col:5 Child:LABEL:242
+CAstNode::Process LABEL :242 Count:297 Line:75 Col:0
+Emit LABEL Node:242 Count:298 Line:75 Col:0
+Emit Absolute Node:243 Count:299 Line:76 Col:5
+Emit Operand Node:241 Count:300 Line:75 Col:0
+Emit OPCODE Node:244 Count:301 Line:76 Col:5
+Emit ASM Node:137 Count:302 Line:40 Col:6
+CAstNode::Process OPCODE :248 Count:302 Line:77 Col:5 Child:Operand:245
+CAstNode::Process Operand :245 Count:302 Line:76 Col:7 Child:Indirect:247
+CAstNode::Process Indirect :247 Count:302 Line:77 Col:5 Child:LABEL:246
+CAstNode::Process LABEL :246 Count:302 Line:76 Col:12
+Emit LABEL Node:246 Count:303 Line:76 Col:12
+Emit Indirect Node:247 Count:304 Line:77 Col:5
+Emit Operand Node:245 Count:305 Line:76 Col:7
+Emit OPCODE Node:248 Count:306 Line:77 Col:5
+Emit ASM Node:137 Count:307 Line:40 Col:6
+CAstNode::Process OPCODE :252 Count:307 Line:79 Col:5 Child:Operand:249
+CAstNode::Process Operand :249 Count:307 Line:77 Col:7 Child:Indirect:251
+CAstNode::Process Indirect :251 Count:307 Line:79 Col:5 Child:LABEL:250
+CAstNode::Process LABEL :250 Count:307 Line:77 Col:13
+Emit LABEL Node:250 Count:308 Line:77 Col:13
+Emit Indirect Node:251 Count:309 Line:79 Col:5
+Emit Operand Node:249 Count:310 Line:77 Col:7
+Emit OPCODE Node:252 Count:311 Line:79 Col:5
+Emit ASM Node:137 Count:312 Line:40 Col:6
+CAstNode::Process OPCODE :255 Count:312 Line:80 Col:5 Child:Relative Address Mode:254
+CAstNode::Process Relative Address Mode :254 Count:312 Line:80 Col:5 Child:LABEL:253
+CAstNode::Process LABEL :253 Count:312 Line:79 Col:0
+Emit LABEL Node:253 Count:313 Line:79 Col:0
+Emit OPCODE Node:255 Count:314 Line:80 Col:5
+Emit ASM Node:137 Count:315 Line:40 Col:6
+CAstNode::Process OPCODE :258 Count:315 Line:81 Col:5 Child:Relative Address Mode:257
+CAstNode::Process Relative Address Mode :257 Count:315 Line:81 Col:5 Child:LABEL:256
+CAstNode::Process LABEL :256 Count:315 Line:80 Col:0
+Emit LABEL Node:256 Count:316 Line:80 Col:0
+Emit OPCODE Node:258 Count:317 Line:81 Col:5
+Emit ASM Node:137 Count:318 Line:40 Col:6
+CAstNode::Process OPCODE :261 Count:318 Line:82 Col:5 Child:Relative Address Mode:260
+CAstNode::Process Relative Address Mode :260 Count:318 Line:82 Col:5 Child:LABEL:259
+CAstNode::Process LABEL :259 Count:318 Line:81 Col:0
+Emit LABEL Node:259 Count:319 Line:81 Col:0
+Emit OPCODE Node:261 Count:320 Line:82 Col:5
+Emit ASM Node:137 Count:321 Line:40 Col:6
+CAstNode::Process OPCODE :264 Count:321 Line:83 Col:5 Child:Relative Address Mode:263
+CAstNode::Process Relative Address Mode :263 Count:321 Line:83 Col:5 Child:LABEL:262
+CAstNode::Process LABEL :262 Count:321 Line:82 Col:0
+Emit LABEL Node:262 Count:322 Line:82 Col:0
+Emit OPCODE Node:264 Count:323 Line:83 Col:5
+Emit ASM Node:137 Count:324 Line:40 Col:6
+CAstNode::Process OPCODE :267 Count:324 Line:84 Col:5 Child:Relative Address Mode:266
+CAstNode::Process Relative Address Mode :266 Count:324 Line:84 Col:5 Child:LABEL:265
+CAstNode::Process LABEL :265 Count:324 Line:83 Col:0
+Emit LABEL Node:265 Count:325 Line:83 Col:0
+Emit OPCODE Node:267 Count:326 Line:84 Col:5
+Emit ASM Node:137 Count:327 Line:40 Col:6
+CAstNode::Process OPCODE :270 Count:327 Line:86 Col:3 Child:Relative Address Mode:269
+CAstNode::Process Relative Address Mode :269 Count:327 Line:86 Col:3 Child:LABEL:268
+CAstNode::Process LABEL :268 Count:327 Line:84 Col:0
+Emit LABEL Node:268 Count:328 Line:84 Col:0
+Emit OPCODE Node:270 Count:329 Line:86 Col:3
+Emit ASM Node:137 Count:330 Line:40 Col:6
+CAstNode::Process OPCODE :275 Count:330 Line:87 Col:5 Child:Operand:272 Next:LABEL:271
+CAstNode::Process Operand :272 Count:330 Line:86 Col:0 Child:Absolute:274
+CAstNode::Process Absolute :274 Count:330 Line:87 Col:5 Child:LABEL:273
+CAstNode::Process LABEL :273 Count:330 Line:86 Col:0
+Emit LABEL Node:273 Count:331 Line:86 Col:0
+Emit Absolute Node:274 Count:332 Line:87 Col:5
+Emit Operand Node:272 Count:333 Line:86 Col:0
+CAstNode::Process LABEL :271 Count:333 Line:86 Col:8
+Emit LABEL Node:271 Count:334 Line:86 Col:8
+Emit OPCODE Node:275 Count:335 Line:87 Col:5
+Emit ASM Node:137 Count:336 Line:40 Col:6
+CAstNode::Process OPCODE :280 Count:336 Line:88 Col:6 Child:Operand:276
+CAstNode::Process Operand :276 Count:336 Line:87 Col:11 Child:Absolute:279
+CAstNode::Process Absolute :279 Count:336 Line:88 Col:6 Child:LABEL:277
+CAstNode::Process LABEL :277 Count:336 Line:87 Col:11 Child:.X:278
+CAstNode::Process .X :278 Count:336 Line:88 Col:6
+Emit .X Node:278 Count:337 Line:88 Col:6
+Emit LABEL Node:277 Count:338 Line:87 Col:11
+Emit Absolute Node:279 Count:339 Line:88 Col:6
+Emit Operand Node:276 Count:340 Line:87 Col:11
+Emit OPCODE Node:280 Count:341 Line:88 Col:6
+Emit ASM Node:137 Count:342 Line:40 Col:6
+CAstNode::Process OPCODE :285 Count:342 Line:89 Col:5 Child:Operand:282 Next:LABEL:281
+CAstNode::Process Operand :282 Count:342 Line:88 Col:0 Child:Absolute:284
+CAstNode::Process Absolute :284 Count:342 Line:89 Col:5 Child:LABEL:283
+CAstNode::Process LABEL :283 Count:342 Line:88 Col:0
+Emit LABEL Node:283 Count:343 Line:88 Col:0
+Emit Absolute Node:284 Count:344 Line:89 Col:5
+Emit Operand Node:282 Count:345 Line:88 Col:0
+CAstNode::Process LABEL :281 Count:345 Line:88 Col:11
+Emit LABEL Node:281 Count:346 Line:88 Col:11
+Emit OPCODE Node:285 Count:347 Line:89 Col:5
+Emit ASM Node:137 Count:348 Line:40 Col:6
+CAstNode::Process OPCODE :290 Count:348 Line:91 Col:5 Child:Operand:286
+CAstNode::Process Operand :286 Count:348 Line:89 Col:12 Child:Absolute:289
+CAstNode::Process Absolute :289 Count:348 Line:91 Col:5 Child:LABEL:287
+CAstNode::Process LABEL :287 Count:348 Line:89 Col:12 Child:.X:288
+CAstNode::Process .X :288 Count:348 Line:91 Col:5
+Emit .X Node:288 Count:349 Line:91 Col:5
+Emit LABEL Node:287 Count:350 Line:89 Col:12
+Emit Absolute Node:289 Count:351 Line:91 Col:5
+Emit Operand Node:286 Count:352 Line:89 Col:12
+Emit OPCODE Node:290 Count:353 Line:91 Col:5
+Emit ASM Node:137 Count:354 Line:40 Col:6
+CAstNode::Process OPCODE :294 Count:354 Line:92 Col:5 Child:Operand:291
+CAstNode::Process Operand :291 Count:354 Line:91 Col:0 Child:Absolute:293
+CAstNode::Process Absolute :293 Count:354 Line:92 Col:5 Child:LABEL:292
+CAstNode::Process LABEL :292 Count:354 Line:91 Col:0
+Emit LABEL Node:292 Count:355 Line:91 Col:0
+Emit Absolute Node:293 Count:356 Line:92 Col:5
+Emit Operand Node:291 Count:357 Line:91 Col:0
+Emit OPCODE Node:294 Count:358 Line:92 Col:5
+Emit ASM Node:137 Count:359 Line:40 Col:6
+CAstNode::Process OPCODE :299 Count:359 Line:93 Col:5 Child:Operand:295
+CAstNode::Process Operand :295 Count:359 Line:92 Col:11 Child:Absolute:298
+CAstNode::Process Absolute :298 Count:359 Line:93 Col:5 Child:LABEL:296
+CAstNode::Process LABEL :296 Count:359 Line:92 Col:11 Child:.X:297
+CAstNode::Process .X :297 Count:359 Line:93 Col:5
+Emit .X Node:297 Count:360 Line:93 Col:5
+Emit LABEL Node:296 Count:361 Line:92 Col:11
+Emit Absolute Node:298 Count:362 Line:93 Col:5
+Emit Operand Node:295 Count:363 Line:92 Col:11
+Emit OPCODE Node:299 Count:364 Line:93 Col:5
+Emit ASM Node:137 Count:365 Line:40 Col:6
+CAstNode::Process OPCODE :303 Count:365 Line:94 Col:5 Child:Operand:300
+CAstNode::Process Operand :300 Count:365 Line:93 Col:0 Child:Absolute:302
+CAstNode::Process Absolute :302 Count:365 Line:94 Col:5 Child:LABEL:301
+CAstNode::Process LABEL :301 Count:365 Line:93 Col:0
+Emit LABEL Node:301 Count:366 Line:93 Col:0
+Emit Absolute Node:302 Count:367 Line:94 Col:5
+Emit Operand Node:300 Count:368 Line:93 Col:0
+Emit OPCODE Node:303 Count:369 Line:94 Col:5
+Emit ASM Node:137 Count:370 Line:40 Col:6
+CAstNode::Process OPCODE :308 Count:370 Line:96 Col:5 Child:Operand:304
+CAstNode::Process Operand :304 Count:370 Line:94 Col:12 Child:Absolute:307
+CAstNode::Process Absolute :307 Count:370 Line:96 Col:5 Child:LABEL:305
+CAstNode::Process LABEL :305 Count:370 Line:94 Col:12 Child:.X:306
+CAstNode::Process .X :306 Count:370 Line:96 Col:5
+Emit .X Node:306 Count:371 Line:96 Col:5
+Emit LABEL Node:305 Count:372 Line:94 Col:12
+Emit Absolute Node:307 Count:373 Line:96 Col:5
+Emit Operand Node:304 Count:374 Line:94 Col:12
+Emit OPCODE Node:308 Count:375 Line:96 Col:5
+Emit ASM Node:137 Count:376 Line:40 Col:6
+CAstNode::Process OPCODE :312 Count:376 Line:97 Col:5 Child:Operand:309
+CAstNode::Process Operand :309 Count:376 Line:96 Col:7 Child:Immediate:311
+CAstNode::Process Immediate :311 Count:376 Line:97 Col:5 Child:NUMBER:310
+CAstNode::Process NUMBER :310 Count:376 Line:97 Col:5
+Emit NUMBER Node:310 Count:377 Line:97 Col:5
+Emit Immediate Node:311 Count:378 Line:97 Col:5
+Emit Operand Node:309 Count:379 Line:96 Col:7
+Emit OPCODE Node:312 Count:380 Line:97 Col:5
+Emit ASM Node:137 Count:381 Line:40 Col:6
+CAstNode::Process OPCODE :316 Count:381 Line:98 Col:5 Child:Operand:313
+CAstNode::Process Operand :313 Count:381 Line:97 Col:0 Child:Absolute:315
+CAstNode::Process Absolute :315 Count:381 Line:98 Col:5 Child:LABEL:314
+CAstNode::Process LABEL :314 Count:381 Line:97 Col:0
+Emit LABEL Node:314 Count:382 Line:97 Col:0
+Emit Absolute Node:315 Count:383 Line:98 Col:5
+Emit Operand Node:313 Count:384 Line:97 Col:0
+Emit OPCODE Node:316 Count:385 Line:98 Col:5
+Emit ASM Node:137 Count:386 Line:40 Col:6
+CAstNode::Process OPCODE :320 Count:386 Line:100 Col:5 Child:Operand:317
+CAstNode::Process Operand :317 Count:386 Line:98 Col:0 Child:Absolute:319
+CAstNode::Process Absolute :319 Count:386 Line:100 Col:5 Child:LABEL:318
+CAstNode::Process LABEL :318 Count:386 Line:98 Col:0
+Emit LABEL Node:318 Count:387 Line:98 Col:0
+Emit Absolute Node:319 Count:388 Line:100 Col:5
+Emit Operand Node:317 Count:389 Line:98 Col:0
+Emit OPCODE Node:320 Count:390 Line:100 Col:5
+Emit ASM Node:137 Count:391 Line:40 Col:6
+CAstNode::Process OPCODE :324 Count:391 Line:101 Col:5 Child:Operand:321
+CAstNode::Process Operand :321 Count:391 Line:100 Col:7 Child:Immediate:323
+CAstNode::Process Immediate :323 Count:391 Line:101 Col:5 Child:NUMBER:322
+CAstNode::Process NUMBER :322 Count:391 Line:101 Col:5
+Emit NUMBER Node:322 Count:392 Line:101 Col:5
+Emit Immediate Node:323 Count:393 Line:101 Col:5
+Emit Operand Node:321 Count:394 Line:100 Col:7
+Emit OPCODE Node:324 Count:395 Line:101 Col:5
+Emit ASM Node:137 Count:396 Line:40 Col:6
+CAstNode::Process OPCODE :328 Count:396 Line:102 Col:5 Child:Operand:325
+CAstNode::Process Operand :325 Count:396 Line:101 Col:0 Child:Absolute:327
+CAstNode::Process Absolute :327 Count:396 Line:102 Col:5 Child:LABEL:326
+CAstNode::Process LABEL :326 Count:396 Line:101 Col:0
+Emit LABEL Node:326 Count:397 Line:101 Col:0
+Emit Absolute Node:327 Count:398 Line:102 Col:5
+Emit Operand Node:325 Count:399 Line:101 Col:0
+Emit OPCODE Node:328 Count:400 Line:102 Col:5
+Emit ASM Node:137 Count:401 Line:40 Col:6
+CAstNode::Process OPCODE :332 Count:401 Line:104 Col:5 Child:Operand:329
+CAstNode::Process Operand :329 Count:401 Line:102 Col:0 Child:Absolute:331
+CAstNode::Process Absolute :331 Count:401 Line:104 Col:5 Child:LABEL:330
+CAstNode::Process LABEL :330 Count:401 Line:102 Col:0
+Emit LABEL Node:330 Count:402 Line:102 Col:0
+Emit Absolute Node:331 Count:403 Line:104 Col:5
+Emit Operand Node:329 Count:404 Line:102 Col:0
+Emit OPCODE Node:332 Count:405 Line:104 Col:5
+Emit ASM Node:137 Count:406 Line:40 Col:6
+CAstNode::Process OPCODE :336 Count:406 Line:105 Col:5 Child:Operand:333
+CAstNode::Process Operand :333 Count:406 Line:104 Col:0 Child:Absolute:335
+CAstNode::Process Absolute :335 Count:406 Line:105 Col:5 Child:LABEL:334
+CAstNode::Process LABEL :334 Count:406 Line:104 Col:0
+Emit LABEL Node:334 Count:407 Line:104 Col:0
+Emit Absolute Node:335 Count:408 Line:105 Col:5
+Emit Operand Node:333 Count:409 Line:104 Col:0
+Emit OPCODE Node:336 Count:410 Line:105 Col:5
+Emit ASM Node:137 Count:411 Line:40 Col:6
+CAstNode::Process OPCODE :340 Count:411 Line:107 Col:5 Child:Operand:337
+CAstNode::Process Operand :337 Count:411 Line:105 Col:0 Child:Absolute:339
+CAstNode::Process Absolute :339 Count:411 Line:107 Col:5 Child:LABEL:338
+CAstNode::Process LABEL :338 Count:411 Line:105 Col:0
+Emit LABEL Node:338 Count:412 Line:105 Col:0
+Emit Absolute Node:339 Count:413 Line:107 Col:5
+Emit Operand Node:337 Count:414 Line:105 Col:0
+Emit OPCODE Node:340 Count:415 Line:107 Col:5
+Emit ASM Node:137 Count:416 Line:40 Col:6
+CAstNode::Process OPCODE :343 Count:416 Line:108 Col:5 Child:Operand:341
+CAstNode::Process Operand :341 Count:416 Line:107 Col:7 Child:.A:342
+CAstNode::Process .A :342 Count:416 Line:108 Col:5
+Emit .A Node:342 Count:417 Line:108 Col:5
+Emit Operand Node:341 Count:418 Line:107 Col:7
+Emit OPCODE Node:343 Count:419 Line:108 Col:5
+Emit ASM Node:137 Count:420 Line:40 Col:6
+CAstNode::Process OPCODE :346 Count:420 Line:109 Col:5 Child:Operand:344
+CAstNode::Process Operand :344 Count:420 Line:108 Col:7 Child:.A:345
+CAstNode::Process .A :345 Count:420 Line:109 Col:5
+Emit .A Node:345 Count:421 Line:109 Col:5
+Emit Operand Node:344 Count:422 Line:108 Col:7
+Emit OPCODE Node:346 Count:423 Line:109 Col:5
+Emit ASM Node:137 Count:424 Line:40 Col:6
+CAstNode::Process OPCODE :349 Count:424 Line:110 Col:5 Child:Operand:347
+CAstNode::Process Operand :347 Count:424 Line:109 Col:7 Child:.A:348
+CAstNode::Process .A :348 Count:424 Line:110 Col:5
+Emit .A Node:348 Count:425 Line:110 Col:5
+Emit Operand Node:347 Count:426 Line:109 Col:7
+Emit OPCODE Node:349 Count:427 Line:110 Col:5
+Emit ASM Node:137 Count:428 Line:40 Col:6
+CAstNode::Process OPCODE :352 Count:428 Line:111 Col:5 Child:Operand:350
+CAstNode::Process Operand :350 Count:428 Line:110 Col:7 Child:.A:351
+CAstNode::Process .A :351 Count:428 Line:111 Col:5
+Emit .A Node:351 Count:429 Line:111 Col:5
+Emit Operand Node:350 Count:430 Line:110 Col:7
+Emit OPCODE Node:352 Count:431 Line:111 Col:5
+Emit ASM Node:137 Count:432 Line:40 Col:6
+CAstNode::Process OPCODE :356 Count:432 Line:112 Col:5 Child:Operand:353
+CAstNode::Process Operand :353 Count:432 Line:111 Col:0 Child:Absolute:355
+CAstNode::Process Absolute :355 Count:432 Line:112 Col:5 Child:LABEL:354
+CAstNode::Process LABEL :354 Count:432 Line:111 Col:0
+Emit LABEL Node:354 Count:433 Line:111 Col:0
+Emit Absolute Node:355 Count:434 Line:112 Col:5
+Emit Operand Node:353 Count:435 Line:111 Col:0
+Emit OPCODE Node:356 Count:436 Line:112 Col:5
+Emit ASM Node:137 Count:437 Line:40 Col:6
+CAstNode::Process OPCODE :361 Count:437 Line:113 Col:5 Child:Operand:357
+CAstNode::Process Operand :357 Count:437 Line:112 Col:11 Child:Absolute:360
+CAstNode::Process Absolute :360 Count:437 Line:113 Col:5 Child:LABEL:358
+CAstNode::Process LABEL :358 Count:437 Line:112 Col:11 Child:.X:359
+CAstNode::Process .X :359 Count:437 Line:113 Col:5
+Emit .X Node:359 Count:438 Line:113 Col:5
+Emit LABEL Node:358 Count:439 Line:112 Col:11
+Emit Absolute Node:360 Count:440 Line:113 Col:5
+Emit Operand Node:357 Count:441 Line:112 Col:11
+Emit OPCODE Node:361 Count:442 Line:113 Col:5
+Emit ASM Node:137 Count:443 Line:40 Col:6
+CAstNode::Process OPCODE :365 Count:443 Line:114 Col:5 Child:Operand:362
+CAstNode::Process Operand :362 Count:443 Line:113 Col:0 Child:Absolute:364
+CAstNode::Process Absolute :364 Count:443 Line:114 Col:5 Child:LABEL:363
+CAstNode::Process LABEL :363 Count:443 Line:113 Col:0
+Emit LABEL Node:363 Count:444 Line:113 Col:0
+Emit Absolute Node:364 Count:445 Line:114 Col:5
+Emit Operand Node:362 Count:446 Line:113 Col:0
+Emit OPCODE Node:365 Count:447 Line:114 Col:5
+Emit ASM Node:137 Count:448 Line:40 Col:6
+CAstNode::Process OPCODE :370 Count:448 Line:116 Col:5 Child:Operand:366
+CAstNode::Process Operand :366 Count:448 Line:114 Col:12 Child:Absolute:369
+CAstNode::Process Absolute :369 Count:448 Line:116 Col:5 Child:LABEL:367
+CAstNode::Process LABEL :367 Count:448 Line:114 Col:12 Child:.X:368
+CAstNode::Process .X :368 Count:448 Line:116 Col:5
+Emit .X Node:368 Count:449 Line:116 Col:5
+Emit LABEL Node:367 Count:450 Line:114 Col:12
+Emit Absolute Node:369 Count:451 Line:116 Col:5
+Emit Operand Node:366 Count:452 Line:114 Col:12
+Emit OPCODE Node:370 Count:453 Line:116 Col:5
+Emit ASM Node:137 Count:454 Line:40 Col:6
+CAstNode::Process OPCODE :371 Count:454 Line:117 Col:0
+Emit OPCODE Node:371 Count:455 Line:117 Col:0
+Emit ASM Node:137 Count:456 Line:40 Col:6
+CAstNode::Process OPCODE :372 Count:456 Line:118 Col:0
+Emit OPCODE Node:372 Count:457 Line:118 Col:0
+Emit ASM Node:137 Count:458 Line:40 Col:6
+CAstNode::Process OPCODE :373 Count:458 Line:119 Col:0
+Emit OPCODE Node:373 Count:459 Line:119 Col:0
+Emit ASM Node:137 Count:460 Line:40 Col:6
+CAstNode::Process OPCODE :374 Count:460 Line:120 Col:0
+Emit OPCODE Node:374 Count:461 Line:120 Col:0
+Emit ASM Node:137 Count:462 Line:40 Col:6
+CAstNode::Process OPCODE :375 Count:462 Line:121 Col:0
+Emit OPCODE Node:375 Count:463 Line:121 Col:0
+Emit ASM Node:137 Count:464 Line:40 Col:6
+CAstNode::Process OPCODE :376 Count:464 Line:122 Col:0
+Emit OPCODE Node:376 Count:465 Line:122 Col:0
+Emit ASM Node:137 Count:466 Line:40 Col:6
+CAstNode::Process OPCODE :377 Count:466 Line:123 Col:0
+Emit OPCODE Node:377 Count:467 Line:123 Col:0
+Emit ASM Node:137 Count:468 Line:40 Col:6
+CAstNode::Process OPCODE :378 Count:468 Line:124 Col:0
+Emit OPCODE Node:378 Count:469 Line:124 Col:0
+Emit ASM Node:137 Count:470 Line:40 Col:6
+CAstNode::Process OPCODE :379 Count:470 Line:125 Col:0
+Emit OPCODE Node:379 Count:471 Line:125 Col:0
+Emit ASM Node:137 Count:472 Line:40 Col:6
+CAstNode::Process OPCODE :380 Count:472 Line:126 Col:0
+Emit OPCODE Node:380 Count:473 Line:126 Col:0
+Emit ASM Node:137 Count:474 Line:40 Col:6
+CAstNode::Process OPCODE :381 Count:474 Line:127 Col:0
+Emit OPCODE Node:381 Count:475 Line:127 Col:0
+Emit ASM Node:137 Count:476 Line:40 Col:6
+CAstNode::Process OPCODE :382 Count:476 Line:128 Col:0
+Emit OPCODE Node:382 Count:477 Line:128 Col:0
+Emit ASM Node:137 Count:478 Line:40 Col:6
+CAstNode::Process OPCODE :383 Count:478 Line:129 Col:0
+Emit OPCODE Node:383 Count:479 Line:129 Col:0
+Emit ASM Node:137 Count:480 Line:40 Col:6
+CAstNode::Process OPCODE :384 Count:480 Line:130 Col:0
+Emit OPCODE Node:384 Count:481 Line:130 Col:0
+Emit ASM Node:137 Count:482 Line:40 Col:6
+CAstNode::Process OPCODE :385 Count:482 Line:131 Col:0
+Emit OPCODE Node:385 Count:483 Line:131 Col:0
+Emit ASM Node:137 Count:484 Line:40 Col:6
+CAstNode::Process OPCODE :386 Count:484 Line:132 Col:0
+Emit OPCODE Node:386 Count:485 Line:132 Col:0
+Emit ASM Node:137 Count:486 Line:40 Col:6
+CAstNode::Process OPCODE :387 Count:486 Line:134 Col:0
+Emit OPCODE Node:387 Count:487 Line:134 Col:0
+Emit ASM Node:137 Count:488 Line:40 Col:6
+CAstNode::Process OPCODE :388 Count:488 Line:135 Col:0
+Emit OPCODE Node:388 Count:489 Line:135 Col:0
+Emit ASM Node:137 Count:490 Line:40 Col:6
+CAstNode::Process OPCODE :389 Count:490 Line:136 Col:0
+Emit OPCODE Node:389 Count:491 Line:136 Col:0
+Emit ASM Node:137 Count:492 Line:40 Col:6
+CAstNode::Process OPCODE :390 Count:492 Line:137 Col:0
+Emit OPCODE Node:390 Count:493 Line:137 Col:0
+Emit ASM Node:137 Count:494 Line:40 Col:6
+CAstNode::Process OPCODE :391 Count:494 Line:138 Col:0
+Emit OPCODE Node:391 Count:495 Line:138 Col:0
+Emit ASM Node:137 Count:496 Line:40 Col:6
+CAstNode::Process OPCODE :392 Count:496 Line:139 Col:0
+Emit OPCODE Node:392 Count:497 Line:139 Col:0
+Emit ASM Node:137 Count:498 Line:40 Col:6
+CAstNode::Process OPCODE :393 Count:498 Line:140 Col:0
+Emit OPCODE Node:393 Count:499 Line:140 Col:0
+Emit ASM Node:137 Count:500 Line:40 Col:6
+CAstNode::Process OPCODE :394 Count:500 Line:142 Col:5
+Emit OPCODE Node:394 Count:501 Line:142 Col:5
+Emit ASM Node:137 Count:502 Line:40 Col:6
+CAstNode::Process OPCODE :398 Count:502 Line:143 Col:5 Child:Operand:395
+CAstNode::Process Operand :395 Count:502 Line:142 Col:7 Child:Immediate:397
+CAstNode::Process Immediate :397 Count:502 Line:143 Col:5 Child:NUMBER:396
+CAstNode::Process NUMBER :396 Count:502 Line:143 Col:5
+Emit NUMBER Node:396 Count:503 Line:143 Col:5
+Emit Immediate Node:397 Count:504 Line:143 Col:5
+Emit Operand Node:395 Count:505 Line:142 Col:7
+Emit OPCODE Node:398 Count:506 Line:143 Col:5
+Emit ASM Node:137 Count:507 Line:40 Col:6
+CAstNode::Process OPCODE :403 Count:507 Line:144 Col:5 Child:Operand:399
+CAstNode::Process Operand :399 Count:507 Line:143 Col:7 Child:Indirect:402
+CAstNode::Process Indirect :402 Count:507 Line:144 Col:5 Child:.Y:401 Next:LABEL:400
+CAstNode::Process .Y :401 Count:507 Line:144 Col:5
+Emit .Y Node:401 Count:508 Line:144 Col:5
+CAstNode::Process LABEL :400 Count:508 Line:143 Col:12
+Emit LABEL Node:400 Count:509 Line:143 Col:12
+Emit Indirect Node:402 Count:510 Line:144 Col:5
+Emit Operand Node:399 Count:511 Line:143 Col:7
+Emit OPCODE Node:403 Count:512 Line:144 Col:5
+Emit ASM Node:137 Count:513 Line:40 Col:6
+CAstNode::Process OPCODE :408 Count:513 Line:145 Col:5 Child:Operand:404
+CAstNode::Process Operand :404 Count:513 Line:144 Col:7 Child:Immediate:407
+CAstNode::Process Immediate :407 Count:513 Line:145 Col:5 Child:NUMBER:406
+CAstNode::Process NUMBER :406 Count:513 Line:145 Col:5
+Emit NUMBER Node:406 Count:514 Line:145 Col:5
+Emit Immediate Node:407 Count:515 Line:145 Col:5
+Emit Operand Node:404 Count:516 Line:144 Col:7
+Emit OPCODE Node:408 Count:517 Line:145 Col:5
+Emit ASM Node:137 Count:518 Line:40 Col:6
+CAstNode::Process OPCODE :413 Count:518 Line:146 Col:5 Child:Operand:409
+CAstNode::Process Operand :409 Count:518 Line:145 Col:7 Child:Immediate:412
+CAstNode::Process Immediate :412 Count:518 Line:146 Col:5 Child:(null):410
+CAstNode::Process (null) :410 Count:518 Line:145 Col:0 Child:NUMBER:411
+CAstNode::Process NUMBER :411 Count:518 Line:146 Col:5
+Emit NUMBER Node:411 Count:519 Line:146 Col:5
+Emit (null) Node:410 Count:520 Line:145 Col:0
+Emit Immediate Node:412 Count:521 Line:146 Col:5
+Emit Operand Node:409 Count:522 Line:145 Col:7
+Emit OPCODE Node:413 Count:523 Line:146 Col:5
+Emit ASM Node:137 Count:524 Line:40 Col:6
+CAstNode::Process OPCODE :417 Count:524 Line:147 Col:5 Child:Operand:414
+CAstNode::Process Operand :414 Count:524 Line:146 Col:0 Child:Absolute:416
+CAstNode::Process Absolute :416 Count:524 Line:147 Col:5 Child:LABEL:415
+CAstNode::Process LABEL :415 Count:524 Line:146 Col:0
+Emit LABEL Node:415 Count:525 Line:146 Col:0
+Emit Absolute Node:416 Count:526 Line:147 Col:5
+Emit Operand Node:414 Count:527 Line:146 Col:0
+Emit OPCODE Node:417 Count:528 Line:147 Col:5
+Emit ASM Node:137 Count:529 Line:40 Col:6
+CAstNode::Process OPCODE :422 Count:529 Line:148 Col:5 Child:Operand:418
+CAstNode::Process Operand :418 Count:529 Line:147 Col:11 Child:Absolute:421
+CAstNode::Process Absolute :421 Count:529 Line:148 Col:5 Child:LABEL:419
+CAstNode::Process LABEL :419 Count:529 Line:147 Col:11 Child:.X:420
+CAstNode::Process .X :420 Count:529 Line:148 Col:5
+Emit .X Node:420 Count:530 Line:148 Col:5
+Emit LABEL Node:419 Count:531 Line:147 Col:11
+Emit Absolute Node:421 Count:532 Line:148 Col:5
+Emit Operand Node:418 Count:533 Line:147 Col:11
+Emit OPCODE Node:422 Count:534 Line:148 Col:5
+Emit ASM Node:137 Count:535 Line:40 Col:6
+CAstNode::Process OPCODE :426 Count:535 Line:149 Col:5 Child:Operand:423
+CAstNode::Process Operand :423 Count:535 Line:148 Col:0 Child:Absolute:425
+CAstNode::Process Absolute :425 Count:535 Line:149 Col:5 Child:LABEL:424
+CAstNode::Process LABEL :424 Count:535 Line:148 Col:0
+Emit LABEL Node:424 Count:536 Line:148 Col:0
+Emit Absolute Node:425 Count:537 Line:149 Col:5
+Emit Operand Node:423 Count:538 Line:148 Col:0
+Emit OPCODE Node:426 Count:539 Line:149 Col:5
+Emit ASM Node:137 Count:540 Line:40 Col:6
+CAstNode::Process OPCODE :431 Count:540 Line:150 Col:5 Child:Operand:427
+CAstNode::Process Operand :427 Count:540 Line:149 Col:12 Child:Absolute:430
+CAstNode::Process Absolute :430 Count:540 Line:150 Col:5 Child:LABEL:428
+CAstNode::Process LABEL :428 Count:540 Line:149 Col:12 Child:.X:429
+CAstNode::Process .X :429 Count:540 Line:150 Col:5
+Emit .X Node:429 Count:541 Line:150 Col:5
+Emit LABEL Node:428 Count:542 Line:149 Col:12
+Emit Absolute Node:430 Count:543 Line:150 Col:5
+Emit Operand Node:427 Count:544 Line:149 Col:12
+Emit OPCODE Node:431 Count:545 Line:150 Col:5
+Emit ASM Node:137 Count:546 Line:40 Col:6
+CAstNode::Process OPCODE :436 Count:546 Line:151 Col:5 Child:Operand:432
+CAstNode::Process Operand :432 Count:546 Line:150 Col:12 Child:Absolute:435
+CAstNode::Process Absolute :435 Count:546 Line:151 Col:5 Child:LABEL:433
+CAstNode::Process LABEL :433 Count:546 Line:150 Col:12 Child:.Y:434
+CAstNode::Process .Y :434 Count:546 Line:151 Col:5
+Emit .Y Node:434 Count:547 Line:151 Col:5
+Emit LABEL Node:433 Count:548 Line:150 Col:12
+Emit Absolute Node:435 Count:549 Line:151 Col:5
+Emit Operand Node:432 Count:550 Line:150 Col:12
+Emit OPCODE Node:436 Count:551 Line:151 Col:5
+Emit ASM Node:137 Count:552 Line:40 Col:6
+CAstNode::Process OPCODE :441 Count:552 Line:152 Col:5 Child:Operand:437
+CAstNode::Process Operand :437 Count:552 Line:151 Col:7 Child:Indirect:440
+CAstNode::Process Indirect :440 Count:552 Line:152 Col:5 Child:.X:439 Next:LABEL:438
+CAstNode::Process .X :439 Count:552 Line:151 Col:15
+Emit .X Node:439 Count:553 Line:151 Col:15
+CAstNode::Process LABEL :438 Count:553 Line:151 Col:12
+Emit LABEL Node:438 Count:554 Line:151 Col:12
+Emit Indirect Node:440 Count:555 Line:152 Col:5
+Emit Operand Node:437 Count:556 Line:151 Col:7
+Emit OPCODE Node:441 Count:557 Line:152 Col:5
+Emit ASM Node:137 Count:558 Line:40 Col:6
+CAstNode::Process OPCODE :447 Count:558 Line:154 Col:5 Child:Operand:442
+CAstNode::Process Operand :442 Count:558 Line:152 Col:11 Child:Absolute:446
+CAstNode::Process Absolute :446 Count:558 Line:154 Col:5
+Emit Absolute Node:446 Count:559 Line:154 Col:5
+Emit Operand Node:442 Count:560 Line:152 Col:11
+Emit OPCODE Node:447 Count:561 Line:154 Col:5
+Emit ASM Node:137 Count:562 Line:40 Col:6
+CAstNode::Process OPCODE :451 Count:562 Line:155 Col:5 Child:Operand:448
+CAstNode::Process Operand :448 Count:562 Line:154 Col:7 Child:Immediate:450
+CAstNode::Process Immediate :450 Count:562 Line:155 Col:5 Child:NUMBER:449
+CAstNode::Process NUMBER :449 Count:562 Line:155 Col:5
+Emit NUMBER Node:449 Count:563 Line:155 Col:5
+Emit Immediate Node:450 Count:564 Line:155 Col:5
+Emit Operand Node:448 Count:565 Line:154 Col:7
+Emit OPCODE Node:451 Count:566 Line:155 Col:5
+Emit ASM Node:137 Count:567 Line:40 Col:6
+CAstNode::Process OPCODE :455 Count:567 Line:156 Col:5 Child:Operand:452
+CAstNode::Process Operand :452 Count:567 Line:155 Col:0 Child:Absolute:454
+CAstNode::Process Absolute :454 Count:567 Line:156 Col:5 Child:LABEL:453
+CAstNode::Process LABEL :453 Count:567 Line:155 Col:0
+Emit LABEL Node:453 Count:568 Line:155 Col:0
+Emit Absolute Node:454 Count:569 Line:156 Col:5
+Emit Operand Node:452 Count:570 Line:155 Col:0
+Emit OPCODE Node:455 Count:571 Line:156 Col:5
+Emit ASM Node:137 Count:572 Line:40 Col:6
+CAstNode::Process OPCODE :460 Count:572 Line:157 Col:5 Child:Operand:456
+CAstNode::Process Operand :456 Count:572 Line:156 Col:11 Child:Absolute:459
+CAstNode::Process Absolute :459 Count:572 Line:157 Col:5 Child:LABEL:457
+CAstNode::Process LABEL :457 Count:572 Line:156 Col:11 Child:.Y:458
+CAstNode::Process .Y :458 Count:572 Line:157 Col:5
+Emit .Y Node:458 Count:573 Line:157 Col:5
+Emit LABEL Node:457 Count:574 Line:156 Col:11
+Emit Absolute Node:459 Count:575 Line:157 Col:5
+Emit Operand Node:456 Count:576 Line:156 Col:11
+Emit OPCODE Node:460 Count:577 Line:157 Col:5
+Emit ASM Node:137 Count:578 Line:40 Col:6
+CAstNode::Process OPCODE :464 Count:578 Line:158 Col:5 Child:Operand:461
+CAstNode::Process Operand :461 Count:578 Line:157 Col:0 Child:Absolute:463
+CAstNode::Process Absolute :463 Count:578 Line:158 Col:5 Child:LABEL:462
+CAstNode::Process LABEL :462 Count:578 Line:157 Col:0
+Emit LABEL Node:462 Count:579 Line:157 Col:0
+Emit Absolute Node:463 Count:580 Line:158 Col:5
+Emit Operand Node:461 Count:581 Line:157 Col:0
+Emit OPCODE Node:464 Count:582 Line:158 Col:5
+Emit ASM Node:137 Count:583 Line:40 Col:6
+CAstNode::Process OPCODE :469 Count:583 Line:160 Col:5 Child:Operand:465
+CAstNode::Process Operand :465 Count:583 Line:158 Col:12 Child:Absolute:468
+CAstNode::Process Absolute :468 Count:583 Line:160 Col:5 Child:LABEL:466
+CAstNode::Process LABEL :466 Count:583 Line:158 Col:12 Child:.Y:467
+CAstNode::Process .Y :467 Count:583 Line:160 Col:5
+Emit .Y Node:467 Count:584 Line:160 Col:5
+Emit LABEL Node:466 Count:585 Line:158 Col:12
+Emit Absolute Node:468 Count:586 Line:160 Col:5
+Emit Operand Node:465 Count:587 Line:158 Col:12
+Emit OPCODE Node:469 Count:588 Line:160 Col:5
+Emit ASM Node:137 Count:589 Line:40 Col:6
+CAstNode::Process OPCODE :473 Count:589 Line:161 Col:5 Child:Operand:470
+CAstNode::Process Operand :470 Count:589 Line:160 Col:7 Child:Immediate:472
+CAstNode::Process Immediate :472 Count:589 Line:161 Col:5 Child:NUMBER:471
+CAstNode::Process NUMBER :471 Count:589 Line:161 Col:5
+Emit NUMBER Node:471 Count:590 Line:161 Col:5
+Emit Immediate Node:472 Count:591 Line:161 Col:5
+Emit Operand Node:470 Count:592 Line:160 Col:7
+Emit OPCODE Node:473 Count:593 Line:161 Col:5
+Emit ASM Node:137 Count:594 Line:40 Col:6
+CAstNode::Process OPCODE :477 Count:594 Line:162 Col:5 Child:Operand:474
+CAstNode::Process Operand :474 Count:594 Line:161 Col:0 Child:Absolute:476
+CAstNode::Process Absolute :476 Count:594 Line:162 Col:5 Child:LABEL:475
+CAstNode::Process LABEL :475 Count:594 Line:161 Col:0
+Emit LABEL Node:475 Count:595 Line:161 Col:0
+Emit Absolute Node:476 Count:596 Line:162 Col:5
+Emit Operand Node:474 Count:597 Line:161 Col:0
+Emit OPCODE Node:477 Count:598 Line:162 Col:5
+Emit ASM Node:137 Count:599 Line:40 Col:6
+CAstNode::Process OPCODE :482 Count:599 Line:163 Col:5 Child:Operand:478
+CAstNode::Process Operand :478 Count:599 Line:162 Col:11 Child:Absolute:481
+CAstNode::Process Absolute :481 Count:599 Line:163 Col:5 Child:LABEL:479
+CAstNode::Process LABEL :479 Count:599 Line:162 Col:11 Child:.X:480
+CAstNode::Process .X :480 Count:599 Line:163 Col:5
+Emit .X Node:480 Count:600 Line:163 Col:5
+Emit LABEL Node:479 Count:601 Line:162 Col:11
+Emit Absolute Node:481 Count:602 Line:163 Col:5
+Emit Operand Node:478 Count:603 Line:162 Col:11
+Emit OPCODE Node:482 Count:604 Line:163 Col:5
+Emit ASM Node:137 Count:605 Line:40 Col:6
+CAstNode::Process OPCODE :486 Count:605 Line:164 Col:5 Child:Operand:483
+CAstNode::Process Operand :483 Count:605 Line:163 Col:0 Child:Absolute:485
+CAstNode::Process Absolute :485 Count:605 Line:164 Col:5 Child:LABEL:484
+CAstNode::Process LABEL :484 Count:605 Line:163 Col:0
+Emit LABEL Node:484 Count:606 Line:163 Col:0
+Emit Absolute Node:485 Count:607 Line:164 Col:5
+Emit Operand Node:483 Count:608 Line:163 Col:0
+Emit OPCODE Node:486 Count:609 Line:164 Col:5
+Emit ASM Node:137 Count:610 Line:40 Col:6
+CAstNode::Process OPCODE :491 Count:610 Line:165 Col:2 Child:Operand:487
+CAstNode::Process Operand :487 Count:610 Line:164 Col:12 Child:Absolute:490
+CAstNode::Process Absolute :490 Count:610 Line:165 Col:2 Child:LABEL:488
+CAstNode::Process LABEL :488 Count:610 Line:164 Col:12 Child:.X:489
+CAstNode::Process .X :489 Count:610 Line:165 Col:2
+Emit .X Node:489 Count:611 Line:165 Col:2
+Emit LABEL Node:488 Count:612 Line:164 Col:12
+Emit Absolute Node:490 Count:613 Line:165 Col:2
+Emit Operand Node:487 Count:614 Line:164 Col:12
+Emit OPCODE Node:491 Count:615 Line:165 Col:2
+Emit ASM Node:137 Count:616 Line:40 Col:6
+CAstNode::Process DO :492 Count:616 Line:167 Col:0 Child:STATEMENTS:493 Next:OD:497
+
+    ------------------
+    Stack:DO STACK:PUSH:TYPE:DO-OD Line:211
+    ItemCount:1
+    ------------------
+
+CAstNode::Process STATEMENTS :493 Count:616 Line:167 Col:0 Child:DO:494
+CAstNode::Process DO :494 Count:616 Line:168 Col:0 Child:STATEMENTS:495 Next:OD:496
+
+    ------------------
+    Stack:DO STACK:PUSH:TYPE:DO-OD Line:211
+    ItemCount:2
+    ------------------
+
+CAstNode::Process STATEMENTS :495 Count:616 Line:168 Col:0
+Emit STATEMENTS Node:495 Count:617 Line:168 Col:0
+CAstNode::Process OD :496 Count:617 Line:169 Col:0
+Emit OD Node:496 Count:618 Line:169 Col:0
+
+    ------------------
+    Stack:DO STACK:POP:TYPE:DO-OD Line:211
+    ItemCount:1
+    ------------------
+
+Emit STATEMENTS Node:493 Count:619 Line:167 Col:0
+CAstNode::Process OD :497 Count:619 Line:170 Col:3
+Emit OD Node:497 Count:620 Line:170 Col:3
+
+    ------------------
+    Stack:DO STACK:POP:TYPE:DO-OD Line:211
+    ItemCount:0
+    ------------------
+
+Emit STATEMENTS Node:136 Count:621 Line:40 Col:4
+CAstNode::Process IF :498 Count:621 Line:170 Col:6 Child:EQU-TO:500 Next:ELSEIF:509
+CAstNode::Process EQU-TO :500 Count:621 Line:170 Col:11 Child:LOCAL Variable:501 Next:LOCAL Variable:499
+CAstNode::Process LOCAL Variable :501 Count:621 Line:170 Col:0
+Emit LOCAL Variable Node:501 Count:622 Line:170 Col:0
+	Card or Int
+  CAct65VarLocal::Emit Node:501 lb:
+    CAct65VarLocal::Emit Node:501:No Value Nodes Passed In!
+      lb:Object Size 2 byte object
+
+CAstNode::Process LOCAL Variable :499 Count:622 Line:170 Col:8
+Emit LOCAL Variable Node:499 Count:623 Line:170 Col:8
+	Card or Int
+  CAct65VarLocal::Emit Node:499 la:
+    CAct65VarLocal::Emit Node:499:No Value Nodes Passed In!
+      la:Object Size 2 byte object
+
+Emit EQU-TO Node:500 Count:624 Line:170 Col:11 Child Symbol:lb Next Symbol:la
+CAstNode::Process THEN :508 Count:624 Line:172 Col:7 Child:STATEMENTS:502
+CAstNode::Process STATEMENTS :502 Count:624 Line:171 Col:4 Child:=ADD:504
+CAstNode::Process =ADD :504 Count:624 Line:171 Col:11 Child:LOCAL Variable:503
+CAstNode::Process LOCAL Variable :503 Count:624 Line:171 Col:8 Child:SUB:506
+CAstNode::Process SUB :506 Count:624 Line:171 Col:0 Child:LOCAL Variable:507 Next:LOCAL Variable:505
+CAstNode::Process LOCAL Variable :507 Count:624 Line:172 Col:7
+Emit LOCAL Variable Node:507 Count:625 Line:172 Col:7
+	Card or Int
+  CAct65VarLocal::Emit Node:507 le:
+    CAct65VarLocal::Emit Node:507:No Value Nodes Passed In!
+      le:Object Size 2 byte object
+
+CAstNode::Process LOCAL Variable :505 Count:625 Line:171 Col:13
+Emit LOCAL Variable Node:505 Count:626 Line:171 Col:13
+	Card or Int
+  CAct65VarLocal::Emit Node:505 lb:
+    CAct65VarLocal::Emit Node:505:No Value Nodes Passed In!
+      lb:Object Size 2 byte object
+
+Emit SUB Node:506 Count:627 Line:171 Col:0 Child Symbol:le Next Symbol:lb
+----- Virtual Register Lock Table ----Before Lock----
+Table[0] = LOCKED BYTE
+Table[1] = LOCKED BYTE
+Table[2] = FREE
+Table[3] = FREE
+Table[4] = FREE
+Table[5] = FREE
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Back Fill VR9_2 @ 0x0002
+CVirtualReg::Lock Virtual Register ID=2 Name=VR9_2 Size=LOCKED WORD
+----- Virtual Register Lock Table ----After Lock----
+Table[0] = LOCKED BYTE
+Table[1] = LOCKED BYTE
+Table[2] = LOCKED WORD
+Table[3] = LOCKED WORD
+Table[4] = FREE
+Table[5] = FREE
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Emit LOCAL Variable Node:503 Count:628 Line:171 Col:8 Child Symbol:VR9_2
+	Card or Int
+  CAct65VarLocal::Emit Node:503 la:
+    *CAct65VarLocal::Emit* Node:503+VR9_2: Object Size 2
+    la:Object Size 2 byte object
+
+CVirtualReg::UnLock Virtual Register ID=2 Name=VR9_2 Size=LOCKED WORD
+----- Virtual Register Lock Table ----Before UnLock----
+Table[0] = LOCKED BYTE
+Table[1] = LOCKED BYTE
+Table[2] = LOCKED WORD
+Table[3] = LOCKED WORD
+Table[4] = FREE
+Table[5] = FREE
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Size=2:LOCKED WORD Table[2] = LOCKED WORD Table[3] = (null)
+----- Virtual Register Lock Table ----After UnLock----
+Table[0] = LOCKED BYTE
+Table[1] = LOCKED BYTE
+Table[2] = FREE
+Table[3] = FREE
+Table[4] = FREE
+Table[5] = FREE
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Emit =ADD Node:504 Count:629 Line:171 Col:11 Child Symbol:la
+Emit STATEMENTS Node:502 Count:630 Line:171 Col:4
+Emit THEN Node:508 Count:631 Line:172 Col:7
+Emit EQU-TO Node:500 Count:632 Line:170 Col:11 Child Symbol:lb
+CAstNode::Process ELSEIF :509 Count:632 Line:172 Col:10 Child:<:511
+CAstNode::Process < :511 Count:632 Line:172 Col:15 Child:LOCAL Variable:512 Next:LOCAL Variable:510
+CAstNode::Process LOCAL Variable :512 Count:632 Line:172 Col:0
+Emit LOCAL Variable Node:512 Count:633 Line:172 Col:0
+	Card or Int
+  CAct65VarLocal::Emit Node:512 lf:
+    CAct65VarLocal::Emit Node:512:No Value Nodes Passed In!
+      lf:Object Size 2 byte object
+
+CAstNode::Process LOCAL Variable :510 Count:633 Line:172 Col:12
+Emit LOCAL Variable Node:510 Count:634 Line:172 Col:12
+	Card or Int
+  CAct65VarLocal::Emit Node:510 ld:
+    CAct65VarLocal::Emit Node:510:No Value Nodes Passed In!
+      ld:Object Size 2 byte object
+
+Emit < Node:511 Count:635 Line:172 Col:15 Child Symbol:lf Next Symbol:ld
+CAstNode::Process THEN :519 Count:635 Line:174 Col:7 Child:STATEMENTS:513
+CAstNode::Process STATEMENTS :513 Count:635 Line:173 Col:4 Child:Assign =:515
+CAstNode::Process Assign = :515 Count:635 Line:173 Col:9 Child:LOCAL Variable:514
+CAstNode::Process LOCAL Variable :514 Count:635 Line:173 Col:6 Child:MUL:517
+CAstNode::Process MUL :517 Count:635 Line:173 Col:0 Child:LOCAL Variable:518 Next:LOCAL Variable:516
+CAstNode::Process LOCAL Variable :518 Count:635 Line:174 Col:7
+Emit LOCAL Variable Node:518 Count:636 Line:174 Col:7
+	Card or Int
+  CAct65VarLocal::Emit Node:518 le:
+    CAct65VarLocal::Emit Node:518:No Value Nodes Passed In!
+      le:Object Size 2 byte object
+
+CAstNode::Process LOCAL Variable :516 Count:636 Line:173 Col:11
+Emit LOCAL Variable Node:516 Count:637 Line:173 Col:11
+	Card or Int
+  CAct65VarLocal::Emit Node:516 lb:
+    CAct65VarLocal::Emit Node:516:No Value Nodes Passed In!
+      lb:Object Size 2 byte object
+
+----- Virtual Register Lock Table ----Before Lock----
+Table[0] = LOCKED BYTE
+Table[1] = LOCKED BYTE
+Table[2] = FREE
+Table[3] = FREE
+Table[4] = FREE
+Table[5] = FREE
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Back Fill VR10_2 @ 0x0002
+CVirtualReg::Lock Virtual Register ID=2 Name=VR10_2 Size=LOCKED WORD
+----- Virtual Register Lock Table ----After Lock----
+Table[0] = LOCKED BYTE
+Table[1] = LOCKED BYTE
+Table[2] = LOCKED WORD
+Table[3] = LOCKED WORD
+Table[4] = FREE
+Table[5] = FREE
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Emit MUL Node:517 Count:638 Line:173 Col:0 Child Symbol:le Next Symbol:lb
+Emit LOCAL Variable Node:514 Count:639 Line:173 Col:6 Child Symbol:VR10_2
+	Card or Int
+  CAct65VarLocal::Emit Node:514 la:
+    *CAct65VarLocal::Emit* Node:514+VR10_2: Object Size 2
+    la:Object Size 2 byte object
+
+CVirtualReg::UnLock Virtual Register ID=2 Name=VR10_2 Size=LOCKED WORD
+----- Virtual Register Lock Table ----Before UnLock----
+Table[0] = LOCKED BYTE
+Table[1] = LOCKED BYTE
+Table[2] = LOCKED WORD
+Table[3] = LOCKED WORD
+Table[4] = FREE
+Table[5] = FREE
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Size=2:LOCKED WORD Table[2] = LOCKED WORD Table[3] = (null)
+----- Virtual Register Lock Table ----After UnLock----
+Table[0] = LOCKED BYTE
+Table[1] = LOCKED BYTE
+Table[2] = FREE
+Table[3] = FREE
+Table[4] = FREE
+Table[5] = FREE
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Emit Assign = Node:515 Count:640 Line:173 Col:9 Child Symbol:la
+Emit STATEMENTS Node:513 Count:641 Line:173 Col:4
+Emit THEN Node:519 Count:642 Line:174 Col:7
+Emit < Node:511 Count:643 Line:172 Col:15 Child Symbol:lf
+Emit ELSEIF Node:509 Count:644 Line:172 Col:10
+Emit IF Node:498 Count:645 Line:170 Col:6
+CAstNode::Process ELSEIF :520 Count:645 Line:174 Col:10 Child:>:522
+CAstNode::Process > :522 Count:645 Line:174 Col:15 Child:LOCAL Variable:523 Next:LOCAL Variable:521
+CAstNode::Process LOCAL Variable :523 Count:645 Line:174 Col:0
+Emit LOCAL Variable Node:523 Count:646 Line:174 Col:0
+	Card or Int
+  CAct65VarLocal::Emit Node:523 lf:
+    CAct65VarLocal::Emit Node:523:No Value Nodes Passed In!
+      lf:Object Size 2 byte object
+
+CAstNode::Process LOCAL Variable :521 Count:646 Line:174 Col:12
+Emit LOCAL Variable Node:521 Count:647 Line:174 Col:12
+	Card or Int
+  CAct65VarLocal::Emit Node:521 ld:
+    CAct65VarLocal::Emit Node:521:No Value Nodes Passed In!
+      ld:Object Size 2 byte object
+
+Emit > Node:522 Count:648 Line:174 Col:15 Child Symbol:lf Next Symbol:ld
+CAstNode::Process THEN :530 Count:648 Line:176 Col:0 Child:STATEMENTS:524
+CAstNode::Process STATEMENTS :524 Count:648 Line:175 Col:4 Child:Assign =:526
+CAstNode::Process Assign = :526 Count:648 Line:175 Col:9 Child:LOCAL Variable:525
+CAstNode::Process LOCAL Variable :525 Count:648 Line:175 Col:6 Child:DIV:528
+CAstNode::Process DIV :528 Count:648 Line:175 Col:0 Child:LOCAL Variable:529 Next:LOCAL Variable:527
+CAstNode::Process LOCAL Variable :529 Count:648 Line:176 Col:0
+Emit LOCAL Variable Node:529 Count:649 Line:176 Col:0
+	Card or Int
+  CAct65VarLocal::Emit Node:529 le:
+    CAct65VarLocal::Emit Node:529:No Value Nodes Passed In!
+      le:Object Size 2 byte object
+
+CAstNode::Process LOCAL Variable :527 Count:649 Line:175 Col:11
+Emit LOCAL Variable Node:527 Count:650 Line:175 Col:11
+	Card or Int
+  CAct65VarLocal::Emit Node:527 lb:
+    CAct65VarLocal::Emit Node:527:No Value Nodes Passed In!
+      lb:Object Size 2 byte object
+
+Emit DIV Node:528 Count:651 Line:175 Col:0 Child Symbol:le Next Symbol:lb
+Emit LOCAL Variable Node:525 Count:652 Line:175 Col:6
+	Card or Int
+  CAct65VarLocal::Emit Node:525 la:
+    CAct65VarLocal::Emit Node:525:No Value Nodes Passed In!
+      la:Object Size 2 byte object
+
+Emit Assign = Node:526 Count:653 Line:175 Col:9 Child Symbol:la
+Emit STATEMENTS Node:524 Count:654 Line:175 Col:4
+Emit THEN Node:530 Count:655 Line:176 Col:0
+Emit > Node:522 Count:656 Line:174 Col:15 Child Symbol:lf
+Emit ELSEIF Node:520 Count:657 Line:174 Col:10
+Emit IF Node:498 Count:658 Line:170 Col:6
+CAstNode::Process ELSE :533 Count:658 Line:178 Col:0 Child:STATEMENTS:531
+CAstNode::Process STATEMENTS :531 Count:658 Line:177 Col:0 Child:EXIT:532
+CAstNode::Process EXIT :532 Count:658 Line:178 Col:0
+Emit EXIT Node:532 Count:659 Line:178 Col:0
+Emit STATEMENTS Node:531 Count:660 Line:177 Col:0
+Emit ELSE Node:533 Count:661 Line:178 Col:0
+Emit IF Node:498 Count:662 Line:170 Col:6
+CAstNode::Process FI :534 Count:662 Line:179 Col:4
+Emit FI Node:534 Count:663 Line:179 Col:4
+Emit IF Node:498 Count:664 Line:170 Col:6
+Emit STATEMENTS Node:136 Count:665 Line:40 Col:4
+CAstNode::Process FOR :535 Count:665 Line:179 Col:7 Child:IDENT:536 Next:TO:538
+CAstNode::Process IDENT :536 Count:665 Line:179 Col:9 Child:NUMBER:537
+CAstNode::Process NUMBER :537 Count:665 Line:179 Col:14
+Emit NUMBER Node:537 Count:666 Line:179 Col:14
+Emit IDENT Node:536 Count:667 Line:179 Col:9
+Back Fill lf @ 0x001a
+	CAct65IDENT::EmitExit: Line:179 Col:9: Symbol:lf Address:$001A Size:2
+CAstNode::Process TO :538 Count:667 Line:179 Col:17 Child:NUMBER:539
+CAstNode::Process NUMBER :539 Count:667 Line:179 Col:22
+Emit NUMBER Node:539 Count:668 Line:179 Col:22
+Emit TO Node:538 Count:669 Line:179 Col:17
+Emit FOR Node:535 Count:670 Line:179 Col:7 Child Symbol:lf
+CAstNode::Process STEP :541 Count:670 Line:180 Col:0 Child:NUMBER:540
+CAstNode::Process NUMBER :540 Count:670 Line:180 Col:0
+Emit NUMBER Node:540 Count:671 Line:180 Col:0
+Emit STEP Node:541 Count:672 Line:180 Col:0
+Emit FOR Node:535 Count:673 Line:179 Col:7 Child Symbol:lf
+CAstNode::Process DO :542 Count:673 Line:181 Col:4 Child:STATEMENTS:544 Next:OD:543
+
+    ------------------
+    Stack:DO STACK:PUSH:TYPE:DO-OD Line:211
+    ItemCount:1
+    ------------------
+
+CAstNode::Process STATEMENTS :544 Count:673 Line:181 Col:4 Child:Assign =:546
+CAstNode::Process Assign = :546 Count:673 Line:181 Col:9 Child:LOCAL Variable:545
+CAstNode::Process LOCAL Variable :545 Count:673 Line:181 Col:6 Child:RSH:548
+CAstNode::Process RSH :548 Count:673 Line:181 Col:0 Child:LOCAL Variable:549 Next:LOCAL Variable:547
+CAstNode::Process LOCAL Variable :549 Count:673 Line:182 Col:0
+Emit LOCAL Variable Node:549 Count:674 Line:182 Col:0
+	Card or Int
+  CAct65VarLocal::Emit Node:549 ld:
+    CAct65VarLocal::Emit Node:549:No Value Nodes Passed In!
+      ld:Object Size 2 byte object
+
+CAstNode::Process LOCAL Variable :547 Count:674 Line:181 Col:13
+Emit LOCAL Variable Node:547 Count:675 Line:181 Col:13
+	Card or Int
+  CAct65VarLocal::Emit Node:547 lf:
+    CAct65VarLocal::Emit Node:547:No Value Nodes Passed In!
+      lf:Object Size 2 byte object
+
+Emit RSH Node:548 Count:676 Line:181 Col:0 Child Symbol:ld Next Symbol:lf
+Emit LOCAL Variable Node:545 Count:677 Line:181 Col:6
+	Card or Int
+  CAct65VarLocal::Emit Node:545 la:
+    CAct65VarLocal::Emit Node:545:No Value Nodes Passed In!
+      la:Object Size 2 byte object
+
+Emit Assign = Node:546 Count:678 Line:181 Col:9 Child Symbol:la
+Emit STATEMENTS Node:544 Count:679 Line:181 Col:4
+CAstNode::Process OD :543 Count:679 Line:181 Col:4
+Emit OD Node:543 Count:680 Line:181 Col:4
+
+    ------------------
+    Stack:DO STACK:POP:TYPE:DO-OD Line:211
+    ItemCount:0
+    ------------------
+
+Emit FOR Node:535 Count:681 Line:179 Col:7 Child Symbol:lf
+Emit STATEMENTS Node:136 Count:682 Line:40 Col:4
+CAstNode::Process WHILE :550 Count:682 Line:183 Col:9 Child:<:552 Next:DO:560
+CAstNode::Process < :552 Count:682 Line:183 Col:0 Child:LOCAL Variable:553 Next:LOCAL Variable:551
+CAstNode::Process LOCAL Variable :553 Count:682 Line:184 Col:0
+Emit LOCAL Variable Node:553 Count:683 Line:184 Col:0
+	Card or Int
+  CAct65VarLocal::Emit Node:553 ld:
+    CAct65VarLocal::Emit Node:553:No Value Nodes Passed In!
+      ld:Object Size 2 byte object
+
+CAstNode::Process LOCAL Variable :551 Count:683 Line:183 Col:11
+Emit LOCAL Variable Node:551 Count:684 Line:183 Col:11
+	Card or Int
+  CAct65VarLocal::Emit Node:551 lc:
+    CAct65VarLocal::Emit Node:551:No Value Nodes Passed In!
+      lc:Object Size 2 byte object
+
+Emit < Node:552 Count:685 Line:183 Col:0 Child Symbol:ld Next Symbol:lc
+CAstNode::Process DO :560 Count:685 Line:186 Col:0 Child:STATEMENTS:554 Next:OD:561
+
+    ------------------
+    Stack:DO STACK:PUSH:TYPE:DO-OD Line:211
+    ItemCount:1
+    ------------------
+
+CAstNode::Process STATEMENTS :554 Count:685 Line:185 Col:4 Child:Assign =:556
+CAstNode::Process Assign = :556 Count:685 Line:185 Col:9 Child:LOCAL Variable:555
+CAstNode::Process LOCAL Variable :555 Count:685 Line:185 Col:6 Child:LSH:558
+CAstNode::Process LSH :558 Count:685 Line:185 Col:0 Child:LOCAL Variable:559 Next:LOCAL Variable:557
+CAstNode::Process LOCAL Variable :559 Count:685 Line:186 Col:0
+Emit LOCAL Variable Node:559 Count:686 Line:186 Col:0
+	Card or Int
+  CAct65VarLocal::Emit Node:559 ld:
+    CAct65VarLocal::Emit Node:559:No Value Nodes Passed In!
+      ld:Object Size 2 byte object
+
+CAstNode::Process LOCAL Variable :557 Count:686 Line:185 Col:13
+Emit LOCAL Variable Node:557 Count:687 Line:185 Col:13
+	Card or Int
+  CAct65VarLocal::Emit Node:557 lf:
+    CAct65VarLocal::Emit Node:557:No Value Nodes Passed In!
+      lf:Object Size 2 byte object
+
+Emit LSH Node:558 Count:688 Line:185 Col:0 Child Symbol:ld Next Symbol:lf
+Emit LOCAL Variable Node:555 Count:689 Line:185 Col:6
+	Card or Int
+  CAct65VarLocal::Emit Node:555 la:
+    CAct65VarLocal::Emit Node:555:No Value Nodes Passed In!
+      la:Object Size 2 byte object
+
+Emit Assign = Node:556 Count:690 Line:185 Col:9 Child Symbol:la
+Emit STATEMENTS Node:554 Count:691 Line:185 Col:4
+CAstNode::Process OD :561 Count:691 Line:187 Col:0
+Emit OD Node:561 Count:692 Line:187 Col:0
+
+    ------------------
+    Stack:DO STACK:POP:TYPE:DO-OD Line:211
+    ItemCount:0
+    ------------------
+
+Emit WHILE Node:550 Count:693 Line:183 Col:9
+Emit STATEMENTS Node:136 Count:694 Line:40 Col:4
+CAstNode::Process DO :562 Count:694 Line:188 Col:4 Child:STATEMENTS:563 Next:OD:572
+
+    ------------------
+    Stack:DO STACK:PUSH:TYPE:DO-OD Line:211
+    ItemCount:1
+    ------------------
+
+CAstNode::Process STATEMENTS :563 Count:694 Line:188 Col:4 Child:Assign =:565 Next:EXIT:571
+CAstNode::Process Assign = :565 Count:694 Line:188 Col:9 Child:LOCAL Variable:564
+CAstNode::Process LOCAL Variable :564 Count:694 Line:188 Col:6 Child:SUB:569
+CAstNode::Process SUB :569 Count:694 Line:188 Col:0 Child:LOCAL Variable:570 Next:MUL:567
+CAstNode::Process LOCAL Variable :570 Count:694 Line:189 Col:0
+Emit LOCAL Variable Node:570 Count:695 Line:189 Col:0
+	Card or Int
+  CAct65VarLocal::Emit Node:570 lf:
+    CAct65VarLocal::Emit Node:570:No Value Nodes Passed In!
+      lf:Object Size 2 byte object
+
+CAstNode::Process MUL :567 Count:695 Line:188 Col:14 Child:LOCAL Variable:568 Next:LOCAL Variable:566
+CAstNode::Process LOCAL Variable :568 Count:695 Line:188 Col:16
+Emit LOCAL Variable Node:568 Count:696 Line:188 Col:16
+	Card or Int
+  CAct65VarLocal::Emit Node:568 lc:
+    CAct65VarLocal::Emit Node:568:No Value Nodes Passed In!
+      lc:Object Size 2 byte object
+
+CAstNode::Process LOCAL Variable :566 Count:696 Line:188 Col:11
+Emit LOCAL Variable Node:566 Count:697 Line:188 Col:11
+	Card or Int
+  CAct65VarLocal::Emit Node:566 lb:
+    CAct65VarLocal::Emit Node:566:No Value Nodes Passed In!
+      lb:Object Size 2 byte object
+
+----- Virtual Register Lock Table ----Before Lock----
+Table[0] = LOCKED BYTE
+Table[1] = LOCKED BYTE
+Table[2] = FREE
+Table[3] = FREE
+Table[4] = FREE
+Table[5] = FREE
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Back Fill VR11_2 @ 0x0002
+CVirtualReg::Lock Virtual Register ID=2 Name=VR11_2 Size=LOCKED WORD
+----- Virtual Register Lock Table ----After Lock----
+Table[0] = LOCKED BYTE
+Table[1] = LOCKED BYTE
+Table[2] = LOCKED WORD
+Table[3] = LOCKED WORD
+Table[4] = FREE
+Table[5] = FREE
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Emit MUL Node:567 Count:698 Line:188 Col:14 Child Symbol:lc Next Symbol:lb
+Emit SUB Node:569 Count:699 Line:188 Col:0 Child Symbol:lf Next Symbol:VR11_2
+----- Virtual Register Lock Table ----Before Lock----
+Table[0] = LOCKED BYTE
+Table[1] = LOCKED BYTE
+Table[2] = LOCKED WORD
+Table[3] = LOCKED WORD
+Table[4] = FREE
+Table[5] = FREE
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Back Fill VR12_4 @ 0x0004
+CVirtualReg::Lock Virtual Register ID=4 Name=VR12_4 Size=LOCKED WORD
+----- Virtual Register Lock Table ----After Lock----
+Table[0] = LOCKED BYTE
+Table[1] = LOCKED BYTE
+Table[2] = LOCKED WORD
+Table[3] = LOCKED WORD
+Table[4] = LOCKED WORD
+Table[5] = LOCKED WORD
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+CVirtualReg::UnLock Virtual Register ID=2 Name=VR11_2 Size=LOCKED WORD
+----- Virtual Register Lock Table ----Before UnLock----
+Table[0] = LOCKED BYTE
+Table[1] = LOCKED BYTE
+Table[2] = LOCKED WORD
+Table[3] = LOCKED WORD
+Table[4] = LOCKED WORD
+Table[5] = LOCKED WORD
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Size=2:LOCKED WORD Table[2] = LOCKED WORD Table[3] = (null)
+----- Virtual Register Lock Table ----After UnLock----
+Table[0] = LOCKED BYTE
+Table[1] = LOCKED BYTE
+Table[2] = FREE
+Table[3] = FREE
+Table[4] = LOCKED WORD
+Table[5] = LOCKED WORD
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Emit LOCAL Variable Node:564 Count:700 Line:188 Col:6 Child Symbol:VR12_4
+	Card or Int
+  CAct65VarLocal::Emit Node:564 la:
+    *CAct65VarLocal::Emit* Node:564+VR12_4: Object Size 2
+    la:Object Size 2 byte object
+
+CVirtualReg::UnLock Virtual Register ID=4 Name=VR12_4 Size=LOCKED WORD
+----- Virtual Register Lock Table ----Before UnLock----
+Table[0] = LOCKED BYTE
+Table[1] = LOCKED BYTE
+Table[2] = FREE
+Table[3] = FREE
+Table[4] = LOCKED WORD
+Table[5] = LOCKED WORD
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Size=2:LOCKED WORD Table[4] = (null) Table[5] = NONE
+----- Virtual Register Lock Table ----After UnLock----
+Table[0] = LOCKED BYTE
+Table[1] = LOCKED BYTE
+Table[2] = FREE
+Table[3] = FREE
+Table[4] = FREE
+Table[5] = FREE
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Emit Assign = Node:565 Count:701 Line:188 Col:9 Child Symbol:la
+CAstNode::Process EXIT :571 Count:701 Line:190 Col:0
+Emit EXIT Node:571 Count:702 Line:190 Col:0
+Emit STATEMENTS Node:563 Count:703 Line:188 Col:4
+CAstNode::Process OD :572 Count:703 Line:191 Col:0
+Emit OD Node:572 Count:704 Line:191 Col:0
+
+    ------------------
+    Stack:DO STACK:POP:TYPE:DO-OD Line:211
+    ItemCount:0
+    ------------------
+
+Emit STATEMENTS Node:136 Count:705 Line:40 Col:4
+CAstNode::Process BREAK :573 Count:705 Line:192 Col:0
+Emit BREAK Node:573 Count:706 Line:192 Col:0
+Emit STATEMENTS Node:136 Count:707 Line:40 Col:4
+CAstNode::Process RTI :574 Count:707 Line:193 Col:0
+Emit RTI Node:574 Count:708 Line:193 Col:0
+Emit STATEMENTS Node:136 Count:709 Line:40 Col:4
+CAstNode::Process EXIT :575 Count:709 Line:194 Col:0
+Emit EXIT Node:575 Count:710 Line:194 Col:0
+Emit STATEMENTS Node:136 Count:711 Line:40 Col:4
+
+CAct65RETURN::Process: Line:195 Col:7
+
+CAstNode::Process RETURN :576 Count:711 Line:195 Col:7
+----- Virtual Register Lock Table ----Before Lock----
+Table[0] = LOCKED BYTE
+Table[1] = LOCKED BYTE
+Table[2] = FREE
+Table[3] = FREE
+Table[4] = FREE
+Table[5] = FREE
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Back Fill VR13_2 @ 0x0002
+CVirtualReg::Lock Virtual Register ID=2 Name=VR13_2 Size=LOCKED BYTE
+----- Virtual Register Lock Table ----After Lock----
+Table[0] = LOCKED BYTE
+Table[1] = LOCKED BYTE
+Table[2] = LOCKED BYTE
+Table[3] = FREE
+Table[4] = FREE
+Table[5] = FREE
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Emit RETURN Node:576 Count:712 Line:195 Col:7
+Emit STATEMENTS Node:136 Count:713 Line:40 Col:4
+
+CAct65RETURN::Process: Line:195 Col:10
+
+CAstNode::Process RETURN :577 Count:713 Line:195 Col:10 Child:SUB:579
+----- Virtual Register Lock Table ----Before Lock----
+Table[0] = LOCKED BYTE
+Table[1] = LOCKED BYTE
+Table[2] = LOCKED BYTE
+Table[3] = FREE
+Table[4] = FREE
+Table[5] = FREE
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Back Fill VR14_3 @ 0x0003
+CVirtualReg::Lock Virtual Register ID=3 Name=VR14_3 Size=LOCKED BYTE
+----- Virtual Register Lock Table ----After Lock----
+Table[0] = LOCKED BYTE
+Table[1] = LOCKED BYTE
+Table[2] = LOCKED BYTE
+Table[3] = LOCKED BYTE
+Table[4] = FREE
+Table[5] = FREE
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+CAstNode::Process SUB :579 Count:713 Line:195 Col:0 Child:LOCAL Variable:580 Next:LOCAL Variable:578
+CAstNode::Process LOCAL Variable :580 Count:713 Line:197 Col:5
+Emit LOCAL Variable Node:580 Count:714 Line:197 Col:5
+	Card or Int
+  CAct65VarLocal::Emit Node:580 lb:
+    CAct65VarLocal::Emit Node:580:No Value Nodes Passed In!
+      lb:Object Size 2 byte object
+
+CAstNode::Process LOCAL Variable :578 Count:714 Line:195 Col:12
+Emit LOCAL Variable Node:578 Count:715 Line:195 Col:12
+	Card or Int
+  CAct65VarLocal::Emit Node:578 la:
+    CAct65VarLocal::Emit Node:578:No Value Nodes Passed In!
+      la:Object Size 2 byte object
+
+Emit SUB Node:579 Count:716 Line:195 Col:0 Child Symbol:lb Next Symbol:la
+----- Virtual Register Lock Table ----Before Lock----
+Table[0] = LOCKED BYTE
+Table[1] = LOCKED BYTE
+Table[2] = LOCKED BYTE
+Table[3] = LOCKED BYTE
+Table[4] = FREE
+Table[5] = FREE
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Back Fill VR15_4 @ 0x0004
+CVirtualReg::Lock Virtual Register ID=4 Name=VR15_4 Size=LOCKED WORD
+----- Virtual Register Lock Table ----After Lock----
+Table[0] = LOCKED BYTE
+Table[1] = LOCKED BYTE
+Table[2] = LOCKED BYTE
+Table[3] = LOCKED BYTE
+Table[4] = LOCKED WORD
+Table[5] = LOCKED WORD
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Emit RETURN Node:577 Count:717 Line:195 Col:10 Child Symbol:VR15_4
+CVirtualReg::UnLock Virtual Register ID=4 Name=VR15_4 Size=LOCKED WORD
+----- Virtual Register Lock Table ----Before UnLock----
+Table[0] = LOCKED BYTE
+Table[1] = LOCKED BYTE
+Table[2] = LOCKED BYTE
+Table[3] = LOCKED BYTE
+Table[4] = LOCKED WORD
+Table[5] = LOCKED WORD
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Size=2:LOCKED WORD Table[4] = (null) Table[5] = NONE
+----- Virtual Register Lock Table ----After UnLock----
+Table[0] = LOCKED BYTE
+Table[1] = LOCKED BYTE
+Table[2] = LOCKED BYTE
+Table[3] = LOCKED BYTE
+Table[4] = FREE
+Table[5] = FREE
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Emit STATEMENTS Node:136 Count:718 Line:40 Col:4
+CAstNode::Process Assign = :582 Count:718 Line:197 Col:9 Child:GLOBAL VAR:581
+CAstNode::Process GLOBAL VAR :581 Count:718 Line:197 Col:7 Child:ADD:584
+CAstNode::Process ADD :584 Count:718 Line:197 Col:0 Child:LOCAL Variable:585 Next:LOCAL Variable:583
+CAstNode::Process LOCAL Variable :585 Count:718 Line:198 Col:5
+Emit LOCAL Variable Node:585 Count:719 Line:198 Col:5
+  CAct65VarLocal::Emit Node:585 y:
+    CAct65VarLocal::Emit Node:585:No Value Nodes Passed In!
+      y:Object Size 2 byte object
+
+CAstNode::Process LOCAL Variable :583 Count:719 Line:197 Col:11
+Emit LOCAL Variable Node:583 Count:720 Line:197 Col:11
+  CAct65VarLocal::Emit Node:583 x:
+    CAct65VarLocal::Emit Node:583:No Value Nodes Passed In!
+      x:Object Size 2 byte object
+
+Emit ADD Node:584 Count:721 Line:197 Col:0 Child Symbol:y Next Symbol:x
+----- Virtual Register Lock Table ----Before Lock----
+Table[0] = LOCKED BYTE
+Table[1] = LOCKED BYTE
+Table[2] = LOCKED BYTE
+Table[3] = LOCKED BYTE
+Table[4] = FREE
+Table[5] = FREE
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Back Fill VR16_4 @ 0x0004
+CVirtualReg::Lock Virtual Register ID=4 Name=VR16_4 Size=LOCKED WORD
+----- Virtual Register Lock Table ----After Lock----
+Table[0] = LOCKED BYTE
+Table[1] = LOCKED BYTE
+Table[2] = LOCKED BYTE
+Table[3] = LOCKED BYTE
+Table[4] = LOCKED WORD
+Table[5] = LOCKED WORD
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Emit GLOBAL VAR Node:581 Count:722 Line:197 Col:7 Child Symbol:VR16_4
+CVirtualReg::UnLock Virtual Register ID=4 Name=VR16_4 Size=LOCKED WORD
+----- Virtual Register Lock Table ----Before UnLock----
+Table[0] = LOCKED BYTE
+Table[1] = LOCKED BYTE
+Table[2] = LOCKED BYTE
+Table[3] = LOCKED BYTE
+Table[4] = LOCKED WORD
+Table[5] = LOCKED WORD
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Size=2:LOCKED WORD Table[4] = (null) Table[5] = NONE
+----- Virtual Register Lock Table ----After UnLock----
+Table[0] = LOCKED BYTE
+Table[1] = LOCKED BYTE
+Table[2] = LOCKED BYTE
+Table[3] = LOCKED BYTE
+Table[4] = FREE
+Table[5] = FREE
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Emit Assign = Node:582 Count:723 Line:197 Col:9 Child Symbol:Avar
+Emit STATEMENTS Node:136 Count:724 Line:40 Col:4
+CAstNode::Process =SUB :587 Count:724 Line:198 Col:11 Child:GLOBAL VAR:586
+CAstNode::Process GLOBAL VAR :586 Count:724 Line:198 Col:9 Child:ADD:589
+CAstNode::Process ADD :589 Count:724 Line:198 Col:0 Child:LOCAL Variable:590 Next:LOCAL Variable:588
+CAstNode::Process LOCAL Variable :590 Count:724 Line:199 Col:5
+Emit LOCAL Variable Node:590 Count:725 Line:199 Col:5
+  CAct65VarLocal::Emit Node:590 y:
+    CAct65VarLocal::Emit Node:590:No Value Nodes Passed In!
+      y:Object Size 2 byte object
+
+CAstNode::Process LOCAL Variable :588 Count:725 Line:198 Col:13
+Emit LOCAL Variable Node:588 Count:726 Line:198 Col:13
+  CAct65VarLocal::Emit Node:588 x:
+    CAct65VarLocal::Emit Node:588:No Value Nodes Passed In!
+      x:Object Size 2 byte object
+
+Emit ADD Node:589 Count:727 Line:198 Col:0 Child Symbol:y Next Symbol:x
+----- Virtual Register Lock Table ----Before Lock----
+Table[0] = LOCKED BYTE
+Table[1] = LOCKED BYTE
+Table[2] = LOCKED BYTE
+Table[3] = LOCKED BYTE
+Table[4] = FREE
+Table[5] = FREE
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Back Fill VR17_4 @ 0x0004
+CVirtualReg::Lock Virtual Register ID=4 Name=VR17_4 Size=LOCKED WORD
+----- Virtual Register Lock Table ----After Lock----
+Table[0] = LOCKED BYTE
+Table[1] = LOCKED BYTE
+Table[2] = LOCKED BYTE
+Table[3] = LOCKED BYTE
+Table[4] = LOCKED WORD
+Table[5] = LOCKED WORD
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Emit GLOBAL VAR Node:586 Count:728 Line:198 Col:9 Child Symbol:VR17_4
+CVirtualReg::UnLock Virtual Register ID=4 Name=VR17_4 Size=LOCKED WORD
+----- Virtual Register Lock Table ----Before UnLock----
+Table[0] = LOCKED BYTE
+Table[1] = LOCKED BYTE
+Table[2] = LOCKED BYTE
+Table[3] = LOCKED BYTE
+Table[4] = LOCKED WORD
+Table[5] = LOCKED WORD
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Size=2:LOCKED WORD Table[4] = (null) Table[5] = NONE
+----- Virtual Register Lock Table ----After UnLock----
+Table[0] = LOCKED BYTE
+Table[1] = LOCKED BYTE
+Table[2] = LOCKED BYTE
+Table[3] = LOCKED BYTE
+Table[4] = FREE
+Table[5] = FREE
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Emit =SUB Node:587 Count:729 Line:198 Col:11 Child Symbol:Avar
+Emit STATEMENTS Node:136 Count:730 Line:40 Col:4
+CAstNode::Process =AND :592 Count:730 Line:199 Col:11 Child:GLOBAL VAR:591
+CAstNode::Process GLOBAL VAR :591 Count:730 Line:199 Col:9 Child:ADD:594
+CAstNode::Process ADD :594 Count:730 Line:199 Col:0 Child:LOCAL Variable:595 Next:LOCAL Variable:593
+CAstNode::Process LOCAL Variable :595 Count:730 Line:200 Col:5
+Emit LOCAL Variable Node:595 Count:731 Line:200 Col:5
+  CAct65VarLocal::Emit Node:595 y:
+    CAct65VarLocal::Emit Node:595:No Value Nodes Passed In!
+      y:Object Size 2 byte object
+
+CAstNode::Process LOCAL Variable :593 Count:731 Line:199 Col:13
+Emit LOCAL Variable Node:593 Count:732 Line:199 Col:13
+  CAct65VarLocal::Emit Node:593 x:
+    CAct65VarLocal::Emit Node:593:No Value Nodes Passed In!
+      x:Object Size 2 byte object
+
+Emit ADD Node:594 Count:733 Line:199 Col:0 Child Symbol:y Next Symbol:x
+----- Virtual Register Lock Table ----Before Lock----
+Table[0] = LOCKED BYTE
+Table[1] = LOCKED BYTE
+Table[2] = LOCKED BYTE
+Table[3] = LOCKED BYTE
+Table[4] = FREE
+Table[5] = FREE
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Back Fill VR18_4 @ 0x0004
+CVirtualReg::Lock Virtual Register ID=4 Name=VR18_4 Size=LOCKED WORD
+----- Virtual Register Lock Table ----After Lock----
+Table[0] = LOCKED BYTE
+Table[1] = LOCKED BYTE
+Table[2] = LOCKED BYTE
+Table[3] = LOCKED BYTE
+Table[4] = LOCKED WORD
+Table[5] = LOCKED WORD
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Emit GLOBAL VAR Node:591 Count:734 Line:199 Col:9 Child Symbol:VR18_4
+CVirtualReg::UnLock Virtual Register ID=4 Name=VR18_4 Size=LOCKED WORD
+----- Virtual Register Lock Table ----Before UnLock----
+Table[0] = LOCKED BYTE
+Table[1] = LOCKED BYTE
+Table[2] = LOCKED BYTE
+Table[3] = LOCKED BYTE
+Table[4] = LOCKED WORD
+Table[5] = LOCKED WORD
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Size=2:LOCKED WORD Table[4] = (null) Table[5] = NONE
+----- Virtual Register Lock Table ----After UnLock----
+Table[0] = LOCKED BYTE
+Table[1] = LOCKED BYTE
+Table[2] = LOCKED BYTE
+Table[3] = LOCKED BYTE
+Table[4] = FREE
+Table[5] = FREE
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Emit =AND Node:592 Count:735 Line:199 Col:11 Child Symbol:Avar
+Emit STATEMENTS Node:136 Count:736 Line:40 Col:4
+CAstNode::Process =OR :597 Count:736 Line:200 Col:11 Child:GLOBAL VAR:596
+CAstNode::Process GLOBAL VAR :596 Count:736 Line:200 Col:9 Child:ADD:599
+CAstNode::Process ADD :599 Count:736 Line:200 Col:0 Child:LOCAL Variable:600 Next:LOCAL Variable:598
+CAstNode::Process LOCAL Variable :600 Count:736 Line:201 Col:5
+Emit LOCAL Variable Node:600 Count:737 Line:201 Col:5
+  CAct65VarLocal::Emit Node:600 y:
+    CAct65VarLocal::Emit Node:600:No Value Nodes Passed In!
+      y:Object Size 2 byte object
+
+CAstNode::Process LOCAL Variable :598 Count:737 Line:200 Col:13
+Emit LOCAL Variable Node:598 Count:738 Line:200 Col:13
+  CAct65VarLocal::Emit Node:598 x:
+    CAct65VarLocal::Emit Node:598:No Value Nodes Passed In!
+      x:Object Size 2 byte object
+
+Emit ADD Node:599 Count:739 Line:200 Col:0 Child Symbol:y Next Symbol:x
+----- Virtual Register Lock Table ----Before Lock----
+Table[0] = LOCKED BYTE
+Table[1] = LOCKED BYTE
+Table[2] = LOCKED BYTE
+Table[3] = LOCKED BYTE
+Table[4] = FREE
+Table[5] = FREE
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Back Fill VR19_4 @ 0x0004
+CVirtualReg::Lock Virtual Register ID=4 Name=VR19_4 Size=LOCKED WORD
+----- Virtual Register Lock Table ----After Lock----
+Table[0] = LOCKED BYTE
+Table[1] = LOCKED BYTE
+Table[2] = LOCKED BYTE
+Table[3] = LOCKED BYTE
+Table[4] = LOCKED WORD
+Table[5] = LOCKED WORD
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Emit GLOBAL VAR Node:596 Count:740 Line:200 Col:9 Child Symbol:VR19_4
+CVirtualReg::UnLock Virtual Register ID=4 Name=VR19_4 Size=LOCKED WORD
+----- Virtual Register Lock Table ----Before UnLock----
+Table[0] = LOCKED BYTE
+Table[1] = LOCKED BYTE
+Table[2] = LOCKED BYTE
+Table[3] = LOCKED BYTE
+Table[4] = LOCKED WORD
+Table[5] = LOCKED WORD
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Size=2:LOCKED WORD Table[4] = (null) Table[5] = NONE
+----- Virtual Register Lock Table ----After UnLock----
+Table[0] = LOCKED BYTE
+Table[1] = LOCKED BYTE
+Table[2] = LOCKED BYTE
+Table[3] = LOCKED BYTE
+Table[4] = FREE
+Table[5] = FREE
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Emit STATEMENTS Node:136 Count:741 Line:40 Col:4
+CAstNode::Process =LSH :602 Count:741 Line:201 Col:13 Child:GLOBAL VAR:601
+CAstNode::Process GLOBAL VAR :601 Count:741 Line:201 Col:11 Child:ADD:604
+CAstNode::Process ADD :604 Count:741 Line:201 Col:0 Child:LOCAL Variable:605 Next:LOCAL Variable:603
+CAstNode::Process LOCAL Variable :605 Count:741 Line:202 Col:5
+Emit LOCAL Variable Node:605 Count:742 Line:202 Col:5
+  CAct65VarLocal::Emit Node:605 y:
+    CAct65VarLocal::Emit Node:605:No Value Nodes Passed In!
+      y:Object Size 2 byte object
+
+CAstNode::Process LOCAL Variable :603 Count:742 Line:201 Col:15
+Emit LOCAL Variable Node:603 Count:743 Line:201 Col:15
+  CAct65VarLocal::Emit Node:603 x:
+    CAct65VarLocal::Emit Node:603:No Value Nodes Passed In!
+      x:Object Size 2 byte object
+
+Emit ADD Node:604 Count:744 Line:201 Col:0 Child Symbol:y Next Symbol:x
+----- Virtual Register Lock Table ----Before Lock----
+Table[0] = LOCKED BYTE
+Table[1] = LOCKED BYTE
+Table[2] = LOCKED BYTE
+Table[3] = LOCKED BYTE
+Table[4] = FREE
+Table[5] = FREE
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Back Fill VR20_4 @ 0x0004
+CVirtualReg::Lock Virtual Register ID=4 Name=VR20_4 Size=LOCKED WORD
+----- Virtual Register Lock Table ----After Lock----
+Table[0] = LOCKED BYTE
+Table[1] = LOCKED BYTE
+Table[2] = LOCKED BYTE
+Table[3] = LOCKED BYTE
+Table[4] = LOCKED WORD
+Table[5] = LOCKED WORD
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Emit GLOBAL VAR Node:601 Count:745 Line:201 Col:11 Child Symbol:VR20_4
+CVirtualReg::UnLock Virtual Register ID=4 Name=VR20_4 Size=LOCKED WORD
+----- Virtual Register Lock Table ----Before UnLock----
+Table[0] = LOCKED BYTE
+Table[1] = LOCKED BYTE
+Table[2] = LOCKED BYTE
+Table[3] = LOCKED BYTE
+Table[4] = LOCKED WORD
+Table[5] = LOCKED WORD
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Size=2:LOCKED WORD Table[4] = (null) Table[5] = NONE
+----- Virtual Register Lock Table ----After UnLock----
+Table[0] = LOCKED BYTE
+Table[1] = LOCKED BYTE
+Table[2] = LOCKED BYTE
+Table[3] = LOCKED BYTE
+Table[4] = FREE
+Table[5] = FREE
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Emit =LSH Node:602 Count:746 Line:201 Col:13 Child Symbol:Avar
+Emit STATEMENTS Node:136 Count:747 Line:40 Col:4
+CAstNode::Process =XOR :607 Count:747 Line:202 Col:13 Child:GLOBAL VAR:606
+CAstNode::Process GLOBAL VAR :606 Count:747 Line:202 Col:11 Child:ADD:609
+CAstNode::Process ADD :609 Count:747 Line:202 Col:0 Child:LOCAL Variable:610 Next:LOCAL Variable:608
+CAstNode::Process LOCAL Variable :610 Count:747 Line:203 Col:5
+Emit LOCAL Variable Node:610 Count:748 Line:203 Col:5
+  CAct65VarLocal::Emit Node:610 y:
+    CAct65VarLocal::Emit Node:610:No Value Nodes Passed In!
+      y:Object Size 2 byte object
+
+CAstNode::Process LOCAL Variable :608 Count:748 Line:202 Col:15
+Emit LOCAL Variable Node:608 Count:749 Line:202 Col:15
+  CAct65VarLocal::Emit Node:608 x:
+    CAct65VarLocal::Emit Node:608:No Value Nodes Passed In!
+      x:Object Size 2 byte object
+
+Emit ADD Node:609 Count:750 Line:202 Col:0 Child Symbol:y Next Symbol:x
+----- Virtual Register Lock Table ----Before Lock----
+Table[0] = LOCKED BYTE
+Table[1] = LOCKED BYTE
+Table[2] = LOCKED BYTE
+Table[3] = LOCKED BYTE
+Table[4] = FREE
+Table[5] = FREE
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Back Fill VR21_4 @ 0x0004
+CVirtualReg::Lock Virtual Register ID=4 Name=VR21_4 Size=LOCKED WORD
+----- Virtual Register Lock Table ----After Lock----
+Table[0] = LOCKED BYTE
+Table[1] = LOCKED BYTE
+Table[2] = LOCKED BYTE
+Table[3] = LOCKED BYTE
+Table[4] = LOCKED WORD
+Table[5] = LOCKED WORD
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Emit GLOBAL VAR Node:606 Count:751 Line:202 Col:11 Child Symbol:VR21_4
+CVirtualReg::UnLock Virtual Register ID=4 Name=VR21_4 Size=LOCKED WORD
+----- Virtual Register Lock Table ----Before UnLock----
+Table[0] = LOCKED BYTE
+Table[1] = LOCKED BYTE
+Table[2] = LOCKED BYTE
+Table[3] = LOCKED BYTE
+Table[4] = LOCKED WORD
+Table[5] = LOCKED WORD
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Size=2:LOCKED WORD Table[4] = (null) Table[5] = NONE
+----- Virtual Register Lock Table ----After UnLock----
+Table[0] = LOCKED BYTE
+Table[1] = LOCKED BYTE
+Table[2] = LOCKED BYTE
+Table[3] = LOCKED BYTE
+Table[4] = FREE
+Table[5] = FREE
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Emit =XOR Node:607 Count:752 Line:202 Col:13 Child Symbol:Avar
+Emit STATEMENTS Node:136 Count:753 Line:40 Col:4
+CAstNode::Process =MOD :612 Count:753 Line:203 Col:13 Child:GLOBAL VAR:611
+CAstNode::Process GLOBAL VAR :611 Count:753 Line:203 Col:11 Child:ADD:614
+CAstNode::Process ADD :614 Count:753 Line:203 Col:0 Child:LOCAL Variable:615 Next:LOCAL Variable:613
+CAstNode::Process LOCAL Variable :615 Count:753 Line:204 Col:0
+Emit LOCAL Variable Node:615 Count:754 Line:204 Col:0
+  CAct65VarLocal::Emit Node:615 y:
+    CAct65VarLocal::Emit Node:615:No Value Nodes Passed In!
+      y:Object Size 2 byte object
+
+CAstNode::Process LOCAL Variable :613 Count:754 Line:203 Col:15
+Emit LOCAL Variable Node:613 Count:755 Line:203 Col:15
+  CAct65VarLocal::Emit Node:613 x:
+    CAct65VarLocal::Emit Node:613:No Value Nodes Passed In!
+      x:Object Size 2 byte object
+
+Emit ADD Node:614 Count:756 Line:203 Col:0 Child Symbol:y Next Symbol:x
+----- Virtual Register Lock Table ----Before Lock----
+Table[0] = LOCKED BYTE
+Table[1] = LOCKED BYTE
+Table[2] = LOCKED BYTE
+Table[3] = LOCKED BYTE
+Table[4] = FREE
+Table[5] = FREE
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Back Fill VR22_4 @ 0x0004
+CVirtualReg::Lock Virtual Register ID=4 Name=VR22_4 Size=LOCKED WORD
+----- Virtual Register Lock Table ----After Lock----
+Table[0] = LOCKED BYTE
+Table[1] = LOCKED BYTE
+Table[2] = LOCKED BYTE
+Table[3] = LOCKED BYTE
+Table[4] = LOCKED WORD
+Table[5] = LOCKED WORD
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Emit GLOBAL VAR Node:611 Count:757 Line:203 Col:11 Child Symbol:VR22_4
+CVirtualReg::UnLock Virtual Register ID=4 Name=VR22_4 Size=LOCKED WORD
+----- Virtual Register Lock Table ----Before UnLock----
+Table[0] = LOCKED BYTE
+Table[1] = LOCKED BYTE
+Table[2] = LOCKED BYTE
+Table[3] = LOCKED BYTE
+Table[4] = LOCKED WORD
+Table[5] = LOCKED WORD
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Size=2:LOCKED WORD Table[4] = (null) Table[5] = NONE
+----- Virtual Register Lock Table ----After UnLock----
+Table[0] = LOCKED BYTE
+Table[1] = LOCKED BYTE
+Table[2] = LOCKED BYTE
+Table[3] = LOCKED BYTE
+Table[4] = FREE
+Table[5] = FREE
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Emit STATEMENTS Node:136 Count:758 Line:40 Col:4
+
+CAct65RETURN::Process: Line:206 Col:0
+
+CAstNode::Process RETURN :616 Count:758 Line:206 Col:0
+----- Virtual Register Lock Table ----Before Lock----
+Table[0] = LOCKED BYTE
+Table[1] = LOCKED BYTE
+Table[2] = LOCKED BYTE
+Table[3] = LOCKED BYTE
+Table[4] = FREE
+Table[5] = FREE
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Back Fill VR23_4 @ 0x0004
+CVirtualReg::Lock Virtual Register ID=4 Name=VR23_4 Size=LOCKED BYTE
+----- Virtual Register Lock Table ----After Lock----
+Table[0] = LOCKED BYTE
+Table[1] = LOCKED BYTE
+Table[2] = LOCKED BYTE
+Table[3] = LOCKED BYTE
+Table[4] = LOCKED BYTE
+Table[5] = FREE
+Table[6] = FREE
+Table[7] = FREE
+Table[8] = FREE
+Table[9] = FREE
+Table[10] = FREE
+Table[11] = FREE
+Table[12] = FREE
+Table[13] = FREE
+Table[14] = FREE
+Table[15] = FREE
+Emit RETURN Node:616 Count:759 Line:206 Col:0
+Emit STATEMENTS Node:136 Count:760 Line:40 Col:4
+
+************************** ENTER CAct65BODY::EmitExit: Line:28 Col:14 ***********************************
+
+Emit Body Node:101 Count:761 Line:28 Col:14
+
+************************** ENTER CAct65BODY::EmitExit: Line:28 Col:14 ***********************************
+
+
+************************** EXIT CAct65BODY::Process: Line:28 Col:14 ***********************************
+
+Emit IRQ-PROC Node:100 Count:762 Line:28 Col:14
+Emit MODULE Node:2 Count:763 Line:3 Col:3
+CAstNode::Process MODULE :617 Count:763 Line:207 Col:4 Child:CHAR:618 Next:CARD:621
+CAstNode::Process CHAR :618 Count:763 Line:207 Col:8 Child:GLOBAL VAR:619 Next:GLOBAL VAR:620
+CAstNode::Process GLOBAL VAR :619 Count:763 Line:207 Col:8
+Emit GLOBAL VAR Node:619 Count:764 Line:207 Col:8
+CAstNode::Process GLOBAL VAR :620 Count:764 Line:207 Col:0
+Emit GLOBAL VAR Node:620 Count:765 Line:207 Col:0
+Emit CHAR Node:618 Count:766 Line:207 Col:8 Child Symbol:xyx Next Symbol:yxy
+CAstNode::Process CARD :621 Count:766 Line:208 Col:8 Child:GLOBAL VAR:622 Next:GLOBAL VAR:623
+CAstNode::Process GLOBAL VAR :622 Count:766 Line:208 Col:8
+Emit GLOBAL VAR Node:622 Count:767 Line:208 Col:8
+CAstNode::Process GLOBAL VAR :623 Count:767 Line:208 Col:12
+Emit GLOBAL VAR Node:623 Count:768 Line:208 Col:12
+Emit CARD Node:621 Count:769 Line:208 Col:8 Child Symbol:one Next Symbol:two
+CAstNode::Process GLOBAL VAR :624 Count:769 Line:208 Col:0
+Emit GLOBAL VAR Node:624 Count:770 Line:208 Col:0
+Emit CARD Node:621 Count:771 Line:208 Col:8 Child Symbol:one Next Symbol:three
+Emit MODULE Node:617 Count:772 Line:207 Col:4
+Emit ROOT Node:1 Count:773 Line:1 Col:0

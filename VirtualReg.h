@@ -11,9 +11,26 @@ class CVirtualReg
 	int m_BaseAddress;
 public:
 	enum RegStatus {
-		FREE,
-		LOCKED_BYTE,
-		LOCKED_WORD
+		FREE,				// 0
+		LOCKED_BYTE,		// 1
+		LOCKED_WORD,		// 2
+		END_OF_TABLE		// 3
+	};
+	struct RegStatusItem {
+		RegStatus m_Status;
+		const char* m_pName;
+		RegStatusItem(RegStatus S, const char* pN) {
+			m_Status = S;
+			m_pName = pN;
+		}
+		bool Is(RegStatus S) const { return (m_Status == S); }
+	};
+private:
+	inline static RegStatusItem RegStatusLUT[4] = {
+		{ RegStatus::FREE,"FREE" },
+		{ RegStatus::LOCKED_BYTE,"LOCKED BYTE" },
+		{ RegStatus::LOCKED_WORD,"LOCKED WORD" },
+		{ RegStatus::END_OF_TABLE,NULL}
 	};
 public:
 	//--------------------------------------
@@ -40,6 +57,7 @@ public:
 		int GetTableIndex() const { return m_TableIndex; }
 		CSymbol* GetSymbol() { return m_pSym; }
 		void SetSymbol(CSymbol * pSym) { m_pSym = pSym; }
+		const char* GetStatusName();
 	};
 	//------------------------------------------
 	// VirtualRegister Pool Methods
@@ -50,4 +68,5 @@ public:
 	bool Create(int RHeapSize, CSection* pSection);
 	CValue* Lock(RegStatus size, CChain* pTC = 0);
 	bool UnLock(CValue* pVReg);
+	void DumpLockTable(FILE* pOut, const char* pTitle = nullptr);
 };

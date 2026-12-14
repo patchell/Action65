@@ -105,7 +105,7 @@ public:
 	int Print(char* pSO, int l, int Indent = 0, const char* s = 0);
 	void SetSymbol(CSymbol* pSym);
 	CReg* GetRegister() { return m_pReg; }
-	CVirtualReg::VREG* GetVirtualReg() { return m_pVirtualReg; }
+	CVirtualReg::VREG* CVirtualReg() { return m_pVirtualReg; }
 	CSymbol* GetSymbol();
 	CChainTypeSpec* GetTypeChain();
 	void SetTypeChain(CChain* pTC);

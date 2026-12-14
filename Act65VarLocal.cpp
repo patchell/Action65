@@ -139,7 +139,7 @@ CValue* CAct65VarLocal::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmit
 				"%s*CAct65VarLocal::Emit* Node:%d+%s: Object Size %d\n",
 				pIndentStr,
 				GetID(),
-				pVc->GetName() ? pVn->GetName() : "<unnamed>",
+				pVc->GetName() ? pVc->GetName() : "<unnamed>",
 				ObjectSize
 			);
 		}

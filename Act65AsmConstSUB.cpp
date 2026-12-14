@@ -18,19 +18,27 @@ bool CAct65AsmConstSUB::Create(CBin * pSym, CSection * pSec)
 
 CValue* CAct65AsmConstSUB::Process(SAuxEmitInfo* pAuxInfo)
 {
-	return nullptr;
+	CValue* pResultValue = 0;
+	pResultValue = CAstNode::Process(pAuxInfo);
+	return pResultValue;
 }
 
 int CAct65AsmConstSUB::Print(char* s, int Strlen, int Indent, const char* pAuxStr, bool* pbNextFlag)
 {
-	return 0;
+	int l = 0;
+
+	l = CAstNode::Print(s, Strlen, Indent, pAuxStr, pbNextFlag);
+	return l;
 }
 
 void CAct65AsmConstSUB::PrintNode(FILE* pOut, int Indent, bool* pbNextFlag)
-{}
+{
+	CAstNode::PrintNode(pOut, Indent, pbNextFlag);
+}
 
 CValue* CAct65AsmConstSUB::EmitExit(CValue * pVc, CValue * pVn, CValue * pVr, SAuxEmitInfo * pAuxInfo)
 {
+	CAstNode::EmitExit(pVc, pVn, pVr, pAuxInfo);
 	return nullptr;
 }
 

@@ -1437,15 +1437,16 @@ CAstNode* CParser::Run()
 		pRoot->SetChild(pN);
 		GetSymTab()->PrintTable(LogFile());
 		GetAstTree()->Print(LogFile());
-		CActionApp::Act()->Exit(EXITCODE_SUCCESS);
 		//----------------------------------------------------------------
 		NextPass();	// AST optimization
 		fprintf(stderr, "Optimize Abstract Syntax Tree\n");
+		fflush(CActionApp::Act()->LogFile());
 //		GetAstTree()->Optimize();
 //		GetAstTree()->Print(LogFile());
 		NextPass();	// Generate Code
 		fprintf(stderr, "Generate Code\n");
 		GetAstTree()->Process(NULL);	//generate code
+		CActionApp::Act()->Exit(EXITCODE_SUCCESS);
 		//----------------------------------------------------------------
 		NextPass();	//Generate Listing
 		fprintf(stderr, "Generate Listing\n");
