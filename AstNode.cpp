@@ -15,7 +15,7 @@ CAstNode::CAstNode()
 	m_pValue = 0;
 	m_pHead = 0;
 	m_pTail = 0;
-	m_pSection = (CSection*)GetParser()->GetSymTab()->FindSymbol("NONE", CBin::BinType::SECTION, CBin::IdentScope::NONE);
+	m_pSection = (CSection*)GetParser()->GetSymTab()->FindSymbol("NONE", CBin::BinType::SECTION, TypeSpec::NONE);
 	m_Line = CActionApp::Act()->GetParser()->GetLexer()->GetLineNumber();
 	m_Column = CActionApp::Act()->GetParser()->GetLexer()->GetColumn();
 	m_pChildValue = 0;
@@ -36,7 +36,7 @@ CAstNode::CAstNode(const char* pName, NodeType NT)
 	m_pValue = 0;
 	m_pHead = 0;
 	m_pTail = 0;
-	m_pSection = (CSection*)GetParser()->GetSymTab()->FindSymbol("NONE", CBin::BinType::SECTION, CBin::IdentScope::NONE);
+	m_pSection = (CSection*)GetParser()->GetSymTab()->FindSymbol("NONE", CBin::BinType::SECTION, TypeSpec::NONE);
 	m_Line = GetParser()->GetLexer()->GetLineNumber();
 	m_Column = GetParser()->GetLexer()->GetColumn();
 }
@@ -165,11 +165,6 @@ CValue* CAstNode::Process(SAuxEmitInfo* pAuxInfo)
 	NodeType NT = GetNodeType();
 	int Iteration = 0;
 	int ID = GetID();
-
-	if (ID == 64 ||ID == 65)
-	{
-		printf("Bad Node Break Point\n");
-	}
 
 	Log(CActionApp::Act()->LogFile(), pAuxInfo);
 
@@ -398,6 +393,34 @@ CAstNode* CAstNode::SetChild(CAstNode* pAN)
 	return this;
 }
 
+bool CAstNode::SetSymbol(CSymbol* pSym)
+{
+	bool rV = true;
+
+	if (pSym == nullptr)
+	{
+		fprintf(
+			CActionApp::Act()->LogFile(),
+			"CAstNode::SetSymbol: Symbol is NULL\n"
+		);
+	}
+	if (m_pValue)
+		m_pValue->SetSymbol(pSym);
+	else
+	{
+		CreateValue(pSym);
+	}
+	return rV;
+}
+
+CBin* CAstNode::GetSymbol()
+{
+	CBin* pSym = 0;
+
+	if (m_pValue)
+		pSym = m_pValue->GetSymbol();
+	return pSym;
+}
 
 CAstNode* CAstNode::AddToNext(CAstNode* pNode)
 {

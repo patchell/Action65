@@ -36,7 +36,7 @@ void CAct65AsmOperand::PrintNode(FILE* pOut, int Indent, bool* pbNextFlag)
 CValue* CAct65AsmOperand::EmitExit(CValue * pVc, CValue * pVn, CValue * pVr, SAuxEmitInfo * pAuxInfo)
 {
 	CAstNode::EmitExit(pVc, pVn, pVr, pAuxInfo);
-	return nullptr;
+	return pVc;
 }
 
 bool CAct65AsmOperand::EmitEntry(CAstNode* pChildNode, SAuxEmitInfo* pAuxInfo, CValue** ppValue)

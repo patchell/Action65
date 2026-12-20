@@ -1,6 +1,6 @@
 #pragma once
 
-constexpr auto VALUE_LUT_DIM = 9;
+constexpr auto VALUE_LUT_DIM = 18;
 class CChainTypeSpec;
 
 class CReg;
@@ -25,16 +25,27 @@ public:
 		NONE,
 		CONSTANT,
 		SYMBOL,
-		REG,
+		AREG,		// Accumulator Register
+		DREG,		// Direct Page Register
+		SREG,		// Stack Pointer Register
+		XREG,		// X Index Register
+		YREG,		// Y Index Register
+		PREG,		// Processor Status Register
 		VIRTUAL_REGISTER,
 		STRING,
 		CSTRING,	// "C" string
 		ASTRING,	// ACTION! String
-		ADDRESS_OF	// Address of a Symbol
+		ADDRESS_OF,	// Address of a Symbol
+		LOCAL_LABEL,
+		GLOBAL_LABEL
 	};
 	struct CValueTypeItem {
 		ValueType m_Type;
 		const char* m_pName;
+		CValueTypeItem() {
+			m_Type = ValueType::NONE;
+			m_pName = 0;
+		}
 		CValueTypeItem(ValueType Vt, const char* pN) {
 			m_Type = Vt;
 			m_pName = pN;
@@ -62,12 +73,19 @@ private:
 		{ValueType::NONE,"NONE"},
 		{ValueType::CONSTANT,"CONSTANT"},
 		{ValueType::SYMBOL,"SYMBOL"},
-		{ ValueType::REG,"REGISTER" },
+		{ ValueType::AREG,"A REGISTER" },
+		{ ValueType::DREG,"D REGISTER" },
+		{ ValueType::SREG,"STACK POINTER" },
+		{ ValueType::XREG,"X REGISTER" },
+		{ ValueType::YREG,"Y REGISTER" },
+		{ ValueType::PREG,"PROCESSOR STATUS REGISTER" },
 		{ ValueType::VIRTUAL_REGISTER,"VIRTUAL REGISTER" },
 		{ ValueType::STRING,"STRING" },
 		{ ValueType::CSTRING,"C STRING" },
 		{ ValueType::ASTRING,"Act STRING" },
-		{ ValueType::ADDRESS_OF,"Address Of" }
+		{ ValueType::ADDRESS_OF,"Address Of" },
+		{ ValueType::LOCAL_LABEL,"Local Label" },
+		{ ValueType::GLOBAL_LABEL,"Global Label" }
 	};
 	inline static UpperLowerItem UpperLowerLUT[3] = {
 		{UpperLower::NONE,"NONE"},
@@ -91,6 +109,8 @@ private:
 	CReg* m_pReg;
 	CVirtualReg::VREG* m_pVirtualReg;
 	CChainTypeSpec m_AltTypeChain;
+	CValue* m_pIndexValue;	// This is used for ARRAY indexing
+	AdrModeType m_AdrMode;
 public:
 	CValue();
 	virtual ~CValue();
@@ -102,6 +122,7 @@ public:
     bool Create(CReg* pReg);
 	CValue* Copy();
 	void Copy(CValue* pV);
+	void Print(FILE* pOut, int Indent = 0);
 	int Print(char* pSO, int l, int Indent = 0, const char* s = 0);
 	void SetSymbol(CSymbol* pSym);
 	CReg* GetRegister() { return m_pReg; }
@@ -140,5 +161,9 @@ public:
 	void SetResolved(bool bRes);
 	void BackFillUnresolved();
 	AdrModeType GuessAddressingMode();
+	void SetIndexValue(CValue* pV) { m_pIndexValue = pV; }
+	CValue* GetIndexValue() { return m_pIndexValue; }
+	AdrModeType GetAdrMode() { return m_AdrMode; }
+	void SetAdrMode(AdrModeType AM) { m_AdrMode = AM; }
 };
 

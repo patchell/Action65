@@ -51,8 +51,11 @@ void CAct65AsmXREG::PrintNode(FILE* pOut, int Indent, bool* pbNextFlag)
 
 CValue* CAct65AsmXREG::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmitInfo* pAuxInfo)
 {
+	CValue* pXRegValue = GetValue();
+
 	CAstNode::EmitExit(pVc, pVn, pVr, pAuxInfo);
-    return nullptr;
+	
+    return pXRegValue;
 }
 
 bool CAct65AsmXREG::EmitEntry(CAstNode* pChildNode, SAuxEmitInfo* pAuxInfo, CValue** ppValue)

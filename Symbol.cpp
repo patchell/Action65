@@ -20,7 +20,7 @@ bool CSymbol::Create()
 	return m_TypeChain.Create();
 }
 
-bool CSymbol::Compare(const char* name, BinType Type, CBin::IdentScope scope)
+bool CSymbol::Compare(const char* name, BinType Type, TypeSpec scope)
 {
 	bool rV = false;
 
@@ -28,7 +28,7 @@ bool CSymbol::Compare(const char* name, BinType Type, CBin::IdentScope scope)
 	{
 		if ((Type == BinType::ANY) || (GetType() == Type))
 		{
-			if ((scope == CBin::IdentScope::NONE) || (GetScope() == scope))
+			if ((scope == TypeSpec::NONE) || (GetScope() == scope))
 			{
 				rV = true;
 			}
@@ -98,6 +98,11 @@ void CSymbol::BackFillUnresolved()
 	//SetResolved();
 }
 
+TypeSpec CSymbol::GetScope()
+{
+	return GetTypeChain()->GetScope();
+}
+
 bool CSymbol::CreatePrivateSymTab(int Size)
 {
 	bool rV = false;
@@ -105,7 +110,7 @@ bool CSymbol::CreatePrivateSymTab(int Size)
 	if (!m_pSymTab)
 	{
 		m_pSymTab = new CSymTab;
-		rV = m_pSymTab->Create(Size);
+		rV = m_pSymTab->Create(Size, "Symbol PRIVATE Sym Table");
 	}
 	return rV;
 }
@@ -133,7 +138,7 @@ int CSymbol::Print(
 	char* pIndentString = 0;
 	static int Recursions = 0;
 	CSymbol* pSym = 0;
-
+ 
 	++Recursions;		//keep track of recursion depth
 	pIndentString = new char[256];	
 	CActionApp::Act()->IndentString(pIndentString, 256, Indent + 2, ' ');
@@ -155,7 +160,12 @@ int CSymbol::Print(
 	else if (GetName())
 	{
 		size = l - ls;
-		ls += sprintf_s(&pSO[ls], size, "%s%s: ", pIndentString, GetName());
+		ls += sprintf_s(&pSO[ls], size, 
+			"%s\'%s\': SymTab \'%s\' ", 
+			pIndentString, 
+			GetName(), 
+			GetParentSymTab() ? GetParentSymTab()->GetName() : "NULL"
+		);
 	}
 	size = l - ls;
 	ls += sprintf_s(&pSO[ls],size, "%sAddress = $%04lx\n",

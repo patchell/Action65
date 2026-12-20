@@ -109,6 +109,13 @@
 //
 // Version 0.0.19 Nov 21, 2026
 // Rewrote the WhileStmt grammar
+//
+// Version 0.0.20 Dec 16, 2026
+// Removed LOCAL_LABEL and GLOBAL_LABEL 
+// tokens from the grammar.
+// Removed the parsing for LABELs 
+// from the LEXER and moved it to
+// the parser. 
 //----------------------------------
 
 TERMINALS
@@ -116,8 +123,6 @@ TERMINALS
 	"VAR_LOCAL",
 	"VAR_GLOBAL",
 	"VAR_PARAM",
-	"LOCAL_LABEL",
-	"GLOBAL_LABEL",
 	"LABEL",
 	"CHAR_CONSTANT",
 	"NUMBER",
@@ -961,10 +966,25 @@ AsmStmts_1		-> 'ADC'  Operand  OptLabel AsmStmts_1 //ALU Opcodes
 				-> .
 				;
 
-OptLabel		-> 'LOCAL_LABEL' OptLabel
-				-> 'GLOBAL_LABEL' OptLabel
+
+//------------------------------------------
+// Labels
+// <symbol>:	Global Label
+// :<symbol>	Local Label
+//------------------------------------------
+OptLabel		-> LocalLabel GlobalLabel_1;
+GlobalLabel_1	-> ':' 
 				-> .
 				;
+
+LocalLabel		-> ':' LocalLabel
+				-> Label
+				;
+
+Label			-> IDENT
+				-> .
+				;
+
 
 //------------------------------------------
 // Operand (addressing modes)
@@ -1126,8 +1146,6 @@ BaseAsmConstant		-> 'NUMBER'
 					-> 'CHAR_CONSTANT'
 					-> '*'				//current location counter
 					-> 'LABEL'
-					-> 'LOCAL_LABEL'
-					-> 'GLOBAL_LABEL'
 					-> 'IDENT'
 					-> 'FUNC_IDENT'
 					-> 'PROC_IDENT'

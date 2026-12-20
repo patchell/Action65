@@ -9,7 +9,7 @@ bool CChainTypeSpec::Create()
 	return CChain::Create();
 }
 
-bool CChainTypeSpec::Is(CChainTypeSpecItem::Spec Type)
+bool CChainTypeSpec::Is(TypeSpec Type)
 {
 	bool rV = false;
 	CChainItem* pItem = GetHead();
@@ -42,23 +42,33 @@ bool CChainTypeSpec::IsFundamentalType()
 	return rV;
 }
 
-CChainTypeSpecItem::Spec CChainTypeSpec::GetScope()
+TypeSpec CChainTypeSpec::GetScope()
 {
+	//------------------------------------------
+	// The Scope is the first Item in the chain.
+	// Or, at least, it had better be.
+	//------------------------------------------
 	CChainTypeSpecItem* pItem = (CChainTypeSpecItem*)GetHead();
-	CChainTypeSpecItem::Spec rV = CChainTypeSpecItem::Spec::NONE;
+	TypeSpec rV = TypeSpec::NONE;
 
 	if (pItem)
 	{
 		if (pItem->IsScopeType())
 			rV = pItem->GetSpec();
+		else
+			fprintf(
+				CActionApp::Act()->LogFile(),
+				"Error: Type Chain does not start with a Scope Type, It is actuall \'%s\'\n",
+				CChainTypeSpecItem::Types::FindName(pItem->GetSpec())
+			); 
 	}
 	return rV;
 }
 
-CChainTypeSpecItem::Spec CChainTypeSpec::GetFundSpec()
+TypeSpec CChainTypeSpec::GetFundSpec()
 {
 	CChainTypeSpecItem* pItem = (CChainTypeSpecItem*)GetHead();
-	CChainTypeSpecItem::Spec rV = CChainTypeSpecItem::Spec::NONE;
+	TypeSpec rV = TypeSpec::NONE;
 
 	if (pItem)
 	{
@@ -78,25 +88,25 @@ int CChainTypeSpec::SizeOf()
 	{
 		switch(pItem->GetSpec())
 		{
-		case CChainTypeSpecItem::Spec::BYTE:
-		case CChainTypeSpecItem::Spec::CHAR:
-		case CChainTypeSpecItem::Spec::BOOL:
+		case TypeSpec::BYTE:
+		case TypeSpec::CHAR:
+		case TypeSpec::BOOL:
 			if (Size < 1 )
 				Size = 1;
 			break;
-		case CChainTypeSpecItem::Spec::INT:
-		case CChainTypeSpecItem::Spec::CARD:
-		case CChainTypeSpecItem::Spec::POINTER:
+		case TypeSpec::INT:
+		case TypeSpec::CARD:
+		case TypeSpec::POINTER:
 			if (Size < 2)
 				Size = 2;
 			break;
-		case CChainTypeSpecItem::Spec::ARRAY:
+		case TypeSpec::ARRAY:
 			if (Size < 2)
 				Size = 2;
 			break;
-		case CChainTypeSpecItem::Spec::TYPEDEF:
+		case TypeSpec::TYPEDEF:
 			break;
-		case CChainTypeSpecItem::Spec::CONST:
+		case TypeSpec::CONST:
 			break;
 		}
 		pItem = (CChainTypeSpecItem*)pItem->GetNext();

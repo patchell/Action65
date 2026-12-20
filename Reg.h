@@ -1,16 +1,18 @@
 #pragma once
 
+constexpr auto REG_LUT_DIM = 7;
 
 class CReg
 {
 public:
 	enum class RegType {
 		NONE,
-		A,
-		X,
-		Y,
-		S,
-		P
+		A,	//accumulator
+		X,	//X index register
+		Y,	//Y index register
+		S,	//stack pointer
+		P,	//processor status
+		D	//direct page register
 	};
 private:
 	struct RegTypeItem
@@ -19,13 +21,14 @@ private:
 		const char* m_pName;
 		const char* GetRegName(RegType Reg);
 	};
-	inline static RegTypeItem RegTypeLUT[] = {
+	inline static RegTypeItem RegTypeLUT[REG_LUT_DIM] = {
 		{RegType::NONE,"NONE"},
 		{RegType::A,".A"},
 		{RegType::X,".X"},
 		{RegType::Y,".Y"},
 		{RegType::S,".S"},
-		{RegType::P,".P"}
+		{RegType::P,".P"},
+		{RegType::D,".D"}
 	};
 	bool m_InUse;
 	RegType m_Type;

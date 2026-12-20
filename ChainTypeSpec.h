@@ -6,8 +6,22 @@ public:
 	CChainTypeSpec();
 	virtual ~CChainTypeSpec() {}
 	bool Create();
-	bool Is(CChainTypeSpecItem::Spec Type);
+	bool Is(TypeSpec Type);
 	bool IsFundamentalType();
+	bool IsByte() {
+		return Is(TypeSpec::BYTE) || 
+			Is(TypeSpec::CHAR) ||
+			Is(TypeSpec::BOOL
+			);
+	}
+	bool IsWord() {
+		return Is(TypeSpec::INT) ||
+			Is(TypeSpec::CARD) || 
+			Is(TypeSpec::POINTER);
+	}
+	TypeSpec GetScope();
+	TypeSpec GetFundSpec();
+	int SizeOf();
 	bool MoveTypeChain(CChain* pC) {
 		bool rV = false;
 
@@ -21,21 +35,6 @@ public:
 		}
 		return rV;
 	}
-	bool IsByte() {
-		return Is(CChainTypeSpecItem::Spec::BYTE) || 
-			Is(CChainTypeSpecItem::Spec::CHAR) ||
-			Is(CChainTypeSpecItem::Spec::BOOL
-			);
-	}
-	bool IsWord() {
-		return Is(CChainTypeSpecItem::Spec::INT) ||
-			Is(CChainTypeSpecItem::Spec::CARD) || 
-			Is(CChainTypeSpecItem::Spec::POINTER
-		);
-	}
-	CChainTypeSpecItem::Spec GetScope();
-	CChainTypeSpecItem::Spec GetFundSpec();
-	int SizeOf();
 	//------------------------------------------
 	// Pure Virtual Methods
 	//------------------------------------------

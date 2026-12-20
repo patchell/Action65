@@ -71,7 +71,6 @@ CValue* CAct65BODY::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmitInfo
 	pInst = new CInstruction;
 	pInst->GenInstruction(
 		Token::PHA, 
-		AdrModeType::IMPLIED, 
 		0, // operand
 		pLabelVal
 	);
@@ -80,7 +79,6 @@ CValue* CAct65BODY::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmitInfo
 	pInst = new CInstruction;
 	pInst->GenInstruction(
 		Token::TXA, 
-		AdrModeType::IMPLIED, 
 		0,	// Operand
 		0	// Label
 	);
@@ -89,7 +87,6 @@ CValue* CAct65BODY::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmitInfo
 	pInst = new CInstruction;
 	pInst->GenInstruction(
 		Token::PHA, 
-		AdrModeType::IMPLIED, 
 		0,	// Operand
 		0	// Label
 	);
@@ -98,7 +95,6 @@ CValue* CAct65BODY::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmitInfo
 	pInst = new CInstruction;
 	pInst->GenInstruction(
 		Token::TYA, 
-		AdrModeType::IMPLIED, 
 		0,	// Operand
 		0	// Label
 	);
@@ -107,7 +103,6 @@ CValue* CAct65BODY::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmitInfo
 	pInst = new CInstruction;
 	pInst->GenInstruction(
 		Token::PHA, 
-		AdrModeType::IMPLIED, 
 		0,	// Operand
 		0	// Label
 	);

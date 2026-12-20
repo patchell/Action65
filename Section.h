@@ -299,7 +299,7 @@ private:
 		{"GLOBALS", 0, 0x100, SectionMode::MODE_READ_WRITE, SectionAddressSize::ADDRESSSIZE_WORD, SectionKinds::GLOBALS},
 		{"PAGEZERO", 0, 0x00F0, SectionMode::MODE_READ_WRITE, SectionAddressSize::ADDRESSSIZE_ZEROPAGE, SectionKinds::PAGE_ZERO},
 		{"STACK", 0, 0x0100, SectionMode::MODE_READ_WRITE, SectionAddressSize::ADDRESSSIZE_WORD, SectionKinds::STACK},
-		{"LOCAL", 0, 0x100, SectionMode::MODE_READ_WRITE, SectionAddressSize::ADDRESSSIZE_WORD, SectionKinds::LOCALS},
+		{"LOCALS", 0, 0x100, SectionMode::MODE_READ_WRITE, SectionAddressSize::ADDRESSSIZE_WORD, SectionKinds::LOCALS},
 		{ "PARAMS", 0, 0x20, SectionMode::MODE_READ_WRITE, SectionAddressSize::ADDRESSSIZE_WORD, SectionKinds::PARAMS },
 		{"VECTOR", 0, 6, SectionMode::MODE_READ_WRITE, SectionAddressSize::ADDRESSSIZE_WORD, SectionKinds::VECTOR},
 		{"VREG", 0, 0x0010, SectionMode::MODE_READ_WRITE, SectionAddressSize::ADDRESSSIZE_ZEROPAGE, SectionKinds::VREG},
@@ -329,7 +329,7 @@ public:
 	CSection();
 	virtual ~CSection();
 	bool Create(CSettings* pSettings);
-	virtual bool Compare(const char* name, BinType Type, CBin::IdentScope scope);
+	virtual bool Compare(const char* name, BinType Type, TypeSpec scope);
 	CSection* GetNextSection() { return m_pNextSection; }
 	void SetNextSection(CSection* pN) { m_pNextSection = pN; }
 	CSection* GetPrevSection() { return m_pPrevSection; }

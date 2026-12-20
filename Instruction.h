@@ -21,9 +21,9 @@ public:
 		m_pLabel = 0;
 		m_pOperand = 0;
 	}
+	bool IsImpliedAdrMode(Token OpToken);
 	bool GenInstruction(
 		Token OpToken,
-		AdrModeType AdrMode,	// Addressing mode
 		CValue* pOperand,	// instruction operand
 		CValue* pLabel	// Location label
 	);
@@ -45,7 +45,7 @@ public:
 	void SetLabel(CValue* pL) { m_pLabel = pL; }
 	void SetAdrMode(AdrModeType AM) { m_AdrMode = AM; }
 	void SetKeyWord(KeyWord* pKW) { m_pKeyWord = pKW; }
-	void SetNumBytes(int n) { m_numBytes = n; }
+	void SetNumBytes(int n);
 	void SetData(int i, char d) {
 		if (i >= 0 && i < 3)
 			m_Data[i] = d;

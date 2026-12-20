@@ -39,8 +39,84 @@ void CAct65AsmAbsoluteAdrMode::PrintNode(FILE* pOut, int Indent, bool* pbNextFla
 
 CValue* CAct65AsmAbsoluteAdrMode::EmitExit(CValue * pVc, CValue * pVn, CValue * pVr, SAuxEmitInfo * pAuxInfo)
 {
+	//------------------------------------------------
+	// pVc is the child value, which can be:
+	//	1. A Label.  That label can have a child
+	//	that is an index register.  If that is so,
+	//	then <Value>.GetIndexValue() will return the
+	// index register value.
+	//------------------------------------------------
+	CAstNode* pIndexRegNode = 0;
+	CValue::ValueType vChildValueType = CValue::ValueType::NONE;
+	bool bPageZero = false;
+
 	CAstNode::EmitExit(pVc, pVn, pVr, pAuxInfo);
-	return nullptr;
+	if (pVc)
+	{
+		pVc->Print(CActionApp::Act()->LogFile(), 0);
+		vChildValueType = pVc->GetValueType();
+		bPageZero = pVc->IsPageZero();
+		switch (vChildValueType)
+		{
+		case CValue::ValueType::GLOBAL_LABEL:
+		case CValue::ValueType::LOCAL_LABEL:
+		case CValue::ValueType::CONSTANT:
+		case CValue::ValueType::SYMBOL:
+			if (pVc->GetIndexValue())
+			{
+				switch (pVc->GetIndexValue()->GetValueType())
+				{
+				case CValue::ValueType::XREG:
+					if (bPageZero)
+						pVc->SetAdrMode(AdrModeType::ZERO_PAGE_X_ADR);
+					else
+						pVc->SetAdrMode(AdrModeType::ABSOLUTE_X_ADR);
+					break;
+				case CValue::ValueType::YREG:
+					if (bPageZero)
+						pVc->SetAdrMode(AdrModeType::ZERO_PAGE_Y_ADR);
+					else
+						pVc->SetAdrMode(AdrModeType::ABSOLUTE_Y_ADR);
+					break;
+				default:
+					if(bPageZero)
+						pVc->SetAdrMode(AdrModeType::ZERO_PAGE_ADR);
+					else
+						pVc->SetAdrMode(AdrModeType::ABSOLUTE_ADR);
+					break;
+				}
+			}
+			else
+			{
+				if (bPageZero)
+					pVc->SetAdrMode(AdrModeType::ZERO_PAGE_ADR);
+				else
+					pVc->SetAdrMode(AdrModeType::ABSOLUTE_ADR);
+
+			}
+			break;
+		default:
+			fprintf(
+				CActionApp::Act()->LogFile(),
+				"CAct65AsmAbsoluteAdrMode::EmitExit:Node ID %d %s Invalid child value type:%d\n",
+				GetID(),
+				pVc->GetSymbol() ? pVc->GetSymbol()->GetName() : "(NULL)",
+				vChildValueType
+			);
+			break;
+		}
+	}
+	else
+	{
+		fprintf(
+			CActionApp::Act()->LogFile(),
+			"CAct65AsmAbsoluteAdrMode::EmitExit:Node ID %d %s Cchild value type:%d\n",
+			GetID(),
+			pVc->GetSymbol() ? pVc->GetSymbol()->GetName() : "(NULL)",
+			vChildValueType
+		);
+	}
+	return pVc;
 }
 
 bool CAct65AsmAbsoluteAdrMode::EmitEntry(CAstNode* pChildNode, SAuxEmitInfo* pAuxInfo, CValue** ppValue)

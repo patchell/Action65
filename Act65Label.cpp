@@ -12,6 +12,14 @@ CAct65Label::~CAct65Label()
 bool CAct65Label::Create(CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
+	if (pSym == nullptr)
+	{
+		fprintf(
+			CActionApp::Act()->LogFile(),
+			"CAct65Label::Create: Symbol is NULL\n"
+		);
+		CActionApp::Act()->Exit(EXITCODE_INTERNAL_ERROR);
+	}
 	rV = CAstNode::Create(pSym, pSec);
 	return rV;
 }
@@ -35,6 +43,15 @@ int CAct65Label::Print(char* s, int Strlen, int Indent, const char* pAuxStr	, bo
 	l = CAstNode::Print(s, Strlen, Indent, pAuxStr, pbNextFlag);
 	Size = Strlen - l;
 	pSym = (CSymbol*)GetSymbol();
+
+	if(!pSym)
+	{
+		fprintf(
+			CActionApp::Act()->LogFile(), 
+			"CAct65Label::Print: Symbol is NULL\n"
+		);
+		CActionApp::Act()->Exit(EXITCODE_INTERNAL_ERROR);
+	}
 	l += sprintf_s(&s[l], Size, " \'%s\'", 
 		pSym->GetName()
 	);
@@ -61,10 +78,38 @@ int CAct65Label::Print(char* s, int Strlen, int Indent, const char* pAuxStr	, bo
 
 CValue* CAct65Label::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmitInfo* pAuxInfo)
 {
+	//--------------------------------------------------------------
+	// EmitExit is called when the parser has finished processing
+	// if there is a child value, it can be:
+	//	1. An Index Register
+	//--------------------------------------------------------------
 	CSection* pSection = GetSection();
+	CValue* pValue = GetValue();
 
 	CAstNode::EmitExit(pVc, pVn, pVr,pAuxInfo);
-	return nullptr;
+	pValue = GetValue();
+	if(pVc)
+	{
+		switch (pVc->GetValueType())
+		{
+		case CValue::ValueType::AREG:
+			break;
+		case CValue::ValueType::XREG:
+		case CValue::ValueType::YREG:
+			pValue->SetIndexValue(pVc);
+			break;
+		default:
+			fprintf(
+				CActionApp::Act()->LogFile(),
+				"CAct65Label::EmitExit: Invalid child value type:%d\n",
+				pVc->GetValueType()
+			);
+			CActionApp::Act()->Exit(EXITCODE_INTERNAL_ERROR);
+			break;
+		}
+	}
+	pValue->Print(CActionApp::Act()->LogFile(), 0);
+	return pValue;
 }
 
 bool CAct65Label::EmitEntry(CAstNode* pChildNode, SAuxEmitInfo* pAuxInfo, CValue** ppValue)

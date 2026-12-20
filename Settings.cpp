@@ -51,7 +51,7 @@ bool CSettings::Parser::Lexer::Create()
 				//----------------------------
 				m_pSymbolTable = new CSymTab();
 				if (m_pSymbolTable)
-					m_pSymbolTable->Create(11);
+					m_pSymbolTable->Create(11, "SETTINGS Sym Table");
 				if (CActionApp::Act()->LogFile())
 					fprintf(CActionApp::Act()->LogFile(), "File:%s has %d Bytes\n", 
 						CActionApp::Act()->GetSettingsFileName(), 

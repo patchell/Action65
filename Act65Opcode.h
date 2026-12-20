@@ -90,7 +90,7 @@ public:
 	void SetOperand(CValue* pOprnd) { 
 		CAstNode::SetValue(pOprnd);
 	}
-	AdrModeType GetAdrModeType() const { return m_AdressMode; }
+	AdrModeType GetAdrModeType();
 	void SetAdrModeType(AdrModeType AMT) { m_AdressMode = AMT; }
 	int GetByteCount() const { return m_ByteCount; }
 	void SetByteCount(int BC) { m_ByteCount = BC; }

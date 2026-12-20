@@ -109,7 +109,7 @@ public:
 		unsigned StartAddress, 
 		int Size
 	);
-	void Exit(int Err);
+	void Exit(int Err, const char* pMessage = nullptr);
 	//-----------------------------------------
 	// Access Stacks
 	//-----------------------------------------

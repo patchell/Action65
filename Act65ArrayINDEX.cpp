@@ -65,20 +65,15 @@ CValue* CAct65ArrayINDEX::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEm
 	{
 		switch (pVc->GetValueType())
 		{
-		case CValue::ValueType::REG:
-			switch (pVc->GetRegister()->GetType())
-			{
-			case CReg::RegType::A:
-				pOpCode = new CInstruction;
-				pOpCode->GenInstruction(Token::TAX, AdrModeType::IMPLIED, 0, pLabel);
-				GetSection()->AddInstruction(pOpCode);
-				pVc->GetRegister()->SetType(CReg::RegType::X);
-				break;
-			case CReg::RegType::X:
-				break;
-			case CReg::RegType::Y:
-				break;
-			}
+		case CValue::ValueType::AREG:
+			pOpCode = new CInstruction;
+			pOpCode->GenInstruction(Token::TAX, 0, pLabel);
+			GetSection()->AddInstruction(pOpCode);
+			pVc->GetRegister()->SetType(CReg::RegType::X);
+			break;
+		case CValue::ValueType::XREG:
+			break;
+		case CValue::ValueType::YREG:
 			break;
 		case CValue::ValueType::VIRTUAL_REGISTER:
 		case CValue::ValueType::SYMBOL:

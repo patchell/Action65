@@ -57,7 +57,6 @@ CValue* CAct65RETURN::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmitIn
 		pOpCode = new CInstruction();
 		pOpCode->GenInstruction(
 			Token::PLA, 
-			AdrModeType::IMPLIED, 
 			0, 
 			0
 		);
@@ -66,7 +65,6 @@ CValue* CAct65RETURN::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmitIn
 		pOpCode = new CInstruction();
 		pOpCode->GenInstruction(
 			Token::TAY,
-			AdrModeType::IMPLIED,
 			0,
 			0
 		);
@@ -75,7 +73,6 @@ CValue* CAct65RETURN::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmitIn
 		pOpCode = new CInstruction();
 		pOpCode->GenInstruction(
 			Token::PLA,
-			AdrModeType::IMPLIED,
 			0,
 			0
 		);
@@ -84,7 +81,6 @@ CValue* CAct65RETURN::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmitIn
 		pOpCode = new CInstruction();
 		pOpCode->GenInstruction(
 			Token::TAX,
-			AdrModeType::IMPLIED,
 			0,
 			0
 		);
@@ -93,7 +89,6 @@ CValue* CAct65RETURN::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmitIn
 		pOpCode = new CInstruction();
 		pOpCode->GenInstruction(
 			Token::PLA,
-			AdrModeType::IMPLIED,
 			0,
 			0
 		);
@@ -102,7 +97,6 @@ CValue* CAct65RETURN::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmitIn
 		pOpCode = new CInstruction();
 		pOpCode->GenInstruction(
 			Token::RTI,
-			AdrModeType::IMPLIED,
 			0,
 			0
 		);
@@ -116,7 +110,6 @@ CValue* CAct65RETURN::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmitIn
 		pOpCode = new CInstruction();
 		pOpCode->GenInstruction(
 			Token::RTS,
-			AdrModeType::IMPLIED,
 			0,
 			0
 		);

@@ -1,11 +1,14 @@
 #pragma once
 
 class CChain;
+class CSymTab;
 
 class CBin
 {
 	int m_ID;
 	inline static int m_IDcount = 0;
+	CSymTab* m_pParentSymTab;	// This is the parent symbol table
+
 public:
 	enum class SubList {
 		PARAMETERS,
@@ -18,7 +21,8 @@ public:
 		NEW_SYMBOL,
 		LABEL_GLOBAL,
 		LABEL_PRIVATE,
-		LABEL,
+		LABEL_UNRESOLVED,
+		LABEL_RESOLVED,
 		PROC,
 		FUNC,
 		IRQPROC,
@@ -27,12 +31,6 @@ public:
 		TYPE_DEF,
 		TYPE_FIELD,
 		VARIABLE
-	};
-	enum class IdentScope {
-		NONE,
-		GLOBAL,
-		LOCAL,
-		PARAMETER
 	};
 private:
 	struct SubListHeadTail {
@@ -70,7 +68,8 @@ private:
 		{IdentType::NEW_SYMBOL , "NEW SYMBOL"},
 		{IdentType::LABEL_GLOBAL , "Global LABEL"},
 		{IdentType::LABEL_PRIVATE , "Private LABEL"},
-		{IdentType::LABEL , "Unresolved LABEL"},
+		{IdentType::LABEL_UNRESOLVED , "Unresolved LABEL"},
+		{IdentType::LABEL_RESOLVED , "Resolved LABEL"},
 		{IdentType::PROC , "PROC"},
 		{IdentType::FUNC , "FUNC"},
 		{IdentType::SECTION , "SECTION"},
@@ -105,26 +104,6 @@ public:
 			m_pName = pName;
 		}
 	};
-	struct BinScopeItem
-	{
-		IdentScope m_Scope;
-		const char* m_pName;
-		BinScopeItem() {
-			m_Scope = IdentScope::NONE;
-			m_pName = 0;
-		}
-		BinScopeItem(IdentScope S, const char* pName) {
-			m_Scope = S;
-			m_pName = pName;
-		}
-	};
-	inline static BinScopeItem BinScopeLUT[] = {
-		{IdentScope::NONE,"ANY"},
-		{IdentScope::GLOBAL,"GLOBAL"},
-		{IdentScope::LOCAL,"LOCAL"},
-		{IdentScope::PARAMETER,"PARAMETER"},
-		{IdentScope(-1),0}
-	};
 private:
 	inline static BinTypeItem BinTypeLUT[] = {
 		{BinType::NONE,"NONE"},
@@ -148,13 +127,12 @@ private:
 	// Symbol Properties
 	//-------------------------------
 	char* m_pName;
-	IdentScope m_Scope;
 	BinType m_Type;
 	Token m_Token;
 	IdentType m_IdentType;
 public:
 	CBin() {
-		m_Scope = IdentScope::NONE;
+		m_pParentSymTab = 0;
 		m_Type = BinType::NONE;
 		m_Token = Token(0);
 		m_IdentType = IdentType::NEW_SYMBOL;
@@ -164,7 +142,7 @@ public:
 		m_ID = ++m_IDcount;
 	}
 	CBin(BinType type) {
-		m_Scope = IdentScope::NONE;
+		m_pParentSymTab = 0;
 		m_Type = type;
 		m_Token = Token::NONE;
 		m_IdentType = IdentType::NEW_SYMBOL;
@@ -206,15 +184,15 @@ public:
 	//----------- Compare Method -------------
 	// Used in searching table
 	//----------------------------------------
-	virtual bool Compare(const char* name, BinType Type = BinType::ANY, CBin::IdentScope scope = CBin::IdentScope::NONE) = 0;
+	virtual bool Compare(const char* name, BinType Type = BinType::ANY, TypeSpec scope = TypeSpec::NONE) = 0;
 	//---------------------------------------
 	BinType GetType() const { return m_Type; }
 	virtual unsigned GetAddress() const { return 0; }
 	virtual void SetAddress(unsigned A) {}
 	void SetToken(Token t) { m_Token = t; }
 	Token GetToken() const { return m_Token; }
-	IdentScope GetScope() const { return m_Scope; }
-	void SetScope(IdentScope S) { m_Scope = S; }
+	CSymTab* GetParentSymTab() { return m_pParentSymTab; }
+	void SetParentSymTab(CSymTab* pST) { m_pParentSymTab = pST; }
 	//------------------------------------------
 	virtual int Print(char* pSO, int l, int Indent, const char* s) = 0;
 	//------------------------------------------

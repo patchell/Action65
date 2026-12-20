@@ -42,6 +42,10 @@ bool CAct65Opcode::Create(CBin* pSym, CSection* pSec)
 CValue* CAct65Opcode::Process(SAuxEmitInfo* pAuxInfo)
 {
 	CValue* pResultValue = 0;
+	if (m_OpcodeToken == Token::STY)
+	{
+		printf("STY Instruction\n");
+	}
 	pResultValue = CAstNode::Process(pAuxInfo);
 	return pResultValue;
 }
@@ -62,17 +66,22 @@ void CAct65Opcode::PrintNode(FILE* pOut, int Indent, bool* pbNextFlag)
 
 CValue* CAct65Opcode::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmitInfo* pAuxInfo)
 {
+	//------------------------------------------------
+	// pVc will be the Operand Value
+	// pVn will be the label value, if any.
+	//------------------------------------------------
 	CSection* pSection = GetSection();
 	int size = 256;
 	int ls = 0;
 	int l = size;
 
 	CAstNode::EmitExit(pVc, pVn, pVr, pAuxInfo);
+
+	pVc->Print(CActionApp::Act()->LogFile(), 0);
 	m_pInstruction = new CInstruction();
 	m_pInstruction->GenInstruction(
 		GetOpCodeToken(),
-		GetAdrModeType(),
-		GetOperand(),
+		pVc,
 		m_pLabel
 	);
 	pSection->AddInstruction(m_pInstruction);
@@ -496,6 +505,18 @@ void CAct65Opcode::SetOpCodeToken(Token t)
 	m_pKeyWord = CActionApp::Act()->GetParser()->GetLexer()->FindKeyword(GetOpCodeToken());
 }
 
+AdrModeType CAct65Opcode::GetAdrModeType() 
+{
+	AdrModeType AddressMode = AdrModeType::NA;
+	CValue* pVal = GetValue();
+
+	if (pVal)
+	{
+		AddressMode = pVal->GetAdrMode();
+	}
+	return AddressMode;
+}
+
 int CAct65Opcode::ToString(char* s, int Size)
 {
 	int l = 0;
@@ -507,7 +528,7 @@ int CAct65Opcode::ToString(char* s, int Size)
 		SZ = Size - l;
 		l += sprintf_s(&s[l], SZ, ":%s%c ",
 			GetLabel()->GetName(),
-			(GetLabel()->GetSymbol()->GetScope() == CBin::IdentScope::LOCAL) ? ':' : ' '
+			(GetLabel()->GetSymbol()->GetScope() == TypeSpec::LOCAL_SCOPE) ? ':' : ' '
 		);
 	}
 	SZ = Size - l;

@@ -2,7 +2,7 @@
 
 CChainTypeSpecItem::CChainTypeSpecItem() :CChainItem(CChainItem::ChainItemType::TYPESPEC)
 {
-	m_SpecType = Spec::NONE;
+	m_SpecType = TypeSpec::NONE;
 }
 
 CChainTypeSpecItem::~CChainTypeSpecItem()
@@ -40,11 +40,11 @@ bool CChainTypeSpecItem::IsFundamentalType()
 
 	switch (m_SpecType)
 	{
-	case Spec::BOOL:
-	case Spec::BYTE:
-	case Spec::CARD:
-	case Spec::CHAR:
-	case Spec::INT:
+	case TypeSpec::BOOL:
+	case TypeSpec::BYTE:
+	case TypeSpec::CARD:
+	case TypeSpec::CHAR:
+	case TypeSpec::INT:
 		rV = true;
 		break;
 	}
@@ -57,21 +57,21 @@ bool CChainTypeSpecItem::IsScopeType()
 
 	switch (m_SpecType)
 	{
-	case Spec::PROC_SCOPE:
-	case Spec::FUNC_SCOPE:
-	case Spec::INTERRUPT_SCOPE:
-	case Spec::LOCAL_SCOPE:
-	case Spec::GLOBAL_SCOPE:
-	case Spec::TYPE_FIELD:
+	case TypeSpec::PROC_SCOPE:
+	case TypeSpec::FUNC_SCOPE:
+	case TypeSpec::INTERRUPT_SCOPE:
+	case TypeSpec::LOCAL_SCOPE:
+	case TypeSpec::GLOBAL_SCOPE:
+	case TypeSpec::TYPE_FIELD:
 		[[fallthrough]];
-	case Spec::PARAM_SCOPE:
+	case TypeSpec::PARAM_SCOPE:
 		rV = true;
 		break;
 	}
 	return rV;
 }
 
-bool CChainTypeSpecItem::Is(Spec SpecType) const
+bool CChainTypeSpecItem::Is(TypeSpec SpecType) const
 {
 	bool rV = false;
 
@@ -80,7 +80,7 @@ bool CChainTypeSpecItem::Is(Spec SpecType) const
 	return rV;
 }
 
-const char* CChainTypeSpecItem::Types::FindName(Spec T)
+const char* CChainTypeSpecItem::Types::FindName(TypeSpec T)
 {
 	const char* rV = nullptr;
 

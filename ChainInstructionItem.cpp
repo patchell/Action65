@@ -103,7 +103,11 @@ void CChainInstructionItem::Emit(CSection* pSec)
 		if (pOperand && pOperand->GetSymbol())
 		{
 			if (pOperand->GetSymbol()->IsUnResolved())
-				printf("Error: Operand symbol not resolved before Emit\n");
+				fprintf(
+					CActionApp::Act()->LogFile(), 
+					"Error: Operand symbol\'%s\' not resolved before Emit\n", 
+					pOperand->GetSymbol()->GetName()
+				);
 			else
 			{
 				if (m_pInstruction->GetNumBytes() == 3)

@@ -47,7 +47,6 @@ CValue* CAct65OD::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmitInfo* 
 		pOpCode = new CInstruction;
 		pOpCode->GenInstruction(
 			Token::JMP,
-			AdrModeType::ABSOLUTE_ADR,
 			pDOODItem->GetLabelValue(),
 			0
 		);

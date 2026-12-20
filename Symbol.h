@@ -11,12 +11,12 @@ class CSymTab;
 class CSymbol: public CBin
 {
 	unsigned m_Address;		//physical address the symbol represents
-	CSection* m_pSection;	//Memory Section where symbol is defined
-	bool m_UnResolved;	//Unresolved/Not Defined
-	bool m_bDefined;	//The address has been defined has been defined
-	int m_Size;		//Size of the symbol, if it is a data object
+	bool m_UnResolved;		//Unresolved/Not Defined
+	bool m_bDefined;		//The address has been defined d
+	int m_Size;				//Size of the symbol, if it is a data object
 	CSymbol* m_pProceedure;	//If this symbol is a local variable, this is the procedure it belongs to
-	CSymTab* m_pSymTab; // These are the symbols that belong to this symbol, if it is a PROC or a TYPE
+	CSymTab* m_pSymTab;		// These are the symbols that belong to this symbol, if it is a PROC or a TYPE
+	CSection* m_pSection;	//Memory Section where symbol is defined
 	//-------------------------------
 	// Chain List for where symbol
 	// is used
@@ -30,7 +30,7 @@ public:
 	CSymbol();
 	virtual ~CSymbol() {}
 	bool Create();
-	virtual bool Compare(const char* name, BinType Type = BinType::ANY, CBin::IdentScope scope = CBin::IdentScope::NONE);
+	virtual bool Compare(const char* name, BinType Type = BinType::ANY, TypeSpec scope = TypeSpec::NONE);
 	virtual void Print(FILE* pOut, const char* s);
 	virtual int Print(char* pSO,int l, int Indent, const char* s = 0);
 	//-----------------------------
@@ -73,6 +73,8 @@ public:
 	// Type chain methods
 	//-----------------------------------
 	CChainTypeSpec* GetTypeChain() { return &m_TypeChain; }
+	TypeSpec GetScope();
+
 	//-----------------------------------
 	CSymTab* GetPrivateSymTab() { return m_pSymTab; }
 	bool CreatePrivateSymTab(int Size = 7);

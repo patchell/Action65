@@ -72,7 +72,7 @@ CValue* CAct65PointerDeREF::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAux
 	CValue* pVirtualReg = 0;	//will define a virtual register
 	CChainTypeSpecItem* pNewTypeItem = 0;
 	CInstruction* pOpCode = 0;
-	CChainTypeSpecItem::Spec FundSpec;
+	TypeSpec FundSpec;
 	AdrModeType AddressingMode;
 	CValue* pLabel = GetCodeGen()->GetPendingLabel();
 	bool Byte = false;
@@ -81,7 +81,7 @@ CValue* CAct65PointerDeREF::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAux
 	pNewTypeChain->Create();
 	// Scope is a Virtual Register
 	pNewTypeItem = new CChainTypeSpecItem;
-	pNewTypeItem->SetSpec(CChainTypeSpecItem::Spec::VIRTUAL_REG);
+	pNewTypeItem->SetSpec(TypeSpec::VIRTUAL_REG);
 	pNewTypeChain->AddToTail(pNewTypeItem);
 	//what are we referencing here
 	FundSpec = pTypeChain->GetFundSpec();	//get fundamental type for pVc
@@ -90,7 +90,7 @@ CValue* CAct65PointerDeREF::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAux
 	pNewTypeChain->AddToTail(pNewTypeItem);
 	//------- Value is a Dereferenced --------
 	pNewTypeItem = new CChainTypeSpecItem;
-	pNewTypeItem->SetSpec(CChainTypeSpecItem::Spec::POINTER_DREF);
+	pNewTypeItem->SetSpec(TypeSpec::POINTER_DREF);
 	pNewTypeChain->AddToTail(pNewTypeItem);
 	//------------------------------------------------
 	// Allocate a Virtual Register for the Pointer
@@ -107,7 +107,6 @@ CValue* CAct65PointerDeREF::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAux
 		AddressingMode = AdrModeType::ABSOLUTE_ADR;
 	pOpCode->GenInstruction(
 		Token::LDA, 
-		AddressingMode, 
 		pVc, 
 		pLabel
 	);
@@ -117,7 +116,6 @@ CValue* CAct65PointerDeREF::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAux
 	pOpCode = new CInstruction;
 	pOpCode->GenInstruction(
 		Token::STA,
-		AdrModeType::ZERO_PAGE_ADR,
 		pVirtualReg,
 		0
 	);
@@ -133,7 +131,6 @@ CValue* CAct65PointerDeREF::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAux
 	pOpCode = new CInstruction;
 	pOpCode->GenInstruction(
 		Token::LDA, 
-		AddressingMode, 
 		pVc, 
 		0
 	);
@@ -146,7 +143,6 @@ CValue* CAct65PointerDeREF::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAux
 	pOpCode = new CInstruction;
 	pOpCode->GenInstruction(
 		Token::STA, 
-		AdrModeType::ZERO_PAGE_ADR, 
 		pVirtualReg,
 		0
 	);

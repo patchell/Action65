@@ -185,8 +185,6 @@ enum  class Token
 	SPREG,		//stack pointer
 	PSREG,		//processor status register
 	//---------- Labels 
-	LOCAL_LABEL,
-	GLOBAL_LABEL,
 	LABEL,
 	PROCNAME,
 	//-------- Status Register bits
@@ -241,6 +239,38 @@ enum class AdrModeType {
 	RELATIVE
 };
 
+//-----------------------------
+// TypeSpec, Global/Local/
+// Parameter Scope, Type Field,
+//-----------------------------
+
+enum class TypeSpec {
+	NONE,
+	BYTE,
+	CHAR,
+	INT,
+	CARD,
+	BOOL,
+	TYPEDEF,
+	ARRAY,
+	POINTER,
+	CONST,
+	PROC_SCOPE,
+	FUNC_SCOPE,
+	INTERRUPT_SCOPE,
+	LOCAL_SCOPE,
+	PARAM_SCOPE,
+	GLOBAL_SCOPE,
+	TYPE_FIELD,
+	POINTER_DREF,
+	AREG,
+	XREG,
+	YREG,
+	VIRTUAL_REG,
+	CONSTANT,
+	END
+};
+
 
 struct AdrModeToTextLUT 
 {
@@ -264,7 +294,7 @@ struct AdrModeToTextLUT
 		}
 	};
 	inline static AdrModeTypeToStringItem AdrModeLUT[14] = {
-		{AdrModeType::NA,""},
+		{AdrModeType::NA,"Not Set"},
 		{AdrModeType::IMPLIED,"IMPLIED"},
 		{AdrModeType::INDEXED_INDIRECT_X_ADR,"INDEXED INDIRECT"},
 		{AdrModeType::ZERO_PAGE_ADR,"ZERO PAGE"},
@@ -358,12 +388,8 @@ struct AdressModeItem
 			rV = inc;
 		return rV;
 	}
-	int GetNumBytes(AdrModeType ModeType) const {
-		int rV = -1;
-		if (ModeType == Mode)
-			rV = m_numBytes;
-		return rV;
-	}
+
+	int GetNumBytes(AdrModeType ModeType) const;
 };
 
 struct AdressModeLUT 
@@ -512,7 +538,7 @@ public:
 		{ ExceptionType::TOKEN_OUT_OF_PLACE, "TOKEN OUT OF PLACE" },
 		{ ExceptionType::VALUE_EXCEEDS_RANGE, "VALUE EXCEEDS RANGE" },
 		{ ExceptionType::STACK, "STACK EXCEPTION" },
-		{ ExceptionType::INTERNAL_ERROR, "This is too much, INTERNAL ERROR!" },
+		{ ExceptionType::INTERNAL_ERROR, "INTERNAL ERROR!" },
 		{ ExceptionType::EXPECTED_IDENT, "Expected an Identifier::ERROR!" },
 		{ ExceptionType::EXPECTED_CONSTANT, "Expected a Constant::ERROR!" },
 		{ ExceptionType::EXPECTED_DATABLOCK, "Expected a Data Block::ERROR!" },

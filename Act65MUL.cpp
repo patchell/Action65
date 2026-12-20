@@ -47,12 +47,12 @@ CValue* CAct65MUL::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmitInfo*
 
 	pCI = new CChainTypeSpecItem;
 	pCI->Create();
-	pCI->SetSpec(CChainTypeSpecItem::Spec::VIRTUAL_REG);
+	pCI->SetSpec(TypeSpec::VIRTUAL_REG);
 	pTypeChain->AddToTail(pCI);
 
 	pCI = new CChainTypeSpecItem;
 	pCI->Create();
-	pCI->SetSpec(CChainTypeSpecItem::Spec::INT);
+	pCI->SetSpec(TypeSpec::INT);
 	pTypeChain->AddToTail(pCI);
 
 	pVReg = CActionApp::Act()->GetCodeGen()->GetVirtRegPool();

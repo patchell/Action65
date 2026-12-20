@@ -109,44 +109,35 @@ CValue* CCodeGeneration::EmitBinaryOp(
 		//------------------------------------------
 		if (((CChainTypeSpecItem*)pTypeChainNext->GetTail())->IsFundamentalType())
 		{
-			if (i == 0)	//first time though
+			if (i == 0)	//first time through
 			{
-				if (pVn->GetSymbol()->GetSection()->IsPageZero())
+				if (pVn->IsPageZero())
 					AddressMode = AdrModeType::ZERO_PAGE_ADR;
 				else
 					AddressMode = AdrModeType::ABSOLUTE_ADR;
-				pOpCode = new CInstruction;
-				pTempValue = new CValue;
-				pTempValue->Copy(pVn);
-				pOpCode->GenInstruction(
-					Token::LDA,
-					AddressMode,
-					pTempValue,
-					pLabel
-				);
-				pSection->AddInstruction(pOpCode);
-				pOpCode = 0;
+				EmitALU(Op, pVn, NULL, NULL, false, AddressMode, pSection, pLabel);
 			}
 			else
 			{
-				if (pVn->GetSymbol()->GetSection()->IsPageZero())
+				if (pVn->IsPageZero())
 					AddressMode = AdrModeType::ZERO_PAGE_ADR;
 				else
 					AddressMode = AdrModeType::ABSOLUTE_ADR;
 				pTempValue = new CValue;
 				pTempValue->Copy(pVn);
-				pOpCode = new CInstruction;
-				pOpCode->GenInstruction(
-					Token::LDA,
-					AddressMode,
-					pTempValue,
+				EmitALU(
+					Op, 
+					pTempValue, 
+					NULL, 
+					NULL, 
+					false, 
+					AddressMode, 
+					pSection, 
 					pLabel
 				);
-				pSection->AddInstruction(pOpCode);
-				pOpCode = 0;
 			}
 		}
-		else if (((CChainTypeSpecItem*)pTypeChainNext->GetTail())->Is(CChainTypeSpecItem::Spec::POINTER_DREF))
+		else if (((CChainTypeSpecItem*)pTypeChainNext->GetTail())->Is(TypeSpec::POINTER_DREF))
 		{
 			if (i == 0)	//first time though
 			{
@@ -158,7 +149,6 @@ CValue* CCodeGeneration::EmitBinaryOp(
 					pOpCode = new CInstruction;
 					pOpCode->GenInstruction(
 						Token::LDY,
-						AdrModeType::IMMEDIATE_ADR,
 						pTempConst,
 						pLabel
 					);
@@ -171,7 +161,6 @@ CValue* CCodeGeneration::EmitBinaryOp(
 				pTempValue->SetConstVal(i);
 				pOpCode->GenInstruction(
 					Token::LDA,
-					AdrModeType::INDIRECT_INDEXED_Y_ADR,
 					pTempValue,
 					0
 				);
@@ -183,7 +172,6 @@ CValue* CCodeGeneration::EmitBinaryOp(
 				pOpCode = new CInstruction;
 				pOpCode->GenInstruction(
 					Token::INY,
-					AdrModeType::IMPLIED,
 					0,
 					pLabel
 				);
@@ -192,14 +180,13 @@ CValue* CCodeGeneration::EmitBinaryOp(
 			pOpCode = new CInstruction;
 			pOpCode->GenInstruction(
 				Token::LDA,
-				AdrModeType::INDIRECT_INDEXED_Y_ADR,
 				pVn,
 				pLabel
 			);
 			pSection->AddInstruction(pOpCode);
 			pOpCode = 0;
 		}
-		else if (((CChainTypeSpecItem*)pTypeChainNext->GetTail())->Is(CChainTypeSpecItem::Spec::POINTER))
+		else if (((CChainTypeSpecItem*)pTypeChainNext->GetTail())->Is(TypeSpec::POINTER))
 		{
 			//------------------------------------------------
 			// Performing Arithmatic on a POINTER is the same
@@ -218,7 +205,6 @@ CValue* CCodeGeneration::EmitBinaryOp(
 				pTempValue->SetConstVal(i);
 				pOpCode->GenInstruction(
 					Token::LDA,
-					AddressMode,
 					pTempValue,
 					pLabel
 				);
@@ -238,7 +224,6 @@ CValue* CCodeGeneration::EmitBinaryOp(
 				pOpCode = new CInstruction;
 				pOpCode->GenInstruction(
 					Token::LDA,
-					AddressMode,
 					pTempValue,
 					pLabel
 				);
@@ -246,7 +231,7 @@ CValue* CCodeGeneration::EmitBinaryOp(
 				pOpCode = 0;
 			}
 		}
-		else if (((CChainTypeSpecItem*)pTypeChainNext->GetTail())->Is(CChainTypeSpecItem::Spec::ARRAY))
+		else if (((CChainTypeSpecItem*)pTypeChainNext->GetTail())->Is(TypeSpec::ARRAY))
 		{
 			if (i == 0)	//first time through
 			{
@@ -257,7 +242,6 @@ CValue* CCodeGeneration::EmitBinaryOp(
 				pOpCode = new CInstruction;
 				pOpCode->GenInstruction(
 					Token::LDA,
-					AddressMode,
 					pVn,
 					pLabel
 				);
@@ -274,7 +258,6 @@ CValue* CCodeGeneration::EmitBinaryOp(
 				pOpCode = new CInstruction;
 				pOpCode->GenInstruction(
 					Token::LDA,
-					AddressMode,
 					pVn,
 					pLabel
 				);
@@ -299,7 +282,6 @@ CValue* CCodeGeneration::EmitBinaryOp(
 				pTempValue->SetConstVal(i);
 				pOpCode->GenInstruction(
 					Op,
-					AddressMode,
 					pTempValue,
 					pLabel
 				);
@@ -318,14 +300,13 @@ CValue* CCodeGeneration::EmitBinaryOp(
 				pOpCode = new CInstruction;
 				pOpCode->GenInstruction(
 					Op,
-					AddressMode,
 					pTempValue,
 					pLabel
 				);
 				pOpCode	= 0;
 			}
 		}
-		else if (((CChainTypeSpecItem*)pTypeChainChild->GetTail())->Is(CChainTypeSpecItem::Spec::POINTER_DREF))
+		else if (((CChainTypeSpecItem*)pTypeChainChild->GetTail())->Is(TypeSpec::POINTER_DREF))
 		{
 			if (i == 0)	//first time though
 			{
@@ -337,7 +318,6 @@ CValue* CCodeGeneration::EmitBinaryOp(
 					pOpCode = new CInstruction;
 					pOpCode->GenInstruction(
 						Token::LDY,
-						AdrModeType::IMMEDIATE_ADR,
 						pTempConst,
 						pLabel
 					);
@@ -348,7 +328,6 @@ CValue* CCodeGeneration::EmitBinaryOp(
 				pOpCode = new CInstruction;
 				pOpCode->GenInstruction(
 					Op,
-					AdrModeType::INDIRECT_INDEXED_Y_ADR,
 					pVc,
 					pLabel
 				);
@@ -360,11 +339,11 @@ CValue* CCodeGeneration::EmitBinaryOp(
 				// second and greater times though
 			}
 		}
-		else if (((CChainTypeSpecItem*)pTypeChainChild->GetTail())->Is(CChainTypeSpecItem::Spec::POINTER))
+		else if (((CChainTypeSpecItem*)pTypeChainChild->GetTail())->Is(TypeSpec::POINTER))
 		{
 			fprintf(CActionApp::Act()->LogFile(), "Pointer\n");
 		}
-		else if (((CChainTypeSpecItem*)pTypeChainChild->GetTail())->Is(CChainTypeSpecItem::Spec::ARRAY))
+		else if (((CChainTypeSpecItem*)pTypeChainChild->GetTail())->Is(TypeSpec::ARRAY))
 		{
 			if (i == 0)
 			{
@@ -398,7 +377,6 @@ CValue* CCodeGeneration::EmitBinaryOp(
 					pOpCode = new CInstruction;
 					pOpCode->GenInstruction(
 						Token::STA,
-						AddressMode,
 						pVr,
 						pLabel
 					);
@@ -414,7 +392,11 @@ CValue* CCodeGeneration::EmitBinaryOp(
 				break;
 			case CValue::ValueType::ADDRESS_OF:
 				break;
-			case CValue::ValueType::REG:
+			case CValue::ValueType::AREG:
+				break;
+			case CValue::ValueType::XREG:
+				break;
+			case CValue::ValueType::YREG:
 				break;
 			default:
 				ThrownException.SetXCeptType(Exception::ExceptionType::CODEGEN_UNKNOWN_BYTE_ORDER);
@@ -445,12 +427,12 @@ CValue* CCodeGeneration::EmitBinaryOp(
 				pReg->CreateTypeChain();
 				pTypeObj = new CChainTypeSpecItem;
 				pTypeObj->Create();
-				pTypeObj->SetSpec(CChainTypeSpecItem::Spec::AREG);
+				pTypeObj->SetSpec(TypeSpec::AREG);
 				pReg->GetTypeChain()->AddToHead(pTypeObj);
 
 				pTypeObj = new CChainTypeSpecItem;
 				pTypeObj->Create();
-				pTypeObj->SetSpec(CChainTypeSpecItem::Spec::BYTE);
+				pTypeObj->SetSpec(TypeSpec::BYTE);
 				pReg->GetTypeChain()->AddToHead(pTypeObj);
 				pReg->SetType(CReg::RegType::A);
 				pReturnValue->Create(pReg);
@@ -461,17 +443,16 @@ CValue* CCodeGeneration::EmitBinaryOp(
 				{
 					pReturnValue = GetVirtRegPool()->Lock(CVirtualReg::RegStatus::LOCKED_WORD);
 					pTypeObj = new CChainTypeSpecItem;
-					pTypeObj->SetSpec(CChainTypeSpecItem::Spec::VIRTUAL_REG);
+					pTypeObj->SetSpec(TypeSpec::VIRTUAL_REG);
 					pReturnValue->GetSymbol()->GetTypeChain()->AddToTail(pTypeObj);
 
 					pTypeObj = new CChainTypeSpecItem;
-					pTypeObj->SetSpec(CChainTypeSpecItem::Spec::INT);
+					pTypeObj->SetSpec(TypeSpec::INT);
 					pReturnValue->GetSymbol()->GetTypeChain()->AddToTail(pTypeObj);
 
 					pOpCode = new CInstruction;
 					pOpCode->GenInstruction(
 						Token::STA,
-						AdrModeType::ZERO_PAGE_ADR,
 						pReturnValue,
 						pLabel
 					);
@@ -484,7 +465,6 @@ CValue* CCodeGeneration::EmitBinaryOp(
 					pOpCode = new CInstruction;
 					pOpCode->GenInstruction(
 						Token::STA,
-						AdrModeType::ZERO_PAGE_ADR,
 						pReturnValue,
 						pLabel
 					);
@@ -551,7 +531,6 @@ CValue* CCodeGeneration::EmitMultiply(
 		pOpCode = new CInstruction();
 		pOpCode->GenInstruction(
 			Token::LDA,
-			AddressingMode,
 			pVc,
 			0
 		);
@@ -562,7 +541,6 @@ CValue* CCodeGeneration::EmitMultiply(
 		pPushOpCode = new CInstruction();
 		pPushOpCode->GenInstruction(
 			Token::PHA,
-			AdrModeType::IMPLIED,
 			0,
 			0
 		);
@@ -572,7 +550,6 @@ CValue* CCodeGeneration::EmitMultiply(
 		pOpCode = new CInstruction();
 		pOpCode->GenInstruction(
 			Token::LDA,
-			AdrModeType::ZERO_PAGE_ADR,
 			pVc,
 			0
 		);
@@ -583,7 +560,6 @@ CValue* CCodeGeneration::EmitMultiply(
 		pPushOpCode = new CInstruction();
 		pPushOpCode->GenInstruction(
 			Token::PHA,
-			AdrModeType::IMPLIED,
 			0,
 			0
 		);
@@ -593,7 +569,6 @@ CValue* CCodeGeneration::EmitMultiply(
 		pOpCode = new CInstruction();
 		pOpCode->GenInstruction(
 			Token::LDA,
-			AdrModeType::IMMEDIATE_ADR,
 			pVc,
 			0
 		);
@@ -604,37 +579,22 @@ CValue* CCodeGeneration::EmitMultiply(
 		pPushOpCode = new CInstruction();
 		pPushOpCode->GenInstruction(
 			Token::PHA,
-			AdrModeType::IMPLIED,
 			0,
 			0
 		);
 		pSection->AddInstruction(pPushOpCode);
 		break;
-	case CValue::ValueType::REG:
+	case CValue::ValueType::XREG:
 		//------------------------------
 		// In the 6502 registers, the
 		// LSB is in the X reg and the
 		// MSB is in the Accumulator
 		//------------------------------
-		pOpCode = new CInstruction();
-		pOpCode->GenInstruction(
-			Token::TXA,
-			AdrModeType::IMPLIED,
-			0,
-			0
-		);
-		pSection->AddInstruction(pOpCode);
+		CActionApp::Act()->GetCodeGen()->EmitImplied(Token::TXA, pSection, 0);
 		//------------------------------
 		// Push the first operand onto the stack
 		//------------------------------
-		pPushOpCode = new CInstruction();
-		pPushOpCode->GenInstruction(
-			Token::PHA,
-			AdrModeType::IMPLIED,
-			0,
-			0
-		);
-		pSection->AddInstruction(pPushOpCode);
+		CActionApp::Act()->GetCodeGen()->EmitImplied(Token::PHA, pSection, 0);
 		break;
 	default:
 		break;
@@ -651,7 +611,11 @@ CValue* CCodeGeneration::EmitMultiply(
 		break;
 	case CValue::ValueType::CONSTANT:
 		break;
-	case CValue::ValueType::REG:
+	case CValue::ValueType::AREG:
+		break;
+	case CValue::ValueType::XREG:
+		break;
+	case CValue::ValueType::YREG:
 		break;
 	default:
 		break;
@@ -671,64 +635,6 @@ CValue* CCodeGeneration::EmitCompare(Token Op, CValue* pV1, CValue* pV2, CValue*
 	return nullptr;
 }
 
-void CCodeGeneration::EmitInstruction(
-	Token OpToken, 
-	AdrModeType AddressMode,
-	CValue* pOperandValue,
-	CSection* pSection, 
-	CValue* pLabel
-)
-{
-	//------------------------------------------
-	// Oct 28, 2025  This method does not seem
-	// to be used at the moment.
-	//------------------------------------------
-	KeyWord* pKeyWord = 0;
-	int StartAddress = 0;
-
-	CParser::CLexer* pLex = CActionApp::Act()->GetParser()->GetLexer();
-	if (pSection == 0)
-	{
-		ThrownException.SetXCeptType(Exception::ExceptionType::CODEGEN_NO_SECTION);
-		sprintf_s(
-			ThrownException.GetErrorString(),
-			ThrownException.GetMaxStringLen(),
-			"CCodeGeneration::EmitInstruction: Line %d: No Section Defined for Instruction\n",
-			pLex->GetLineNumber()
-		);
-		throw(ThrownException);
-	}
-	if (pLabel)
-	{
-		pLabel->SetAddress(pSection->GetLocationCounter());
-		pLabel->SetResolved(true);
-		if (pLabel->GetSymbol())
-		{
-			pLabel->GetSymbol()->BackFillUnresolved();
-		}
-		else
-		{
-			ThrownException.SetXCeptType(Exception::ExceptionType::CVALUE_NO_SYMBOL);
-			sprintf_s(
-				ThrownException.GetErrorString(),
-				ThrownException.GetMaxStringLen(),
-				"CCodeGeneration::EmitInstruction: Instruction Label has no symbol\n"
-			);
-			throw(ThrownException);
-		}
-	}
-	else   // :(
-	{
-		ThrownException.SetXCeptType(Exception::ExceptionType::ILLEGAL_ADDRESSING_MODE);
-		sprintf_s(
-			ThrownException.GetErrorString(),
-			ThrownException.GetMaxStringLen(),
-			"CCodeGeneration::EmitInstruction Line %d: Illegal Addressing Mode\n",
-			CActionApp::Act()->GetParser()->GetLexer()->GetLineNumber()
-		);
-		throw(ThrownException);
-	}
-}
 
 //----------------------------------------------------------
 // Implied Operations
@@ -765,7 +671,6 @@ CValue* CCodeGeneration::EmitImplied(Token Op, CSection* pSection, CValue* pLabe
 		pOpCode = new CInstruction;
 		pOpCode->GenInstruction(
 			Op,
-			AdrModeType::IMPLIED,
 			0,
 			pLabel
 		);
@@ -868,6 +773,7 @@ CValue* CCodeGeneration::EmitALU(
 	CInstruction* pOpCode = 0;
 	CInstruction* pPushOpCode = 0;
 	AdrModeType AddressingMode = AdrModeType::NA;
+	CValue* pResult = 0;
 
 	if (IsValidAddressModeForALUOp(Op, AdrMode) == false)
 	{
@@ -899,27 +805,36 @@ CValue* CCodeGeneration::EmitALU(
 	switch (AdrMode)
 	{
 	case AdrModeType::IMMEDIATE_ADR:
+		pResult = AluImmediate(Op, pValue, bUpperByte, pSection, pLabel);
 		break;
 	case AdrModeType::ABSOLUTE_ADR:
+		pResult = AluAbsolute(Op, pValue, bUpperByte, pSection, pLabel);
 		break;
 	case AdrModeType::ZERO_PAGE_ADR:
+		pResult = AluZeroPage(Op, pValue, bUpperByte, pSection, pLabel);
 		break;
 	case AdrModeType::INDIRECT_INDEXED_Y_ADR:
+		pResult = AluIndirectIndexedY(Op, pValue, bUpperByte, pSection, pLabel);
 		break;
 	case AdrModeType::INDEXED_INDIRECT_X_ADR:
+		pResult = AluIndexedIndirectX(Op, pValue, bUpperByte, pSection, pLabel);
 		break;
 	case AdrModeType::ABSOLUTE_X_ADR:
+		pResult = AluAbsoluteX(Op, pValue, bUpperByte, pSection, pLabel);
 		break;
 	case AdrModeType::ABSOLUTE_Y_ADR:
+		pResult = AluAbsoluteY(Op, pValue, bUpperByte, pSection, pLabel);
 		break;
 	case AdrModeType::ZERO_PAGE_X_ADR:
+		pResult = AluPageZeroX(Op, pValue, bUpperByte, pSection, pLabel);
 		break;
 	case AdrModeType::ZERO_PAGE_Y_ADR:
+		pResult = AluPageZeroX(Op, pValue, bUpperByte, pSection, pLabel);
 		break;
 	default:
 		break;
 	}
-	return nullptr;
+	return pResult;
 }
 
 CValue* CCodeGeneration::AluImmediate(
@@ -935,47 +850,111 @@ CValue* CCodeGeneration::AluImmediate(
 	pOpCode = new CInstruction;
 	pOpCode->GenInstruction(
 		Op,
-		AdrModeType::IMMEDIATE_ADR,
 		pVsrc,
 		pLabel
 	);
+	pSection->AddInstruction(pOpCode);
 	return nullptr;
 }
 
 CValue* CCodeGeneration::AluAbsolute(Token Op, CValue* pVdest, bool bUpperByte, CSection* pSection, CValue* pLabel)
 {
+	CInstruction* pOpCode = 0;
+
+	pOpCode = new CInstruction;
+	pOpCode->GenInstruction(
+		Op,
+		pVdest,
+		pLabel
+	);
+	pSection->AddInstruction(pOpCode);
 	return nullptr;
 }
 
 CValue* CCodeGeneration::AluZeroPage(Token Op, CValue* pVdest, bool bUpperByte, CSection* pSection, CValue* pLabel)
 {
+	CInstruction* pOpCode = 0;
+
+	pOpCode = new CInstruction;
+	pOpCode->GenInstruction(
+		Op,
+		pVdest,
+		pLabel
+	);
+	pSection->AddInstruction(pOpCode);
 	return nullptr;
 }
 
 CValue* CCodeGeneration::AluIndexedIndirectX(Token Op, CValue* pVdestPointer, bool bUpperByte, CSection* pSection, CValue* pLabel)
 {
+	CInstruction* pOpCode = 0;
+
+	pOpCode = new CInstruction;
+	pOpCode->GenInstruction(
+		Op,
+		pVdestPointer,
+		pLabel
+	);
+	pSection->AddInstruction(pOpCode);
 	return nullptr;
 }
 
 CValue* CCodeGeneration::AluIndirectIndexedY(Token Op, CValue* pVdestPointer, bool bUpperByte, CSection* pSection, CValue* pLabel)
 {
+	CInstruction* pOpCode = 0;
+
+	pOpCode = new CInstruction;
+	pOpCode->GenInstruction(
+		Op,
+		pVdestPointer,
+		pLabel
+	);
+	pSection->AddInstruction(pOpCode);
 	return nullptr;
 }
 
 CValue* CCodeGeneration::AluAbsoluteX(Token Op, CValue* pVdest, bool bUpperByte, CSection* pSection, CValue* pLabel)
 {
+	CInstruction* pOpCode = 0;
+
+	pOpCode = new CInstruction;
+	pOpCode->GenInstruction(
+		Op,
+		pVdest,
+		pLabel
+	);
+	pSection->AddInstruction(pOpCode);
 	return nullptr;
 }
 
 CValue* CCodeGeneration::AluAbsoluteY(Token Op, CValue* pVdest, bool bUpperByte, CSection* pSection, CValue* pLabel)
 {
+	CInstruction* pOpCode = 0;
+
+	pOpCode = new CInstruction;
+	pOpCode->GenInstruction(
+		Op,
+		pVdest,
+		pLabel
+	);
+	pSection->AddInstruction(pOpCode);
 	return nullptr;
 }
 
 CValue* CCodeGeneration::AluPageZeroX(Token Op, CValue* pVdest, bool bUpperByte, CSection* pSection, CValue* pLabel)
 {
+	CInstruction* pOpCode = 0;
+
+	pOpCode = new CInstruction;
+	pOpCode->GenInstruction(
+		Op,
+		pVdest,
+		pLabel
+	);
+	pSection->AddInstruction(pOpCode);
 	return nullptr;
 }
+
 
 //--------------------------------------------------------------------------------------
 // Branch Instructions
@@ -1019,7 +998,6 @@ void CCodeGeneration::EmitBranch(Token Op, CValue* pVtarget, CSection* pSection,
 		pOpCode = new CInstruction;
 		pOpCode->GenInstruction(
 			Op,
-			AdrModeType::RELATIVE,
 			pVtarget,
 			pLabel
 		);
@@ -1110,7 +1088,6 @@ CValue* CCodeGeneration::EmitShiftOp(Token Op, CValue* pVtarget, CValue* pVindex
 		CInstruction* pOpCode = new CInstruction;
 		pOpCode->GenInstruction(
 			Op,
-			AdrMode,
 			pVtarget,
 			pLabel
 		);
@@ -1201,7 +1178,6 @@ CValue* CCodeGeneration::EmitIncDecOp(Token Op, CValue* pVtarget, CValue* pVinde
 		pOpCode = new CInstruction;
 		pOpCode->GenInstruction(
 			Op,
-			AdrMode,
 			pVtarget,
 			pLabel
 		);
@@ -1271,7 +1247,6 @@ CValue* CCodeGeneration::EmitCompareIndexRegOp(Token Op, CValue* pVtarget, AdrMo
 		pOpCode = new CInstruction;
 		pOpCode->GenInstruction(
 			Op,
-			AdrMode,
 			pVtarget,
 			pLabel
 		);
@@ -1434,7 +1409,6 @@ CValue* CCodeGeneration::EmitLoadIndexRegOp(Token Op, CValue* pVtarget, CValue* 
 		pOpCode = new CInstruction;
 		pOpCode->GenInstruction(
 			Op,
-			AdrMode,
 			pVtarget,
 			pLabel
 		);
@@ -1510,7 +1484,6 @@ CValue* CCodeGeneration::EmitBitOp(Token Op, CValue* pVtarget, AdrModeType AdrMo
 		pOpCode = new CInstruction;
 		pOpCode->GenInstruction(
 			Op,
-			AdrMode,
 			pVtarget,
 			pLabel
 		);

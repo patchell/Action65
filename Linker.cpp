@@ -69,7 +69,7 @@ bool CLinker::LexerLnk::Create()
 				//----------------------------
 				// Create Symbol Table
 				//----------------------------
-				m_SymbolTabel.Create(11);
+				m_SymbolTabel.Create(11, "LINKER SCRIPT Sym Table");
 				if (LogFile())
 					fprintf(LogFile(), "File:%s has %d Bytes\n", CActionApp::Act()->GetLinkerScriptName(), m_InFileSize);
 				rV = true;

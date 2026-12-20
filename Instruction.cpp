@@ -1,20 +1,62 @@
 #include "pch.h"
 
 
+bool CInstruction::IsImpliedAdrMode(Token OpToken)
+{
+	bool IsImplied = false;
+
+	switch (OpToken)
+	{
+	case Token::CLC:
+	case Token::CLD:
+	case Token::CLI:
+	case Token::CLV:
+	case Token::DEX:
+	case Token::DEY:
+	case Token::INX:
+	case Token::INY:
+	case Token::NOP:
+	case Token::PHA:
+	case Token::PHP:
+	case Token::PLA:
+	case Token::PLP:
+	case Token::RTI:
+	case Token::RTS:
+	case Token::SEC:
+	case Token::SED:
+	case Token::SEI:
+	case Token::TAX:
+	case Token::TAY:
+	case Token::TSX:
+	case Token::TXA:
+	case Token::TXS:
+		IsImplied = true;
+		break;
+	}
+	return IsImplied;
+}
+
 bool CInstruction::GenInstruction(
 	Token OpToken,
-	AdrModeType AdressMode,
 	CValue* pOperandValue,
 	CValue* pLabel		// Location label
 )
 {
 	int Operand = 0;
+	AdrModeType AdressMode = AdrModeType::NA;
 
+	if(pOperandValue)
+		AdressMode = pOperandValue->GetAdrMode();
+	else if (IsImpliedAdrMode(OpToken))
+		AdressMode = AdrModeType::IMPLIED;
+
+	if(OpToken == Token::STY)
+		printf("STY Instruction\n");
 	m_pKeyWord = CActionApp::Act()->GetParser()->GetLexer()->FindKeyword(OpToken);
 	if (m_pKeyWord->m_pAddresModeLUT->ValidAddressingMode(AdressMode))
 	{
 		m_Data[0] = CActionApp::Act()->GetLexer()->MakeOpcode(OpToken, AdressMode);	//Opcode byte
-		m_numBytes = m_pKeyWord->GetNumberOfBytes(AdressMode);
+		SetNumBytes(m_pKeyWord->GetNumberOfBytes(AdressMode));
 		if (m_numBytes > 1)
 		{
 			m_pOperand = pOperandValue;
@@ -30,14 +72,30 @@ bool CInstruction::GenInstruction(
 				m_Data[2] = (Operand >> 8) & 0x00FF;
 				break;
 			default:
+				fprintf(
+					CActionApp::Act()->LogFile(),
+					"CInstruction::GenInstruction: Invalid number of bytes %d for Op:%s\n",
+					m_numBytes,
+					CParser::CLexer::LookupTokenToString(OpToken)
+				);
 				break;
 			}
 
 		}
 		m_pLabel = pLabel;
 		m_AdrMode = AdressMode;
-//		m_Address = Address;
+		//		m_Address = Address;
 	}
+	else
+	{
+		fprintf(
+			CActionApp::Act()->LogFile(),
+			"CInstruction::GenInstruction: Invalid Addressing Mode:%s for Op:%s\n",
+			AdrModeToTxtTabel.LookupAddressingMode(AdressMode),
+			CParser::CLexer::LookupTokenToString(OpToken)
+		);
+		CActionApp::Act()->Exit(EXITCODE_INTERNAL_ERROR);
+	}	
 	return true;
 }
 
@@ -54,7 +112,11 @@ int CInstruction::TwoByteOperand()
 		OperandValue = m_pOperand->GetSymbol()->GetAddress();
 		OperandValue += m_pOperand->GetConstVal();
 		break;
-	case CValue::ValueType::REG:
+	case CValue::ValueType::AREG:
+		break;
+	case CValue::ValueType::XREG:
+		break;
+	case CValue::ValueType::YREG:
 		break;
 	case CValue::ValueType::VIRTUAL_REGISTER:
 		break;
@@ -87,7 +149,11 @@ int CInstruction::OneByteOperand()
 		OperandValue = m_pOperand->GetSymbol()->GetAddress();
 		OperandValue += m_pOperand->GetConstVal();
 		break;
-	case CValue::ValueType::REG:
+	case CValue::ValueType::AREG:
+		break;
+	case CValue::ValueType::XREG:
+		break;
+	case CValue::ValueType::YREG:
 		break;
 	case CValue::ValueType::VIRTUAL_REGISTER:
 		break;
@@ -105,6 +171,13 @@ int CInstruction::OneByteOperand()
 		break;
 	}
 	return OperandValue;
+}
+
+void CInstruction::SetNumBytes(int n)
+{
+	if (n == 0)
+		printf("CInstruction::SetNumBytes: Invalid number of bytes %d\n", n);
+	m_numBytes = n;
 }
 
 void CInstruction::EmitListing()
@@ -159,7 +232,9 @@ void CInstruction::EmitListing()
 					"CInstruction::EmitListing: Invalid number of bytes %d", 
 					GetNumBytes()
 				);
-				throw(ThrownException);
+//				throw(ThrownException);
+				fprintf(CActionApp::Act()->LogFile(), "CInstruction::EmitListing: Invalid number of bytes %d\n", GetNumBytes());
+				CActionApp::Act()->Exit(EXITCODE_INTERNAL_ERROR);
 				break;
 			}
 		}
@@ -205,7 +280,9 @@ void CInstruction::EmitListing()
 					"CInstruction::EmitListing: Invalid number of bytes %d", 
 					GetNumBytes()
 				);
-				throw(ThrownException);
+				//throw(ThrownException);
+				fprintf(CActionApp::Act()->LogFile(), "CInstruction::EmitListing: Invalid number of bytes %d\n", GetNumBytes());
+				CActionApp::Act()->Exit(EXITCODE_INTERNAL_ERROR);
 				break;
 			}
 		}
@@ -277,7 +354,9 @@ int CInstruction::Print(char* pSO, int l, int Indent, const char* pAuxStr)
 					"CInstruction::EmitListing: Invalid number of bytes %d",
 					GetNumBytes()
 				);
-				throw(ThrownException);
+				//throw(ThrownException);
+				fprintf(CActionApp::Act()->LogFile(), "CInstruction::EmitListing: Invalid number of bytes %d\n", GetNumBytes());
+				CActionApp::Act()->Exit(EXITCODE_INTERNAL_ERROR);
 				break;
 			}
 		}
@@ -326,7 +405,9 @@ int CInstruction::Print(char* pSO, int l, int Indent, const char* pAuxStr)
 					"CInstruction::EmitListing: Invalid number of bytes %d",
 					GetNumBytes()
 				);
-				throw(ThrownException);
+				//throw(ThrownException);
+				fprintf(CActionApp::Act()->LogFile(), "CInstruction::EmitListing: Invalid number of bytes %d\n", GetNumBytes());
+				CActionApp::Act()->Exit(EXITCODE_INTERNAL_ERROR);
 				break;
 			}
 		}
@@ -467,7 +548,9 @@ int CInstruction::PrintBinary(char* pSO, int l, int Indent, const char* s)
 					"CInstruction::Print: Invalid number of bytes %d",
 					GetNumBytes()
 				);
-				throw(ThrownException);
+				//throw(ThrownException);
+				fprintf(CActionApp::Act()->LogFile(), "CInstruction::EmitListing: Invalid number of bytes %d\n", GetNumBytes());
+				CActionApp::Act()->Exit(EXITCODE_INTERNAL_ERROR);
 				break;
 			}
 		}
@@ -495,7 +578,9 @@ int CInstruction::PrintBinary(char* pSO, int l, int Indent, const char* s)
 					"CInstruction::Print: Invalid number of bytes %d",
 					GetNumBytes()
 				);
-				throw(ThrownException);
+				//throw(ThrownException);
+				fprintf(CActionApp::Act()->LogFile(), "CInstruction::EmitListing: Invalid number of bytes %d\n", GetNumBytes());
+				CActionApp::Act()->Exit(EXITCODE_INTERNAL_ERROR);
 				break;
 			}
 		}

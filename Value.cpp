@@ -13,6 +13,7 @@ CValue::CValue()
 	m_pVirtualReg = 0;
 	m_AltTypeChain.Create();
 	m_pReg = 0;
+	m_AdrMode = AdrModeType::NA;
 }
 
 CValue::~CValue()
@@ -86,7 +87,30 @@ bool CValue::Create(int V)
 bool CValue::Create(CReg* pReg)
 {
 	m_pReg = pReg;
-	m_ValType = ValueType::REG;
+	switch (pReg->GetType())
+	{
+	case CReg::RegType::A:
+		m_ValType = ValueType::AREG;
+		break;
+	case CReg::RegType::X:
+		m_ValType = ValueType::XREG;
+		break;
+	case CReg::RegType::Y:
+		m_ValType = ValueType::YREG;
+		break;
+	case CReg::RegType::S:
+		m_ValType = ValueType::SREG;
+		break;
+	case CReg::RegType::P:
+		m_ValType = ValueType::PREG;
+		break;
+	case CReg::RegType::D:
+		m_ValType = ValueType::DREG;
+		break;
+	default:
+		m_ValType = ValueType::NONE;
+		break;
+	}
 	return true;
 }
 
@@ -135,6 +159,42 @@ void CValue::Copy(CValue* pV)
 	m_AltTypeChain.Copy(&pV->m_AltTypeChain);
 }
 
+void CValue::Print(FILE* pOut, int Indent)
+{
+	if (pOut)
+	{
+		if (GetSymbol())
+		{
+			fprintf(pOut, "\n%*sValue: \'%s\' Type:\'%s\' ConstVal:%d\n",
+				Indent,
+				"",
+				GetSymbol()->GetName(),
+				ValueTypeStr(GetValueType()),
+				GetConstVal()
+			);
+		}
+		else
+		{
+			fprintf(pOut, "%*sValue: \'%s\' Type:\'%s\' ConstVal:%d\n",
+				Indent,
+				"",
+				"NULL",
+				ValueTypeStr(GetValueType()),
+				GetConstVal()
+			);
+		}
+		fprintf(pOut,
+			"%*sAddress Mode:\'%s\'\n", 
+			Indent + 2,
+			"",
+			AdrModeToTxtTabel.LookupAddressingMode(GetAdrMode())
+		);
+		if(GetIndexValue())
+			GetIndexValue()->Print(pOut, Indent + 4);
+		fprintf(pOut, "\n");
+	}
+}
+
 int CValue::Print(char* pSO, int l, int Indent, const char* s)
 {
 	// Implementation of Print function
@@ -180,7 +240,12 @@ CChainTypeSpec* CValue::GetTypeChain()
 	case ValueType::ADDRESS_OF:
 		pTC = &m_AltTypeChain;
 		break;
-	case ValueType::REG:
+	case ValueType::AREG:
+	case ValueType::DREG:
+	case ValueType::SREG:
+	case ValueType::XREG:
+	case ValueType::YREG:
+	case ValueType::PREG:
 		pTC = m_pReg->GetTypeChain();
 		break;
 	}
@@ -193,10 +258,21 @@ CSymbol* CValue::GetSymbol()
 	switch (m_ValType)
 	{
 	case ValueType::SYMBOL:
+	case ValueType::GLOBAL_LABEL:
+	case ValueType::LOCAL_LABEL:
 		pSym = m_pSym;
 		break;
 	case ValueType::VIRTUAL_REGISTER:
 		pSym = m_pVirtualReg->GetSymbol();
+		break;
+	default:
+		fprintf(
+			CActionApp::Act()->LogFile(),
+			"CValue::GetSymbol: Symbol:%s Value Type:%s does not have a symbol\n",
+			m_pSym ? m_pSym->GetName() : "NULL",
+			ValueTypeStr(m_ValType)
+		);
+//		CActionApp::Act()->Exit(EXITCODE_INTERNAL_ERROR);
 		break;
 	}
 	return pSym;
@@ -230,7 +306,9 @@ char* CValue::GetName()
 			ThrownException.GetMaxStringLen(),
 			"CValue::GetName(): Internal Error:No Symbol Attached to Value\n"
 		);
-		throw(ThrownException);
+//		throw(ThrownException);
+		fprintf(CActionApp::Act()->LogFile(), "CValue::GetName(): Internal Error:No Symbol Attached to Value\n");
+		CActionApp::Act()->Exit(EXITCODE_INTERNAL_ERROR);
 	}
     return pName;
 }
@@ -613,7 +691,12 @@ AdrModeType CValue::GuessAddressingMode()
 			}
 		}
 		break;
-	case ValueType::REG:
+	case ValueType::AREG:
+	case ValueType::DREG:
+	case ValueType::SREG:
+	case ValueType::XREG:
+	case ValueType::YREG:
+	case ValueType::PREG:
 		rV = AdrModeType::NA;
 		break;
 	}

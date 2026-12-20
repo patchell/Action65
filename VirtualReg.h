@@ -5,8 +5,8 @@ class CValue;
 class CVirtualReg
 {
 	static inline int m_ID = 0;
+	int m_RegPoolID;
 	int m_MaxRegs;
-	int* m_pLockTabel;
 	CSection* m_pSection;	//memory section where virtual registers reside
 	int m_BaseAddress;
 public:
@@ -62,6 +62,14 @@ public:
 	//------------------------------------------
 	// VirtualRegister Pool Methods
 	//------------------------------------------
+	struct LockTableItem {
+		RegStatus m_Status;
+		VREG* m_pVReg;
+		LockTableItem() : m_Status(RegStatus::FREE), m_pVReg(nullptr) {}
+		LockTableItem(RegStatus S, VREG* pV) : m_Status(S), m_pVReg(pV) {}
+	};
+private:
+	LockTableItem* m_pLockTabel;
 public:
 	CVirtualReg();
 	virtual ~CVirtualReg();
@@ -69,4 +77,5 @@ public:
 	CValue* Lock(RegStatus size, CChain* pTC = 0);
 	bool UnLock(CValue* pVReg);
 	void DumpLockTable(FILE* pOut, const char* pTitle = nullptr);
+	LockTableItem* GetLockTable() { return m_pLockTabel; }
 };

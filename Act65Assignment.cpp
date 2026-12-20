@@ -65,7 +65,6 @@ CValue* CAct65Assignment::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEm
 				pOpCode = new CInstruction;
 				pOpCode->GenInstruction(
 					Token::LDA,
-					AdrModeType::IMMEDIATE_ADR,
 					pTempValue,
 					0
 				);
@@ -79,7 +78,6 @@ CValue* CAct65Assignment::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEm
 				pTempValue->Create((V & 0xff00) >> 8);
 				pOpCode->GenInstruction(
 					Token::LDA,
-					AdrModeType::IMMEDIATE_ADR,
 					pTempValue,
 					0
 				);
@@ -88,19 +86,14 @@ CValue* CAct65Assignment::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEm
 				delete pTempValue;
 			}
 			break;
-		case CValue::ValueType::REG:
-			switch (pVc->GetRegister()->GetType())
-			{
-			case CReg::RegType::A:
-				OpToken = Token::STA;
-				break;
-			case CReg::RegType::X:
-				OpToken = Token::STX;
-				break;
-			case CReg::RegType::Y:
-				OpToken = Token::STY;
-				break;
-			}
+		case CValue::ValueType::AREG:
+			OpToken = Token::STA;
+			break;
+		case CValue::ValueType::XREG:
+			OpToken = Token::STX;
+			break;
+		case CValue::ValueType::YREG:
+			OpToken = Token::STY;
 			break;
 		case CValue::ValueType::SYMBOL:
 			break;
@@ -123,7 +116,6 @@ CValue* CAct65Assignment::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEm
 			pTempValue->SetConstVal(i);
 			pOpCode->GenInstruction(
 				OpToken,
-				AddressingMode,
 				pTempValue,	// operand Value
 				0		// Label Value
 			);

@@ -84,14 +84,6 @@ public:
 		Token OpAux = Token::NONE
 	);
 	//----------------------------------------------------------
-	void EmitInstruction(
-		Token OpToken,
-		AdrModeType AddressMode,
-		CValue* pOperandValue,
-		CSection* pSection,
-		CValue* pLabel
-	);
-	//----------------------------------------------------------
 	// Emit the code for an implied operation
 	//----------------------------------------------------------
 	CValue* EmitImplied(Token Op, CSection* pSection, CValue* pLabel = 0);
@@ -110,6 +102,7 @@ public:
 		CSection* pSection,		// Destination section for the emitted code
 		CValue* pLabel			// Label associated with this instruction
 	);
+private:
 	CValue* AluImmediate(Token Op, CValue* pVsrc, bool bUpperByte, CSection* pSection, CValue* pLabel = 0);
 	CValue* AluAbsolute(Token Op, CValue* pVdest, bool bUpperByte, CSection* pSection, CValue* pLabel = 0);
 	CValue* AluZeroPage(Token Op, CValue* pVdest, bool bUpperByte, CSection* pSection, CValue* pLabel = 0);
@@ -118,7 +111,7 @@ public:
 	CValue* AluAbsoluteX(Token Op, CValue* pVdest, bool bUpperByte, CSection* pSection, CValue* pLabel = 0);
 	CValue* AluAbsoluteY(Token Op, CValue* pVdest, bool bUpperByte, CSection* pSection, CValue* pLabel = 0);
 	CValue* AluPageZeroX(Token Op, CValue* pVdest, bool bUpperByte, CSection* pSection, CValue* pLabel = 0);
-
+public:
 	//----------------------------------------------------------
 	// Branch Operations
 	//----------------------------------------------------------

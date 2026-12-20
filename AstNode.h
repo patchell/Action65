@@ -480,25 +480,9 @@ public:
 	void SetID(int Id) { m_NodeID = Id; }
 	NodeType GetNodeType() const { return m_NodeType; }
 	virtual const char* GetNodeName() { return 0; }
-	bool SetSymbol(CSymbol* pSym) {
-		bool rV = true;
-
-		if (m_pValue)
-			m_pValue->SetSymbol(pSym);
-		else
-		{
-			CreateValue(pSym);
-		}
-		return rV;
-	}
-	CBin* GetSymbol() { 
-		CBin* pSym = 0;
-
-		if (m_pValue)
-			pSym = m_pValue->GetSymbol();
-		return pSym; 
-	}
-	CAstNode* SetValue(CValue* pV) { 
+	bool SetSymbol(CSymbol* pSym);
+	CBin* GetSymbol();
+	CAstNode* SetValue(CValue* pV) {
 		m_pValue = pV; 
 		return this;
 	}

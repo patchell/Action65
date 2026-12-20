@@ -27,7 +27,7 @@ bool CSection::Parser::Lexer::Create(CSettings* pSettings)
 {
 	bool rV = true;
 	m_pSettings = pSettings;
-	GetSymTab()->Create(11);
+	GetSymTab()->Create(11, "SECTION Sym Table");
 	return rV;
 }
 
@@ -282,7 +282,7 @@ CSection::Parser::Lexer::SecLexToken CSection::Parser::Lexer::LookupKeyWord(cons
 
 CBin* CSection::Parser::Lexer::LookupSymbol(const char* pName)
 {
-	return GetSymTab()->FindSymbol(pName, CBin::BinType::ANY, CBin::IdentScope::NONE);
+	return GetSymTab()->FindSymbol(pName, CBin::BinType::ANY, TypeSpec::NONE);
 }
 
 
@@ -660,7 +660,7 @@ bool CSection::Create(CSettings* pSettings)
 	return rV;
 }
 
-bool CSection::Compare(const char* name, BinType Type, CBin::IdentScope scope)
+bool CSection::Compare(const char* name, BinType Type, TypeSpec scope)
 {
 	bool rV = false;
 
@@ -668,7 +668,7 @@ bool CSection::Compare(const char* name, BinType Type, CBin::IdentScope scope)
 	{
 		if ((int)Type ==(int) BinType::ANY || (int)Type == (int)BinType::SECTION)
 		{
-			if(scope == CBin::IdentScope::NONE || scope ==  GetScope())
+			//if(scope ==	::NONE || scope ==  GetScope())
 				rV = true;
 		}
 	}
@@ -953,6 +953,9 @@ int CSection::AddInstruction(CInstruction* pInstruction)
 			pSubChainItem->Create();
 			pSubChainItem->SetSubItem(pInsChainItem);
 			pInstruction->GetOperand()->GetSymbol()->GetWhereUsed()->AddToTail(pSubChainItem); //add where used entry
+		}
+		else if (pInstruction->GetOperand()->GetValueType() == CValue::ValueType::CONSTANT)
+		{
 		}
 	}
 	GetSectionDataChain()->AddToTail(pInsChainItem);

@@ -86,7 +86,13 @@ CValue* CAct65IDENT::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmitInf
 			case CValue::ValueType::ADDRESS_OF:
 				pTypeSpecChain = GetValue()->GetTypeChain();
 				break;
-			case CValue::ValueType::REG:
+			case CValue::ValueType::AREG:
+				pTypeSpecChain = GetValue()->GetTypeChain();
+				break;
+			case CValue::ValueType::XREG:
+				pTypeSpecChain = GetValue()->GetTypeChain();
+				break;
+			case CValue::ValueType::YREG:
 				pTypeSpecChain = GetValue()->GetTypeChain();
 				break;
 			}

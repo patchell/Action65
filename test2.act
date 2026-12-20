@@ -14,10 +14,10 @@ INT FUNC FuncName2(CARD POINTER c100, c101 CHAR ARRAY POINTER h190)
 	CHAR POINTER pData
 	CHAR ARRAY aData(32)
 	CHAR POINTER ARRAY paData
-	INT a,b,c,d
+	INT la,lb,lc,ld
 
-	a = a + b - c * d
-	a = b - c * d
+	la = la + lb - lc * ld
+	la = lb - lc * ld
 	RETURN cx100 - Stuff
 
 PROC ProcNum1(BYTE a100, a101 INT i100)
@@ -39,37 +39,37 @@ INTERRUPT Hey()
 
 	ASM {
 		SET SECTION "GLOBALS"
-		:StorageA	DS	64
-		:StorageB	DS	$10
-		:Second	DB	1
-		:ThirdW DW 77
+		StorageA:	DS	64
+		StorageB:	DS	$10
+		Second:	DB	1
+		ThirdW: DW 77
 		SET SECTION "PAGEZERO"
 
-		:First	DB	0
-		:ForthL DL $1234FEBA
+		First:	DB	0
+		ForthL: DL $1234FEBA
 
 		SET SECTION "CONST"
-		:CodeDB	DB	1,2,3,4,5,6,7,8,'a','b','c'
+		CodeDB:	DB	1,2,3,4,5,6,7,8,'a','b','c'
 		SET SECTION "STRINGS"
-		:Astring DAS "This is an ACTION! string"
-		:CString DCS "This is a C String"
+		Astring: DAS "This is an ACTION! string"
+		CString: DCS "This is a C String"
 		SET SECTION "CODE"
-:Start	STY	First
-		STY First,.X
-:Here	STY Second
+Start:	STY	First		// page zero addressing
+		STY First,.X	// page zero indexed addressing
+Here:	STY Second		// absolute addressing
 
 		STX	First
 		STX First, .Y
-:We		STX	Second
+We:		STX	Second
 
 		POP .A,.Y, .X
-:BO		POP .Y
+BO:		POP .Y
 		PUSH .X
-:Miss	PUSH .A, .Y, .X
+Miss:	PUSH .A, .Y, .X
 
 		IFF .A = First THEN We FFI
 		JSR Again
-:Are	JSR Go
+Are:	JSR Go
 
 		JMP	First
 		JMP Second
@@ -83,9 +83,9 @@ INTERRUPT Hey()
 		BMI Are
 		BPL Are
 
-:Go		DEC	First
+Go:		DEC	First
 		DEC First,.X
-:Again		DEC Second
+Again:		DEC Second
 		DEC Second, .X
 
 		INC	First
@@ -140,6 +140,8 @@ INTERRUPT Hey()
 		TSX
 
 		LDA #$4A
+		LDA #>$ABCD
+		LDA #<$ABCD
 		LDA (First),.Y
 		LDA #>$ABCD
 		LDA #<$ABCD

@@ -161,9 +161,9 @@ CValue* CAct65VarLocal::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmit
 			);
 			if (GetValue()->GetTypeChain())
 			{
-				if(GetValue()->GetTypeChain()->Is(CChainTypeSpecItem::Spec::BYTE) ||
-					GetValue()->GetTypeChain()->Is(CChainTypeSpecItem::Spec::CHAR) ||
-					GetValue()->GetTypeChain()->Is(CChainTypeSpecItem::Spec::BOOL)
+				if(GetValue()->GetTypeChain()->Is(TypeSpec::BYTE) ||
+					GetValue()->GetTypeChain()->Is(TypeSpec::CHAR) ||
+					GetValue()->GetTypeChain()->Is(TypeSpec::BOOL)
 				)
 				{
 					AdrMode = GetValue()->GuessAddressingMode();
@@ -171,7 +171,6 @@ CValue* CAct65VarLocal::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmit
 					pCII = new CChainInstructionItem();
 					pOpCode->GenInstruction(
 						Token::LDA,
-						AdrMode,
 						GetValue(),
 						0
 					);
@@ -200,15 +199,15 @@ CValue* CAct65VarLocal::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmit
 			// TODO: I fucked up something here.
 			if (GetValue() && GetValue()->GetTypeChain())
 			{
-				if (GetValue()->GetTypeChain()->Is(CChainTypeSpecItem::Spec::POINTER))
+				if (GetValue()->GetTypeChain()->Is(TypeSpec::POINTER))
 				{
 					fprintf(CActionApp::Act()->LogFile(), "\tPointer\n");
 				}
-				else if (GetValue()->GetTypeChain()->Is(CChainTypeSpecItem::Spec::CARD))
+				else if (GetValue()->GetTypeChain()->Is(TypeSpec::CARD))
 				{
 					fprintf(CActionApp::Act()->LogFile(), "\tCard or Int\n");
 				}
-				else if (GetValue()->GetTypeChain()->Is(CChainTypeSpecItem::Spec::ARRAY))
+				else if (GetValue()->GetTypeChain()->Is(TypeSpec::ARRAY))
 				{
 					fprintf(CActionApp::Act()->LogFile(), "\tArray\n");
 				}

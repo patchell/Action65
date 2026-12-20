@@ -428,9 +428,15 @@ void CActionApp::Dump(
 	delete[] s;
 }
 
-void CActionApp::Exit(int Err)
+void CActionApp::Exit(int Err, const char* pMessage)
 {
 	int Line = GetParser()->GetLexer()->GetLineNumber();
+
+
+	if (pMessage)
+		fprintf(stderr, "%s\n", pMessage);
+	if (pMessage)
+		fprintf(CActionApp::Act()->LogFile(), "%s\n", pMessage);
 	CloseAll();
 	switch (Err)
 	{

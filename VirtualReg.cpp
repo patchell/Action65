@@ -6,6 +6,7 @@ CVirtualReg::CVirtualReg()
 	m_pLockTabel = 0;
 	m_pSection = 0;
 	m_BaseAddress = 0;
+	m_RegPoolID = ++m_ID;
 }
 
 CVirtualReg::~CVirtualReg()
@@ -20,9 +21,12 @@ bool CVirtualReg::Create(int RHeapSize, CSection* pSection)
 
 	m_pSection = pSection;
 	m_MaxRegs = RHeapSize;
-	m_pLockTabel = new int[m_MaxRegs];
+	m_pLockTabel = new LockTableItem[m_MaxRegs];
 	for (i = 0; i < m_MaxRegs; ++i)
-		m_pLockTabel[i] = RegStatus::FREE;
+	{
+		m_pLockTabel[i].m_Status = RegStatus::FREE;
+		m_pLockTabel[i].m_pVReg = nullptr;
+	}
 	return true;
 }
 
@@ -39,22 +43,22 @@ CValue* CVirtualReg::Lock(RegStatus size, CChain* pTC)
 	DumpLockTable(CActionApp::Act()->LogFile(), "Before Lock");
 	for (i = 0; (i < m_MaxRegs) && (0 > Reg); ++i)
 	{
-		if (m_pLockTabel[i] == RegStatus::FREE)
+		if (m_pLockTabel[i].m_Status == RegStatus::FREE)
 		{
 			if (RegStatus::LOCKED_WORD == size)
 			{
-				if (m_pLockTabel[i + 1] == RegStatus::FREE)
+				if (m_pLockTabel[i + 1].m_Status == RegStatus::FREE)
 				{
 					Reg = i;
-					m_pLockTabel[i] = RegStatus::LOCKED_WORD;
-					m_pLockTabel[i+1] = RegStatus::LOCKED_WORD;
+					m_pLockTabel[i].m_Status = RegStatus::LOCKED_WORD;
+					m_pLockTabel[i+1].m_Status = RegStatus::LOCKED_WORD;
 				}
 			}
 			else
 			{
 				// Byte sized register
 				Reg = i;
-				m_pLockTabel[i] = RegStatus::LOCKED_BYTE;
+				m_pLockTabel[i].m_Status = RegStatus::LOCKED_BYTE;
 			}
 		}
 	}
@@ -71,6 +75,9 @@ CValue* CVirtualReg::Lock(RegStatus size, CChain* pTC)
 		pVReg->GetSymbol()->SetSection(m_pSection);
 		if (pTC)
 			pVReg->GetSymbol()->GetTypeChain()->MoveTypeChain(pTC);
+		m_pLockTabel[Reg].m_pVReg = pVReg;
+		if (m_pLockTabel[Reg].m_Status == RegStatus::LOCKED_WORD)
+			m_pLockTabel[Reg + 1].m_pVReg = pVReg;
 	}
 	if (!pValue)
 	{
@@ -118,16 +125,18 @@ bool CVirtualReg::UnLock(CValue* pVRegValue)
 			TableIndex, RegStatusLUT[TableIndex].m_pName,
 			TableIndex + 1, RegStatusLUT[TableIndex + 1].m_pName
 		);
-		if (Size == m_pLockTabel[TableIndex])
+		if (Size == m_pLockTabel[TableIndex].m_Status)
 		{
 			if (Size == RegStatus::LOCKED_WORD)
 			{
 				if (TableIndex + 1 < m_MaxRegs)
 				{
-					if (Size == m_pLockTabel[TableIndex + 1])
+					if (Size == m_pLockTabel[TableIndex + 1].m_Status)
 					{
-						m_pLockTabel[TableIndex] = FREE;
-						m_pLockTabel[TableIndex + 1] = FREE;
+						m_pLockTabel[TableIndex].m_Status = RegStatus::FREE;
+						m_pLockTabel[TableIndex + 1].m_Status = RegStatus::FREE;
+						m_pLockTabel[TableIndex].m_pVReg = nullptr;
+						m_pLockTabel[TableIndex + 1].m_pVReg = nullptr;
 						rV = true;
 						delete pVRegValue;
 					}
@@ -154,9 +163,10 @@ bool CVirtualReg::UnLock(CValue* pVRegValue)
 			}
 			else if (Size == RegStatus::LOCKED_BYTE)
 			{
-				if (Size == m_pLockTabel[TableIndex])
+				if (Size == m_pLockTabel[TableIndex].m_Status)
 				{
-					m_pLockTabel[TableIndex] = FREE;
+					m_pLockTabel[TableIndex].m_Status = RegStatus::FREE;
+					m_pLockTabel[TableIndex].m_pVReg = nullptr;
 					rV = true;
 					delete pVRegValue;
 				}
@@ -189,7 +199,12 @@ bool CVirtualReg::UnLock(CValue* pVRegValue)
 		// Value is not a virtual register
 		switch (pVRegValue->GetValueType())
 		{
-		case CValue::ValueType::REG:
+		case CValue::ValueType::AREG:
+		case CValue::ValueType::DREG:
+		case CValue::ValueType::SREG:
+		case CValue::ValueType::XREG:
+		case CValue::ValueType::YREG:
+		case CValue::ValueType::PREG:
 			fprintf(CActionApp::Act()->LogFile(), "Internal Error:Using Hardware Register as Virtual Register\n");
 			break;
 		case CValue::ValueType::ASTRING:
@@ -222,7 +237,12 @@ void CVirtualReg::DumpLockTable(FILE* pOut, const char* pTitle)
 	fprintf(pOut, "----- Virtual Register Lock Table ----%s----\n", pTitle ? pTitle : "");
 	for (i = 0; i < m_MaxRegs; ++i)
 	{
-		fprintf(pOut, "Table[%d] = %s\n", i, RegStatusLUT[m_pLockTabel[i]].m_pName);
+		fprintf(pOut, 
+			"Table[%d] = %s VReg:%s\n", 
+			i, 
+			RegStatusLUT[m_pLockTabel[i].m_Status].m_pName,
+			m_pLockTabel[i].m_pVReg ? m_pLockTabel[i].m_pVReg->GetSymbol()->GetName() : "(NULL)"
+		);
 	}
 }
 
@@ -240,20 +260,20 @@ bool CVirtualReg::VREG::Create(RegStatus Size, int Address, int TableIndex)
 	pSym->SetAddress(Address);
 //	pSym->CreateTypeChain();
 	pOTC = new CChainTypeSpecItem;
-	pOTC->SetSpec(CChainTypeSpecItem::Spec::VIRTUAL_REG);
+	pOTC->SetSpec(TypeSpec::VIRTUAL_REG);
 	pSym->GetTypeChain()->AddToHead(pOTC);
 	if (Size == RegStatus::LOCKED_BYTE)
 	{
 		pOTC = new CChainTypeSpecItem;
-		pOTC->SetSpec(CChainTypeSpecItem::Spec::BYTE);
+		pOTC->SetSpec(TypeSpec::BYTE);
 	}
 	else
 	{
 		pOTC = new CChainTypeSpecItem;
-		pOTC->SetSpec(CChainTypeSpecItem::Spec::CARD);
+		pOTC->SetSpec(TypeSpec::CARD);
 	}
 	pSym->GetTypeChain()->AddToHead(pOTC);
-	CActionApp::Act()->GetParser()->GetLexer()->GetSymTab()->AddSymbol(pSym, CBin::BinType::SYMBOL, CBin::IdentScope::LOCAL);
+	CActionApp::Act()->GetParser()->GetLexer()->GetSymTab()->AddSymbol(pSym, CBin::BinType::SYMBOL, TypeSpec::LOCAL_SCOPE);
 	SetSymbol(pSym);
 	delete[] m_pName;
 	return true;

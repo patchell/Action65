@@ -397,8 +397,6 @@ public:
 			{ Token::YREG,".Y", KeyWord::KeyWordType::REGISTER, 0,0, Processor::R6502, NULL,0 },	// Y Index Register
 			{ Token::SPREG,".S", KeyWord::KeyWordType::REGISTER, 0,0, Processor::R6502, NULL,0 },	// Stack Pointer
 			{ Token::PSREG,".P", KeyWord::KeyWordType::REGISTER, 0,0, Processor::R6502, NULL,0 },	// Processor Status Register
-			{ Token::LOCAL_LABEL,"Local Label", KeyWord::KeyWordType::NONE, 0,0,Processor::ALL,NULL,0 },
-			{ Token::GLOBAL_LABEL,"Global Label", KeyWord::KeyWordType::NONE, 0,0,Processor::ALL,NULL,0 },
 			{ Token::LABEL,"LABEL", KeyWord::KeyWordType::NONE, 0,0,Processor::ALL,NULL,0 },
 			{ Token::PROCNAME,"PROCNAME", KeyWord::KeyWordType::NONE, 0,0,Processor::ALL,NULL,0 },
 			//----------------------------------
@@ -866,6 +864,8 @@ private:
 	//--------------------------------------
 	CAstNode* Asm();
 	CAstNode* OptLabel();
+	CAstNode* LocalLabel();
+	CAstNode* Label();
 	CAstNode* AsmStatements();
 	//------------------------------------------
 	// Operand (addressing modes)

@@ -33,12 +33,16 @@ void CBucket::Add(CBin* pSym)
 CBin* CBucket::Find(
 	const char* pName, 
 	CBin::BinType Type, 
-	CBin::IdentScope scope
+	TypeSpec scope
 )
 {
 	CBin* pBin = 0;
 	bool loop = true;
 
+	if (strcmp(pName, "la") == 0)
+	{
+		int bp = 0;
+	}
 	pBin = GetHead();
 	while (pBin && loop)
 	{

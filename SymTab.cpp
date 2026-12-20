@@ -54,8 +54,16 @@ CSymTab::~CSymTab()
 	if (m_ppTab) delete[] m_ppTab;
 }
 
-bool CSymTab::Create(int TableDepth)
+bool CSymTab::Create(int TableDepth, const char* pName)
 {
+	if(pName)
+	{
+		int l = (int)strlen(pName) + 1;
+		m_pName = new char[l];
+		strcpy_s(m_pName, l, pName);
+	}
+	else
+		m_pName = 0;
 	m_ppTab = new CBucket * [TableDepth];
 	if (m_ppTab == 0)
 	{
@@ -83,13 +91,37 @@ bool CSymTab::Create(int TableDepth)
 //
 //******************************************************
 
-CBin* CSymTab::FindSymbol(const char* name, CBin::BinType Type, CBin::IdentScope scope)
+CBin* CSymTab::FindSymbol(const char* name, CBin::BinType Type, TypeSpec scope)
 {
 	CBin* pRV = NULL;
+	char* pProcName = 0;
 
+	CSymbol* pCurProc = CActionApp::Act()->GetParser()->GetCurrentProc();
+	if (pCurProc)
+		pProcName = pCurProc->GetName();
+	else
+		pProcName = (char*)"No Proc";
+
+	fprintf(
+		CActionApp::Act()->LogFile(),
+		"%s->CSymTab(\'%s\')::FindSymbol: Looking for Symbol:\'%s\' :",
+		pProcName,
+		GetName(),
+		name
+	);
 	int Index = Hash(name);	//get index from hash of name
 	if(m_ppTab[Index] != 0)
 		pRV = m_ppTab[Index]->Find(name, Type, scope);
+	if(pRV)
+		fprintf(
+			CActionApp::Act()->LogFile(),
+			"Found\n"
+		);
+	else
+		fprintf(
+			CActionApp::Act()->LogFile(),
+			"NOT Found\n"
+		);
 	return pRV;
 }
 
@@ -101,10 +133,17 @@ CBin* CSymTab::FindSymbol(const char* name, CBin::BinType Type, CBin::IdentScope
 //
 //***********************************************************
 
-void CSymTab::AddSymbol(CBin* pSym, CBin::BinType SymBin, CBin::IdentScope Scope)
+void CSymTab::AddSymbol(CBin* pSym, CBin::BinType SymBin, TypeSpec Scope)
 {
+	char* pProcName = 0;
 	int Index = Hash(pSym->GetName());	//generate index
 	CBin* pSymbol = 0;
+	CSymbol* pCurProc = CActionApp::Act()->GetParser()->GetCurrentProc();
+
+	if (pCurProc)
+		pProcName = pCurProc->GetName();
+	else
+		pProcName = (char*)"No Proc";
 
 	pSymbol = FindSymbol(
 		pSym->GetName(), 
@@ -113,6 +152,7 @@ void CSymTab::AddSymbol(CBin* pSym, CBin::BinType SymBin, CBin::IdentScope Scope
 	);
 	if (pSymbol == 0)
 	{
+		pSym->SetParentSymTab(this);	//set the parent symbol table
 		Index = Hash(pSym->GetName());	//generate HASH index
 		if (m_ppTab[Index] == NULL)	//there is NO bucket here
 		{
@@ -132,6 +172,13 @@ void CSymTab::AddSymbol(CBin* pSym, CBin::BinType SymBin, CBin::IdentScope Scope
 			pSym->SetPrev(pB->GetTail());
 			pB->SetTail(pSym);
 		}
+		fprintf(
+			CActionApp::Act()->LogFile(),
+			"%s->CSymTab(\'%s\')::*** AddSymbol *** : Added Symbol:%s\n",
+			pProcName,
+			GetName(),
+			pSym->GetName()
+		);
 		++m_nElements;	//increment number of symbols
 	}
 }
@@ -147,6 +194,14 @@ void CSymTab::DelSymbol(CBin* pSym)
 {
 	int HashValue = Hash(pSym->GetName());
 	m_ppTab[HashValue]->Delete(pSym);
+}
+
+bool CSymTab::RemoveSymbol(CBin* pSym)
+{
+	int HashValue = Hash(pSym->GetName());
+	m_ppTab[HashValue]->Unlink(pSym);
+
+	return true;
 }
 
 //*********************************************************

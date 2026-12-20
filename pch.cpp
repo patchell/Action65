@@ -131,3 +131,17 @@ int AdrModeToTextLUT::Print(char* s, int StrLen, int Address, AdrModeType T)
 	}
     return l;
 }
+
+int AdressModeItem::GetNumBytes(AdrModeType ModeType) const
+{
+	int rV = -1;
+	if (ModeType == Mode)
+		rV = m_numBytes;
+	if (rV == 0)
+		fprintf(
+			CActionApp::Act()->LogFile(), 
+			"GetNumBytes:  Addressing Mode %s has 0 bytes!\n", 
+			AdrModeToTxtTabel.LookupAddressingMode(ModeType)
+		);
+	return rV;
+}
