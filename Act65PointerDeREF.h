@@ -9,6 +9,8 @@ public:
 	CAct65PointerDeREF();
 	virtual ~CAct65PointerDeREF();
 	virtual bool Create(
+		int Line,
+		char* pssLine,
 		CBin* pSym = nullptr,
 		CSection* pSec = nullptr
 	);

@@ -7,6 +7,8 @@ public:
 	CAct65AdrOfCONST();
 	virtual ~CAct65AdrOfCONST();
 	virtual bool Create(
+		int Line,
+		char* pssLine,
 		CBin* pSym = nullptr,
 		CSection* pSec = nullptr
 	);

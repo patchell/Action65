@@ -32,10 +32,10 @@ CAct65Opcode::~CAct65Opcode()
 {
 }
 
-bool CAct65Opcode::Create(CBin* pSym, CSection* pSec)
+bool CAct65Opcode::Create(int Line, char* pssLine, CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pSym, pSec);
+	rV = CAstNode::Create(Line, pssLine, pSym, pSec);
 	return rV;
 }
 
@@ -74,13 +74,14 @@ CValue* CAct65Opcode::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmitIn
 	int size = 256;
 	int ls = 0;
 	int l = size;
+	Token Op = GetOpCodeToken();
 
 	CAstNode::EmitExit(pVc, pVn, pVr, pAuxInfo);
 
 	pVc->Print(CActionApp::Act()->LogFile(), 0);
 	m_pInstruction = new CInstruction();
 	m_pInstruction->GenInstruction(
-		GetOpCodeToken(),
+		Op,
 		pVc,
 		m_pLabel
 	);

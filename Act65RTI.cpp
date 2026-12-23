@@ -8,10 +8,10 @@ CAct65RTI::~CAct65RTI()
 {
 }
 
-bool CAct65RTI::Create(CBin* pSym, CSection* pSec)
+bool CAct65RTI::Create(int Line, char* pssLine, CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pSym, pSec);
+	rV = CAstNode::Create(Line, pssLine, pSym, pSec);
 	return rV;
 }
 

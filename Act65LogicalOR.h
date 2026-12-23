@@ -7,6 +7,8 @@ public:
 	CAct65LogicalOR();
 	virtual ~CAct65LogicalOR();
 	virtual bool Create(
+		int Line,
+		char* pssLine,
 		CBin* pSym = nullptr,
 		CSection* pSec = nullptr
 	);

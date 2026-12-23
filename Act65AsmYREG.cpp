@@ -9,10 +9,10 @@ CAct65AsmYREG::~CAct65AsmYREG()
 {
 }
 
-bool CAct65AsmYREG::Create(CBin* pSym, CSection* pSec)
+bool CAct65AsmYREG::Create(int Line, char* pssLine, CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pSym, pSec);
+	rV = CAstNode::Create(Line, pssLine, pSym, pSec);
 	return rV;
 }
 

@@ -8,10 +8,10 @@ CAct65ARRAYdim::~CAct65ARRAYdim()
 {
 }
 
-bool CAct65ARRAYdim::Create(CBin* pSym, CSection* pSec)
+bool CAct65ARRAYdim::Create(int Line, char* pssLine, CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pSym, pSec);
+	rV = CAstNode::Create(Line, pssLine, pSym, pSec);
 	return rV;
 }
 

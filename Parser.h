@@ -165,7 +165,7 @@ public:
 			{AdrModeType::IMPLIED, 0, 1}
 		};
 		static inline AdressModeLUT LUT_Implied = { 1, Implied };
-		//------------------------------------------------00
+		//------------------------------------------------
 		static inline KeyWord KeyWordsLUT[] = {
 			{Token::ENDOFFILE,"End Of File",KeyWord::KeyWordType::NONE,0,0, Processor::ALL, NULL, 0},
 			{Token::IDENT," IDENT",KeyWord::KeyWordType::NONE,0,0, Processor::ALL, NULL, 0},					//2
@@ -456,6 +456,13 @@ public:
 		//--------------------------------
 		// Clexer data members
 		//-------------------------------
+		// Mark the beging of the start
+		// of each line of code in the
+		// source file.
+		//-------------------------------
+		char** m_ppLineStart;	// Array of pointers to the start of each line in the source file
+		int m_LineCount;
+		//-------------------------------
 		// The one and only symbol table
 		//-------------------------------
 		CSymTab m_SymbolTable;
@@ -487,6 +494,8 @@ public:
 		CLexer();
 		virtual ~CLexer();
 		bool Create(CParser* pParse);
+		void MarkStartOfLines();
+		int CountLines();
 		bool IsAsmMode()const { return m_bAsmMode; }
 		void SetActionMode() { m_bAsmMode = false; }
 		void SetAsmMode() { m_bAsmMode = true; }
@@ -942,5 +951,11 @@ public:
 	static CParser* GetParser() { return m_pParser; }
 	inline static CParser::SubParse* m_pSubParse;
 	static CParser::SubParse* GetSubParse() { return m_pSubParse; }
+	int GetLine() { return m_MainLexer.GetLineNumber(); }
+	char* GetSourceLine(int Line) {
+		if (Line < 0 || Line >= m_MainLexer.CountLines())
+			return nullptr;
+		return m_MainLexer.m_ppLineStart[Line];
+	}
 };
 

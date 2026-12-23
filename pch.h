@@ -15,6 +15,7 @@ enum {
 	EXITCODE_FILE_NOT_FOUND,
 	EXITCODE_SYNTAX_ERROR,
 };
+
 constexpr auto MAX_SYMBOL_NAME_LEN = 256;
 constexpr auto MAX_NAME_LEN = 64;
 constexpr auto MAX_STRING_LEN = 512;
@@ -268,6 +269,9 @@ enum class TypeSpec {
 	YREG,
 	VIRTUAL_REG,
 	CONSTANT,
+	PROCEDURE,
+	FUNCTION,
+	INTERRUPT,
 	END
 };
 
@@ -842,6 +846,7 @@ public:
 #include "StackNodeItem.h"
 #include "StackDOODItem.h"
 #include "Stack.h"
+#include "AstNodeStack.h"
 //-------------------------------------
 // Abstract Syntax Tree Class
 //-------------------------------------

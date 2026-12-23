@@ -8,6 +8,8 @@ public:
 	CAct65AsmConstADD();
 	virtual ~CAct65AsmConstADD();
 	virtual bool Create(
+		int Line,
+		char* pssLine,
 		CBin* pSym = nullptr,
 		CSection* pSec = nullptr
 	);

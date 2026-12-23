@@ -7,6 +7,8 @@ public:
 	CAct65GreaterTHAN();
 	virtual ~CAct65GreaterTHAN();
 	virtual bool Create(
+		int Line,
+		char* pssLine,
 		CBin* pSym = nullptr,
 		CSection* pSec = nullptr
 	);

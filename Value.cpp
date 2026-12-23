@@ -485,68 +485,57 @@ bool CValue::IsPageZero()
 		break;
 	case ValueType::SYMBOL:
 	case ValueType::VIRTUAL_REGISTER:
-		if (GetSymbol())
+		if (GetSymbol() && GetSymbol()->GetSection())
 		{
-			if (GetSymbol()->GetSection())
+			fprintf(CActionApp::Act()->LogFile(),
+				"Symbol %s Section %s\n",
+				GetSymbol()->GetName(),
+				GetSymbol()->GetSection()->GetName()
+			);
+			if (GetSymbol()->GetSection()->IsPageZero())
+				rV = true;
+		}
+		else if (GetSymbol() && !GetSymbol()->GetSection())
+		{
+			//------------------------------------------------
+			// Symbol has no section, so it has not yet been
+			// defined.  The default will be to report it as
+			// not bing a Page Zero address.
+			//------------------------------------------------
+			if (GetSymbol()->IsNewSymbol())
 			{
-				fprintf(CActionApp::Act()->LogFile(),
-					"Symbol %s Section %s\n",
-					GetSymbol()->GetName(),
-					GetSymbol()->GetSection()->GetName()
-				);
-				if (GetSymbol()->GetSection()->IsPageZero())
-					rV = true;
-			}
-			else
-			{
-				//------------------------------------------------
-				// Symbol has no section, so it has not yet been
-				// defined.  The default will be to report it as
-				// not bing a Page Zero address.
-				//------------------------------------------------
-				CBin::IdentType IT =  GetSymbol()->GetIdentType();
-				switch (IT)
-				{
-				case CBin::IdentType::NEW_SYMBOL:
-					fprintf(CActionApp::Act()->LogFile(), "Symbol:%s CValue::IsPageZero(): New Symbol Line %d  Col %d",
-						GetSymbol()->GetName(),
-						CActionApp::Act()->GetParser()->GetLexer()->GetLineNumber(),
-						CActionApp::Act()->GetParser()->GetLexer()->GetColumn()
-					);
-					break;
-				default:
-					fprintf(CActionApp::Act()->LogFile(), 
-						"Symbol:%s CValue::IsPageZero(): Something Else Line %d  Col %d",
-						GetSymbol()->GetName(),
-						CActionApp::Act()->GetParser()->GetLexer()->GetLineNumber(),
-						CActionApp::Act()->GetParser()->GetLexer()->GetColumn()
-					);
-					break;
-				}
-				//-------------------------------
-				// Symbol has no section, so it 
-				// is an error to be here
-				//-------------------------------
-				fprintf(CActionApp::Act()->LogFile(),
-					"CValue::IsPageZero()\n     Symbol:%s:: Has No Section :Line %d  Col %d\n",
+				fprintf(CActionApp::Act()->LogFile(), "Symbol:%s CValue::IsPageZero(): New Symbol Line %d  Col %d",
 					GetSymbol()->GetName(),
 					CActionApp::Act()->GetParser()->GetLexer()->GetLineNumber(),
 					CActionApp::Act()->GetParser()->GetLexer()->GetColumn()
 				);
-//				CActionApp::Act()->Exit(EXITCODE_INTERNAL_ERROR);
+			}
+			else
+			{
+				fprintf(CActionApp::Act()->LogFile(),
+					"Symbol:%s CValue::IsPageZero(): Something Else Line %d  Col %d",
+					GetSymbol()->GetName(),
+					CActionApp::Act()->GetParser()->GetLexer()->GetLineNumber(),
+					CActionApp::Act()->GetParser()->GetLexer()->GetColumn()
+				);
 			}
 		}
 		else
 		{
-			fprintf(CActionApp::Act()->LogFile(), 
-				"CValue::IsPageZero()\n    Symbol is NULL:Line %d  Col %d\n",
+			//-------------------------------
+			// Symbol has no section, so it 
+			// is an error to be here
+			//-------------------------------
+			fprintf(CActionApp::Act()->LogFile(),
+				"CValue::IsPageZero()\n     Symbol:%s:: Has No Section :Line %d  Col %d\n",
+				GetSymbol()->GetName(),
 				CActionApp::Act()->GetParser()->GetLexer()->GetLineNumber(),
 				CActionApp::Act()->GetParser()->GetLexer()->GetColumn()
 			);
-			CActionApp::Act()->Exit(EXITCODE_INTERNAL_ERROR);
+//				CActionApp::Act()->Exit(EXITCODE_INTERNAL_ERROR);
 		}
 		break;
-	}
+	}	// TODO: This looks really screwy
     return rV;
 }
 

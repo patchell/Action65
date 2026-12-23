@@ -8,10 +8,10 @@ CAct65FuncADDR::~CAct65FuncADDR()
 {
 }
 
-bool CAct65FuncADDR::Create(CBin* pSym, CSection* pSec)
+bool CAct65FuncADDR::Create(int Line, char* pssLine, CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pSym, pSec);
+	rV = CAstNode::Create(Line, pssLine, pSym, pSec);
 	return rV;
 }
 

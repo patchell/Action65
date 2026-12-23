@@ -8,10 +8,10 @@ CAct65IDENT::~CAct65IDENT()
 {
 }
 
-bool CAct65IDENT::Create(CBin* pSym, CSection* pSec)
+bool CAct65IDENT::Create(int Line, char* pssLine, CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pSym, pSec);
+	rV = CAstNode::Create(Line, pssLine, pSym, pSec);
 	return rV;
 }
 

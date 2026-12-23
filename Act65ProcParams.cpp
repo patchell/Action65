@@ -8,10 +8,10 @@ CAct65ProcParams::~CAct65ProcParams()
 {
 }
 
-bool CAct65ProcParams::Create(CBin* pSym, CSection* pSec)
+bool CAct65ProcParams::Create(int Line, char* pssLine, CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pSym, pSec);
+	rV = CAstNode::Create(Line, pssLine, pSym, pSec);
 	return rV;
 }
 

@@ -7,6 +7,8 @@ public:
 	CAct65PushSourceList();
 	virtual ~CAct65PushSourceList();
 	virtual bool Create(
+		int Line,
+		char* pssLine,
 		CBin* pSym = nullptr,
 		CSection* pSec = nullptr
 	);

@@ -8,10 +8,10 @@ CAct65CONST::~CAct65CONST()
 {
 }
 
-bool CAct65CONST::Create(CBin* pSym, CSection* pSec)
+bool CAct65CONST::Create(int Line, char* pssLine, CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pSym, pSec);
+	rV = CAstNode::Create(Line, pssLine, pSym, pSec);
 	return rV;
 }
 

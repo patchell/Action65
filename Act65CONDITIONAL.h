@@ -7,6 +7,8 @@ public:
 	CAct65CONDITIONAL();
 	virtual ~CAct65CONDITIONAL();
 	virtual bool Create(
+		int Line,
+		char* pssLine,
 		CBin* pSym = nullptr,
 		CSection* pSec = nullptr
 	);

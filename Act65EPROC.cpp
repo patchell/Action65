@@ -8,10 +8,10 @@ CAct65EPROC::~CAct65EPROC()
 {
 }
 
-bool CAct65EPROC::Create(CBin* pSym, CSection* pSec)
+bool CAct65EPROC::Create(int Line, char* pssLine, CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pSym, pSec);
+	rV = CAstNode::Create(Line, pssLine, pSym, pSec);
 	return rV;
 }
 

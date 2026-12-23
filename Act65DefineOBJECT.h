@@ -7,6 +7,8 @@ public:
 	CAct65DefineOBJECT();
 	virtual ~CAct65DefineOBJECT();
 	virtual bool Create(
+		int Line,
+		char* pssLine,
 		CBin* pSym = nullptr,
 		CSection* pSec = nullptr
 	);

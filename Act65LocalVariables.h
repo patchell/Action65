@@ -12,6 +12,8 @@ public:
 	CAct65LocalVariables();
 	virtual ~CAct65LocalVariables();
 	virtual bool Create(
+		int Line,
+		char* pssLine,
 		CBin* pSym = nullptr,
 		CSection* pSec = nullptr
 	);

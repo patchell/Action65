@@ -7,6 +7,8 @@ public:
 	CAct65GTEQ();
 	virtual ~CAct65GTEQ();
 	virtual bool Create(
+		int Line,
+		char* pssLine,
 		CBin* pSym = nullptr,
 		CSection* pSec = nullptr
 	);

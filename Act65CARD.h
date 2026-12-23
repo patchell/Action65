@@ -7,6 +7,8 @@ public:
 	CAct65CARD();
 	virtual ~CAct65CARD();
 	virtual bool Create(
+		int Line,
+		char* pssLine,
 		CBin* pSym = nullptr,
 		CSection* pSec = nullptr
 	);

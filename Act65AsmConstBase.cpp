@@ -6,10 +6,10 @@ CAct65AsmConstBase::CAct65AsmConstBase() :CAstNode(m_pNodeTyypeName, NodeType::A
 CAct65AsmConstBase::~CAct65AsmConstBase()
 {}
 
-bool CAct65AsmConstBase::Create(CBin * pSym, CSection * pSec)
+bool CAct65AsmConstBase::Create(int Line, char* pssLine, CBin * pSym, CSection * pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pSym, pSec);
+	rV = CAstNode::Create(Line, pssLine, pSym, pSec);
 	return rV;
 }
 

@@ -6,10 +6,10 @@ CAct65FuncIDENT::CAct65FuncIDENT() :CAstNode(m_pNodeTyypeName, NodeType::FUNCTIO
 }
 CAct65FuncIDENT::~CAct65FuncIDENT()
 {}
-bool CAct65FuncIDENT::Create(CBin * pSym, CSection * pSec)
+bool CAct65FuncIDENT::Create(int Line, char* pssLine, CBin * pSym, CSection * pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pSym, pSec);
+	rV = CAstNode::Create(Line, pssLine, pSym, pSec);
 	return rV;
 }
 CValue* CAct65FuncIDENT::Process(SAuxEmitInfo* pAuxInfo)

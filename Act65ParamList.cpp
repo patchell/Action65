@@ -8,10 +8,10 @@ CAct65ParamList::~CAct65ParamList()
 {
 }
 
-bool CAct65ParamList::Create(CBin* pSym, CSection* pSec)
+bool CAct65ParamList::Create(int Line, char* pssLine, CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pSym, pSec);
+	rV = CAstNode::Create(Line, pssLine, pSym, pSec);
 	return rV;
 }
 

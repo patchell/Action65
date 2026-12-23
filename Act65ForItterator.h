@@ -7,6 +7,8 @@ public:
 	CAct65ForItterator();
 	virtual ~CAct65ForItterator();
 	virtual bool Create(
+		int Line,
+		char* pssLine,
 		CBin* pSym = nullptr,
 		CSection* pSec = nullptr
 	);

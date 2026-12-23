@@ -41,6 +41,9 @@ private:
 		{TypeSpec::YREG,"YREG"},
 		{TypeSpec::VIRTUAL_REG,"VIRTUAL REGister"},
 		{TypeSpec::CONSTANT,"CONSTANT"},
+		{TypeSpec::PROCEDURE,"PROCEDURE"},
+		{TypeSpec::FUNCTION,"FUNCTION"},
+		{TypeSpec::INTERRUPT,"INTERRUPT"},
 		{TypeSpec::END,0},
 	};
 	TypeSpec m_SpecType;

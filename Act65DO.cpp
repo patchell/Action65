@@ -8,10 +8,10 @@ CAct65DO::~CAct65DO()
 {
 }
 
-bool CAct65DO::Create(CBin* pSym, CSection* pSec)
+bool CAct65DO::Create(int Line, char* pssLine, CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pSym, pSec);
+	rV = CAstNode::Create(Line, pssLine, pSym, pSec);
 	return rV;
 }
 
@@ -55,7 +55,6 @@ bool CAct65DO::EmitEntry(CAstNode* pChildNode, SAuxEmitInfo* pAuxInfo, CValue**p
 	// TODO: Must make the symbol a LABEL
 	pStartSymbol = CActionApp::Act()->GetParser()->GenerateSymbol("DOlabel_");
 	pStartSymbol->SetSection(GetSection());
-	pStartSymbol->SetIdentType(CBin::IdentType::LABEL_PRIVATE);
 //	pStartSymbol->SetScope(	::GLOBAL);
 	pStartSymbol->SetSize(2);	//Size of a label is 2 bytes
 	CActionApp::Act()->GetSymTab()->AddSymbol(

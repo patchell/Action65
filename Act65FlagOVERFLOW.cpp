@@ -8,10 +8,10 @@ CAct65FlagOVERFLOW::~CAct65FlagOVERFLOW()
 {
 }
 
-bool CAct65FlagOVERFLOW::Create(CBin* pSym, CSection* pSec)
+bool CAct65FlagOVERFLOW::Create(int Line, char* pssLine, CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pSym, pSec);
+	rV = CAstNode::Create(Line, pssLine, pSym, pSec);
 	return rV;
 }
 

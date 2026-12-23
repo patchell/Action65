@@ -52,6 +52,8 @@ public:
 	void Reset();
 	virtual ~CAct65Opcode();
 	virtual bool Create(
+		int Line,
+		char* pssLine,
 		CBin* pSym = nullptr,
 		CSection* pSec = nullptr
 	);

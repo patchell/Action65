@@ -7,6 +7,8 @@ public:
 	CAct65EqualTO();
 	virtual ~CAct65EqualTO();
 	virtual bool Create(
+		int Line,
+		char* pssLine,
 		CBin* pSym = nullptr,
 		CSection* pSec = nullptr
 	);

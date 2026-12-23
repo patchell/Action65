@@ -167,6 +167,7 @@ bool CActionApp::Create(int argc, char* argv[])
 		}
 		bOpps = true;
 	}
+	m_CurrentNodeStack.Create("Current Node");
 	return bOpps;
 }
 

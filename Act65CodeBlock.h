@@ -7,6 +7,8 @@ public:
 	CAct65CodeBlock();
 	virtual ~CAct65CodeBlock();
 	virtual bool Create(
+		int Line,
+		char* pssLine,
 		CBin* pSym,
 		CSection* pSec
 	);
@@ -24,6 +26,8 @@ public:
 	CAct65CODEBLOCKend();
 	virtual ~CAct65CODEBLOCKend();
 	virtual bool Create(
+		int Line,
+		char* pssLine,
 		CBin* pSym = nullptr,
 		CSection* pSec = nullptr
 	);

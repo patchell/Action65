@@ -9,7 +9,7 @@ CAct65Label::~CAct65Label()
 {
 }
 
-bool CAct65Label::Create(CBin* pSym, CSection* pSec)
+bool CAct65Label::Create(int Line, char* pssLine, CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
 	if (pSym == nullptr)
@@ -20,7 +20,7 @@ bool CAct65Label::Create(CBin* pSym, CSection* pSec)
 		);
 		CActionApp::Act()->Exit(EXITCODE_INTERNAL_ERROR);
 	}
-	rV = CAstNode::Create(pSym, pSec);
+	rV = CAstNode::Create(Line, pssLine, pSym, pSec);
 	return rV;
 }
 

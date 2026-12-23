@@ -42,6 +42,34 @@ bool CChainTypeSpec::IsFundamentalType()
 	return rV;
 }
 
+TypeSpec CChainTypeSpec::GetProcType()
+{
+	TypeSpec ProcTypeResult = TypeSpec::NONE;
+	bool bLoop = true;
+	CChainTypeSpecItem* pItem = (CChainTypeSpecItem*)GetHead();
+
+	while (pItem && bLoop)
+	{
+		if(pItem->Is(TypeSpec::PROCEDURE))
+		{
+			ProcTypeResult = TypeSpec::PROCEDURE;
+			bLoop = false;
+		}
+		else if(pItem->Is(TypeSpec::FUNCTION))
+		{
+			ProcTypeResult = TypeSpec::FUNCTION;
+			bLoop = false;
+		}
+		else if(pItem->Is(TypeSpec::INTERRUPT))
+		{
+			ProcTypeResult = TypeSpec::INTERRUPT;
+			bLoop = false;
+		}
+		pItem = (CChainTypeSpecItem*)pItem->GetNext();
+	}
+    return ProcTypeResult;
+}
+
 TypeSpec CChainTypeSpec::GetScope()
 {
 	//------------------------------------------

@@ -7,6 +7,8 @@ public:
 	CAct65AsmConstant();
 	virtual ~CAct65AsmConstant();
 	virtual bool Create(
+		int Line,
+		char* pssLine,
 		CBin* pSym = nullptr,
 		CSection* pSec = nullptr
 	);

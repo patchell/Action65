@@ -7,6 +7,8 @@ public:
 	CAct65Statements();
 	virtual ~CAct65Statements();
 	virtual bool Create(
+		int Line,
+		char* pssLine,
 		CBin* pSym = nullptr,
 		CSection* pSec = nullptr
 	);

@@ -7,6 +7,9 @@ public:
 	CAct65ELSEIF();
 	virtual ~CAct65ELSEIF();
 	virtual bool Create(
+		int Line,
+		char* pssLine,
+
 		CBin* pSym = nullptr,
 		CSection* pSec = nullptr
 	);

@@ -8,10 +8,10 @@ CAct65ForItterator::~CAct65ForItterator()
 {
 }
 
-bool CAct65ForItterator::Create(CBin* pSym, CSection* pSec)
+bool CAct65ForItterator::Create(int Line, char* pssLine, CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pSym, pSec);
+	rV = CAstNode::Create(Line, pssLine, pSym, pSec);
 	return rV;
 }
 

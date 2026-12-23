@@ -167,7 +167,6 @@ CSection::Parser::Lexer::SecLexToken CSection::Parser::Lexer::Lex()
 					m_pLexSymbol = new CSymbol;
 					m_pLexSymbol->Create();
 					TokenValue = SecLexToken::IDENT;
-					m_pLexSymbol->SetIdentType(CBin::IdentType::NEW_SYMBOL);
 					m_pLexSymbol->SetName(GetLexBuffer());
 					Loop = false;
 				}

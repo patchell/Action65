@@ -19,6 +19,7 @@ public:
 			Is(TypeSpec::CARD) || 
 			Is(TypeSpec::POINTER);
 	}
+	TypeSpec GetProcType();
 	TypeSpec GetScope();
 	TypeSpec GetFundSpec();
 	int SizeOf();

@@ -14,6 +14,8 @@ public:
 	CAct65Label();
 	virtual ~CAct65Label();
 	virtual bool Create(
+		int Line,
+		char* pssLine,
 		CBin* pSym = nullptr,
 		CSection* pSec = nullptr
 	);

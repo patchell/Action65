@@ -7,6 +7,8 @@ public:
 	CAct65TYPEFieldIDENT();
 	virtual ~CAct65TYPEFieldIDENT();
 	virtual bool Create(
+		int Line,
+		char* pssLine,
 		CBin* pSym = nullptr,
 		CSection* pSec = nullptr
 	);

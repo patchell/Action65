@@ -6,7 +6,12 @@ class CAct65AsmUPPER : public CAstNode
 public:
 	CAct65AsmUPPER();
 	~CAct65AsmUPPER();
-	virtual bool Create(CBin* pSym, CSection* pSec);
+	virtual bool Create(
+		int Line,
+		char* pssLine, 
+		CBin* pSym, 
+		CSection* pSec
+	);
 	virtual CValue* Process(SAuxEmitInfo* pAuxInfo);
 	virtual int Print(char* s, int Strlen, int Indent, const char* pAuxStr, bool* pbNextFlag);
 	virtual void PrintNode(FILE* pOut, int Indent, bool* pbNextFlag);

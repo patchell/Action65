@@ -7,6 +7,8 @@ public:
 	CAct65AddressOF();
 	virtual ~CAct65AddressOF();
 	virtual bool Create(
+		int Line,
+		char* pssLine,
 		CBin* pSym = nullptr,
 		CSection* pSec = nullptr
 	);

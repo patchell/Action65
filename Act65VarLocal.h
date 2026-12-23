@@ -11,6 +11,8 @@ public:
 	CAct65VarLocal();
 	virtual ~CAct65VarLocal();
 	virtual bool Create(
+		int Line,
+		char* pssLine,
 		CBin* pSym = nullptr,
 		CSection* pSec = nullptr
 	);

@@ -8,10 +8,10 @@ CAct65UnaryNEG::~CAct65UnaryNEG()
 {
 }
 
-bool CAct65UnaryNEG::Create(CBin* pSym, CSection* pSec)
+bool CAct65UnaryNEG::Create(int Line, char* pssLine, CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pSym, pSec);
+	rV = CAstNode::Create(Line, pssLine, pSym, pSec);
 	return rV;
 }
 

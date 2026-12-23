@@ -8,10 +8,10 @@ CAct65RETURN::~CAct65RETURN()
 {
 }
 
-bool CAct65RETURN::Create(CBin* pSym, CSection* pSec)
+bool CAct65RETURN::Create(int Line, char* pssLine, CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pSym, pSec);
+	rV = CAstNode::Create(Line, pssLine, pSym, pSec);
 	
 	return rV;
 }
@@ -45,75 +45,29 @@ void CAct65RETURN::PrintNode(FILE* pOut, int Indent, bool* pbNextFlag)
 CValue* CAct65RETURN::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmitInfo* pAuxInfo)
 {
 	CInstruction* pOpCode = 0;
-	ProcType PT = GetProcType();
+	TypeSpec PT = GetProcType();
 
 	CAstNode::EmitExit(pVc, pVn, pVr, pAuxInfo);
 	switch(PT)
 	{
-	case ProcType::IRQPROC:
+	case TypeSpec::INTERRUPT:
 		//------------------------------
 		// Generate code to pop stack
 		//------------------------------
-		pOpCode = new CInstruction();
-		pOpCode->GenInstruction(
-			Token::PLA, 
-			0, 
-			0
-		);
-		GetSection()->AddInstruction(pOpCode);	
-
-		pOpCode = new CInstruction();
-		pOpCode->GenInstruction(
-			Token::TAY,
-			0,
-			0
-		);
-		GetSection()->AddInstruction(pOpCode);
-
-		pOpCode = new CInstruction();
-		pOpCode->GenInstruction(
-			Token::PLA,
-			0,
-			0
-		);
-		GetSection()->AddInstruction(pOpCode);
-
-		pOpCode = new CInstruction();
-		pOpCode->GenInstruction(
-			Token::TAX,
-			0,
-			0
-		);
-		GetSection()->AddInstruction(pOpCode);
-
-		pOpCode = new CInstruction();
-		pOpCode->GenInstruction(
-			Token::PLA,
-			0,
-			0
-		);
-		GetSection()->AddInstruction(pOpCode);
-
-		pOpCode = new CInstruction();
-		pOpCode->GenInstruction(
-			Token::RTI,
-			0,
-			0
-		);
-		GetSection()->AddInstruction(pOpCode);
+		GetCodeGen()->EmitImplied(Token::PLA, GetSection(), 0);
+		GetCodeGen()->EmitImplied(Token::TAY, GetSection(), 0);
+		GetCodeGen()->EmitImplied(Token::PLA, GetSection(), 0);
+		GetCodeGen()->EmitImplied(Token::TAX, GetSection(), 0);
+		GetCodeGen()->EmitImplied(Token::PLA, GetSection(), 0);
+		GetCodeGen()->EmitImplied(Token::RTI, GetSection(), 0);
 		break;
-	case ProcType::FUNC:
+	case TypeSpec::FUNCTION:
+		CActionApp::Act()->GetCodeGen()->EmitImplied(Token::RTS, GetSection(), 0);
 		break;
-	case ProcType::NONE:
+	case TypeSpec::NONE:
 		break;
-	case ProcType::PROC:
-		pOpCode = new CInstruction();
-		pOpCode->GenInstruction(
-			Token::RTS,
-			0,
-			0
-		);
-		GetSection()->AddInstruction(pOpCode);
+	case TypeSpec::PROCEDURE:
+		CActionApp::Act()->GetCodeGen()->EmitImplied(Token::RTS, GetSection(), 0);
 		break;
 	}
     return nullptr;

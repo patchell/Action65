@@ -8,8 +8,7 @@ CParser::CLexer::CLexer()
 {
 	int i;
 
-	for (i = 0; i < 256; ++i)
-		m_aLexBuff[i] = 0;
+	memset(m_aLexBuff, 0, sizeof(m_aLexBuff));
 	m_UngetBuffer = 0;
 	m_LexBuffIndex = 0;
 	m_Line = 1;
@@ -34,6 +33,7 @@ bool CParser::CLexer::Create(CParser* pParse)
 	struct _stat32 FileStats;
 	unsigned BytesRead = 0;
 	bool rV = true;
+	int LineCount = 0;
 	//----------------------------
 	// Create Symbol Table
 	//----------------------------
@@ -52,7 +52,42 @@ bool CParser::CLexer::Create(CParser* pParse)
 	if (BytesRead)
 		m_InFileSize = BytesRead;
 	m_pCompilerParser = pParse;
+	//----------------------------
+	LineCount = CountLines();
+	m_ppLineStart = new char* [LineCount + 100];
+	memset(m_ppLineStart, 0, sizeof(char*) * (LineCount + 100));
+	MarkStartOfLines();
 	return rV;
+}
+
+void CParser::CLexer::MarkStartOfLines()
+{
+	int i = 0;		// Line Start index/
+	int j = 1;		// File Buffer index
+
+	m_ppLineStart[0] = m_pFileBuffeer;
+	while (j < m_InFileSize)
+	{
+		if (m_pFileBuffeer[j] == '\n')
+		{
+			m_ppLineStart[i++] = &m_pFileBuffeer[j + 1];
+		}
+		j++;
+	}
+}
+
+int CParser::CLexer::CountLines()
+{
+	int LineCount = 0;
+	int i = 0;
+	while (i < m_InFileSize)
+	{
+		if (m_pFileBuffeer[i] == '\n')
+			LineCount++;
+		i++;
+	}
+	m_LineCount = LineCount;
+	return LineCount;
 }
 
 CSymbol* CParser::CLexer::CheckForLocalVariable(const char* pName)
@@ -685,7 +720,6 @@ Token CParser::CLexer::Lex()
 						m_pLexSymbol = new CSymbol;
 						m_pLexSymbol->Create();
 						TokenValue = Token::IDENT;
-						m_pLexSymbol->SetIdentType(CBin::IdentType::NEW_SYMBOL);
 						m_pLexSymbol->SetName(GetLexBuffer());
 						Loop = false;
 					}
@@ -1603,7 +1637,16 @@ CAstNode* CParser::Modules()
 		case Token::MODULE:
 			Expect(Token::MODULE);
 			pN = new CAct65Module;
-			pN->Create(GetCurrentProc(), (CSection*) GetSymTab()->FindSymbol("NONE",CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*) GetSymTab()->FindSymbol(
+					"NONE",
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pChild = SysDecl();
 			pChild = pN->SetChild(pChild);
 			pNext = CAstNode::MakeNextList(pNext, pChild);
@@ -1614,7 +1657,16 @@ CAstNode* CParser::Modules()
 		case Token::ASMMODULE:
 			Expect(Token::ASMMODULE);
 			pN = new CAct65AsmModule;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("NONE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"NONE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pChild = InlineAssBlock();
 			pN->SetChild(pChild);
 			pNext = CAstNode::MakeNextList(pNext, pN);
@@ -1645,7 +1697,16 @@ CAstNode* CParser::Statements()
 	bool Loop = true;
 
 	pN = new CAct65Statements;
-	pN->Create(GetCurrentProc(), (CSection*) GetSymTab()->FindSymbol("CODE",CBin::BinType::SECTION, TypeSpec::NONE));
+	pN->Create(
+		GetLine(),
+		GetSourceLine(GetLine()), 
+		GetCurrentProc(), 
+		(CSection*) GetSymTab()->FindSymbol(
+			"CODE",
+			CBin::BinType::SECTION, 
+			TypeSpec::NONE
+		)
+	);
 	pChild = Call();
 	pN->SetChild(pChild);
 	return pN;
@@ -1676,7 +1737,16 @@ CAstNode* CParser::Call()
 		case Token::PROC_IDENT:
 			Expect(Token::PROC_IDENT);
 			pN = new CAct65ProcCall;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pChild = ProcParams();
 			pN->SetChild(pChild);
 			pNext = CAstNode::MakeNextList(pNext, pN);
@@ -1687,7 +1757,16 @@ CAstNode* CParser::Call()
 		case Token::FUNC_IDENT:
 			Expect(Token::FUNC_IDENT);
 			pN = new CAct65FuncCall;
-			pN->Create(GetCurrentProc(), (CSection*) GetSymTab()->FindSymbol("CODE",CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*) GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pChild = ProcParams();
 			pN->SetChild(pChild);
 			pNext = CAstNode::MakeNextList(pNext, pN);
@@ -1720,7 +1799,16 @@ CAstNode* CParser::ProcParams()
 	case Token('('):
 		Expect(Token('('));
 		pN = new CAct65FuncCall;
-		pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("PARAMS", CBin::BinType::SECTION, TypeSpec::NONE));
+		pN->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
+			GetCurrentProc(), 
+			(CSection*)GetSymTab()->FindSymbol(
+				"PARAMS", 
+				CBin::BinType::SECTION, 
+				TypeSpec::NONE
+			)
+		);
 		pChild = ProcParams();
 		pN->MakeNode(pChild,pNext);
 		Expect(Token(')'));
@@ -1777,7 +1865,16 @@ CAstNode* CParser::ForStmt()
 		case Token::FOR:
 			Expect(Token::FOR);
 			pN = new CAct65FOR;;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pChild = ForDOendOD();
 			pN->SetChild(pChild);
 			pNext = CAstNode::MakeNextList(pNext, pN);
@@ -1811,9 +1908,27 @@ CAstNode* CParser::ForDOendOD()
 	case Token::DO:
 		Expect(Token::DO);
 		pNDO = new CAct65DO;
-		pNDO->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+		pNDO->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
+			GetCurrentProc(), 
+			(CSection*)GetSymTab()->FindSymbol(
+				"CODE", 
+				CBin::BinType::SECTION, 
+				TypeSpec::NONE
+			)
+		);
 		pNOD = new CAct65OD;
-		pNOD->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+		pNOD->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
+			GetCurrentProc(), 
+			(CSection*)GetSymTab()->FindSymbol(
+				"CODE", 
+				CBin::BinType::SECTION, 
+				TypeSpec::NONE
+			)
+		);
 		pStatements = Statements();
 		pNDO = CAstNode::MakeChildList(pNDO, pStatements);
 		pNDO = CAstNode::MakeChildList(pNDO, pNOD);
@@ -1845,7 +1960,16 @@ CAstNode* CParser::STEPoption()
 		Expect(Token::STEP);
 		pNArithExpr = ArithExpr();
 		pNStep = new CAct65ForSTEP;
-		pNStep->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+		pNStep->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
+			GetCurrentProc(), 
+			(CSection*)GetSymTab()->FindSymbol(
+				"CODE", 
+				CBin::BinType::SECTION, 
+				TypeSpec::NONE
+			)
+		);
 		pNStep->SetChild(pNArithExpr);
 		pNTO = CAstNode::MakeNextList(pNTO, pNStep);
 		break;
@@ -1872,7 +1996,16 @@ CAstNode* CParser::ForTO()
 	case Token::TO:
 		Expect(Token::TO);
 		pNTO = new CAct65ForTO;
-		pNTO->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+		pNTO->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
+			GetCurrentProc(), 
+			(CSection*)GetSymTab()->FindSymbol(
+				"CODE", 
+				CBin::BinType::SECTION, 
+				TypeSpec::NONE
+			)
+		);
 		pArithExpr = ArithExpr();
 		pNTO->SetChild(pArithExpr);
 		pItterator = CAstNode::MakeNextList(pItterator, pNTO);
@@ -1936,7 +2069,16 @@ CAstNode* CParser::IfStmt()
 		case Token::IF:
 			Expect(Token::IF);
 			pN = new CAct65IF;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pChild = EndIF();
 			pN->SetChild(pChild);
 			pNext = CAstNode::MakeNextList(pNext, pN);
@@ -1967,7 +2109,16 @@ CAstNode* CParser::EndIF()
 	case Token::FI:
 		Expect(Token::FI);
 		pNFI = new CAct65FI;
-		pNFI->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+		pNFI->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
+			GetCurrentProc(), 
+			(CSection*)GetSymTab()->FindSymbol(
+				"CODE", 
+				CBin::BinType::SECTION, 
+				TypeSpec::NONE
+			)
+		);
 		pElsePart = CAstNode::MakeNextList(pElsePart, pNFI);
 		break;
 	default:
@@ -1995,7 +2146,16 @@ CAstNode* CParser::ElsePart()
 		Expect(Token::ELSE);
 		pStatements = Statements();
 		pNElse = new CAct65ELSE;
-		pNElse->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+		pNElse->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
+			GetCurrentProc(), 
+			(CSection*)GetSymTab()->FindSymbol(
+				"CODE", 
+				CBin::BinType::SECTION, 
+				TypeSpec::NONE
+			)
+		);
 		pNElse->SetChild(pStatements);
 		pElseIfPart = CAstNode::MakeNextList(pElseIfPart, pNElse);
 		break;
@@ -2026,7 +2186,16 @@ CAstNode* CParser::ElseIfPart()
 		case Token::ELSEIF:
 			Expect(Token::ELSEIF);
 			pNELSEIF = new CAct65ELSEIF;
-			pNELSEIF->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pNELSEIF->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pN = ThenPart();
 			pNELSEIF->SetChild(pN);
 			pNThenPart = CAstNode::MakeNextList(pNThenPart, pNELSEIF);
@@ -2058,7 +2227,16 @@ CAstNode* CParser::ThenPart()
 		Expect(Token::THEN);
 		pStatements = Statements();
 		pNThen = new CAct65THEN;
-		pNThen->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+		pNThen->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
+			GetCurrentProc(), 
+			(CSection*)GetSymTab()->FindSymbol(
+				"CODE", 
+				CBin::BinType::SECTION, 
+				TypeSpec::NONE
+			)
+		);
 		pNThen->SetChild(pStatements);
 		pNRelOp = CAstNode::MakeChildList(pNRelOp, pNThen);
 		break;
@@ -2092,7 +2270,16 @@ CAstNode* CParser::WhileStmt()
 		case Token::WHILE:
 			Expect(Token::WHILE);
 			pN = new CAct65WHILE;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pChild = WhileDO();
 			pChild = pN->SetChild(pChild);
 			pNext = CAstNode::MakeNextList(pNext, pChild);
@@ -2128,7 +2315,16 @@ CAstNode* CParser::WhileDO()
 		Expect(Token::DO);
 		pStatements = Statements();
 		pN = new CAct65DO;
-		pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+		pN->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
+			GetCurrentProc(), 
+			(CSection*)GetSymTab()->FindSymbol(
+				"CODE", 
+				CBin::BinType::SECTION, 
+				TypeSpec::NONE
+			)
+		);
 		pChild = pN->SetChild(pStatements);
 		pNrel = CAstNode::MakeNextList(pNrel, pChild);
 		break;
@@ -2140,7 +2336,16 @@ CAstNode* CParser::WhileDO()
 	case Token::OD:
 		Expect(Token::OD);
 		pNOD = new CAct65OD;
-		pNOD->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+		pNOD->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
+			GetCurrentProc(), 
+			(CSection*)GetSymTab()->FindSymbol(
+				"CODE", 
+				CBin::BinType::SECTION, 
+				TypeSpec::NONE
+			)
+		);
 		CAstNode::MakeNextList(pStatements, pNOD);;
 		break;
 	default:
@@ -2173,7 +2378,16 @@ CAstNode* CParser::DoStmt()
 		case Token::DO:
 			Expect(Token::DO);
 			pN = new CAct65DO;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pChild = DoEND();
 			pN->SetChild(pChild);
 			pNext = CAstNode::MakeNextList(pNext, pN);
@@ -2205,7 +2419,16 @@ CAstNode* CParser::DoEND()
 	case Token::OD:
 		Expect(Token::OD);
 		pNOD = new CAct65OD;
-		pNOD->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+		pNOD->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
+			GetCurrentProc(), 
+			(CSection*)GetSymTab()->FindSymbol(
+				"CODE", 
+				CBin::BinType::SECTION, 
+				TypeSpec::NONE
+			)
+		);
 		pStatements = CAstNode::MakeNextList(pStatements, pNOD);
 		break;
 	default:
@@ -2239,7 +2462,16 @@ CAstNode* CParser::EXITstmt()
 		case Token::EXIT:
 			Expect(Token::EXIT);
 			pN = new CAct65EXIT;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pNext = CAstNode::MakeNextList(pNext, pN);
 			//----------------------------------------
 			pChild = RetStmt();
@@ -2277,6 +2509,8 @@ CAstNode* CParser::RetStmt()
 			Expect(Token::RETURN);
 			pNodeReturn = new CAct65RETURN;
 			pNodeReturn->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
 				GetCurrentProc(),
 				(CSection*)GetSymTab()->FindSymbol(
 					"CODE", CBin::BinType::SECTION, 
@@ -2321,7 +2555,16 @@ CAstNode* CParser::InlineAssembly()
 		case Token::ASM:
 			Expect(Token::ASM);
 			pN = new CAct65ASM;	
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pChild = InlineAssBlock();
 			pN->SetChild(pChild);
 			pNext = CAstNode::MakeNextList(pNext, pN);
@@ -2391,8 +2634,14 @@ CAstNode* CParser::CodeBlock()
 			Expect(Token('['));
 			pN = new CAct65CodeBlock;
 			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
 				(CBin*)GetCurrentProc(), 
-				(CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE)
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
 			);
 			pChild = ConstListEnd();
 			pN->SetChild(pChild);
@@ -2433,7 +2682,16 @@ CAstNode* CParser::UntillStmt()
 		case Token::UNTIL:
 			Expect(Token::UNTIL);
 			pN = new CAct65UNTILL;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pChild = RelOperation();
 			pN->SetChild(pChild);
 			pNext = CAstNode::MakeNextList(pNext, pN);
@@ -2473,7 +2731,16 @@ CAstNode* CParser::Break()
 		case Token::BREAK:
 			Expect(Token::BREAK);
 			pN = new CAct65BREAK;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pNext = CAstNode::MakeNextList(pNext, pN);
 			//-------------------------------------
 			pChild = Rti();
@@ -2511,7 +2778,16 @@ CAstNode* CParser::Rti()
 		case Token::RTI:
 			Expect(Token::RTI);
 			pN = new CAct65RTI;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pNext = CAstNode::MakeNextList(pNext, pN);
 			//--------------------------------------------
 			pNode = Assignment();
@@ -2567,6 +2843,8 @@ CAstNode* CParser::Assignment()
 			Expect(Token('='));
 			pN = new CAct65AssignEQ;
 			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
 				GetCurrentProc(), 
 				(CSection*)GetSymTab()->FindSymbol(
 					"CODE", 
@@ -2585,6 +2863,8 @@ CAstNode* CParser::Assignment()
 			Expect(Token::ASSIGN_ADD);
 			pN = new CAct65AssignADD;
 			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
 				GetCurrentProc(), 
 				(CSection*)GetSymTab()->FindSymbol(
 					"CODE", 
@@ -2603,6 +2883,8 @@ CAstNode* CParser::Assignment()
 			Expect(Token::ASSIGN_AND);
 			pN = new CAct65AssignAND;
 			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
 				GetCurrentProc(), 
 				(CSection*)GetSymTab()->FindSymbol(
 					"CODE", 
@@ -2621,6 +2903,8 @@ CAstNode* CParser::Assignment()
 			Expect(Token::ASSIGN_DIV);
 			pN = new CAct65AssignDIV;
 			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
 				GetCurrentProc(), 
 				(CSection*)GetSymTab()->FindSymbol(
 					"CODE", 
@@ -2639,6 +2923,8 @@ CAstNode* CParser::Assignment()
 			Expect(Token::ASSIGN_LSH);
 			pN = new CAct65AssignLSh;
 			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
 				GetCurrentProc(), 
 				(CSection*)GetSymTab()->FindSymbol(
 					"CODE", 
@@ -2657,6 +2943,8 @@ CAstNode* CParser::Assignment()
 			Expect(Token::ASSIGN_MOD);
 			pN = new CAct65AssignMOD;
 			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
 				GetCurrentProc(), 
 				(CSection*)GetSymTab()->FindSymbol(
 					"CODE", 
@@ -2675,6 +2963,8 @@ CAstNode* CParser::Assignment()
 			Expect(Token::ASSIGN_MUL);
 			pN = new CAct65AssignMULT;
 			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
 				GetCurrentProc(), 
 				(CSection*)GetSymTab()->FindSymbol(
 					"CODE", 
@@ -2693,6 +2983,8 @@ CAstNode* CParser::Assignment()
 			Expect(Token::ASSIGN_OR);
 			pN = new CAct65AssignOR;
 			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
 				GetCurrentProc(), 
 				(CSection*)GetSymTab()->FindSymbol(
 					"CODE", 
@@ -2711,6 +3003,8 @@ CAstNode* CParser::Assignment()
 			Expect(Token::ASSIGN_RSH);
 			pN = new CAct65AssignRSH;
 			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
 				GetCurrentProc(), 
 				(CSection*)GetSymTab()->FindSymbol(
 					"CODE", 
@@ -2729,6 +3023,8 @@ CAstNode* CParser::Assignment()
 			Expect(Token::ASSIGN_SUB);
 			pN = new CAct65AssignSUB;
 			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
 				GetCurrentProc(), 
 				(CSection*)GetSymTab()->FindSymbol(
 					"CODE", 
@@ -2747,6 +3043,8 @@ CAstNode* CParser::Assignment()
 			Expect(Token::ASSIGN_XOR);
 			pN = new CAct65AssignXOR;
 			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
 				GetCurrentProc(), 
 				(CSection*)GetSymTab()->FindSymbol(
 					"CODE", 
@@ -2799,42 +3097,96 @@ CAstNode* CParser::RelOperation()
 		case Token::GTEQ:
 			Expect(Token::GTEQ);
 			pN = new CAct65GTEQ;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pChild = LogicalOR();
 			pNext = pN->MakeNode(pChild, pNext);
 			break;
 		case Token::LTEQ:
 			Expect(Token::LTEQ);
 			pN = new CAct65LTEQ;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pChild = LogicalOR();
 			pNext = pN->MakeNode(pChild, pNext);
 			break;
 		case Token('<'):
 			Expect(Token('<'));
 			pN = new CAct65LessTHAN;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()), 
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pChild = LogicalOR();
 			pNext = pN->MakeNode(pChild, pNext);
 			break;
 		case Token('>'):
 			Expect(Token('>'));
 			pN = new CAct65GreaterTHAN;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()), 
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pChild = LogicalOR();
 			pNext = pN->MakeNode(pChild, pNext);
 			break;
 		case Token('='):
 			Expect(Token('='));
 			pN = new CAct65EqualTO;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()), 
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pChild = LogicalOR();
 			pNext = pN->MakeNode(pChild, pNext);
 			break;
 		case Token('#'):	// not equals
 			Expect(Token('#'));
 			pN = new CAct65NotEquelTO;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()), 
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pChild = LogicalOR();
 			pNext = pN->MakeNode(pChild, pNext);
 			break;
@@ -2866,7 +3218,16 @@ CAstNode* CParser::LogicalOR()
 		case Token::OR:	//logical and
 			Expect(Token::OR);
 			pN = new CAct65LogicalOR;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()), 
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pChild = LogicalAND();
 			pNext = pN->MakeNode(pChild, pNext);
 			break;
@@ -2898,7 +3259,16 @@ CAstNode* CParser::LogicalAND()
 		case Token::AND:	//Logical AND
 			Expect(Token::AND);
 			pN = new CAct65LogicalAND;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()), 
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pChild = ArithExpr();
 			pNext = pN->MakeNode(pChild, pNext);
 			break;
@@ -2935,7 +3305,16 @@ CAstNode* CParser::ArithExpr()
 		case Token('%'):	// botwise OR
 			Expect(Token('%'));
 			pN = new CAct65BitWiseOR;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()), 
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pChild = BitwiseAND();
 			pNext = pN->MakeNode(pChild, pNext);
 			break;
@@ -2967,7 +3346,16 @@ CAstNode* CParser::BitwiseAND()
 		case Token('&'):	// Bitwise AND
 			Expect(Token('&'));
 			pN = new CAct65BitWiseAND;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()), 
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pChild = BitwiseXOR();
 			pNext = pN->MakeNode(pChild, pNext);
 			break;
@@ -3003,7 +3391,16 @@ CAstNode* CParser::BitwiseXOR()
 		case Token::XOR:	
 			Expect(Token::XOR);
 			pN = new CAct65XOR;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()), 
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pChild = AddExpr();
 			pNext = pN->MakeNode(pChild, pNext);
 			break;
@@ -3036,14 +3433,32 @@ CAstNode* CParser::AddExpr()
 		case Token('+'):
 			Expect(Token('+'));
 			pN = new CAct65ADD;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()), 
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pChild = ShifExpr();
 			pNext = pN->MakeNode(pChild, pNext);
 			break;
 		case Token('-'):
 			Expect(Token('-'));
 			pN = new CAct65SUB;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()), 
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pChild = ShifExpr();
 			pNext = pN->MakeNode(pChild, pNext);
 			break;
@@ -3114,14 +3529,32 @@ CAstNode* CParser::ShifExpr()
 		case Token::LSH:
 			Expect(Token::LSH);
 			pN = new CAct65LSH;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()), 
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pChild = MultExpr();
 			pNext = pN->MakeNode(pChild, pNext);
 			break;
 		case Token::RSH:
 			Expect(Token::RSH);
 			pN = new CAct65RSH;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()), 
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pChild = MultExpr();
 			pNext = pN->MakeNode(pChild, pNext);
 			break;
@@ -3155,21 +3588,48 @@ CAstNode* CParser::MultExpr()
 		case Token('*'):
 			Expect(Token('*'));
 			pN = new CAct65MUL;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()), 
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pChild = Unary();
 			pNext = pN->MakeNode(pChild, pNext);
 			break;
 		case Token('/'):
 			Expect(Token('/'));
 			pN = new CAct65DIV;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()), 
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pChild = Unary();
 			pNext = pN->MakeNode(pChild, pNext);
 			break;
 		case Token::MOD:
 			Expect(Token::MOD);
 			pN = new CAct65MOD;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()), 
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pChild = Unary();
 			pNext = pN->MakeNode(pChild, pNext);
 			break;
@@ -3201,7 +3661,16 @@ CAstNode* CParser::Unary()
 		case Token('-'):
 			Expect(Token('-'));
 			pN = new CAct65UnaryNEG;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()), 
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			break;
 		default:
 			pChild = Value();
@@ -3275,14 +3744,32 @@ CAstNode* CParser::Value()
 		V = GetLexer()->GetLexValue();
 		Expect(Token::NUMBER);
 		pN = new CAct65NUMBER;
-		pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+		pN->Create(
+			GetLine(),
+			GetSourceLine(GetLine()), 
+			GetCurrentProc(), 
+			(CSection*)GetSymTab()->FindSymbol(
+				"CODE", 
+				CBin::BinType::SECTION, 
+				TypeSpec::NONE
+			)
+		);
 		pN->CreateValue(V);
 		pNext = CAstNode::MakeNextList(pNext,pN);
 		break;
 	case Token::CUR_LOC:
 		Expect(Token::CUR_LOC);
 		pN = new CAct65CurrentLocation;
-		pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+		pN->Create(
+			GetLine(),
+			GetSourceLine(GetLine()), 
+			GetCurrentProc(), 
+			(CSection*)GetSymTab()->FindSymbol(
+				"CODE", 
+				CBin::BinType::SECTION, 
+				TypeSpec::NONE
+			)
+		);
 		pSec = (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE);
 		V = pSec->GetLocationCounter();
 		pN->CreateValue(V);
@@ -3292,7 +3779,16 @@ CAstNode* CParser::Value()
 		Expect(Token('@'));
 		pChild = AddressOf();
 		pN = new CAct65AddressOF;
-		pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+		pN->Create(
+			GetLine(),
+			GetSourceLine(GetLine()), 
+			GetCurrentProc(), 
+			(CSection*)GetSymTab()->FindSymbol(
+				"CODE", 
+				CBin::BinType::SECTION, 
+				TypeSpec::NONE
+			)
+		);
 		pChild = pN->SetChild(pChild);
 		pNext = CAstNode::MakeNextList(pNext, pChild);
 		break;
@@ -3324,7 +3820,16 @@ CAstNode* CParser::AddressOf()
 		pSym = GetLexer()->GetLexSymbol();
 		Expect(Token::INTERRUPT_IDENT);
 		pN = new CAct65INTERRUPT;
-		pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+		pN->Create(
+			GetLine(),
+			GetSourceLine(GetLine()), 
+			GetCurrentProc(), 
+			(CSection*)GetSymTab()->FindSymbol(
+				"CODE", 
+				CBin::BinType::SECTION, 
+				TypeSpec::NONE
+			)
+		);
 		pN->SetSymbol(pSym);
 		pNext = pN;
 		break;
@@ -3332,7 +3837,16 @@ CAstNode* CParser::AddressOf()
 		pSym = GetLexer()->GetLexSymbol();
 		Expect(Token::FUNC_IDENT);
 		pN = new CAct65FUNC;
-		pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+		pN->Create(
+			GetLine(),
+			GetSourceLine(GetLine()), 
+			GetCurrentProc(), 
+			(CSection*)GetSymTab()->FindSymbol(
+				"CODE", 
+				CBin::BinType::SECTION, 
+				TypeSpec::NONE
+			)
+		);
 		pN->SetSymbol(pSym);
 		pNext = pN;
 		break;
@@ -3340,7 +3854,16 @@ CAstNode* CParser::AddressOf()
 		pSym = GetLexer()->GetLexSymbol();
 		Expect(Token::PROC_IDENT);
 		pN = new CAct65PROC;
-		pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+		pN->Create(
+			GetLine(),
+			GetSourceLine(GetLine()), 
+			GetCurrentProc(), 
+			(CSection*)GetSymTab()->FindSymbol(
+				"CODE", 
+				CBin::BinType::SECTION, 
+				TypeSpec::NONE
+			)
+		);
 		pN->SetSymbol(pSym);
 		pNext = pN;
 		break;
@@ -3372,7 +3895,16 @@ CAstNode* CParser::MemContentsType()
 		case Token('^'):
 			Expect(Token('^'));
 			pN = new CAct65PointerDeREF;;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()), 
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pNext = pN->MakeNode(pNext, 0);
 			Loop = false;
 			break;
@@ -3380,7 +3912,16 @@ CAstNode* CParser::MemContentsType()
 			Expect(Token('.'));
 			pChild = MemContents();
 			pN = new CAct65TypeDotField;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()), 
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pNext = pN->MakeNode(pChild,pNext);
 			break;
 		default:
@@ -3413,7 +3954,16 @@ CAstNode* CParser::MemContents()
 		Expect(Token::VAR_GLOBAL);
 		pChild = ArrayIndex();
 		pN = new CAct65VarGlobal;
-		pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+		pN->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
+			GetCurrentProc(), 
+			(CSection*)GetSymTab()->FindSymbol(
+				"CODE", 
+				CBin::BinType::SECTION, 
+				TypeSpec::NONE
+			)
+		);
 		pChild = pN->SetChild(pChild);
 		pN->SetSymbol(pSym);
 		pNext = CAstNode::MakeNextList(pNext, pChild);
@@ -3423,7 +3973,16 @@ CAstNode* CParser::MemContents()
 		Expect(Token::VAR_LOCAL);
 		pChild = ArrayIndex();
 		pN = new CAct65VarLocal;
-		pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+		pN->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
+			GetCurrentProc(), 
+			(CSection*)GetSymTab()->FindSymbol(
+				"CODE", 
+				CBin::BinType::SECTION, 
+				TypeSpec::NONE
+			)
+		);
 		pChild = pN->SetChild(pChild);
 		pN->SetSymbol(pSym);
 		pNext = CAstNode::MakeNextList(pNext, pChild);
@@ -3433,7 +3992,16 @@ CAstNode* CParser::MemContents()
 		Expect(Token::VAR_PARAM);
 		pChild = ArrayIndex();
 		pN = new CAct65VarParameter;
-		pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+		pN->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
+			GetCurrentProc(), 
+			(CSection*)GetSymTab()->FindSymbol(
+				"CODE", 
+				CBin::BinType::SECTION, 
+				TypeSpec::NONE
+			)
+		);
 		pChild = pN->SetChild(pChild);
 		pN->SetSymbol(pSym);
 		pNext = CAstNode::MakeNextList(pNext, pChild);
@@ -3452,6 +4020,8 @@ CAstNode* CParser::MemContents()
 		Expect(Token::LABEL);
 		pN = new CAct65Label;
 		pN->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
 			GetCurrentProc(), 
 			(CSection*)GetSymTab()->FindSymbol(
 				"CODE", 
@@ -3486,7 +4056,16 @@ CAstNode* CParser::ArrayIndex()
 		pChild = ArithExpr();
 		Expect(Token(')'));
 		pN = new CAct65ArrayINDEX;
-		pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+		pN->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
+			GetCurrentProc(), 
+			(CSection*)GetSymTab()->FindSymbol(
+				"CODE", 
+				CBin::BinType::SECTION, 
+				TypeSpec::NONE
+			)
+		);
 		pNext = pN->SetChild(pChild);
 		pNext->MakeNode();
 		break;
@@ -3542,14 +4121,32 @@ CAstNode* CParser::MemoryValue()
 		case Token('^'):
 			Expect(Token('^'));
 			pNPointerDeReference = new CAct65PointerDeREF;
-			pNPointerDeReference->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pNPointerDeReference->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pNMemValLocation->SetChild(pNPointerDeReference);
 			Loop = false;
 			break;
 		case Token('.'):
 			Expect(Token('.'));
 			pNFeildMember = new CAct65TypeFIELD;
-			pNFeildMember->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pNFeildMember->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pNMemValLocation->SetChild(pNFeildMember);			break;
 		default:
 			Loop = false;
@@ -3580,7 +4177,16 @@ CAstNode* CParser::MemValLocation()
 		Expect(Token::VAR_GLOBAL);
 		pChild = ArrayIndex();
 		pN = new CAct65IDENT;
-		pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+		pN->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
+			GetCurrentProc(), 
+			(CSection*)GetSymTab()->FindSymbol(
+				"CODE", 
+				CBin::BinType::SECTION, 
+				TypeSpec::NONE
+			)
+		);
 		pChild = pN->SetChild(pChild);
 		pN->SetSymbol(pSym);
 		pNext = CAstNode::MakeNextList(pNext, pChild);
@@ -3590,7 +4196,16 @@ CAstNode* CParser::MemValLocation()
 		Expect(Token::VAR_LOCAL);
 		pChild = ArrayIndex();
 		pN = new CAct65IDENT;
-		pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+		pN->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
+			GetCurrentProc(), 
+			(CSection*)GetSymTab()->FindSymbol(
+				"CODE", 
+				CBin::BinType::SECTION, 
+				TypeSpec::NONE
+			)
+		);
 		pChild = pN->SetChild(pChild);
 		pN->SetSymbol(pSym);
 		pNext = CAstNode::MakeNextList(pNext, pChild);
@@ -3600,7 +4215,16 @@ CAstNode* CParser::MemValLocation()
 		Expect(Token::VAR_PARAM);
 		pChild = ArrayIndex();
 		pN = new CAct65IDENT;
-		pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+		pN->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
+			GetCurrentProc(), 
+			(CSection*)GetSymTab()->FindSymbol(
+				"CODE", 
+				CBin::BinType::SECTION, 
+				TypeSpec::NONE
+			)
+		);
 		pChild = pN->SetChild(pChild);
 		pN->SetSymbol(pSym);
 		pNext = CAstNode::MakeNextList(pNext, pChild);
@@ -3647,7 +4271,16 @@ CAstNode* CParser::SysDecl()
 			Expect(Token::VECTOR);
 			pChild = VectorEnd();
 			pN = new CAct65VECTOR;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pChild = pN->SetChild(pChild);
 			pNext = CAstNode::MakeNextList(pNext, pChild);;
 			//--------------------------------------
@@ -3747,7 +4380,16 @@ CAstNode* CParser::TypeDefDecl()
 			Expect(Token::TYPE);
 			pChild = TypeDef();
 			pN = new CAct65TYPE;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pChild = pN->SetChild(pChild);
 			pNext = CAstNode::MakeNextList(pNext, pChild);
 			//-------------------------------------------
@@ -3784,12 +4426,20 @@ CAstNode* CParser::TypeDef()
 		{
 		case Token::IDENT:
 			pSym = GetLexer()->GetLexSymbol();
-			pSym->SetIdentType(CBin::IdentType::TYPE_DEF);
 			pSym->SetToken(Token::RECORDTYPE);
 			SetCurrentTypeDef(pSym);
 			Expect(Token::IDENT);
 			pTypeName = new CAct65TYPEname;
-			pTypeName->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pTypeName->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pTypeName->SetSymbol(pSym);
 			pNext = pTypeName;
 			break;
@@ -3803,14 +4453,32 @@ CAstNode* CParser::TypeDef()
 			//--------------------------------------
 			pChild = TypeField();
 			pTypeFields = new CAct65TypeFIELDS;
-			pTypeFields->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pTypeFields->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pChild = pTypeFields->SetChild(pChild);
 			pNext = pTypeName->SetChild(pChild);
 			break;
 		case Token(']'):
 			Expect(Token(']'));
 			pFieldEnd = new CAct65TypeFieldsEND;
-			pFieldEnd->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pFieldEnd->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pTypeFields  = CAstNode::MakeNextList(pTypeFields, pFieldEnd);
 			bLoop = false;
 			break;
@@ -3870,7 +4538,16 @@ CAstNode* CParser::TypeField()
 			pChild = TypeFieldSpec(pTypeSpecChain);
 			//-------- Abstract Syntax Tree Node --------------
 			pN = new CAct65CHAR;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pN->SetChild(pChild);
 			pNext = CAstNode::MakeNextList(pNext, pN);
 			delete pTypeSpecChain;
@@ -3894,7 +4571,16 @@ CAstNode* CParser::TypeField()
 			pChild = TypeFieldSpec(pTypeSpecChain);
 			//-------- Abstract Syntax Tree Node --------------
 			pN = new CAct65BYTE;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pN->SetChild(pChild);
 			pNext = CAstNode::MakeNextList(pNext, pN);
 			delete pTypeSpecChain;
@@ -3918,7 +4604,16 @@ CAstNode* CParser::TypeField()
 			pChild = TypeFieldSpec(pTypeSpecChain);
 			//-------- Abstract Syntax Tree Node --------------
 			pN = new CAct65CARD;;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pN->SetChild(pChild);
 			pNext = CAstNode::MakeNextList(pNext, pN);
 			delete pTypeSpecChain;
@@ -3942,7 +4637,16 @@ CAstNode* CParser::TypeField()
 			pChild = TypeFieldSpec(pTypeSpecChain);
 			//-------- Abstract Syntax Tree Node --------------
 			pN = new CAct65INT;;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pN->SetChild(pChild);
 			pNext = CAstNode::MakeNextList(pNext, pN);
 			delete pTypeSpecChain;
@@ -3965,7 +4669,16 @@ CAstNode* CParser::TypeField()
 			pChild = TypeFieldSpec(pTypeSpecChain);
 			//-------- Abstract Syntax Tree Node --------------
 			pN = new CAct65BOOL;;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pN->SetChild(pChild);
 			pNext = CAstNode::MakeNextList(pNext, pN);
 			delete pTypeSpecChain;
@@ -3988,7 +4701,16 @@ CAstNode* CParser::TypeField()
 			pChild = TypeFieldSpec(pTypeSpecChain);
 			//-------- Abstract Syntax Tree Node --------------
 			pN = new CAct65RECTYPE;;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pN->SetChild(pChild);
 			pNext = CAstNode::MakeNextList(pNext, pN);
 			delete pTypeSpecChain;
@@ -4030,7 +4752,16 @@ CAstNode* CParser::TypeFieldSpec(CChainTypeSpec* pTypeChain)
 			//---------------- Parsing -------------------
 			Expect(Token::CONST);
 			pN = new CAct65CONST;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pChild = IdentList(pTypeChain);
 			//--------- Abstract Syntax Tree Node ----------------------------
 			pN->SetChild(pChild);
@@ -4045,7 +4776,16 @@ CAstNode* CParser::TypeFieldSpec(CChainTypeSpec* pTypeChain)
 			//---------------- Parsing -------------------
 			Expect(Token::POINTER);
 			pN = new CAct65POINTER;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pChild = IdentList(pTypeChain);
 			//--------- Abstract Syntax Tree Node ----------------------------
 			pN->SetChild(pChild);
@@ -4060,7 +4800,16 @@ CAstNode* CParser::TypeFieldSpec(CChainTypeSpec* pTypeChain)
 			//-------------- Parsing ------------------------
 			Expect(Token::ARRAY);
 			pN = new CAct65ARRAY;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pChild = IdentList(pTypeChain);
 			//------- Abstract Syntax Tree Node --------------
 			pN->SetChild(pChild);
@@ -4397,7 +5146,6 @@ void CParser::DECLAREParamIdent(CChainTypeSpec* pTypeChain)
 	{
 	case Token::IDENT:
 		pSym = GetLexer()->GetLexSymbol();
-		pSym->SetIdentType(CBin::IdentType::PARAMETER);
 		pSym->SetToken(Token::VAR_PARAM);
 		Expect(Token::IDENT);
 		break;
@@ -4639,17 +5387,14 @@ void CParser::DECLAREFuncName(CChainTypeSpec* pTypeChain)
 //		pSym->CreateTypeChain(pTypeChain);
 		if (pTypeChain->Is(TypeSpec::FUNC_SCOPE))
 		{
-			pSym->SetIdentType(CBin::IdentType::FUNC);
 			pSym->SetToken(Token::FUNC_IDENT);
 		}
 		else if (pTypeChain->Is(TypeSpec::PROC_SCOPE))
 		{
-			pSym->SetIdentType(CBin::IdentType::PROC);
 			pSym->SetToken(Token::PROC_IDENT);
 		}
 		else if (pTypeChain->Is(TypeSpec::INTERRUPT_SCOPE))
 		{
-			pSym->SetIdentType(CBin::IdentType::IRQPROC);
 			pSym->SetToken(Token::INTERRUPT_IDENT);
 		}
 		GetLexer()->GetSymTab()->AddSymbol(pSym, CBin::BinType::SYMBOL, TypeSpec::GLOBAL_SCOPE);
@@ -4707,7 +5452,16 @@ CAstNode* CParser::FundamentalDecl()
 			//------------- Parsing -----------------------
 			Expect(Token::RECORDTYPE);
 			pN = new CAct65RECTYPE;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pChild = FundTypeSpec(pTC);
 			//------------------ Abstract Syntax Tree ---------------------------
 			pN->SetChild(pChild);
@@ -4731,7 +5485,16 @@ CAstNode* CParser::FundamentalDecl()
 			//--------------- Parsing ---------------------------
 			Expect(Token::CHAR);		//LookaHead node -> Root
 			pN = new CAct65CHAR;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pChild = FundTypeSpec(pTC);			//LookaHead node -> IDENT
 			//------------- Abstract Syntax Tree Node --------------
 			pN->SetChild(pChild);
@@ -4755,7 +5518,16 @@ CAstNode* CParser::FundamentalDecl()
 			//--------------- Parsing ---------------------------
 			Expect(Token::BYTE);
 			pN = new CAct65BYTE;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pChild = FundTypeSpec(pTC);			//LookaHead node -> IDENT
 			//------------- Abstract Sumtax Tree Node --------------
 			pN->SetChild(pChild);
@@ -4779,7 +5551,16 @@ CAstNode* CParser::FundamentalDecl()
 			//--------------- Parsing ---------------------------
 			Expect(Token::CARD);
 			pN = new CAct65CARD;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pChild = FundTypeSpec(pTC);			//LookaHead node -> IDENT
 			//---------- Abstract Syntax Tree Node -------------
 			pN->SetChild(pChild);
@@ -4803,7 +5584,16 @@ CAstNode* CParser::FundamentalDecl()
 			//--------------- Parsing ---------------------------
 			Expect(Token::INT);
 			pN = new CAct65INT;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pChild = FundTypeSpec(pTC);			//LookaHead node -> IDENT
 			//------------ Abstract Syntax Tree Node --------------
 			pN->SetChild(pChild);
@@ -4827,7 +5617,16 @@ CAstNode* CParser::FundamentalDecl()
 			//--------------- Parsing ---------------------------
 			Expect(Token::BOOL);
 			pN = new CAct65BOOL;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pChild = FundTypeSpec(pTC);			//LookaHead node -> IDENT
 			//-------------- Abstract Syntax Tree Node ------------
 			pN->SetChild(pChild);
@@ -4851,7 +5650,16 @@ CAstNode* CParser::FundamentalDecl()
 			//------------------- Parsing ----------------------
 			Expect(Token::PROC);
 			pN = new CAct65PROC;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pChild = ProcDecl(pTC);
 			//------------Abstract syntax Tree Node -----------
 			pN->SetChild(pChild);
@@ -4872,6 +5680,8 @@ CAstNode* CParser::FundamentalDecl()
 			pChild = IrqDecl(pTC);
 			pN = new CAct65INTERRUPT;
 			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
 				GetCurrentProc(), 
 				(CSection*)GetSymTab()->FindSymbol(
 					"CODE", 
@@ -4923,7 +5733,16 @@ CAstNode* CParser::FundTypeSpec(CChainTypeSpec* pTypeChain)
 			//---------------- Parsing -------------------
 			Expect(Token::CONST);
 			pN = new CAct65CONST;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pChild = IdentList(pTypeChain);
 			//--------- Abstract Syntax Tree Node ----------------------------
 			pN->SetChild(pChild);
@@ -4938,7 +5757,16 @@ CAstNode* CParser::FundTypeSpec(CChainTypeSpec* pTypeChain)
 			//---------------- Parsing -------------------
 			Expect(Token::POINTER);
 			pN = new CAct65POINTER;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pChild = IdentList(pTypeChain);
 			//--------- Abstract Syntax Tree Node ----------------------------
 			pN->SetChild(pChild);
@@ -4953,7 +5781,16 @@ CAstNode* CParser::FundTypeSpec(CChainTypeSpec* pTypeChain)
 			//-------------- Parsing ------------------------
 			Expect(Token::ARRAY);
 			pN = new CAct65ARRAY;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pChild = IdentList(pTypeChain);
 			//------- Abstract Syntax Tree Node --------------
 			pN->SetChild(pChild);
@@ -5029,7 +5866,7 @@ CAstNode* CParser::Ident(CChainTypeSpec* pTypeChain)
 	char* pS = new char[2048];
 	int Size;
 
-	for (int i = 0; i < 2048; i++) pS[i] = 0;
+	memset(pS, 0, 2048);
 	switch (m_LookAheadToken)
 	{
 	case Token::IDENT:
@@ -5044,7 +5881,6 @@ CAstNode* CParser::Ident(CChainTypeSpec* pTypeChain)
 		{
 		case TypeSpec::GLOBAL_SCOPE:
 			pSym->SetSection(FindSection("GLOBALS"));
-			pSym->SetIdentType(CBin::IdentType::VARIABLE);
 			pSym->SetToken(Token::VAR_GLOBAL);
 			Size = pTypeChain->SizeOf();
 			pSym->SetSize(Size);
@@ -5052,13 +5888,14 @@ CAstNode* CParser::Ident(CChainTypeSpec* pTypeChain)
 			GetSymTab()->AddSymbol(pSym, CBin::BinType::SYMBOL, TypeSpec::GLOBAL_SCOPE);
 			pN = new CAct65VarGlobal();
 			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
 				GetCurrentProc(), 
 				pSym->GetSection()
 			);
 			break;
 		case TypeSpec::LOCAL_SCOPE:
 			pSym->SetSection(FindSection("LOCALS"));
-			pSym->SetIdentType(CBin::IdentType::VARIABLE);
 			pSym->SetToken(Token::VAR_LOCAL);
 			Size = pTypeChain->SizeOf();
 			pSym->SetSize(Size);
@@ -5087,13 +5924,15 @@ CAstNode* CParser::Ident(CChainTypeSpec* pTypeChain)
 			}
 			pN = new CAct65VarLocal();
 			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
 				GetCurrentProc(),
 				pSym->GetSection()
 			);
+			pN->SetSymbol(pSym);
 			break;
 		case TypeSpec::PARAM_SCOPE:
 			pSym->SetSection(FindSection("PARAMETERS"));
-			pSym->SetIdentType(CBin::IdentType::VARIABLE);
 			pSym->SetToken(Token::VAR_PARAM);
 			Size = pTypeChain->SizeOf();
 			pSym->SetSize(Size);
@@ -5115,17 +5954,20 @@ CAstNode* CParser::Ident(CChainTypeSpec* pTypeChain)
 			}
 			pN = new CAct65VarParameter();
 			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
 				GetCurrentProc(),
 				pSym->GetSection()
 			);
 			break;
 		case TypeSpec::PROC_SCOPE:
-			pSym->SetIdentType(CBin::IdentType::PROC);
 			pSym->SetToken(Token::PROC_IDENT);
 			pSym->CreatePrivateSymTab();
 			GetLexer()->GetSymTab()->AddSymbol(pSym, CBin::BinType::SYMBOL, TypeSpec::GLOBAL_SCOPE);
 			pN = new CAct65PROCname;
 			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
 				NULL, 
 				(CSection*)GetSymTab()->FindSymbol(
 					"CODE", 
@@ -5135,11 +5977,12 @@ CAstNode* CParser::Ident(CChainTypeSpec* pTypeChain)
 			);
 			break;
 		case TypeSpec::FUNC_SCOPE:
-			pSym->SetIdentType(CBin::IdentType::FUNC);
 			pSym->SetToken(Token::FUNC_IDENT);
 			GetLexer()->GetSymTab()->AddSymbol(pSym, CBin::BinType::SYMBOL, TypeSpec::GLOBAL_SCOPE);
 			pN = new CAct65FuncIDENT;
 			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
 				NULL,
 				(CSection*)GetSymTab()->FindSymbol(
 					"CODE",
@@ -5149,7 +5992,6 @@ CAstNode* CParser::Ident(CChainTypeSpec* pTypeChain)
 			);
 			break;
 		case TypeSpec::INTERRUPT_SCOPE:
-			pSym->SetIdentType(CBin::IdentType::IRQPROC);
 			pSym->SetToken(Token::INTERRUPT_IDENT);
 			GetLexer()->GetSymTab()->AddSymbol(
 				pSym, 
@@ -5158,6 +6000,8 @@ CAstNode* CParser::Ident(CChainTypeSpec* pTypeChain)
 			);
 			pN = new CAct65InterruptIDENT;
 			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
 				NULL,
 				(CSection*)GetSymTab()->FindSymbol(
 					"CODE",
@@ -5167,7 +6011,6 @@ CAstNode* CParser::Ident(CChainTypeSpec* pTypeChain)
 			);
 			break;
 		case TypeSpec::TYPE_FIELD:
-			pSym->SetIdentType(CBin::IdentType::TYPE_FIELD);
 			pSym->SetToken(Token::TYPE_FIELD);
 			Size = pTypeChain->SizeOf();
 			pSym->SetSize(Size);
@@ -5184,6 +6027,8 @@ CAstNode* CParser::Ident(CChainTypeSpec* pTypeChain)
 			}
 			pN = new CAct65TYPEFieldIDENT();
 			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
 				GetCurrentProc(), 
 				(CSection*)GetSymTab()->FindSymbol(
 					"CODE", 
@@ -5218,7 +6063,16 @@ CAstNode* CParser::Ident(CChainTypeSpec* pTypeChain)
 		pChild = FuncDecl(pTypeChain);
 		//---------------------------------------------
 		pN = new CAct65FUNC;
-		pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+		pN->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
+			GetCurrentProc(), 
+			(CSection*)GetSymTab()->FindSymbol(
+				"CODE", 
+				CBin::BinType::SECTION, 
+				TypeSpec::NONE
+			)
+		);
 		pChild = pN->SetChild(pChild);
 		pNext = CAstNode::MakeNextList(pNext, pChild);
 		break;
@@ -5256,7 +6110,16 @@ CAstNode* CParser::IdentInitType()
 	case Token('('):
 		Expect(Token('('));
 		pN = new CAct65ARRAYdim;
-		pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+		pN->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
+			GetCurrentProc(), 
+			(CSection*)GetSymTab()->FindSymbol(
+				"CODE", 
+				CBin::BinType::SECTION, 
+				TypeSpec::NONE
+			)
+		);
 		pChild = CompConst();
 		pNext = pN->MakeNode(pChild, pNext);
 		//---------------------------------------
@@ -5265,7 +6128,16 @@ CAstNode* CParser::IdentInitType()
 	case Token('='):
 		Expect(Token('='));
 		pN = new CAct65IDENTaddress;;
-		pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+		pN->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
+			GetCurrentProc(), 
+			(CSection*)GetSymTab()->FindSymbol(
+				"CODE", 
+				CBin::BinType::SECTION, 
+				TypeSpec::NONE
+			)
+		);
 		pChild = InitData();
 		pNext = pN->MakeNode(pChild, pNext);
 		break;
@@ -5301,7 +6173,16 @@ CAstNode* CParser::InitData()
 		break;
 	case Token::STRING:
 		pN = new CAct65STRING;
-		pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+		pN->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
+			GetCurrentProc(), 
+			(CSection*)GetSymTab()->FindSymbol(
+				"CODE", 
+				CBin::BinType::SECTION, 
+				TypeSpec::NONE
+			)
+		);
 		pString = GetLexer()->GetLexBuffer();
 		pN->CreateValue(pString);
 		pNext = CAstNode::MakeNextList(pNext, pN);
@@ -5336,7 +6217,6 @@ CAstNode* CParser::IrqDecl(CChainTypeSpec* pTypeChain)
 		//--------------- Declaration --------------
 		//--------------------------
 		pSym = (CSymbol*)GetLexer()->GetLexSymbol();
-		pSym->SetIdentType(CBin::IdentType::IRQPROC);
 		pSym->SetToken(Token::INTERRUPT_IDENT);
 		//pSym->CreateTypeChain(pTypeChain);
 		pSection = (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE);
@@ -5357,6 +6237,8 @@ CAstNode* CParser::IrqDecl(CChainTypeSpec* pTypeChain)
 		//------- Abstract Syntax Tree Node ---------
 		pNext = new CAct65InterruptIDENT;
 		pNext->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
 			GetCurrentProc(), 
 			(CSection*)GetSymTab()->FindSymbol(
 				"CODE", 
@@ -5386,7 +6268,16 @@ CAstNode* CParser::IrqDeclParams()
 
 	Expect(Token('('));
 	pParamList = new CAct65ParamList;
-	pParamList->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+	pParamList->Create(
+		GetLine(),
+		GetSourceLine(GetLine()),
+		GetCurrentProc(), 
+		(CSection*)GetSymTab()->FindSymbol(
+			"CODE", 
+			CBin::BinType::SECTION, 
+			TypeSpec::NONE
+		)
+	);
 	Expect(Token(')'));
 	return pParamList;
 }
@@ -5407,7 +6298,16 @@ CAstNode* CParser::IrqBody()
 	CAstNode* pParamList = 0;
 
 	pN = new CAct65BODY;
-	pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+	pN->Create(
+		GetLine(),
+		GetSourceLine(GetLine()),
+		GetCurrentProc(), 
+		(CSection*)GetSymTab()->FindSymbol(
+			"CODE", 
+			CBin::BinType::SECTION, 
+			TypeSpec::NONE
+		)
+	);
 	pParamList = IrqDeclParams();
 	pChild = LocalDecls();
 	pParamList = CAstNode::MakeNextList(pParamList, pChild);
@@ -5442,7 +6342,6 @@ CAstNode* CParser::ProcDecl(CChainTypeSpec* pTypeChain)
 	{
 	case Token::IDENT:
 		pSym = (CSymbol*)GetLexer()->GetLexSymbol();
-		pSym->SetIdentType(CBin::IdentType::PROC);
 		pSym->SetToken(Token::PROC_IDENT);
 		SetCurrentProc(pSym);
 		//-------- Add Typechain to Symbol ---------
@@ -5452,6 +6351,8 @@ CAstNode* CParser::ProcDecl(CChainTypeSpec* pTypeChain)
 		Expect(Token::IDENT);
 		pN = new CAct65PROCname;
 		pN->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
 			GetCurrentProc(), 
 			(CSection*)GetSymTab()->FindSymbol(
 				"CODE", 
@@ -5498,7 +6399,12 @@ CAstNode* CParser::ProcDeclParams(CSymbol* pFuncSym)
 		//----------- Parse --------------------------
 		pChild = ParamList(pFuncSym);
 		pNext = new CAct65ParamList;
-		pNext->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+		pNext->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
+			GetCurrentProc(), 
+			(CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE)
+		);
 		pNext->SetChild(pChild);
 		Expect(Token(')'));
 		pChild = ProcBody();
@@ -5523,9 +6429,23 @@ CAstNode* CParser::ProcBody()
 
 
 	pLocal = new CAct65LocalVariables;
-	pLocal->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+	pLocal->Create(
+		GetLine(),
+		GetSourceLine(GetLine()),
+		GetCurrentProc(), 
+		(CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE)
+	);
 	pN = new CAct65BODY;
-	pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+	pN->Create(
+		GetLine(),
+		GetSourceLine(GetLine()),
+		GetCurrentProc(), 
+		(CSection*)GetSymTab()->FindSymbol(
+			"CODE", 
+			CBin::BinType::SECTION, 
+			TypeSpec::NONE
+		)
+	);
 	pChild = LocalDecls();
 	pLocal->SetChild(pChild);
 	pNext = CAstNode::MakeNextList(pNext, pLocal);
@@ -5565,6 +6485,8 @@ CAstNode* CParser::FuncDecl(CChainTypeSpec* pTypeChain)
 		pInit = OptInit();
 		pN = new CAct65FuncIDENT;
 		pN->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
 			GetCurrentProc(), 
 			(CSection*)GetSymTab()->FindSymbol(
 				"CODE", 
@@ -5597,7 +6519,12 @@ CAstNode* CParser::FuncDeclParams(CSymbol* pFuncSym)
 	//----------- Parse --------------------------
 	pChild = ParamList(pFuncSym);
 	pNext = new CAct65ParamList;
-	pNext->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+	pNext->Create(
+		GetLine(),
+		GetSourceLine(GetLine()),
+		GetCurrentProc(), 
+		(CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE)
+	);
 	pNext->SetChild(pChild);
 	Expect(Token(')'));
 	pChild = FuncBody();
@@ -5618,9 +6545,23 @@ CAstNode* CParser::FuncBody()
 
 
 	pLocal = new CAct65LocalVariables;
-	pLocal->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+	pLocal->Create(
+		GetLine(),
+		GetSourceLine(GetLine()),
+		GetCurrentProc(), 
+		(CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE)
+	);
 	pN = new CAct65BODY;
-	pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+	pN->Create(
+		GetLine(),
+		GetSourceLine(GetLine()),
+		GetCurrentProc(), 
+		(CSection*)GetSymTab()->FindSymbol(
+			"CODE", 
+			CBin::BinType::SECTION, 
+			TypeSpec::NONE
+		)
+	);
 	pChild = LocalDecls();
 	pLocal->SetChild(pChild);
 	pNext = CAstNode::MakeNextList(pNext, pLocal);
@@ -5707,7 +6648,16 @@ CAstNode* CParser::ParamList(CSymbol* pFuncSym)
 			pChild = ParamTypeSpec(pTypeChain, pFuncSym);
 			//-------- Abstract Syntax Tree Node --------------
 			pN = new CAct65CHAR;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pN->SetChild(pChild);
 			pNext = CAstNode::MakeNextList(pNext, pN);
 			delete pTypeChain;
@@ -5731,7 +6681,16 @@ CAstNode* CParser::ParamList(CSymbol* pFuncSym)
 			pChild = ParamTypeSpec(pTypeChain, pFuncSym);
 			//-------- Abstract Syntax Tree Node --------------
 			pN = new CAct65BYTE;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pN->SetChild(pChild);
 			pNext = CAstNode::MakeNextList(pNext, pN);
 			delete pTypeChain;
@@ -5755,7 +6714,16 @@ CAstNode* CParser::ParamList(CSymbol* pFuncSym)
 			pChild = ParamTypeSpec(pTypeChain, pFuncSym);
 			//-------- Abstract Syntax Tree Node --------------
 			pN = new CAct65CARD;;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pN->SetChild(pChild);
 			pNext = CAstNode::MakeNextList(pNext, pN);
 			delete pTypeChain;
@@ -5778,7 +6746,16 @@ CAstNode* CParser::ParamList(CSymbol* pFuncSym)
 			pChild = ParamTypeSpec(pTypeChain, pFuncSym);
 			//-------- Abstract Syntax Tree Node --------------
 			pN = new CAct65INT;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pN->SetChild(pChild);
 			pNext = CAstNode::MakeNextList(pNext, pN);
 			delete pTypeChain;
@@ -5802,7 +6779,16 @@ CAstNode* CParser::ParamList(CSymbol* pFuncSym)
 			pChild = ParamTypeSpec(pTypeChain, pFuncSym);
 			//-------- Abstract Syntax Tree Node --------------
 			pN = new CAct65BOOL;;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pN->SetChild(pChild);
 			pNext = CAstNode::MakeNextList(pNext, pN);
 			delete pTypeChain;
@@ -5826,7 +6812,16 @@ CAstNode* CParser::ParamList(CSymbol* pFuncSym)
 			pChild = ParamTypeSpec(pTypeChain, pFuncSym);
 			//-------- Abstract Syntax Tree Node --------------
 			pN = new CAct65RECTYPE;;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pN->SetChild(pChild);
 			pNext = CAstNode::MakeNextList(pNext, pN);
 			delete pTypeChain;
@@ -5868,7 +6863,16 @@ CAstNode* CParser::ParamTypeSpec(CChainTypeSpec* pTypeChain, CSymbol* pFuncSym)
 			//---------------- Parsing -------------------
 			Expect(Token::CONST);
 			pN = new CAct65CONST;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pChild = DefineParamIdentList(pTypeChain, pFuncSym);
 			//--------- Abstract Syntax Tree Node ----------------------------
 			pN->SetChild(pChild);
@@ -5885,7 +6889,16 @@ CAstNode* CParser::ParamTypeSpec(CChainTypeSpec* pTypeChain, CSymbol* pFuncSym)
 			pChild = DefineParamIdentList(pTypeChain, pFuncSym);
 			//--------- Abstract Syntax Tree Node ----------------------------
 			pN = new CAct65POINTER;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pN->SetChild(pChild);
 			pNext = CAstNode::AddToChildChain(pNext, pN);
 			break;
@@ -5900,7 +6913,16 @@ CAstNode* CParser::ParamTypeSpec(CChainTypeSpec* pTypeChain, CSymbol* pFuncSym)
 			pChild = DefineParamIdentList(pTypeChain, pFuncSym);
 			//------- Abstract Syntax Tree Node --------------
 			pN = new CAct65ARRAY;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pN->SetChild(pChild);
 			pNext = CAstNode::AddToChildChain(pNext, pN);
 			break;
@@ -5978,7 +7000,16 @@ CAstNode* CParser::DefineParamIdent(CChainTypeSpec* pTypeChain, CSymbol* pFuncSy
 		//--------------- Abstract Syntax  --------------------
 		pN = new CAct65VarParameter;
 		pN->SetSymbol(pSym);
-		pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+		pN->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
+			GetCurrentProc(), 
+			(CSection*)GetSymTab()->FindSymbol(
+				"CODE", 
+				CBin::BinType::SECTION, 
+				TypeSpec::NONE
+			)
+		);
 		break;
 	default:
 		// error - Expected an Identifier
@@ -6018,6 +7049,8 @@ CAstNode* CParser::LocalDecls()
 			pChild = TypeDef();
 			pN = new CAct65TYPE;
 			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
 				GetCurrentProc(), 
 				(CSection*)GetSymTab()->FindSymbol(
 					"CODE", 
@@ -6086,7 +7119,16 @@ CAstNode* CParser::LocalVarDecls()
 			pChild = LocalTypeSpec(pTypeChain);
 			//-------- Abstract Syntax Tree Node --------------
 			pN = new CAct65CHAR;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pN->SetChild(pChild);
 			pNext = CAstNode::MakeNextList(pNext, pN);
 			delete pTypeChain;
@@ -6110,7 +7152,16 @@ CAstNode* CParser::LocalVarDecls()
 			pChild = LocalTypeSpec(pTypeChain);
 			//-------- Abstract Syntax Tree Node --------------
 			pN = new CAct65BYTE;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pN->SetChild(pChild);
 			pNext = CAstNode::MakeNextList(pNext, pN);
 			delete pTypeChain;
@@ -6134,7 +7185,16 @@ CAstNode* CParser::LocalVarDecls()
 			pChild = LocalTypeSpec(pTypeChain);
 			//-------- Abstract Syntax Tree Node --------------
 			pN = new CAct65CARD;;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pN->SetChild(pChild);
 			pNext = CAstNode::MakeNextList(pNext, pN);
 			delete pTypeChain;
@@ -6158,7 +7218,16 @@ CAstNode* CParser::LocalVarDecls()
 			pChild = LocalTypeSpec(pTypeChain);
 			//-------- Abstract Syntax Tree Node --------------
 			pN = new CAct65INT;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));	
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);	
 			pN->SetChild(pChild);
 			pNext = CAstNode::MakeNextList(pNext, pN);
 			delete pTypeChain;
@@ -6181,7 +7250,16 @@ CAstNode* CParser::LocalVarDecls()
 			pChild = LocalTypeSpec(pTypeChain);
 			//-------- Abstract Syntax Tree Node --------------
 			pN = new CAct65BOOL;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pN->SetChild(pChild);
 			pNext = CAstNode::MakeNextList(pNext, pN);
 			delete pTypeChain;
@@ -6204,7 +7282,16 @@ CAstNode* CParser::LocalVarDecls()
 			pChild = LocalTypeSpec(pTypeChain);
 			//-------- Abstract Syntax Tree Node --------------
 			pN = new CAct65RECTYPE;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pN->SetChild(pChild);
 			pNext = CAstNode::MakeNextList(pNext, pN);
 			delete pTypeChain;
@@ -6247,7 +7334,12 @@ CAstNode* CParser::LocalTypeSpec(CChainTypeSpec* pTypeChain)
 			//---------------- Parsing -------------------
 			Expect(Token::CONST);
 			pN = new CAct65CONST;
-			pN->Create(GetCurrentProc(), pSection);
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				pSection
+			);
 			pChild = IdentList(pTypeChain);
 			//--------- Abstract Syntax Tree Node ----------------------------
 			pN->SetChild(pChild);
@@ -6262,7 +7354,16 @@ CAstNode* CParser::LocalTypeSpec(CChainTypeSpec* pTypeChain)
 			//---------------- Parsing -------------------
 			Expect(Token::POINTER);
 			pN = new CAct65POINTER;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pChild = IdentList(pTypeChain);
 			//--------- Abstract Syntax Tree Node ----------------------------
 			pN->SetChild(pChild);
@@ -6277,7 +7378,16 @@ CAstNode* CParser::LocalTypeSpec(CChainTypeSpec* pTypeChain)
 			//-------------- Parsing ------------------------
 			Expect(Token::ARRAY);
 			pN = new CAct65ARRAY;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pChild = IdentList(pTypeChain);
 			//------- Abstract Syntax Tree Node --------------
 			pN->SetChild(pChild);
@@ -6352,14 +7462,32 @@ CAstNode* CParser::CompConst()
 			Expect(Token('+'));
 			pChild = BaseCompConst();
 			pN = new CAct65ADD;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pNext = pN->MakeNode(pChild, pNext);
 			break;
 		case Token('-'):
 			Expect(Token('-'));
 			pChild = BaseCompConst();
 			pN = new CAct65SUB;
-			pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
+				GetCurrentProc(), 
+				(CSection*)GetSymTab()->FindSymbol(
+					"CODE", 
+					CBin::BinType::SECTION, 
+					TypeSpec::NONE
+				)
+			);
 			pNext = pN->MakeNode(pChild, pNext);
 			break;
 		default:
@@ -6401,7 +7529,12 @@ CAstNode* CParser::BaseCompConst()
 		pVal->GetTypeChain()->AddToHead(pTCobj);
 		pNext = new CAct65NUMBER;
 		pNext->SetValue(pVal);
-		pNext->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+		pNext->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
+			GetCurrentProc(), 
+			(CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE)
+		);
 		Expect(Token::NUMBER);
 		break;
 	case Token::CUR_LOC:
@@ -6415,7 +7548,12 @@ CAstNode* CParser::BaseCompConst()
 		pSec = (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE);
 		pVal->GetSymbol()->SetSection(pSec);
 		pNext = new CAct65CurrentLocation;
-		pNext->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+		pNext->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
+			GetCurrentProc(), 
+			(CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE)
+		);
 		pNext->SetValue(pVal);
 		Expect(Token::CUR_LOC);
 		break;
@@ -6430,7 +7568,12 @@ CAstNode* CParser::BaseCompConst()
 		pSec = (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE);
 		pVal->GetSymbol()->SetSection(pSec);
 		pNext = new CAct65AdrOfCONST;
-		pNext->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+		pNext->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
+			GetCurrentProc(), 
+			(CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE)
+		);
 		pNext->SetValue(pVal);
 		Expect(Token::IDENT);
 		break;
@@ -6470,7 +7613,12 @@ CAstNode* CParser::BaseCompConst()
 		pSec = (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE);
 		pVal->GetSymbol()->SetSection(pSec);
 		pNext = new CAct65ProcADDR;
-		pNext->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+		pNext->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
+			GetCurrentProc(), 
+			(CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE)
+		);
 		pNext->SetValue(pVal);
 		Expect(Token::PROC_IDENT);
 		break;
@@ -6667,6 +7815,8 @@ CAstNode* CParser::AsmStatements()
 			}
 			pOpCode = new CAct65Opcode;
 			pOpCode->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
 				GetCurrentProc(), 
 				(CSection*)GetSymTab()->FindSymbol(
 					"CODE", CBin::BinType::SECTION, 
@@ -6691,6 +7841,8 @@ CAstNode* CParser::AsmStatements()
 			pChild = RelAddressingMode(OpCodeToken, pLabelNode);
 			pOpCode = new CAct65Opcode;
 			pOpCode->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
 				GetCurrentProc(),
 				(CSection*)GetSymTab()->FindSymbol(
 					"CODE", CBin::BinType::SECTION,
@@ -6730,6 +7882,8 @@ CAstNode* CParser::AsmStatements()
 			Expect(OpCodeToken);
 			pOpCode = new CAct65Opcode;
 			pOpCode->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
 				GetCurrentProc(),
 				(CSection*)GetSymTab()->FindSymbol(
 					"CODE", CBin::BinType::SECTION,
@@ -6746,6 +7900,8 @@ CAstNode* CParser::AsmStatements()
 			pChild = AsmProcEnd();
 			pN = new CAct65PROCasm;
 			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
 				GetCurrentProc(), 
 				(CSection*)GetSymTab()->FindSymbol(
 					"CODE", CBin::BinType::SECTION, 
@@ -6761,6 +7917,8 @@ CAstNode* CParser::AsmStatements()
 			pChild = AsmConstant();
 			pN = new CAct65DS;
 			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
 				GetCurrentProc(), 
 				(CSection*)GetSymTab()->FindSymbol(
 					"CODE", CBin::BinType::SECTION, 
@@ -6776,6 +7934,8 @@ CAstNode* CParser::AsmStatements()
 			pChild = AsmConstList();
 			pN = new CAct65DB;
 			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
 				GetCurrentProc(), 
 				(CSection*)GetSymTab()->FindSymbol(
 					"CODE", CBin::BinType::SECTION, 
@@ -6792,6 +7952,8 @@ CAstNode* CParser::AsmStatements()
 			pChild = AsmConstList();
 			pN = new CAct65DW;
 			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
 				GetCurrentProc(), 
 				(CSection*)GetSymTab()->FindSymbol(
 					"CODE", CBin::BinType::SECTION, 
@@ -6808,6 +7970,8 @@ CAstNode* CParser::AsmStatements()
 			pChild = AsmConstList();
 			pN = new CAct65DL;
 			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
 				GetCurrentProc(), 
 				(CSection*)GetSymTab()->FindSymbol(
 					"CODE", CBin::BinType::SECTION, 
@@ -6824,6 +7988,8 @@ CAstNode* CParser::AsmStatements()
 			pChild = AsmConstList();
 			pN = new CAct65DAS;
 			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
 				GetCurrentProc(), 
 				(CSection*)GetSymTab()->FindSymbol(
 					"CODE", CBin::BinType::SECTION, 
@@ -6839,6 +8005,8 @@ CAstNode* CParser::AsmStatements()
 			pChild = AsmConstList();
 			pN = new CAct65DCS;
 			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
 				GetCurrentProc(), 
 				(CSection*)GetSymTab()->FindSymbol(
 					"CODE", CBin::BinType::SECTION, 
@@ -6855,6 +8023,8 @@ CAstNode* CParser::AsmStatements()
 			pChild = AsmConstant();
 			pN = new CAct65ORG;
 			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
 				GetCurrentProc(), 
 				(CSection*)GetSymTab()->FindSymbol(
 					"CODE", CBin::BinType::SECTION, 
@@ -6869,6 +8039,8 @@ CAstNode* CParser::AsmStatements()
 			Expect(Token::PUSH);
 			pN = new CAct65PUSH;
 			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
 				GetCurrentProc(), 
 				(CSection*)GetSymTab()->FindSymbol(
 					"CODE", CBin::BinType::SECTION, 
@@ -6884,6 +8056,8 @@ CAstNode* CParser::AsmStatements()
 			Expect(Token::POP);
 			pN = new CAct65POP;
 			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
 				GetCurrentProc(), 
 				(CSection*)GetSymTab()->FindSymbol(
 					"CODE", CBin::BinType::SECTION, 
@@ -6900,6 +8074,8 @@ CAstNode* CParser::AsmStatements()
 			Expect(Token::IFF);
 			pN = new CAct65IFF;
 			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
 				GetCurrentProc(), 
 				(CSection*)GetSymTab()->FindSymbol(
 					"CODE", CBin::BinType::SECTION, 
@@ -6966,7 +8142,6 @@ CAstNode* CParser::OptLabel()
 		{
 			pVal = pNext->GetValue();
 			pVal->SetValueType(CValue::ValueType::GLOBAL_LABEL);
-			pVal->GetSymbol()->SetIdentType(CBin::IdentType::LABEL_GLOBAL);
 		}
 		break;
 	default:
@@ -7014,7 +8189,6 @@ CAstNode* CParser::LocalLabel()
 				// What Fun!
 				//---------------------------------------------
 				pVal->SetValueType(CValue::ValueType::LOCAL_LABEL);
-				pVal->GetSymbol()->SetIdentType(CBin::IdentType::LABEL_PRIVATE);
 				pSym = pVal->GetSymbol();
 				GetSymTab()->RemoveSymbol(pSym);
 				if (GetCurrentProc())
@@ -7062,14 +8236,13 @@ CAstNode* CParser::Label()
 		pVal = new CValue;
 		pVal->Create(pSym);
 		pVal->SetValueType(CValue::ValueType::NONE);
+		pSym->SetSection(GetCurrentSection());
 		pNext = new CAct65Label;
 		pNext->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
 			GetCurrentProc(), 
-			(CSection*)GetSymTab()->FindSymbol(
-				"CODE", 
-				CBin::BinType::SECTION, 
-				TypeSpec::NONE
-			)
+			GetCurrentSection()
 		);
 		pNext->SetValue(pVal);
 		Expect(Token::IDENT);
@@ -7080,14 +8253,15 @@ CAstNode* CParser::Label()
 		{
 			fprintf(CActionApp::Act()->LogFile(), "Line %d: Label %s is a reserved word\n", GetLexer()->GetLineNumber(), pSym->GetName());
 		}
-		if (pSym->GetIdentType() == CBin::IdentType::LABEL_UNRESOLVED)
+		if (pSym->IsUnResolved())
 		{
-			pSym->SetIdentType(CBin::IdentType::LABEL_RESOLVED);
 			pVal = new CValue;
 			pVal->Create(pSym);
 			pVal->SetValueType(CValue::ValueType::NONE);
 			pNext = new CAct65Label;
 			pNext->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
 				GetCurrentProc(),
 				(CSection*)GetSymTab()->FindSymbol(
 					"CODE",
@@ -7116,102 +8290,6 @@ CAstNode* CParser::Label()
 }
 
 
-/*CAstNode* CParser::OptLabel()
-{
-	//--------------------------------------------
-	//	OptLabel		-> 'LOCAL_LABEL' OptLabel
-	//					-> 'GLOBAL_LABEL' OptLabel
-	//					-> .
-	//					;
-	//--------------------------------------------
-	CAstNode* pLabel = 0;
-	CAstNode* pList = 0;
-	CSymbol* pSym = 0;
-	bool bLoop = true;
-
-	while (bLoop)
-	{
-		switch (m_LookAheadToken)
-		{
-		case Token::GLOBAL_LABEL:
-			pSym = GetLexer()->GetLexSymbol();
-			Expect(Token::GLOBAL_LABEL);
-			if (pSym->GetIdentType() == CBin::IdentType::NEW_SYMBOL)
-			{
-				pSym->SetToken(Token::LABEL);
-				pSym->SetIdentType(CBin::IdentType::LABEL);
-				pSym->SetScope(TypeSpec::GLOBAL_SCOPE);
-				pSym->SetAddress(GetCurrentSection()->GetLocationCounter());
-				pSym->SetSize(2);	//Size of a label is 2 bytes
-				pSym->SetResolved();	//Indicate this is a resolved symbol
-				pSym->SetSection(GetCurrentSection());
-				GetLexer()->GetSymTab()->AddSymbol(pSym, CBin::BinType::SYMBOL, TypeSpec::GLOBAL_SCOPE);
-			}
-			else if (pSym->IsUnResolved())
-			{
-				pSym->SetToken(Token::LABEL);
-				fprintf(stderr,
-					"Unresolved Global Label %s In Section %s Line:%d\n",
-					pSym->GetName(),
-					GetCurrentSection()->GetName(),
-					GetLexer()->GetLineNumber()
-				);
-				pSym->SetIdentType(CBin::IdentType::LABEL);
-				pSym->SetScope(TypeSpec::GLOBAL_SCOPE);
-				pSym->SetAddress(GetCurrentSection()->GetLocationCounter());
-				pSym->SetResolved();	//Indicate this is a resolved symbol
-				pSym->SetSection(GetCurrentSection());
-				pSym->BackFillUnresolved();
-			}
-			else
-			{
-				//redefinition error
-				fprintf(stderr, "Redefined %s\n", pSym->GetName());
-				CActionApp::Act()->Exit(EXITCODE_INTERNAL_ERROR);
-			}
-			pLabel = new CAct65Label;
-			pLabel->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
-			pLabel->SetSymbol(pSym);
-			pLabel->SetSection(GetCurrentSection());
-			//------------------------------
-			pList = CAstNode::MakeNextList(pList, pLabel);
-			break;
-		case Token::LOCAL_LABEL:
-			pSym = GetLexer()->GetLexSymbol();
-			Expect(Token::LOCAL_LABEL);
-			if (pSym->GetIdentType() == CBin::IdentType::NEW_SYMBOL)
-			{
-				pSym->SetToken(Token::LABEL);
-				pSym->SetIdentType(CBin::IdentType::LABEL);
-				pSym->SetScope(TypeSpec::LOCAL_SCOPE);
-				pSym->SetAddress(GetCurrentSection()->GetLocationCounter());
-				pSym->SetSize(2);	//Size of a label is 2 bytes
-				pSym->SetResolved();	//Indicate this is a resolved symbol
-				pSym->SetSection(GetCurrentSection());
-				pSym->BackFillUnresolved();
-				GetLexer()->GetSymTab()->AddSymbol(pSym, CBin::BinType::SYMBOL, TypeSpec::LOCAL_SCOPE);
-			}
-			else
-			{
-				//redefinition error
-				fprintf(stderr, "Redefined Local Variable %s Not so bad\n", pSym->GetName());
-				CActionApp::Act()->Exit(EXITCODE_INTERNAL_ERROR);
-			}
-			pLabel = new CAct65Label;
-			pLabel->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
-			pLabel->SetSymbol(pSym);
-			pLabel->SetSection(GetCurrentSection());
-			//------------------------------
-			pList = CAstNode::MakeNextList(pList, pLabel);
-			break;
-		default:
-			bLoop = false;
-			break;
-		}
-	}
-	return pList;
-}*/
-
 //------------------------------------------
 // Operand (addressing modes)
 //------------------------------------------
@@ -7234,6 +8312,8 @@ CAstNode* CParser::Operand()
 
 	pOperand = new CAct65AsmOperand;
 	pOperand->Create(
+		GetLine(),
+		GetSourceLine(GetLine()),
 		GetCurrentProc(), 
 		(CSection*)GetSymTab()->FindSymbol(
 			"CODE", 
@@ -7257,6 +8337,8 @@ CAstNode* CParser::Operand()
 		Expect(Token::AREG);
 		pChild = new CAct65AsmAREG;
 		pChild->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
 			GetCurrentProc(), 
 			(CSection*)GetSymTab()->FindSymbol(
 				"CODE", CBin::BinType::SECTION, 
@@ -7283,6 +8365,8 @@ CAstNode* CParser::JmpOperand()
 
 	pOperand = new CAct65AsmOperand;
 	pOperand->Create(
+		GetLine(),
+		GetSourceLine(GetLine()),
 		GetCurrentProc(),
 		(CSection*)GetSymTab()->FindSymbol(
 			"CODE",
@@ -7331,6 +8415,8 @@ CAstNode* CParser::Indirect()
 		pYREG = (CAct65AsmYREG*)IndirectY();
 		pN = new CAct65AsmIndirectAddrMode;
 		pN->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
 			GetCurrentProc(),
 			(CSection*)GetSymTab()->FindSymbol(
 				"CODE",
@@ -7345,6 +8431,8 @@ CAstNode* CParser::Indirect()
 		pXREG = (CAct65AsmXREG*)IndexedIndirectX();
 		pN = new CAct65AsmIndirectAddrMode;
 		pN->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
 			GetCurrentProc(),
 			(CSection*)GetSymTab()->FindSymbol(
 				"CODE",
@@ -7376,6 +8464,8 @@ CAstNode* CParser::IndirectY()
 		Expect(Token::YREG);
 		pNode = new CAct65AsmYREG;
 		pNode->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
 			GetCurrentProc(), 
 			(CSection*)GetSymTab()->FindSymbol(
 				"CODE", 
@@ -7401,6 +8491,8 @@ CAstNode* CParser::IndexedIndirectX()
 		Expect(Token::XREG);
 		pNode = new CAct65AsmXREG;
 		pNode->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
 			GetCurrentProc(), 
 			(CSection*)GetSymTab()->FindSymbol(
 				"CODE", CBin::BinType::SECTION, 
@@ -7430,6 +8522,8 @@ CAstNode* CParser::Immediate()
 	pChild = AsmConstant();
 	pImdData = new CAct65AsmImmediate;
 	pImdData->Create(
+		GetLine(),
+		GetSourceLine(GetLine()),
 		GetCurrentProc(), 
 		(CSection*)GetSymTab()->FindSymbol(
 			"CODE", 
@@ -7472,6 +8566,8 @@ CAstNode* CParser::Absolute()
 		pNext->SetChild(pChild);
 		pAbsAdrMode = new CAct65AsmAbsoluteAdrMode;
 		pAbsAdrMode->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
 			GetCurrentProc(),
 			(CSection*)GetSymTab()->FindSymbol(
 				"CODE",
@@ -7484,6 +8580,8 @@ CAstNode* CParser::Absolute()
 	default:
 		pAbsAdrMode = new CAct65AsmAbsoluteAdrMode;
 		pAbsAdrMode->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
 			GetCurrentProc(),
 			(CSection*)GetSymTab()->FindSymbol(
 				"CODE",
@@ -7515,6 +8613,8 @@ CAstNode* CParser::IndexRegister()
 		Expect(Token::XREG);
 		pNext = new CAct65AsmXREG;
 		pNext->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
 			GetCurrentProc(), 
 			(CSection*)GetSymTab()->FindSymbol(
 				"CODE", 
@@ -7546,6 +8646,8 @@ CAstNode* CParser::YReg()
 		Expect(Token::YREG);
 		pNext = new CAct65AsmYREG;
 		pNext->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
 			GetCurrentProc(), 
 			(CSection*)GetSymTab()->FindSymbol(
 				"CODE", 
@@ -7592,6 +8694,8 @@ CAstNode* CParser::RelAddressingMode(Token OpCodeToken, CAstNode* pLabel)
 	pChild = AsmConstant();
 	pRelAdrMode = new CAct65AsmRelativeAdrMode;
 	pRelAdrMode->Create(
+		GetLine(),
+		GetSourceLine(GetLine()),
 		GetCurrentProc(), 
 		(CSection*)GetSymTab()->FindSymbol(
 			"CODE", 
@@ -7653,7 +8757,12 @@ CAstNode* CParser::IFFend()
 	case Token::FFI:
 		Expect(Token::FFI);
 		pNFFI = new CAct65FFI;
-		pNFFI->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+		pNFFI->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
+			GetCurrentProc(), 
+			(CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE)
+		);
 		pIFFthenPart = CAstNode::MakeNextList(
 			pIFFthenPart,
 			pNFFI
@@ -7687,6 +8796,8 @@ CAstNode* CParser::IFFthenpart()
 		Expect(Token::THEN);
 		pTHEN = new CAct65THEN;
 		pTHEN->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
 			GetCurrentProc(), 
 			(CSection*)GetSymTab()->FindSymbol(
 				"CODE", 
@@ -7697,6 +8808,8 @@ CAstNode* CParser::IFFthenpart()
 		//		pLabelSym = GetLexer()->GetLexSymbol();
 		pLabel = new CAct65Label;
 		pLabel->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
 			GetCurrentProc(), 
 			(CSection*)GetSymTab()->FindSymbol(
 				"CODE", 
@@ -7736,21 +8849,48 @@ CAstNode* CParser::IffRelOper()
 		Expect(Token('<'));
 		pChild = Value();
 		pN = new CAct65LessTHAN;
-		pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+		pN->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
+			GetCurrentProc(), 
+			(CSection*)GetSymTab()->FindSymbol(
+				"CODE", 
+				CBin::BinType::SECTION, 
+				TypeSpec::NONE
+			)
+		);
 		pNext = pN->MakeNode(pChild, pNext);
 		break;
 	case Token::GTEQ:	// >=
 		Expect(Token::GTEQ);
 		pChild = Value();
 		pN = new CAct65GTEQ;
-		pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+		pN->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
+			GetCurrentProc(), 
+			(CSection*)GetSymTab()->FindSymbol(
+				"CODE", 
+				CBin::BinType::SECTION, 
+				TypeSpec::NONE
+			)
+		);
 		pNext = pN->MakeNode(pChild, pNext);
 		break;
 	case Token('='):
 		Expect(Token('='));
 		pChild = Value();
 		pN = new CAct65EqualTO;
-		pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+		pN->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
+			GetCurrentProc(), 
+			(CSection*)GetSymTab()->FindSymbol(
+				"CODE", 
+				CBin::BinType::SECTION, 
+				TypeSpec::NONE
+			)
+		);
 		pNext = pN->MakeNode(pChild, pNext);
 		break;
 	case Token('^'):
@@ -7758,7 +8898,16 @@ CAstNode* CParser::IffRelOper()
 		Expect(Token('='));
 		pChild = Value();
 		pN = new CAct65EqualTO;
-		pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+		pN->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
+			GetCurrentProc(), 
+			(CSection*)GetSymTab()->FindSymbol(
+				"CODE", 
+				CBin::BinType::SECTION, 
+				TypeSpec::NONE
+			)
+		);
 		pNext = pN->MakeNode(pChild, pNext);
 		break;
 	default:
@@ -7787,19 +8936,46 @@ CAstNode* CParser::IffRegister()
 	case Token::AREG:
 		Expect(Token::AREG);
 		pN = new CAct65AsmAREG;
-		pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+		pN->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
+			GetCurrentProc(), 
+			(CSection*)GetSymTab()->FindSymbol(
+				"CODE", 
+				CBin::BinType::SECTION, 
+				TypeSpec::NONE
+			)
+		);
 		pNext = CAstNode::MakeNextList(pNext, pN);;
 		break;
 	case Token::XREG:
 		Expect(Token::XREG);
 		pN = new CAct65AsmXREG;
-		pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+		pN->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
+			GetCurrentProc(), 
+			(CSection*)GetSymTab()->FindSymbol(
+				"CODE", 
+				CBin::BinType::SECTION, 
+				TypeSpec::NONE
+			)
+		);
 		pNext = CAstNode::MakeNextList(pNext, pN);;
 		break;
 	case Token::YREG:
 		Expect(Token::YREG);
 		pN = new CAct65AsmYREG;
-		pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+		pN->Create(
+			GetLine(),
+			GetSourceLine(GetLine()), 
+			GetCurrentProc(), 
+			(CSection*)GetSymTab()->FindSymbol(
+				"CODE", 
+				CBin::BinType::SECTION, 
+				TypeSpec::NONE
+			)
+		);
 		pNext = CAstNode::MakeNextList(pNext, pN);;
 		break;
 	default:
@@ -7829,7 +9005,16 @@ CAstNode* CParser::Bits()
 		Expect(Token::BITS);
 		pChild = BitValue();
 		pN = new CAct65BITS;
-		pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+		pN->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
+			GetCurrentProc(), 
+			(CSection*)GetSymTab()->FindSymbol(
+				"CODE", 
+				CBin::BinType::SECTION, 
+				TypeSpec::NONE
+			)
+		);
 		pNext = pN->MakeNode(pChild, pNext);
 		break;
 	default:
@@ -7873,25 +9058,61 @@ CAstNode* CParser::StatusFlags()
 	case Token::NEG:
 		Expect(Token::NEG);
 		pN = new CAct65FlagNEG;
-		pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+		pN->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
+			GetCurrentProc(), 
+			(CSection*)GetSymTab()->FindSymbol(
+				"CODE", 
+				CBin::BinType::SECTION, 
+				TypeSpec::NONE
+			)
+		);
 		pNext = CAstNode::MakeNextList(pNext, pN);;
 		break;
 	case Token::ZERO:
 		Expect(Token::ZERO);
 		pN = new CAct65FlagZERO;
-		pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+		pN->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
+			GetCurrentProc(), 
+			(CSection*)GetSymTab()->FindSymbol(
+				"CODE", 
+				CBin::BinType::SECTION, 
+				TypeSpec::NONE
+			)
+		);
 		pNext = CAstNode::MakeNextList(pNext, pN);;
 		break;
 	case Token::CARRY:
 		Expect(Token::CARRY);
 		pN = new CAct65FlagCARRY;
-		pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+		pN->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
+			GetCurrentProc(), 
+			(CSection*)GetSymTab()->FindSymbol(
+				"CODE", 
+				CBin::BinType::SECTION, 
+				TypeSpec::NONE
+			)
+		);
 		pNext = CAstNode::MakeNextList(pNext, pN);;
 		break;
 	case Token::OVERFLOW:
 		Expect(Token::OVERFLOW);
 		pN = new CAct65FlagOVERFLOW;
-		pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+		pN->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
+			GetCurrentProc(), 
+			(CSection*)GetSymTab()->FindSymbol(
+				"CODE", 
+				CBin::BinType::SECTION, 
+				TypeSpec::NONE
+			)
+		);
 		pNext = CAstNode::MakeNextList(pNext, pN);;
 		break;
 	default:
@@ -7916,7 +9137,12 @@ CAstNode* CParser::OptNot()
 	case Token('^'):
 		Expect(Token('^'));
 		pNext = new CAct65OptNOT;
-		pNext->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+		pNext->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
+			GetCurrentProc(), 
+			(CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE)
+		);
 		break;
 	default:
 		break;
@@ -7960,6 +9186,8 @@ CAstNode* CParser::PopDestList()
 	}
 	CAct65PopDestList* pPopDestList = new CAct65PopDestList;
 	pPopDestList->Create(
+		GetLine(),
+		GetSourceLine(GetLine()),
 		GetCurrentProc(), 
 		(CSection*)GetSymTab()->FindSymbol(
 			"CODE", 
@@ -7992,6 +9220,8 @@ CAstNode* CParser::PopDest()
 	case Token::AREG:
 		pN = new CAct65AsmAREG;
 		pN->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
 			GetCurrentProc(), 
 			(CSection*)GetSymTab()->FindSymbol(
 				"CODE", 
@@ -8005,6 +9235,8 @@ CAstNode* CParser::PopDest()
 	case Token::XREG:
 		pN = new CAct65AsmXREG;;
 		pN->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
 			GetCurrentProc(), 
 			(CSection*)GetSymTab()->FindSymbol(
 				"CODE", 
@@ -8018,6 +9250,8 @@ CAstNode* CParser::PopDest()
 	case Token::YREG:
 		pN = new CAct65AsmYREG;
 		pN->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
 			GetCurrentProc(), 
 			(CSection*)GetSymTab()->FindSymbol(
 				"CODE", 
@@ -8031,6 +9265,8 @@ CAstNode* CParser::PopDest()
 	case Token::PSREG:
 		pN = new CAct65PSReg;
 		pN->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
 			GetCurrentProc(), 
 			(CSection*)GetSymTab()->FindSymbol(
 				"CODE", 
@@ -8068,6 +9304,8 @@ CAstNode* CParser::PushSourceList()
 
 	pPushSourceList = new CAct65PushSourceList;
 	pPushSourceList->Create(
+		GetLine(),
+		GetSourceLine(GetLine()),
 		GetCurrentProc(),
 		(CSection*)GetSymTab()->FindSymbol(
 			"CODE",
@@ -8112,25 +9350,61 @@ CAstNode* CParser::PushSource()
 	{
 	case Token::AREG:
 		pN = new CAct65AsmAREG;
-		pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+		pN->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
+			GetCurrentProc(), 
+			(CSection*)GetSymTab()->FindSymbol(
+				"CODE", 
+				CBin::BinType::SECTION, 
+				TypeSpec::NONE
+			)
+		);
 		pNext = pN;
 		Expect(Token::AREG);
 		break;
 	case Token::XREG:
 		pN = new CAct65AsmXREG;;
-		pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+		pN->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
+			GetCurrentProc(), 
+			(CSection*)GetSymTab()->FindSymbol(
+				"CODE", 
+				CBin::BinType::SECTION, 
+				TypeSpec::NONE
+			)
+		);
 		pNext = pN;
 		Expect(Token::XREG);
 		break;
 	case Token::YREG:
 		pN = new CAct65AsmYREG;
-		pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+		pN->Create(
+			GetLine(),
+			GetSourceLine(GetLine()), 
+			GetCurrentProc(), 
+			(CSection*)GetSymTab()->FindSymbol(
+				"CODE", 
+				CBin::BinType::SECTION,
+				TypeSpec::NONE
+			)
+		);
 		pNext = pN;
 		Expect(Token::YREG);
 		break;
 	case Token::PSREG:	//processor status register
 		pN = new CAct65PSReg;
-		pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+		pN->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
+			GetCurrentProc(), 
+			(CSection*)GetSymTab()->FindSymbol(
+				"CODE", 
+				CBin::BinType::SECTION, 
+				TypeSpec::NONE
+			)
+		);
 		pNext = pN;
 		Expect(Token::PSREG);
 		break;
@@ -8160,7 +9434,16 @@ CAstNode* CParser::AsmProcEnd()
 	case Token::EPROC:
 		Expect(Token::EPROC);
 		pN = new CAct65EPROC;
-		pN->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));
+		pN->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
+			GetCurrentProc(), 
+			(CSection*)GetSymTab()->FindSymbol(
+				"CODE", 
+				CBin::BinType::SECTION, 
+				TypeSpec::NONE
+			)
+		);
 		pNext = CAstNode::MakeNextList(pNext, pN);
 		break;
 	default:
@@ -8205,7 +9488,16 @@ CAstNode* CParser::AsmProcName()
 		pSym = GetLexer()->GetLexSymbol();
 		Expect(Token::IDENT);
 		pNext = new CAct65PROCname;
-		pNext->Create(GetCurrentProc(), (CSection*)GetSymTab()->FindSymbol("CODE", CBin::BinType::SECTION, TypeSpec::NONE));	
+		pNext->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
+			GetCurrentProc(), 
+			(CSection*)GetSymTab()->FindSymbol(
+				"CODE", 
+				CBin::BinType::SECTION, 
+				TypeSpec::NONE
+			)
+		);	
 		pNext->SetSymbol(pSym);
 		break;
 	default:
@@ -8275,6 +9567,8 @@ CAstNode* CParser::AsmConstant()
 			pChild = AsmConstUpLow();
 			pN = new CAct65AsmConstADD;
 			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
 				GetCurrentProc(), 
 				(CSection*)GetSymTab()->FindSymbol(
 					"CODE", 
@@ -8291,6 +9585,8 @@ CAstNode* CParser::AsmConstant()
 			pChild = AsmConstUpLow();
 			pN = new CAct65AsmConstSUB;
 			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
 				GetCurrentProc(), 
 				(CSection*)GetSymTab()->FindSymbol(
 					"CODE", 
@@ -8331,6 +9627,8 @@ CAstNode* CParser::AsmConstUpLow()
 			Expect(Token('>'));
 			pN = new CAct65AsmLOWER;
 			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
 				GetCurrentProc(),
 				(CSection*)GetSymTab()->FindSymbol(
 					"CODE",
@@ -8344,6 +9642,8 @@ CAstNode* CParser::AsmConstUpLow()
 			Expect(Token('<'));
 			pN = new CAct65AsmUPPER;
 			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
 				GetCurrentProc(),
 				(CSection*)GetSymTab()->FindSymbol(
 					"CODE",
@@ -8357,6 +9657,8 @@ CAstNode* CParser::AsmConstUpLow()
 			Expect(Token('-'));
 			pN = new CAct65UnaryNEG;
 			pN->Create(
+				GetLine(),
+				GetSourceLine(GetLine()),
 				GetCurrentProc(),
 				(CSection*)GetSymTab()->FindSymbol(
 					"CODE",
@@ -8407,6 +9709,8 @@ CAstNode* CParser::BaseAsmConstant( )
 		Expect(Token::NUMBER);
 		pNext = new CAct65NUMBER;
 		pNext->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
 			GetCurrentProc(), 
 			(CSection*)GetSymTab()->FindSymbol(
 				"CODE",
@@ -8423,6 +9727,8 @@ CAstNode* CParser::BaseAsmConstant( )
 		Expect(Token::CHAR_CONSTANT);
 		pNext = new CAct65CharConstant;
 		pNext->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
 			GetCurrentProc(),
 			(CSection*)GetSymTab()->FindSymbol(
 				"CODE",
@@ -8439,6 +9745,8 @@ CAstNode* CParser::BaseAsmConstant( )
 		Expect(Token('*'));
 		pNext = new CAct65CurrentLocation;
 		pNext->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
 			GetCurrentProc(),
 			(CSection*)GetSymTab()->FindSymbol(
 				"CODE",
@@ -8456,6 +9764,8 @@ CAstNode* CParser::BaseAsmConstant( )
 		pValue->SetSymbol(pSym);
 		pNext = new CAct65Label;
 		pNext->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
 			GetCurrentProc(),
 			(CSection*)GetSymTab()->FindSymbol(
 				"CODE",
@@ -8478,7 +9788,6 @@ CAstNode* CParser::BaseAsmConstant( )
 		if (pSym && pSym->IsNewSymbol())
 		{
 			pSym->SetToken(Token::LABEL);
-			pSym->SetIdentType(CBin::IdentType::LABEL_UNRESOLVED);
 			pSym->SetUnResolved();
 			GetLexer()->GetSymTab()->AddSymbol(pSym, CBin::BinType::SYMBOL, TypeSpec::GLOBAL_SCOPE);
 		}
@@ -8488,6 +9797,8 @@ CAstNode* CParser::BaseAsmConstant( )
 		pValue->SetSymbol(pSym);
 		pNext = new CAct65Label;
 		pNext->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
 			GetCurrentProc(),
 			(CSection*)GetSymTab()->FindSymbol(
 				"CODE",
@@ -8510,6 +9821,8 @@ CAstNode* CParser::BaseAsmConstant( )
 		Expect(Token::STRING);
 		pNext = new CAct65STRING;
 		pNext->Create(
+			GetLine(),
+			GetSourceLine(GetLine()),
 			GetCurrentProc(),
 			(CSection*)GetSymTab()->FindSymbol(
 				"CODE",

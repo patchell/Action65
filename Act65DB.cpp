@@ -8,10 +8,10 @@ CAct65DB::~CAct65DB()
 {
 }
 
-bool CAct65DB::Create(CBin* pSym, CSection* pSec)
+bool CAct65DB::Create(int Line, char* pssLine, CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pSym, pSec);
+	rV = CAstNode::Create(Line, pssLine, pSym, pSec);
 	return rV;
 }
 

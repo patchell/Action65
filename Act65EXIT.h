@@ -7,6 +7,8 @@ public:
 	CAct65EXIT();
 	virtual ~CAct65EXIT();
 	virtual bool Create(
+		int Line,
+		char* pssLine,
 		CBin* pSym = nullptr,
 		CSection* pSec = nullptr
 	);

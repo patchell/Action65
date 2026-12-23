@@ -47,17 +47,18 @@ CAstNode::~CAstNode()
 		delete m_pValue;
 }
 
-bool CAstNode::Create(CBin* pSym, CSection* pSec)
+bool CAstNode::Create(int Line, char* pssLine, CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
 
 	CSymbol* pProcSym = 0;
 
 	SetSection(pSec);
-	m_Line = GetParser()->GetLexer()->GetLineNumber();
+	m_Line = Line;
+	m_pssLine = pssLine;	// Save the source line for debugging and logging
 	m_Column = GetParser()->GetLexer()->GetColumn();
 	pProcSym = CActionApp::Act()->GetParser()->GetCurrentProc();
-	SetProcSym(pProcSym);
+	m_pProcSym = pProcSym;
 	if (pSym)
 	{
 		CreateValue((CSymbol*)pSym);
@@ -166,9 +167,9 @@ CValue* CAstNode::Process(SAuxEmitInfo* pAuxInfo)
 	int Iteration = 0;
 	int ID = GetID();
 
-	Log(CActionApp::Act()->LogFile(), pAuxInfo);
+//	Log(CActionApp::Act()->LogFile(), pAuxInfo);
 
-
+	CActionApp::Act()->PushNode(this);
 	pChild = GetChild();
 	bEntryStatus = EmitEntry(pChild, pAuxInfo, &pValue);
 	if (pChild && bEntryStatus)
@@ -229,7 +230,7 @@ CValue* CAstNode::Process(SAuxEmitInfo* pAuxInfo)
 		GetCodeGen()->GetVirtRegPool()->UnLock(m_pNextValue);
 		m_pNextValue = 0;
 	}
-
+	CActionApp::Act()->PopNode();
 	return m_pResultValue;
 }
 
@@ -601,35 +602,16 @@ CCodeGeneration* CAstNode::GetCodeGen()
     return CActionApp::Act()->GetCodeGen();
 }
 
-CAstNode::ProcType CAstNode::GetProcType()
+TypeSpec CAstNode::GetProcType()
 {
-	ProcType pT = m_ProcType;
+	TypeSpec pT = TypeSpec::NONE;
 	CSymbol* pSym = (CSymbol*)GetProcSym();
 
-	if (pSym)
+	if (pSym && pSym->GetTypeChain())
 	{
-		switch (pSym->GetIdentType())
-		{
-		case CBin::IdentType::PROC:
-			pT = ProcType::PROC;
-			break;
-		case CBin::IdentType::FUNC:
-			pT = ProcType::FUNC;
-			break;
-		case CBin::IdentType::IRQPROC:
-			pT = ProcType::IRQPROC;
-			break;
-		default:
-			pT = ProcType::NONE;
-			break;
-		}
+		pT = pSym->GetTypeChain()->GetProcType();
 	}
 	return pT;
-}
-
-void CAstNode::SetProcType(ProcType PT)
-{
-	m_ProcType = PT;
 }
 
 void CAstNode::Log(FILE* pOut, SAuxEmitInfo* pAux)
@@ -753,4 +735,34 @@ void CAstNode::LogEmit(
 		}
 	}
 	fprintf(CActionApp::Act()->LogFile(), "\n");
+}
+
+char* CAstNode::GenSourceLine(char* s, int l)
+{
+	char* pLine = new char[1024];
+
+	CopySourceLine(pLine, 1024);
+	sprintf_s(s, l, "%5d::%s", GetLine(), pLine);
+	delete[] pLine;
+	return s;
+}
+
+void CAstNode::CopySourceLine(char* s, int l)
+{
+	char* pSrcLine = m_pssLine;
+	int i = 0;
+
+	if (pSrcLine)
+	{
+		while (pSrcLine[i] != '\n' && i < l - 1)
+		{
+			s[i] = pSrcLine[i];
+			++i;
+		}
+		s[i] = '\0';
+	}
+	else
+	{
+		sprintf_s(s, l, "<No Source Line>");
+	}
 }

@@ -8,10 +8,10 @@ CAct65POINTER::~CAct65POINTER()
 {
 }
 
-bool CAct65POINTER::Create(CBin* pSym, CSection* pSec)
+bool CAct65POINTER::Create(int Line, char* pssLine, CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pSym, pSec);
+	rV = CAstNode::Create(Line, pssLine, pSym, pSec);
 	return rV;
 }
 

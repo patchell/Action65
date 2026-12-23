@@ -13,6 +13,7 @@ public:
 	virtual void Push(CStackItem* pItem);
 	virtual CStackItem* Pop();
 	virtual CStackItem* Look(int Depth);
+	virtual CStackItem* Top();
 	virtual CStackItem* GetHead() { return m_pHead; }
 	virtual void SetHead(CStackItem* pSI) { m_pHead = pSI; }
 	virtual bool IsTopOfType(CStackItem::ItemType Type);

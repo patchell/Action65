@@ -8,6 +8,8 @@ public:
 	CAct65CurrentLocation();
 	virtual ~CAct65CurrentLocation();
 	virtual bool Create(
+		int Line,
+		char* pssLine,
 		CBin* pSym = nullptr,
 		CSection* pSec = nullptr
 	);

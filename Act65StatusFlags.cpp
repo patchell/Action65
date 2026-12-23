@@ -8,10 +8,10 @@ CAct65StatusFLAGS::~CAct65StatusFLAGS()
 {
 }
 
-bool CAct65StatusFLAGS::Create(CBin* pSym, CSection* pSec)
+bool CAct65StatusFLAGS::Create(int Line, char* pssLine, CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pSym, pSec);
+	rV = CAstNode::Create(Line, pssLine, pSym, pSec);
 	return rV;
 }
 

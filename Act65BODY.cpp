@@ -8,10 +8,10 @@ CAct65BODY::~CAct65BODY()
 {
 }
 
-bool CAct65BODY::Create(CBin* pSym, CSection* pSec)
+bool CAct65BODY::Create(int Line, char* pssLine, CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pSym, pSec);
+	rV = CAstNode::Create(Line, pssLine, pSym, pSec);
 	return rV;
 }
 
@@ -55,6 +55,7 @@ CValue* CAct65BODY::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmitInfo
 	CValue* pLabelVal = 0;
 	CInstruction* pInst = 0;
 	int Address = 0;
+	CCodeGeneration* pCodeGen = CActionApp::Act()->GetCodeGen();
 
 	fprintf(CActionApp::Act()->LogFile(),
 		"\n************************** ENTER CAct65BODY::EmitExit: Line:%d Col:%d ***********************************\n\n",
@@ -68,45 +69,12 @@ CValue* CAct65BODY::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmitInfo
 	pSym = GetProcSym();
 	pLabelVal->Create(pSym);	//this is the label for the instruction location
 
-	pInst = new CInstruction;
-	pInst->GenInstruction(
-		Token::PHA, 
-		0, // operand
-		pLabelVal
-	);
-	Address = GetSection()->AddInstruction(pInst);
-
-	pInst = new CInstruction;
-	pInst->GenInstruction(
-		Token::TXA, 
-		0,	// Operand
-		0	// Label
-	);
-	Address = GetSection()->AddInstruction(pInst);
-
-	pInst = new CInstruction;
-	pInst->GenInstruction(
-		Token::PHA, 
-		0,	// Operand
-		0	// Label
-	);
-	Address = GetSection()->AddInstruction(pInst);
-
-	pInst = new CInstruction;
-	pInst->GenInstruction(
-		Token::TYA, 
-		0,	// Operand
-		0	// Label
-	);
-	Address = GetSection()->AddInstruction(pInst);
-
-	pInst = new CInstruction;
-	pInst->GenInstruction(
-		Token::PHA, 
-		0,	// Operand
-		0	// Label
-	);
-	GetSection()->AddInstruction(pInst);
+	pCodeGen->EmitImplied(Token::PHA, GetSection(), nullptr);
+	pCodeGen->EmitImplied(Token::TXA, GetSection(), nullptr);
+	pCodeGen->EmitImplied(Token::PHA, GetSection(), nullptr);
+	pCodeGen->EmitImplied(Token::TYA, GetSection(), nullptr);
+	pCodeGen->EmitImplied(Token::PHA, GetSection(), nullptr);
+	
 	//-------------------------------
 	fprintf(CActionApp::Act()->LogFile(),
 		"\n************************** ENTER CAct65BODY::EmitExit: Line:%d Col:%d ***********************************\n\n",

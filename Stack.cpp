@@ -97,6 +97,25 @@ CStackItem* CStack::Look(int Depth)
 	return pRV;
 }
 
+CStackItem* CStack::Top()
+{
+	CStackItem* pRV = 0;
+
+	if (GetHead())
+	{
+		pRV = GetHead();
+	}
+	else
+	{
+		fprintf(stderr,
+			"Stack %s Is Empty Line:%d\n",
+			GetStackName(),
+			CActionApp::Act()->GetParser()->GetLexer()->GetLineNumber()
+		);
+		CActionApp::Act()->Exit(EXITCODE_INTERNAL_ERROR);
+	}
+	return pRV;
+}
 bool CStack::IsTopOfType(CStackItem::ItemType Type)
 {
 	bool rV = false;

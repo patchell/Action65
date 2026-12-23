@@ -8,10 +8,10 @@ CAct65BYTE::~CAct65BYTE()
 {
 }
 
-bool CAct65BYTE::Create(CBin* pSym, CSection* pSec)
+bool CAct65BYTE::Create(int Line, char* pssLine, CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pSym, pSec);
+	rV = CAstNode::Create(Line, pssLine, pSym, pSec);
 	return rV;
 }
 

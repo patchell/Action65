@@ -7,6 +7,8 @@ public:
 	CAct65AssignAND();
 	virtual ~CAct65AssignAND();
 	virtual bool Create(
+		int Line,
+		char* pssLine,
 		CBin* pSym = nullptr,
 		CSection* pSec = nullptr
 	);

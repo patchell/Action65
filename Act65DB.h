@@ -7,6 +7,8 @@ public:
 	CAct65DB();
 	virtual ~CAct65DB();
 	virtual bool Create(
+		int Line,
+		char* pssLine,
 		CBin* pSym = nullptr,
 		CSection* pSec = nullptr
 	);

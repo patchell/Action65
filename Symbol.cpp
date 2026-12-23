@@ -253,11 +253,11 @@ int CSymbol::SizeOf()
 	//--------------------------------
 	int Size = 0;
 
-	switch (GetIdentType())
+/*	switch (GetIdentType())
 	{
 	case IdentType::TYPE_DEF:
 		break;
-	}
+	}*/
     return 0;
 }
 
@@ -277,14 +277,3 @@ void CSymbol::SetAddress(unsigned A)
 		printf("Error: Symbol address already resolved\n");*/
 }
 
-const char* CSymbol::CIdentTypeItem::LookupIdentType(IdentType IT)
-{
-	const char* rV = 0;
-
-	for (int i = 0; IdentTypeLUT[i].m_pName && !rV; ++i)
-	{
-		if (IdentTypeLUT[i].Is(IT))
-			rV = IdentTypeLUT[i].m_pName;
-	}
-    return rV;
-}

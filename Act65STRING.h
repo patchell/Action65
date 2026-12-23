@@ -8,6 +8,8 @@ public:
 	virtual ~CAct65STRING();
 	void SetString(const char* s);
 	virtual bool Create(
+		int Line,
+		char* pssLine,
 		CBin* pSym = nullptr,
 		CSection* pSec = nullptr
 	);

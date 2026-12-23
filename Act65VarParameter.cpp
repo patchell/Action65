@@ -8,10 +8,10 @@ CAct65VarParameter::~CAct65VarParameter()
 {
 }
 
-bool CAct65VarParameter::Create(CBin* pSym, CSection* pSec)
+bool CAct65VarParameter::Create(int Line, char* pssLine, CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pSym, pSec);
+	rV = CAstNode::Create(Line, pssLine, pSym, pSec);
 	return rV;
 }
 

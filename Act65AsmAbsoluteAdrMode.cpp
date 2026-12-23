@@ -9,10 +9,10 @@ CAct65AsmAbsoluteAdrMode::~CAct65AsmAbsoluteAdrMode()
 
 }
 
-bool CAct65AsmAbsoluteAdrMode::Create(CBin* pSym, CSection* pSec)
+bool CAct65AsmAbsoluteAdrMode::Create(int Line, char* pssLine, CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pSym, pSec);
+	rV = CAstNode::Create(Line, pssLine, pSym, pSec);
 	return rV;
 }
 

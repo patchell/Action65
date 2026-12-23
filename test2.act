@@ -39,21 +39,27 @@ INTERRUPT Hey()
 
 	ASM {
 		SET SECTION "GLOBALS"
-		StorageA:	DS	64
-		StorageB:	DS	$10
-		Second:	DB	1
-		ThirdW: DW 77
+StorageA:	DS	64
+StorageB:	DS	$10
+Second:	DB	1
+ThirdW: DW 77
+
 		SET SECTION "PAGEZERO"
 
-		First:	DB	0
-		ForthL: DL $1234FEBA
+First:	DB	0
+ForthL: DL $1234FEBA
 
 		SET SECTION "CONST"
-		CodeDB:	DB	1,2,3,4,5,6,7,8,'a','b','c'
+
+CodeDB:	DB	1,2,3,4,5,6,7,8,'a','b','c'
+
 		SET SECTION "STRINGS"
-		Astring: DAS "This is an ACTION! string"
-		CString: DCS "This is a C String"
+
+Astring: DAS "This is an ACTION! string"
+CString: DCS "This is a C String"
+
 		SET SECTION "CODE"
+
 Start:	STY	First		// page zero addressing
 		STY First,.X	// page zero indexed addressing
 Here:	STY Second		// absolute addressing

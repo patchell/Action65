@@ -7,6 +7,8 @@ public:
 	CAct65AsmIndirectAddrMode();
 	virtual ~CAct65AsmIndirectAddrMode();
 	virtual bool Create(
+		int Line,
+		char* pssLine,
 		CBin* pSym = nullptr,
 		CSection* pSec = nullptr
 	);

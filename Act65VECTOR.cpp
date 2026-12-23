@@ -8,10 +8,10 @@ CAct65VECTOR::~CAct65VECTOR()
 {
 }
 
-bool CAct65VECTOR::Create(CBin* pSym, CSection* pSec)
+bool CAct65VECTOR::Create(int Line, char* pssLine, CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pSym, pSec);
+	rV = CAstNode::Create(Line, pssLine, pSym, pSec);
 	return rV;
 }
 

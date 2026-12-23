@@ -8,10 +8,10 @@ CAct65AsmAREG::CAct65AsmAREG() : CAstNode(m_pNodeTyypeName, NodeType::AREG)
 CAct65AsmAREG::~CAct65AsmAREG()
 {}
 
-bool CAct65AsmAREG::Create(CBin * pSym, CSection * pSec)
+bool CAct65AsmAREG::Create(int Line, char* pssLine, CBin * pSym, CSection * pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pSym, pSec);
+	rV = CAstNode::Create(Line, pssLine, pSym, pSec);
 	return rV;
 }
 

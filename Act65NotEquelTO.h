@@ -7,6 +7,8 @@ public:
 	CAct65NotEquelTO();
 	virtual ~CAct65NotEquelTO();
 	virtual bool Create(
+		int Line,
+		char* pssLine,
 		CBin* pSym = nullptr,
 		CSection* pSec = nullptr
 	);

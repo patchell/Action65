@@ -7,6 +7,8 @@ public:
 	CAct65FlagOVERFLOW();
 	virtual ~CAct65FlagOVERFLOW();
 	virtual bool Create(
+		int Line,
+		char* pssLine,
 		CBin* pSym = nullptr,
 		CSection* pSec = nullptr
 	);

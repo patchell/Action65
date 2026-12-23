@@ -6,10 +6,10 @@ CAct65AsmOperand::CAct65AsmOperand() :CAstNode(m_pNodeTyypeName, NodeType::ASM_O
 CAct65AsmOperand::~CAct65AsmOperand()
 {}
 
-bool CAct65AsmOperand::Create(CBin * pSym, CSection * pSec)
+bool CAct65AsmOperand::Create(int Line, char* pssLine, CBin * pSym, CSection * pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pSym, pSec);
+	rV = CAstNode::Create(Line, pssLine, pSym, pSec);
 	return rV;
 }
 

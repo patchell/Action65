@@ -12,6 +12,7 @@ protected:
 	char* m_pName;
 public:
 	CSymTab() {
+		m_pName = 0;
 		m_ppTab = 0;
 		m_nElements = 0;
 		m_tSize = 0;
@@ -24,7 +25,11 @@ public:
 	const char* GetName() const { return m_pName; }
 	int GetSectionCount() const { return m_SectionSymbolCount; }
 	int GetSymbolCount() const { return m_GeneralSymbolCount; }
-	virtual CBin* FindSymbol(const char* name, CBin::BinType Type, TypeSpec scope);
+	virtual CBin* FindSymbol(
+		const char* name, 
+		CBin::BinType Type, 
+		TypeSpec scope
+	);
 	virtual void AddSymbol(CBin* pSym, CBin::BinType SymBin, TypeSpec Scope = TypeSpec::NONE);
 	virtual void DelSymbol(CBin* pSym);
 	virtual bool RemoveSymbol(CBin* pSym);
@@ -37,6 +42,5 @@ public:
 		int NumberOfObject,
 		CBin** ppObjects
 	);
-	int RemoveAllOfType(CBin::IdentType Type);
 };
 

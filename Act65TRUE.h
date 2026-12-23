@@ -8,6 +8,8 @@ public:
 	CAct65TRUE();
 	virtual ~CAct65TRUE();
 	virtual bool Create(
+		int Line,
+		char* pssLine,
 		CBin* pSym = nullptr,
 		CSection* pSec = nullptr
 	);

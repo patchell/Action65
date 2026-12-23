@@ -7,6 +7,8 @@ public:
 	CAct65ForSTEP();
 	virtual ~CAct65ForSTEP();
 	virtual bool Create(
+		int Line,
+		char* pssLine,
 		CBin* pSym = nullptr,
 		CSection* pSec = nullptr
 	);

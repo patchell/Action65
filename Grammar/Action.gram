@@ -741,10 +741,12 @@ IdentList_1	-> ',' Ident IdentList_1
 			-> .
 			;
 
-Ident		-> 'IDENT' IdentInitType
-			-> 'FUNC' FuncDecl
-			;
+Ident		-> Func Ident_1;
+Ident_1		-> 'IDENT' IdentInitType;
 
+Func		-> 'FUNC' FuncDecl
+			-> .
+			;
 
 //-----------------------
 IdentInitType	-> '(' CompConst ')'

@@ -7,10 +7,11 @@ public:
 	CAct65AssignADD();
 	virtual ~CAct65AssignADD();
 	virtual bool Create(
+		int Line,
+		char* pssLine,
 		CBin* pSym = nullptr,
 		CSection* pSec = nullptr
 	);
-
 	virtual CValue* Process(SAuxEmitInfo* pAuxInfo);
 	virtual int Print(char* s, int l, int Indent, const char* pAuxStr, bool* pbNextFlag);
 	virtual void PrintNode(FILE* pOut, int Indent, bool* pbNextFlag);

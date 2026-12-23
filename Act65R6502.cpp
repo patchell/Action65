@@ -8,10 +8,10 @@ CAct65R6502::~CAct65R6502()
 {
 }
 
-bool CAct65R6502::Create(CBin* pSym, CSection* pSec)
+bool CAct65R6502::Create(int Line, char* pssLine, CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pSym, pSec);
+	rV = CAstNode::Create(Line, pssLine, pSym, pSec);
 	return rV;
 }
 

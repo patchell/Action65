@@ -7,6 +7,8 @@ public:
 	CAct65DefLIST();
 	virtual ~CAct65DefLIST();
 	virtual bool Create(
+		int Line,
+		char* pssLine,
 		CBin* pSym = nullptr,
 		CSection* pSec = nullptr
 	);

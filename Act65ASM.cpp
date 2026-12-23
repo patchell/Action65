@@ -8,10 +8,10 @@ CAct65ASM::~CAct65ASM()
 {
 }
 
-bool CAct65ASM::Create(CBin* pSym, CSection* pSec)
+bool CAct65ASM::Create(int Line, char* pssLine, CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pSym, pSec);
+	rV = CAstNode::Create(Line, pssLine, pSym, pSec);
 	return rV;
 }
 

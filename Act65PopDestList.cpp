@@ -7,11 +7,11 @@ CAct65PopDestList::CAct65PopDestList() :CAstNode(m_pNodeTyypeName, NodeType::POP
 CAct65PopDestList::~CAct65PopDestList()
 {}
 
-bool CAct65PopDestList::Create(CBin * pSym, CSection * pSec)
+bool CAct65PopDestList::Create(int Line, char* pssLine, CBin * pSym, CSection * pSec)
 {
 	bool rV = true;
 
-	rV = CAstNode::Create(pSym, pSec);
+	rV = CAstNode::Create(Line, pssLine, pSym, pSec);
 	return rV;
 }
 

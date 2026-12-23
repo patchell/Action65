@@ -8,10 +8,10 @@ CAct65FuncCall::~CAct65FuncCall()
 {
 }
 
-bool CAct65FuncCall::Create(CBin* pSym, CSection* pSec)
+bool CAct65FuncCall::Create(int Line, char* pssLine, CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pSym, pSec);
+	rV = CAstNode::Create(Line, pssLine, pSym, pSec);
 	return rV;
 }
 

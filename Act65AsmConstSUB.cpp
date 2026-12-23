@@ -9,10 +9,10 @@ CAct65AsmConstSUB::~CAct65AsmConstSUB()
 {
 }
 
-bool CAct65AsmConstSUB::Create(CBin * pSym, CSection * pSec)
+bool CAct65AsmConstSUB::Create(int Line, char* pssLine, CBin * pSym, CSection * pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pSym, pSec);
+	rV = CAstNode::Create(Line, pssLine, pSym, pSec);
 	return rV;
 }
 

@@ -8,10 +8,10 @@ CAct65CodeBlock::~CAct65CodeBlock()
 {
 }
 
-bool CAct65CodeBlock::Create(CBin* pSym, CSection* pSec)
+bool CAct65CodeBlock::Create(int Line, char* pssLine, CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pSym, pSec);
+	rV = CAstNode::Create(Line, pssLine, pSym, pSec);
 	return rV;
 }
 
@@ -51,10 +51,10 @@ CAct65CODEBLOCKend::~CAct65CODEBLOCKend()
 {
 }
 
-bool CAct65CODEBLOCKend::Create(CBin* pSym, CSection* pSec)
+bool CAct65CODEBLOCKend::Create(int Line, char* pssLine, CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pSym, pSec);
+	rV = CAstNode::Create(Line, pssLine, pSym, pSec);
 	return rV;
 }
 

@@ -3,6 +3,7 @@
 class CActionApp
 {
 	inline static const char* m_pVersion = "0.2.0";
+	CAstNodeStack m_CurrentNodeStack;
 	//-----------------------------------------
 	// File Names and File Pointers
 	//-----------------------------------------
@@ -124,5 +125,11 @@ public:
 	CSymTab* GetSymTab() { return m_ActParse.GetLexer()->GetSymTab(); }
 	CCodeGeneration* GetCodeGen() { return &m_CodeGenerationUtils; }
 	static CActionApp* Act() { return m_pActionApp; }
+	//-----------------------------------------
+	// Access the current node stack
+	//-----------------------------------------
+	CAstNode* GetCurrentNode() { return m_CurrentNodeStack.TopNode(); }
+	void PushNode(CAstNode* pNode) { m_CurrentNodeStack.PushNode(pNode); }
+	CAstNode* PopNode() { return m_CurrentNodeStack.PopNode(); }
 };
 

@@ -15,23 +15,6 @@ public:
 		LOCALS,
 		TYPEDEF
 	};
-	enum class IdentType {
-		ERROR = -1,
-		NONE,
-		NEW_SYMBOL,
-		LABEL_GLOBAL,
-		LABEL_PRIVATE,
-		LABEL_UNRESOLVED,
-		LABEL_RESOLVED,
-		PROC,
-		FUNC,
-		IRQPROC,
-		PARAMETER,
-		SECTION,
-		TYPE_DEF,
-		TYPE_FIELD,
-		VARIABLE
-	};
 private:
 	struct SubListHeadTail {
 		CBin* m_pHead;
@@ -42,46 +25,6 @@ private:
 			m_pTail = 0;
 			m_nSymbols = 0;
 		}
-	};
-	class CIdentTypeItem {
-		IdentType m_Type;
-		const char* m_pName;
-	public:
-		CIdentTypeItem() {
-			m_Type = IdentType(0);
-			m_pName = 0;
-		}
-		CIdentTypeItem(IdentType IT, const char* pN) {
-			m_Type = IT;
-			m_pName = pN;
-		}
-		bool Is(IdentType IT) const {
-			bool rV = false;
-			if (m_Type == IT)
-				rV = true;
-			return rV;
-		}
-		static const char* LookupIdentType(IdentType IT);
-	};
-	inline static CIdentTypeItem IdentTypeLUT[] = {
-		{IdentType::NONE , "NONE"},
-		{IdentType::NEW_SYMBOL , "NEW SYMBOL"},
-		{IdentType::LABEL_GLOBAL , "Global LABEL"},
-		{IdentType::LABEL_PRIVATE , "Private LABEL"},
-		{IdentType::LABEL_UNRESOLVED , "Unresolved LABEL"},
-		{IdentType::LABEL_RESOLVED , "Resolved LABEL"},
-		{IdentType::PROC , "PROC"},
-		{IdentType::FUNC , "FUNC"},
-		{IdentType::SECTION , "SECTION"},
-		{IdentType::TYPE_DEF , "TYPE DEF"},
-		{IdentType::PARAMETER , "PARAMETER"},
-		{IdentType::IRQPROC , "IRQPROC"},
-		{IdentType::PARAMETER , "PARAMETER"},
-		{IdentType::SECTION , "SECTION"},
-		{IdentType::TYPE_DEF,"TYPE DEF"},
-		{IdentType::TYPE_FIELD , "TYPE FIELD" },
-		{IdentType::VARIABLE , "VARIABLE"},
-		{IdentType::ERROR, 0}
 	};
 public:
 	enum BinType {
@@ -120,7 +63,7 @@ private:
 	CBin* m_pNext;
 	CBin* m_pPrev;
 	//-------------------------------
-	// Sub List Chain
+	// Sub List Chains
 	//-------------------------------
 	SubListHeadTail m_SubLists[3];
 	//-------------------------------
@@ -129,13 +72,13 @@ private:
 	char* m_pName;
 	BinType m_Type;
 	Token m_Token;
-	IdentType m_IdentType;
+	bool m_bIsNewSymbol;
 public:
 	CBin() {
 		m_pParentSymTab = 0;
 		m_Type = BinType::NONE;
 		m_Token = Token(0);
-		m_IdentType = IdentType::NEW_SYMBOL;
+		m_bIsNewSymbol = true;
 		m_pNext = 0;
 		m_pPrev = 0;
 		m_pName = 0;
@@ -145,7 +88,7 @@ public:
 		m_pParentSymTab = 0;
 		m_Type = type;
 		m_Token = Token::NONE;
-		m_IdentType = IdentType::NEW_SYMBOL;
+		m_bIsNewSymbol = true;
 		m_pNext = 0;
 		m_pPrev = 0;
 		m_pName = 0;
@@ -157,19 +100,11 @@ public:
 	};
 	bool Create() { return true; }
 	CBin* GetNext() { return m_pNext; }
+	virtual bool IsNewSymbol() const { return m_bIsNewSymbol; }	
+	void SetIsNewSymbol(bool b) { m_bIsNewSymbol = b; }
 	void SetNext(CBin* pB) { m_pNext = pB; }
 	CBin* GetPrev() { return m_pPrev; }
 	void SetPrev(CBin* pB) { m_pPrev = pB; }
-	virtual void SetIdentType(IdentType IT) { m_IdentType = IT; }
-	virtual IdentType GetIdentType() { return m_IdentType; }
-	virtual bool IsNewSymbol() {
-		bool rV = false;
-
-		if (m_IdentType == IdentType::NEW_SYMBOL)
-			rV = true;
-		return rV;
-	}
-
 	virtual char* GetName(void) { 
 //		printf("CBin::GetName()%s\n", m_pName);
 		return m_pName; 
@@ -209,7 +144,6 @@ public:
 	CBin* GetTail(SubList slList) { return m_SubLists[(int)slList].m_pTail; }
 	//----------------------------------------------------------------
 	int GetID() const { return m_ID; }
-	const char* GetIdentTypeString(IdentType IT) const; 
 	static const char* GetBinTypeString(BinType T) {
 		const char* prStr = 0;
 

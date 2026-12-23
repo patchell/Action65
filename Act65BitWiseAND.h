@@ -7,6 +7,8 @@ public:
 	CAct65BitWiseAND();
 	virtual ~CAct65BitWiseAND();
 	virtual bool Create(
+		int Line,
+		char* pssLine,
 		CBin* pSym = nullptr,
 		CSection* pSec = nullptr
 	);

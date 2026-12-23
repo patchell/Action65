@@ -8,10 +8,10 @@ CAct65PROCasm::~CAct65PROCasm()
 {
 }
 
-bool CAct65PROCasm::Create(CBin* pSym, CSection* pSec)
+bool CAct65PROCasm::Create(int Line, char* pssLine, CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pSym, pSec);
+	rV = CAstNode::Create(Line, pssLine, pSym, pSec);
 	return rV;
 }
 

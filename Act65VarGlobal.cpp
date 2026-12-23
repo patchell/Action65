@@ -8,10 +8,10 @@ CAct65VarGlobal::~CAct65VarGlobal()
 {
 }
 
-bool CAct65VarGlobal::Create(CBin* pSym, CSection* pSec)
+bool CAct65VarGlobal::Create(int Line, char* pssLine, CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pSym, pSec);
+	rV = CAstNode::Create(Line, pssLine, pSym, pSec);
 	return rV;
 }
 

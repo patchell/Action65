@@ -8,10 +8,10 @@ CAct65SUB::~CAct65SUB()
 {
 }
 
-bool CAct65SUB::Create(CBin* pSym, CSection* pSec)
+bool CAct65SUB::Create(int Line, char* pssLine, CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pSym, pSec);
+	rV = CAstNode::Create(Line, pssLine, pSym, pSec);
 	return rV;
 }
 

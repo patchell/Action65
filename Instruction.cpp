@@ -30,6 +30,7 @@ bool CInstruction::IsImpliedAdrMode(Token OpToken)
 	case Token::TSX:
 	case Token::TXA:
 	case Token::TXS:
+	case Token::TYA:
 		IsImplied = true;
 		break;
 	}
@@ -50,8 +51,8 @@ bool CInstruction::GenInstruction(
 	else if (IsImpliedAdrMode(OpToken))
 		AdressMode = AdrModeType::IMPLIED;
 
-	if(OpToken == Token::STY)
-		printf("STY Instruction\n");
+	if(OpToken == Token::TYA)
+		printf("TYA Instruction\n");
 	m_pKeyWord = CActionApp::Act()->GetParser()->GetLexer()->FindKeyword(OpToken);
 	if (m_pKeyWord->m_pAddresModeLUT->ValidAddressingMode(AdressMode))
 	{
@@ -88,11 +89,15 @@ bool CInstruction::GenInstruction(
 	}
 	else
 	{
+		char* s = new char[2048];
+
+		CActionApp::Act()->GetCurrentNode()->GenSourceLine(s, 2048);
 		fprintf(
 			CActionApp::Act()->LogFile(),
-			"CInstruction::GenInstruction: Invalid Addressing Mode:%s for Op:%s\n",
+			"CInstruction::GenInstruction: Invalid Addressing Mode:%s for Op:%s\n\t%s\n",
 			AdrModeToTxtTabel.LookupAddressingMode(AdressMode),
-			CParser::CLexer::LookupTokenToString(OpToken)
+			CParser::CLexer::LookupTokenToString(OpToken),
+			s
 		);
 		CActionApp::Act()->Exit(EXITCODE_INTERNAL_ERROR);
 	}	

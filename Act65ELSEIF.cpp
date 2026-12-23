@@ -8,10 +8,10 @@ CAct65ELSEIF::~CAct65ELSEIF()
 {
 }
 
-bool CAct65ELSEIF::Create(CBin* pSym, CSection* pSec)
+bool CAct65ELSEIF::Create(int Line, char* pssLine, CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pSym, pSec);
+	rV = CAstNode::Create(Line, pssLine, pSym, pSec);
 	return rV;
 }
 

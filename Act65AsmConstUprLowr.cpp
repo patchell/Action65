@@ -8,10 +8,10 @@ CAct65AsmConstUprLowr::~CAct65AsmConstUprLowr()
 {
 }
 
-bool CAct65AsmConstUprLowr::Create(CBin * pSym, CSection * pSec)
+bool CAct65AsmConstUprLowr::Create(int Line, char* pssLine, CBin * pSym, CSection * pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pSym, pSec);
+	rV = CAstNode::Create(Line, pssLine, pSym, pSec);
 	return rV;
 }
 

@@ -11,6 +11,8 @@ public:
 	CAct65AsmAREG();
 	virtual ~CAct65AsmAREG();
 	virtual bool Create(
+		int Line,
+		char* pssLine,
 		CBin* pSym = nullptr,
 		CSection* pSec = nullptr
 	);

@@ -8,10 +8,10 @@ CAct65LowerPart::~CAct65LowerPart()
 {
 }
 
-bool CAct65LowerPart::Create(CBin* pSym, CSection* pSec)
+bool CAct65LowerPart::Create(int Line, char* pssLine, CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pSym, pSec);
+	rV = CAstNode::Create(Line, pssLine, pSym, pSec);
 	return rV;
 }
 

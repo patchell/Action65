@@ -80,11 +80,3 @@ void CBin::Unlink(CBin* pSym, SubList slList)
 	}
 }
 
-const char* CBin::GetIdentTypeString(IdentType IT) const
-{
-	const char* prStr = 0;
-
-	prStr = CIdentTypeItem::LookupIdentType(IT);
-	return prStr;
-}
-

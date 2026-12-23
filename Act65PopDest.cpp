@@ -8,10 +8,10 @@ CAct65PopDest::~CAct65PopDest()
 {
 }
 
-bool CAct65PopDest::Create(CBin* pSym, CSection* pSec)
+bool CAct65PopDest::Create(int Line, char* pssLine, CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pSym, pSec);
+	rV = CAstNode::Create(Line, pssLine, pSym, pSec);
 	return rV;
 }
 

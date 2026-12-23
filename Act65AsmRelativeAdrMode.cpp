@@ -6,10 +6,10 @@ CAct65AsmRelativeAdrMode::CAct65AsmRelativeAdrMode() :CAstNode(m_pNodeTyypeName,
 CAct65AsmRelativeAdrMode::~CAct65AsmRelativeAdrMode()
 {}
 
-bool CAct65AsmRelativeAdrMode::Create(CBin * pSym, CSection * pSec)
+bool CAct65AsmRelativeAdrMode::Create(int Line, char* pssLine, CBin * pSym, CSection * pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pSym, pSec);
+	rV = CAstNode::Create(Line, pssLine, pSym, pSec);
 	return rV;
 }
 

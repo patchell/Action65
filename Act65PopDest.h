@@ -7,6 +7,8 @@ public:
 	CAct65PopDest();
 	virtual ~CAct65PopDest();
 	virtual bool Create(
+		int Line,
+		char* pssLine,
 		CBin* pSym = nullptr,
 		CSection* pSec = nullptr
 	);

@@ -7,6 +7,8 @@ public:
 	CAct65AddrOfINTERRUPT();
 	virtual ~CAct65AddrOfINTERRUPT();
 	virtual bool Create(
+		int Line,
+		char* pssLine,
 		CBin* pSym = nullptr,
 		CSection* pSec = nullptr
 	);

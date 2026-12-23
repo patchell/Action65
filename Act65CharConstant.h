@@ -8,6 +8,8 @@ public:
 	CAct65CharConstant();
 	virtual ~CAct65CharConstant();
 	virtual bool Create(
+		int Line,
+		char* pssLine,
 		CBin* pSym = nullptr,
 		CSection* pSec = nullptr
 	);

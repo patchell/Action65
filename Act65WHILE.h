@@ -7,6 +7,8 @@ public:
 	CAct65WHILE();
 	virtual ~CAct65WHILE();
 	virtual bool Create(
+		int Line,
+		char* pssLine,
 		CBin* pSym = nullptr,
 		CSection* pSec = nullptr
 	);

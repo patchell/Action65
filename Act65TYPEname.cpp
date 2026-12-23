@@ -13,10 +13,10 @@ CAct65TYPEname::~CAct65TYPEname()
 {
 }
 
-bool CAct65TYPEname::Create(CBin* pSym, CSection* pSec)
+bool CAct65TYPEname::Create(int Line, char* pssLine, CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pSym, pSec);
+	rV = CAstNode::Create(Line, pssLine, pSym, pSec);
 	return rV;
 }
 

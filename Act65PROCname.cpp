@@ -8,10 +8,10 @@ CAct65PROCname::~CAct65PROCname()
 {
 }
 
-bool CAct65PROCname::Create(CBin* pSym, CSection* pSec)
+bool CAct65PROCname::Create(int Line, char* pssLine, CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pSym, pSec);
+	rV = CAstNode::Create(Line, pssLine, pSym, pSec);
 	return rV;
 }
 

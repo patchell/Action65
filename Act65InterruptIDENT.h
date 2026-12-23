@@ -9,6 +9,8 @@ public:
 	CAct65InterruptIDENT();
 	virtual ~CAct65InterruptIDENT();
 	virtual bool Create(
+		int Line,
+		char* pssLine,
 		CBin* pSym = nullptr,
 		CSection* pSec = nullptr
 	);

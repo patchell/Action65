@@ -8,10 +8,10 @@ CAct65AsmUPPER::CAct65AsmUPPER() :CAstNode(m_pNodeTyypeName, NodeType::ASM_UPPER
 CAct65AsmUPPER::~CAct65AsmUPPER()
 {}
 
-bool CAct65AsmUPPER::Create(CBin * pSym, CSection * pSec)
+bool CAct65AsmUPPER::Create(int Line, char* pssLine, CBin * pSym, CSection * pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pSym, pSec);
+	rV = CAstNode::Create(Line, pssLine, pSym, pSec);
 	return rV;
 }
 

@@ -6,10 +6,10 @@ CAct65AsmImmediate::CAct65AsmImmediate() :CAstNode(m_pNodeTyypeName, NodeType::A
 CAct65AsmImmediate::~CAct65AsmImmediate()
 {}
 
-bool CAct65AsmImmediate::Create(CBin * pSym, CSection * pSec)
+bool CAct65AsmImmediate::Create(int Line, char* pssLine, CBin * pSym, CSection * pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pSym, pSec);
+	rV = CAstNode::Create(Line, pssLine, pSym, pSec);
 	return rV;
 
 }

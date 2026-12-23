@@ -8,10 +8,10 @@ CAct65VarLocal::~CAct65VarLocal()
 {
 }
 
-bool CAct65VarLocal::Create(CBin* pSym, CSection* pSec)
+bool CAct65VarLocal::Create(int Line, char* pssLine, CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pSym, pSec);
+	rV = CAstNode::Create(Line, pssLine, pSym, pSec);
 	return rV;
 }
 
@@ -59,6 +59,7 @@ CValue* CAct65VarLocal::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmit
 	CInstruction* pOpCode = 0;
 	CChainInstructionItem* pCII = 0;
 	AdrModeType AdrMode = AdrModeType::NA;
+	CCodeGeneration* pCodeGen = GetCodeGen();
 
 	CAstNode::EmitExit(pVc, pVn, pVr, pAuxInfo);	// Write out Logging Data
 	pIndentStr = new char[256];
@@ -83,6 +84,9 @@ CValue* CAct65VarLocal::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmit
 		CActionApp::Act()->IndentString(pIndentStr, 256, Indent, ' ');
 	if(!pVc && !pVn)
 	{
+		//--------------------------------------------------------------
+		// There are no child nodes
+		//----------------------------------------------------------------
 		size = l - ls;
 		ls += sprintf_s(&pStr[ls], size, "%sCAct65VarLocal::Emit Node:%d:No Value Nodes Passed In!\n",
 			pIndentStr,
@@ -168,14 +172,16 @@ CValue* CAct65VarLocal::EmitExit(CValue* pVc, CValue* pVn, CValue* pVr, SAuxEmit
 				{
 					AdrMode = GetValue()->GuessAddressingMode();
 					pOpCode = new CInstruction();
-					pCII = new CChainInstructionItem();
-					pOpCode->GenInstruction(
+					pCodeGen->EmitALU(
 						Token::LDA,
 						GetValue(),
+						0,
+						0,
+						false,
+						AdrMode,
+						GetSection(),
 						0
 					);
-					pCII->SetInstruction(pOpCode);
-					GetSection()->GetSectionDataChain()->AddToTail(pCII);
 				}
 				else
 				{

@@ -8,10 +8,10 @@ CAct65TypeFIELDS::~CAct65TypeFIELDS()
 {
 }
 
-bool CAct65TypeFIELDS::Create(CBin* pSym, CSection* pSec)
+bool CAct65TypeFIELDS::Create(int Line, char* pssLine, CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pSym, pSec);
+	rV = CAstNode::Create(Line, pssLine, pSym, pSec);
 	return rV;
 }
 

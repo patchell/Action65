@@ -401,19 +401,15 @@ public:
 		{ NodeType::BASE, (const char*)NULL }
 	};
 
-	enum class ProcType {
-		NONE,
-		PROC,
-		FUNC,
-		IRQPROC
-	};
 private:
 	inline static int m_NodeCount = 0;
-	ProcType m_ProcType = ProcType::NONE;
-	CSymbol* m_pProcSym = 0;
+	CSymbol* m_pProcSym = 0;	//proceedure this node is part of.
 	int m_NodeID;
 	NodeType m_NodeType;
 	const char* m_pNodeName;
+	char* m_pssLine = nullptr;
+	int m_Line;
+	int m_Column;
 	//------ Links/ Lists
 	CAstNode* m_pStart;
 	CAstNode* m_pNext;	//next node in chain
@@ -425,8 +421,6 @@ private:
 	//---------- Value ---------------
 	CValue* m_pValue;
 	CSection* m_pSection = 0;
-	int m_Line;
-	int m_Column;
 public:
 	//--------- Emit Values ----------------
 	CValue* m_pChildValue;
@@ -438,6 +432,8 @@ public:
 	CAstNode(const char* pName, NodeType NT);
 	virtual ~CAstNode();
 	virtual bool Create(
+		int Line,
+		char* pssLine,
 		CBin* pSym = nullptr,
 		CSection* pSec = nullptr
 	);
@@ -508,10 +504,8 @@ public:
 	CParser* GetParser();
 	CCodeGeneration* GetCodeGen();
 	//------------------------------
-	ProcType GetProcType();
-	void SetProcType(ProcType PT); 
+	TypeSpec GetProcType();
 	CSymbol* GetProcSym() { return m_pProcSym; }
-	void SetProcSym(CSymbol* pSym) { m_pProcSym = pSym; }
 	//------------------------------
 	// Debugging/ Logging
 	//------------------------------
@@ -524,4 +518,6 @@ public:
 		CValue* pVr, 
 		SAuxEmitInfo* pAuxInfo
 	);
+	char* GenSourceLine(char* s, int l);
+	void CopySourceLine(char* s, int l);
 };

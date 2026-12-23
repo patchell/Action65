@@ -8,10 +8,10 @@ CAct65TypeDotField::~CAct65TypeDotField()
 {
 }
 
-bool CAct65TypeDotField::Create(CBin* pSym, CSection* pSec)
+bool CAct65TypeDotField::Create(int Line, char* pssLine, CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pSym, pSec);
+	rV = CAstNode::Create(Line, pssLine, pSym, pSec);
 	return rV;
 }
 

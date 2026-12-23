@@ -8,10 +8,10 @@ CAct65LessTHAN::~CAct65LessTHAN()
 {
 }
 
-bool CAct65LessTHAN::Create(CBin* pSym, CSection* pSec)
+bool CAct65LessTHAN::Create(int Line, char* pssLine, CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pSym, pSec);
+	rV = CAstNode::Create(Line, pssLine, pSym, pSec);
 	return rV;
 }
 

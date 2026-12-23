@@ -83,16 +83,29 @@ public:
 		CSection* pSection,
 		Token OpAux = Token::NONE
 	);
+	//--------------------------------------------------------
+	//Emit code for loading an Index Register.
+	//--------------------------------------------------------
+	bool IsValidLoadIndexRegOpcode(Token Op);
+	CValue* EmitLoadIndexReg(
+		Token Op,			// LDX or LDY
+		CValue* pVdest,		// Destination Value
+		CValue* pIndex,		// Index Value (XREG or YREG)
+		bool bUpperByte,	// Upper byte of a word value
+		AdrModeType AdrMode,// Addressing Mode
+		CSection* pSection, // Destination section for the emitted code
+		CValue* pLabel = 0  // Label associated with this instruction
+	);
 	//----------------------------------------------------------
 	// Emit the code for an implied operation
 	//----------------------------------------------------------
-	CValue* EmitImplied(Token Op, CSection* pSection, CValue* pLabel = 0);
+	int EmitImplied(Token Op, CSection* pSection, CValue* pLabel = 0);
 	//----------------------------------------------------------
 	// Emit the code for an accumulator operation
 	//----------------------------------------------------------
 	bool IsValidAddressModeForALUOp(Token Op, AdrModeType AdrMode);
 	bool IsALUOp(Token Op);
-	CValue* EmitALU(
+	int EmitALU(
 		Token Op,			// OpCode ADC,AND, CMP, EOR, LDA, ORA, SBC, STA
 		CValue* pValue,		// Operand Value
 		CValue* pIndex,		// Index Value (XREG or YREG)
@@ -103,20 +116,20 @@ public:
 		CValue* pLabel			// Label associated with this instruction
 	);
 private:
-	CValue* AluImmediate(Token Op, CValue* pVsrc, bool bUpperByte, CSection* pSection, CValue* pLabel = 0);
-	CValue* AluAbsolute(Token Op, CValue* pVdest, bool bUpperByte, CSection* pSection, CValue* pLabel = 0);
-	CValue* AluZeroPage(Token Op, CValue* pVdest, bool bUpperByte, CSection* pSection, CValue* pLabel = 0);
-	CValue* AluIndexedIndirectX(Token Op, CValue* pVdestPointer, bool bUpperByte, CSection* pSection, CValue* pLabel = 0);
-	CValue* AluIndirectIndexedY(Token Op, CValue* pVdestPointer, bool bUpperByte, CSection* pSection, CValue* pLabel = 0);
-	CValue* AluAbsoluteX(Token Op, CValue* pVdest, bool bUpperByte, CSection* pSection, CValue* pLabel = 0);
-	CValue* AluAbsoluteY(Token Op, CValue* pVdest, bool bUpperByte, CSection* pSection, CValue* pLabel = 0);
-	CValue* AluPageZeroX(Token Op, CValue* pVdest, bool bUpperByte, CSection* pSection, CValue* pLabel = 0);
+	int AluImmediate(Token Op, CValue* pVsrc, bool bUpperByte, CSection* pSection, CValue* pLabel = 0);
+	int AluAbsolute(Token Op, CValue* pVdest, bool bUpperByte, CSection* pSection, CValue* pLabel = 0);
+	int AluZeroPage(Token Op, CValue* pVdest, bool bUpperByte, CSection* pSection, CValue* pLabel = 0);
+	int AluIndexedIndirectX(Token Op, CValue* pVdestPointer, bool bUpperByte, CSection* pSection, CValue* pLabel = 0);
+	int AluIndirectIndexedY(Token Op, CValue* pVdestPointer, bool bUpperByte, CSection* pSection, CValue* pLabel = 0);
+	int AluAbsoluteX(Token Op, CValue* pVdest, bool bUpperByte, CSection* pSection, CValue* pLabel = 0);
+	int AluAbsoluteY(Token Op, CValue* pVdest, bool bUpperByte, CSection* pSection, CValue* pLabel = 0);
+	int AluPageZeroX(Token Op, CValue* pVdest, bool bUpperByte, CSection* pSection, CValue* pLabel = 0);
 public:
 	//----------------------------------------------------------
 	// Branch Operations
 	//----------------------------------------------------------
 	bool IsValidBranchOp(Token Op);
-	void EmitBranch(
+	int EmitBranch(
 		Token Op,			// Branch OpCode (BEQ, BNE, BPL, BMI, BCS, BCC, BVS, BVC)
 		CValue* pVtarget,	// Destination Label Target Value
 		CSection* pSection,	// Section to emit the code to
@@ -127,7 +140,7 @@ public:
 	//----------------------------------------------------------
 	bool IsValidShiftOp(Token Op);
 	bool IsValidShiftAddressMode(Token Op, AdrModeType AdrMode);
-	CValue* EmitShiftOp(
+	int EmitShiftOp(
 		Token Op,				// Shift OpCode (LSL, LSR, ROL, ROR)
 		CValue* pVtarget,		// Destination Value
 		CValue* pVindex,		// Index Value (XREG or YREG)
@@ -141,7 +154,7 @@ public:
 	//---------------------------------------------------------
 	bool IsValidIncDecOp(Token Op);
 	bool IsValidIncDecAddressMode(Token Op, AdrModeType AdrMode);
-	CValue* EmitIncDecOp(
+	int EmitIncDecOp(
 		Token Op,				// INC or DEC OpCode
 		CValue* pVtarget,		// Destination Value
 		CValue* pVindex,		// Index Value (XREG or YREG)
@@ -154,7 +167,7 @@ public:
 	// CPX, CPY Operations
 	//----------------------------------------------------------
 	bool IsValidCompareIndexRegAdrMode(Token Op, AdrModeType AdrMode);
-	CValue* EmitCompareIndexRegOp(
+	int EmitCompareIndexRegOp(
 		Token Op,				// CPX or CPY OpCode
 		CValue* pVtarget,		// Destination Value
 		AdrModeType AdrMode,	// Addressing Mode
@@ -167,7 +180,7 @@ public:
 	//----------------------------------------------------------
 
 	bool IsValidStoreIndexRegAdrMode(Token Op, AdrModeType AdrMode);
-	CValue* EmitStoreIndexRegOp(
+	int EmitStoreIndexRegOp(
 		Token Op,				// STX or STY OpCode
 		CValue* pVtarget,		// Destination Value
 		CValue* pIndex,			// Index Value (XREG or YREG)	
@@ -181,7 +194,7 @@ public:
 	//----------------------------------------------------------
 
 	bool IsValidLoadIndexRegAdrMode(Token Op, AdrModeType AdrMode);
-	CValue* EmitLoadIndexRegOp(
+	int EmitLoadIndexRegOp(
 		Token Op,				// LDX or LDY OpCode
 		CValue* pVtarget,		// Destination Value
 		CValue* pIndex,			// Index Value (XREG or YREG)	
@@ -193,7 +206,7 @@ public:
 	// BIT Operations
 	//----------------------------------------------------------
 	bool IsValidBITAdrMode(Token Op, AdrModeType AdrMode);
-	CValue* EmitBitOp(
+	int EmitBitOp(
 		Token Op,				// BIT OpCode
 		CValue* pVtarget,		// Destination Value
 		AdrModeType AdrMode,	// Addressing Mode

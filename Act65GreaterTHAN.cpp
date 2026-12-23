@@ -8,10 +8,10 @@ CAct65GreaterTHAN::~CAct65GreaterTHAN()
 {
 }
 
-bool CAct65GreaterTHAN::Create(CBin* pSym, CSection* pSec)
+bool CAct65GreaterTHAN::Create(int Line, char* pssLine, CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pSym, pSec);
+	rV = CAstNode::Create(Line, pssLine, pSym, pSec);
 	return rV;
 }
 

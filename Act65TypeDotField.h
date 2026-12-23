@@ -7,6 +7,8 @@ public:
 	CAct65TypeDotField();
 	virtual ~CAct65TypeDotField();
 	virtual bool Create(
+		int Line,
+		char* pssLine,
 		CBin* pSym = nullptr,
 		CSection* pSec = nullptr
 	);

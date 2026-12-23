@@ -8,10 +8,10 @@ CAct65ASMPROC::~CAct65ASMPROC()
 {
 }
 
-bool CAct65ASMPROC::Create(CBin* pSym, CSection* pSec)
+bool CAct65ASMPROC::Create(int Line, char* pssLine, CBin* pSym, CSection* pSec)
 {
 	bool rV = true;
-	rV = CAstNode::Create(pSym, pSec);
+	rV = CAstNode::Create(Line, pssLine, pSym, pSec);
 	return rV;
 }
 
